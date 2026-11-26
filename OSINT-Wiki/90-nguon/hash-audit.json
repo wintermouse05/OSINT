@@ -1,0 +1,454 @@
+[
+  {
+    "original_path": "case-01/03_detection/gist_repo/config.env",
+    "expected_sha256": "1f6de5176f6a1f913786a326ce75d6ca87aec1558857d1aadb31fd0eec00b7d2",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/objects/pack/pack-89f19630fe986662c5988ad92423de2fbd8fb6d1.rev",
+    "expected_sha256": "8592f21cf8dd07d5e04556181ad54070b015de3655a889b24649a74dcee200de",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/objects/pack/pack-89f19630fe986662c5988ad92423de2fbd8fb6d1.pack",
+    "expected_sha256": "9c13daf81db04599746d7829c1c25ae3db7465c5c89396eeec2781ba813257ab",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/objects/pack/pack-89f19630fe986662c5988ad92423de2fbd8fb6d1.idx",
+    "expected_sha256": "2fd31468559581b11f7ffa73276f121fb1d07a83ee65acefd14fe43f81dbcff3",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/packed-refs",
+    "expected_sha256": "1dd239d8ca1a4c3480f0d8f47462e80903a88a1b255e64e9ebc1829ec156db57",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/index",
+    "expected_sha256": "8930e77ee3afb26e75f66fd362281547d90c8d8e9819efe077640e7be4c268cf",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/config",
+    "expected_sha256": "07eb35832ad779b394194b996816aac81d51d42bd132ac8ae8d38021d4c22e39",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/description",
+    "expected_sha256": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/logs/refs/heads/main",
+    "expected_sha256": "81823e9eaa36afe39468674c3d61d5d30962abda5d13da7a66cf236f9ded7134",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/logs/refs/remotes/origin/HEAD",
+    "expected_sha256": "81823e9eaa36afe39468674c3d61d5d30962abda5d13da7a66cf236f9ded7134",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/logs/HEAD",
+    "expected_sha256": "81823e9eaa36afe39468674c3d61d5d30962abda5d13da7a66cf236f9ded7134",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/info/exclude",
+    "expected_sha256": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/refs/heads/main",
+    "expected_sha256": "844baa179041b533b4defedb8b401737551c8af6996e8bb17380d00dbbbf53c3",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/refs/remotes/origin/HEAD",
+    "expected_sha256": "2bb6a24aa0fc6c484100f5d51a29bbad841cd2c755f5d93faa204e5dbb4eb2b4",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/hooks/commit-msg.sample",
+    "expected_sha256": "1f74d5e9292979b573ebd59741d46cb93ff391acdd083d340b94370753d92437",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/hooks/pre-commit.sample",
+    "expected_sha256": "57185b7b9f05239d7ab52db045f5b89eb31348d7b2177eab214f5eb872e1971b",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/hooks/update.sample",
+    "expected_sha256": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/hooks/sendemail-validate.sample",
+    "expected_sha256": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/hooks/pre-applypatch.sample",
+    "expected_sha256": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/hooks/pre-receive.sample",
+    "expected_sha256": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/hooks/prepare-commit-msg.sample",
+    "expected_sha256": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/hooks/post-update.sample",
+    "expected_sha256": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/hooks/fsmonitor-watchman.sample",
+    "expected_sha256": "e0549964e93897b519bd8e333c037e51fff0f88ba13e086a331592bf801fa1d0",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/hooks/pre-rebase.sample",
+    "expected_sha256": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/hooks/pre-merge-commit.sample",
+    "expected_sha256": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/hooks/applypatch-msg.sample",
+    "expected_sha256": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/hooks/pre-push.sample",
+    "expected_sha256": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/hooks/push-to-checkout.sample",
+    "expected_sha256": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gist_repo/.git/HEAD",
+    "expected_sha256": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/gitleaks_report.json",
+    "expected_sha256": "a13b117a3588ffe374abf9ce5cc35992d7bfe6881aed0c31874113f4cbcbbc60",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/osinlab353.txt",
+    "expected_sha256": "b80f5072d2a4df5d3a59af0a3ae608b325da2708e557cd37a0d7fbae405c52c2",
+    "status": "mismatch",
+    "mapping": "alias",
+    "candidates": [
+      "pic_evident_CS1/sherlock"
+    ],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/scan_log_2026-11-07_14-27-22.json",
+    "expected_sha256": "19f45767e6846f035f0727d0d5dc8def3019ab96d3b3fc1f625247cfec518fb7",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/03_detection/screenshots/scan_log.png",
+    "expected_sha256": "bf7bc4dac7e0c345f99551314ad9c642a94ed3db2d1a8a8ea313159395071293",
+    "status": "match",
+    "mapping": "basename",
+    "candidates": [
+      "pic_evident_CS1/scan_log.png"
+    ],
+    "matches": [
+      "pic_evident_CS1/scan_log.png"
+    ]
+  },
+  {
+    "original_path": "case-01/03_detection/screenshots/gitleaksRp.png",
+    "expected_sha256": "9b663ddf7c2e73b95b1707ba208fbd66ca88c5b2d1d5ad691cdf9af07dafa55f",
+    "status": "match",
+    "mapping": "basename",
+    "candidates": [
+      "pic_evident_CS1/gitleaksRp.png"
+    ],
+    "matches": [
+      "pic_evident_CS1/gitleaksRp.png"
+    ]
+  },
+  {
+    "original_path": "case-01/04_analysis/canary_alerts_map.png",
+    "expected_sha256": "f6c105b598633f59b07045850911552d3163aaf9e12b39ac59a5a7cff88b2c32",
+    "status": "match",
+    "mapping": "basename",
+    "candidates": [
+      "pic_evident_CS1/canary_alerts_map.png"
+    ],
+    "matches": [
+      "pic_evident_CS1/canary_alerts_map.png"
+    ]
+  },
+  {
+    "original_path": "case-01/04_analysis/canary_alerts.csv",
+    "expected_sha256": "bc09d7fcd784ae576916ac5ca49774aa45f40b67ea0db1e03fffb1b2a0a20f2e",
+    "status": "match",
+    "mapping": "basename",
+    "candidates": [
+      "pic_evident_CS1/canary_alerts.csv"
+    ],
+    "matches": [
+      "pic_evident_CS1/canary_alerts.csv"
+    ]
+  },
+  {
+    "original_path": "case-01/04_analysis/sherlock.png",
+    "expected_sha256": "e46d19c2a55ff8fa7d2d25ae4c8720e4303a0ffc886cd7fa7273b8816d500135",
+    "status": "match",
+    "mapping": "basename",
+    "candidates": [
+      "pic_evident_CS1/sherlock.png"
+    ],
+    "matches": [
+      "pic_evident_CS1/sherlock.png"
+    ]
+  },
+  {
+    "original_path": "case-01/02_seeding/lab.env-logs.json",
+    "expected_sha256": "00d746ac33f21ebf4c4f914692f9d3e456d9d27db0598bf1da807a99e92e349d",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/02_seeding/lab.env.sha256",
+    "expected_sha256": "536673427023fc8544d00ca3586305de625203bc532463a9e5443f16b0989a2a",
+    "status": "missing",
+    "mapping": "basename",
+    "candidates": [],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/02_seeding/screenshort/post-pastebin",
+    "expected_sha256": "9edbee02da4c53f89015d13af68430da828cfceca5464fe707cf6a42e238085a",
+    "status": "match",
+    "mapping": "alias",
+    "candidates": [
+      "pic_evident_CS1/post-pastebin.png"
+    ],
+    "matches": [
+      "pic_evident_CS1/post-pastebin.png"
+    ]
+  },
+  {
+    "original_path": "case-01/evidence.sha256",
+    "expected_sha256": "a8cf80c2c57a76dcec0ec1a97724e0ce8f5e6e9573b0d3bf845c7d80d8127147",
+    "status": "mismatch",
+    "mapping": "basename",
+    "candidates": [
+      "pic_evident_CS1/evidence.sha256"
+    ],
+    "matches": []
+  },
+  {
+    "original_path": "case-01/01_setup/canary.md",
+    "expected_sha256": "ca60bddfcacfdc816d68cd5619ff24e84f297ee35b04590c73c95f7699377b6e",
+    "status": "match",
+    "mapping": "basename",
+    "candidates": [
+      "pic_evident_CS1/canary.md"
+    ],
+    "matches": [
+      "pic_evident_CS1/canary.md"
+    ]
+  },
+  {
+    "original_path": "case-01/01_setup/lab.env",
+    "expected_sha256": "2e2e253795ce9b2f707894ef2fecb0fe298b54e991219cdb64474122c1d20160",
+    "status": "match",
+    "mapping": "basename",
+    "candidates": [
+      "pic_evident_CS1/lab.env"
+    ],
+    "matches": [
+      "pic_evident_CS1/lab.env"
+    ]
+  },
+  {
+    "original_path": "case-01/01_setup/duckdns_dig.txt",
+    "expected_sha256": "e625c1e17ae7a902c99da59a20dcf11df901241ef8da7b7070e6247de84cea37",
+    "status": "match",
+    "mapping": "basename",
+    "candidates": [
+      "pic_evident_CS1/duckdns_dig.txt"
+    ],
+    "matches": [
+      "pic_evident_CS1/duckdns_dig.txt"
+    ]
+  },
+  {
+    "original_path": "case-01/01_setup/screenshots/alert-Canary.png",
+    "expected_sha256": "5d00f9c7f0e1a621b6db367cee8e1e0374e86c0d089ad36ec0b99ab90344eb84",
+    "status": "match",
+    "mapping": "basename",
+    "candidates": [
+      "pic_evident_CS1/alert-Canary.png"
+    ],
+    "matches": [
+      "pic_evident_CS1/alert-Canary.png"
+    ]
+  },
+  {
+    "original_path": "case-01/01_setup/screenshots/account-proton-email.png",
+    "expected_sha256": "cee3d04c7ce80e8cfee537412048beea5d8d32498156e72f6d00d408120ef21c",
+    "status": "match",
+    "mapping": "basename",
+    "candidates": [
+      "pic_evident_CS1/account-proton-email.png"
+    ],
+    "matches": [
+      "pic_evident_CS1/account-proton-email.png"
+    ]
+  },
+  {
+    "original_path": "case-01/01_setup/screenshots/fake-data.png",
+    "expected_sha256": "d61db6a256c6a1a96b61fc293e56288e17e732809954e9dac1cad5ce2ac522ce",
+    "status": "match",
+    "mapping": "basename",
+    "candidates": [
+      "pic_evident_CS1/fake-data.png"
+    ],
+    "matches": [
+      "pic_evident_CS1/fake-data.png"
+    ]
+  },
+  {
+    "original_path": "case-01/01_setup/screenshots/account-pastebin.png",
+    "expected_sha256": "10ea1d1033eda3165b821c06ec9fbfe709f84dbf589cdc3baaaa96a0240dcb00",
+    "status": "match",
+    "mapping": "basename",
+    "candidates": [
+      "pic_evident_CS1/account-pastebin.png"
+    ],
+    "matches": [
+      "pic_evident_CS1/account-pastebin.png"
+    ]
+  },
+  {
+    "original_path": "case-01/01_setup/identity.md",
+    "expected_sha256": "c2e1397fb3352f8754a19161173f1e7bf9534b47b97ff6cc0b8f1370f8150565",
+    "status": "match",
+    "mapping": "basename",
+    "candidates": [
+      "pic_evident_CS1/identity.md"
+    ],
+    "matches": [
+      "pic_evident_CS1/identity.md"
+    ]
+  }
+]

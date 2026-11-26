@@ -1,0 +1,60 @@
+id,title,status,priority,owner,planned_month,requirements,depends_on,updated,file
+T001,Chốt đề cương và phạm vi bàn giao,verify,P0,Chưa chốt,Chưa chốt,R48,,2026-11-21,08-tasks/T001.md
+T002,Hoàn thiện ROE và ghi nhận phê duyệt,todo,P0,Chưa chốt,Chưa chốt,R02,,2026-11-21,08-tasks/T002.md
+T003,Bổ sung bằng chứng sở hữu domain/VPS và phạm vi mục tiêu,verify,P0,Chưa chốt,Chưa chốt,R03,T002,2026-11-21,08-tasks/T003.md
+T004,Xác minh lab cô lập và cấu hình máy ảo,verify,P1,Chưa chốt,Chưa chốt,R04,,2026-11-21,08-tasks/T004.md
+T005,Kiểm chứng OPSEC bằng cấu hình và log thực tế,verify,P1,Chưa chốt,Chưa chốt,R05,T004,2026-11-21,08-tasks/T005.md
+T006,Tái lập lab từ snapshot sạch,verify,P1,Chưa chốt,Chưa chốt,R04;R31,T004,2026-11-21,08-tasks/T006.md
+T007,Chuẩn hóa nhật ký bằng chứng và chain of custody,todo,P1,Chưa chốt,Chưa chốt,R06,T017;T018,2026-11-21,08-tasks/T007.md
+T008,Viết Chương 1: cơ sở lý thuyết và phương pháp nghiên cứu,todo,P1,Chưa chốt,Chưa chốt,R01,T001,2026-11-21,08-tasks/T008.md
+T009,Rà tài liệu tham khảo và nội dung pháp lý/OPSEC,todo,P1,Chưa chốt,Chưa chốt,R01;R02;R47,,2026-11-21,08-tasks/T009.md
+T010,"CS1: đã thiết lập Kali/VPN, danh tính và dữ liệu mồi",done,P1,Chưa chốt,Chưa chốt,R04;R05;R10,,2026-11-21,08-tasks/T010.md
+T011,CS1: đã đặt mồi Pastebin và Gist theo báo cáo,done,P1,Chưa chốt,Chưa chốt,R11,T010,2026-11-21,08-tasks/T011.md
+T012,"CS1: đã chạy Gitleaks, dork và Sherlock",done,P1,Chưa chốt,Chưa chốt,R12,T011,2026-11-21,08-tasks/T012.md
+T013,CS1: xác minh hai hồ sơ đúng và cách gọi 42 kết quả còn lại,verify,P1,Chưa chốt,Chưa chốt,R09;R12,T058,2026-11-21,08-tasks/T013.md
+T014,CS1: đã thu 50 alert Canarytoken và transcript 44 hit,done,P1,Chưa chốt,Chưa chốt,R13,,2026-11-21,08-tasks/T014.md
+T015,CS1: đã có báo cáo tiếng Anh và bản tiếng Việt,done,P1,Chưa chốt,Chưa chốt,R14,T012;T014,2026-11-21,08-tasks/T015.md
+T016,CS1: sửa sơ đồ liên kết theo bằng chứng,verify,P0,Chưa chốt,Chưa chốt,R09;R14,T013;T059,2026-11-21,08-tasks/T016.md
+T017,"CS1: khôi phục raw JSON, script và repo Gist còn thiếu",todo,P0,Chưa chốt,Chưa chốt,R06;R11;R12;R31,,2026-11-21,08-tasks/T017.md
+T018,CS1: giải quyết hai mục hash không khớp và mục thiếu,todo,P0,Chưa chốt,Chưa chốt,R06,T017,2026-11-21,08-tasks/T018.md
+T019,CS1: kiểm tra token và ảnh trước khi chia sẻ,todo,P0,Chưa chốt,Chưa chốt,R05;R14,,2026-11-21,08-tasks/T019.md
+T020,"CS1: thống nhất identity, graph và bản báo cáo chính thức",todo,P0,Chưa chốt,Chưa chốt,R09;R14,T016,2026-11-21,08-tasks/T020.md
+T021,CS1: chuẩn hóa timestamp và nhật ký thao tác của nhóm,todo,P1,Chưa chốt,Chưa chốt,R06;R13;R31,T017,2026-11-21,08-tasks/T021.md
+T022,CS1: quét bản raw Pastebin và ghi kết quả âm/dương,todo,P1,Chưa chốt,Chưa chốt,R12,T002;T017,2026-11-21,08-tasks/T022.md
+T023,CS1: thiết kế lần đo có token riêng từng kênh và token đối chứng,todo,P2,Chưa chốt,Chưa chốt,R13;R37,T002;T021,2026-11-21,08-tasks/T023.md
+T024,CS1: kéo dài quan sát và kiểm tra chu kỳ alert,todo,P2,Chưa chốt,Chưa chốt,R13;R37,T023,2026-11-21,08-tasks/T024.md
+T025,CS1: so sánh Gitleaks và TruffleHog trên dữ liệu giả,todo,P2,Chưa chốt,Chưa chốt,R08;R12;R37,T002;T027,2026-11-21,08-tasks/T025.md
+T026,Lập danh mục hơn 40 công cụ thuộc 9 nhóm,todo,P1,Chưa chốt,Chưa chốt,R07,T001,2026-11-21,08-tasks/T026.md
+T027,Đánh giá khoảng 15 công cụ bằng cùng biểu mẫu,todo,P1,Chưa chốt,Chưa chốt,R08,T026,2026-11-21,08-tasks/T027.md
+T028,Chốt kiến trúc Orchestrator và hợp đồng dữ liệu,todo,P1,Chưa chốt,Chưa chốt,R17;R18;R28,T001,2026-11-21,08-tasks/T028.md
+T029,Xây MVP chạy 2–3 adapter và lưu một database,todo,P1,Chưa chốt,Chưa chốt,R17;R18;R29,T028;T038,2026-11-21,08-tasks/T029.md
+T030,FR-01: tạo project/case và lưu phạm vi,todo,P1,Chưa chốt,Chưa chốt,R19,T028,2026-11-21,08-tasks/T030.md
+T031,"FR-02/03: quản lý scan, tool run, lỗi và thời lượng",todo,P1,Chưa chốt,Chưa chốt,R20;R21,T028;T030,2026-11-21,08-tasks/T031.md
+T032,"Lưu output thô, metadata và SHA-256 theo case/scan",todo,P1,Chưa chốt,Chưa chốt,R06;R22,T028;T031,2026-11-21,08-tasks/T032.md
+T033,"FR-04: chuẩn hóa, lọc scope và gộp trùng giữ nguồn",todo,P1,Chưa chốt,Chưa chốt,R23,T028,2026-11-21,08-tasks/T033.md
+T034,Thiết kế schema và migration database,todo,P1,Chưa chốt,Chưa chốt,R28,T028,2026-11-21,08-tasks/T034.md
+T035,"FR-05: Overview, Assets và Scan History",todo,P1,Chưa chốt,Chưa chốt,R24,T031;T033;T034,2026-11-21,08-tasks/T035.md
+T036,FR-06: bảng và biểu đồ so sánh công cụ,todo,P1,Chưa chốt,Chưa chốt,R25,T031;T033,2026-11-21,08-tasks/T036.md
+T037,"FR-07: xuất báo cáo có scope, nguồn và hạn chế",todo,P1,Chưa chốt,Chưa chốt,R26,T032;T035;T036,2026-11-21,08-tasks/T037.md
+T038,"Bảo vệ đầu vào, thực thi công cụ và dữ liệu nhạy cảm",todo,P1,Chưa chốt,Chưa chốt,R30,,2026-11-21,08-tasks/T038.md
+T039,Đóng gói triển khai và kiểm tra tái lập trên máy mục tiêu,todo,P1,Chưa chốt,Chưa chốt,R31;R32;R43,T029;T034;T038,2026-11-21,08-tasks/T039.md
+T040,Chạy CS1 thủ công và qua MVP để đối chiếu,todo,P1,Chưa chốt,Chưa chốt,R12;R37,T017;T021;T029;T032;T033,2026-11-21,08-tasks/T040.md
+T041,Thực hiện CS2: đánh giá bề mặt tấn công,todo,P1,Chưa chốt,Chưa chốt,R15;R37,T002;T003;T029;T032;T033,2026-11-21,08-tasks/T041.md
+T042,Thực hiện CS3: phân tích phishing trong lab,todo,P1,Chưa chốt,Chưa chốt,R16;R37,T002;T003;T029;T032,2026-11-21,08-tasks/T042.md
+T043,Mở rộng bộ tích hợp lên 5–15 công cụ cốt lõi,todo,P2,Chưa chốt,Chưa chốt,R29,T027;T029;T041;T042,2026-11-21,08-tasks/T043.md
+T044,Tích hợp Admiralty Code và bước analyst review,todo,P2,Chưa chốt,Chưa chốt,R09;R35,T028;T040,2026-11-21,08-tasks/T044.md
+T045,Lập lịch chạy và lưu lịch sử job,todo,P2,Chưa chốt,Chưa chốt,R33,T039,2026-11-21,08-tasks/T045.md
+T046,FR-08: diff giữa hai scan,todo,P2,Chưa chốt,Chưa chốt,R27,T033;T034,2026-11-21,08-tasks/T046.md
+T047,Thử cảnh báo trên kênh lab và ghi phản hồi analyst,todo,P2,Chưa chốt,Chưa chốt,R34,T044;T045;T046,2026-11-21,08-tasks/T047.md
+T048,Xây bộ KPI và chạy bộ đo so sánh chính thức,todo,P1,Chưa chốt,Chưa chốt,R36;R37,T040;T041;T042,2026-11-21,08-tasks/T048.md
+T049,Hoàn thiện hướng dẫn Lab OSINT và runbook khôi phục,todo,P1,Chưa chốt,Chưa chốt,R39,T004;T005;T006;T007,2026-11-21,08-tasks/T049.md
+T050,Xuất cheatsheet bộ công cụ có ví dụ đã kiểm chứng,todo,P1,Chưa chốt,Chưa chốt,R40,T026;T027,2026-11-21,08-tasks/T050.md
+T051,Đóng gói đủ ba playbook kèm evidence index,todo,P1,Chưa chốt,Chưa chốt,R41,T020;T040;T041;T042,2026-11-21,08-tasks/T051.md
+T052,"Hoàn thiện mẫu báo cáo, nhật ký và sơ đồ pivot",todo,P1,Chưa chốt,Chưa chốt,R42,T007;T016,2026-11-21,08-tasks/T052.md
+T053,Viết SOP giám sát doanh nghiệp gắn với KPI thực đo,todo,P2,Chưa chốt,Chưa chốt,R44,T044;T045;T046;T047;T048,2026-11-21,08-tasks/T053.md
+T054,Hoàn thiện báo cáo sáu chương khoảng 80–100 trang,todo,P1,Chưa chốt,Chưa chốt,R38,T008;T009;T039;T048;T049;T050;T051;T052;T053,2026-11-21,08-tasks/T054.md
+T055,Làm slide bảo vệ 25–30 trang và kịch bản demo,todo,P2,Chưa chốt,Chưa chốt,R45,T039;T048;T054,2026-11-21,08-tasks/T055.md
+T056,Xin góp ý GVHD và diễn tập bảo vệ,todo,P2,Chưa chốt,Chưa chốt,R46,T054;T055,2026-11-21,08-tasks/T056.md
+T057,Kiểm tra và bàn giao phiên bản cuối,todo,P2,Chưa chốt,Chưa chốt,R43;R46,T056,2026-11-21,08-tasks/T057.md
+T058,CS1: đã pivot email → username và đối chiếu tài khoản lab,done,P1,Chưa chốt,Chưa chốt,R09;R12,T012,2026-11-21,08-tasks/T058.md
+T059,CS1: đã tạo sơ đồ phân tích liên kết,done,P1,Chưa chốt,Chưa chốt,R09;R14,T058;T014,2026-11-21,08-tasks/T059.md

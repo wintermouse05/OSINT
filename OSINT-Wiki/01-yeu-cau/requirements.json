@@ -1,0 +1,875 @@
+[
+  {
+    "id": "R01",
+    "title": "Lý thuyết OSINT, phân loại nguồn, Intelligence Cycle, OPSEC",
+    "scope": "Đề cương",
+    "evidence_at_import": "Có đề cương; chưa thấy chương hoàn chỉnh",
+    "tasks": [
+      "T008",
+      "T009"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "§2.2"
+      },
+      {
+        "id": "S02",
+        "section": "Chương 1"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "title": "ROE, cam kết và phê duyệt GVHD; rà cơ sở pháp lý",
+    "scope": "Bắt buộc S01",
+    "evidence_at_import": "Có nguyên tắc; chưa thấy ROE đã duyệt",
+    "tasks": [
+      "T002",
+      "T009"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "§2.3, sản phẩm 2"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "title": "Hạ tầng honeypot sở hữu; hóa đơn domain/VPS",
+    "scope": "Bắt buộc S01",
+    "evidence_at_import": "Có DuckDNS mồi; chưa thấy hóa đơn/VPS/website honeypot",
+    "tasks": [
+      "T003"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "§2.3"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "title": "Lab ảo hóa, cô lập và tái lập bằng snapshot",
+    "scope": "Bắt buộc S01",
+    "evidence_at_import": "Report §3/§10 xác nhận đã dựng Kali VM; kiểm chứng cô lập/snapshot/tái lập theo dõi riêng",
+    "tasks": [
+      "T004",
+      "T006",
+      "T010"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "§2.2"
+      },
+      {
+        "id": "S02",
+        "section": "Chương 2"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "title": "Kiểm chứng OPSEC mạng, browser, identity, dữ liệu",
+    "scope": "Theo hướng dẫn",
+    "evidence_at_import": "Đã bật Proton VPN lúc setup theo report; chưa đủ kiểm chứng toàn bộ OPSEC trong hướng dẫn",
+    "tasks": [
+      "T005",
+      "T019",
+      "T010"
+    ],
+    "sources": [
+      {
+        "id": "S04",
+        "section": "§1–4"
+      },
+      {
+        "id": "S07",
+        "section": "§3"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "title": "SHA-256, kho raw và nhật ký/chain of custody",
+    "scope": "Bắt buộc S01",
+    "evidence_at_import": "Có manifest nhưng gói thiếu và có mục lệch hash",
+    "tasks": [
+      "T007",
+      "T017",
+      "T018",
+      "T021",
+      "T032"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "Sản phẩm 5–6"
+      },
+      {
+        "id": "S06",
+        "section": "§8"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "title": "Danh mục hơn 40 công cụ phân thành 9 nhóm",
+    "scope": "Bắt buộc S01",
+    "evidence_at_import": "Có danh sách định hướng; chưa đủ danh mục chuẩn",
+    "tasks": [
+      "T026"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "§2.2–2.5"
+      },
+      {
+        "id": "S02",
+        "section": "§3.1"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "title": "Đánh giá khoảng 15 công cụ; đối chiếu thực hành dork, SpiderFoot/Maltego và API",
+    "scope": "Bắt buộc S01",
+    "evidence_at_import": "Có thực nghiệm một số công cụ CS1; chưa có bảng 15",
+    "tasks": [
+      "T027",
+      "T025"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "§2.5"
+      },
+      {
+        "id": "S02",
+        "section": "§3.2–3.4"
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "title": "Pivot email/username/phone/IP-domain/image/wallet và đánh giá độ tin cậy",
+    "scope": "Bắt buộc S01",
+    "evidence_at_import": "Đã pivot metadata → username, đối chiếu 2 tài khoản lab và tạo graph theo §5.2/§6/§10; còn rà diễn giải/graph",
+    "tasks": [
+      "T013",
+      "T016",
+      "T020",
+      "T044",
+      "T058",
+      "T059"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "§2.2"
+      },
+      {
+        "id": "S02",
+        "section": "Chương 4"
+      },
+      {
+        "id": "S02",
+        "section": "§4.1–4.3"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "title": "CS1 tạo danh tính lab, dữ liệu mồi và tripwire",
+    "scope": "Case S01/S02",
+    "evidence_at_import": "Có artifact và ảnh setup",
+    "tasks": [
+      "T010"
+    ],
+    "sources": [
+      {
+        "id": "S07",
+        "section": "§3"
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "title": "CS1 đặt mồi Pastebin và GitHub Gist",
+    "scope": "Case S02",
+    "evidence_at_import": "Có ảnh và báo cáo; repo raw chưa có",
+    "tasks": [
+      "T011",
+      "T017"
+    ],
+    "sources": [
+      {
+        "id": "S07",
+        "section": "§4"
+      }
+    ]
+  },
+  {
+    "id": "R12",
+    "title": "CS1 quét, dork, identity pivot và đối chiếu MVP",
+    "scope": "Case + S01 tháng 11",
+    "evidence_at_import": "Đã chạy Gitleaks/dork/Sherlock và script scan_lab.py theo report; HIBP skip, Pastebin chưa quét, chưa có đối chiếu MVP",
+    "tasks": [
+      "T012",
+      "T013",
+      "T017",
+      "T022",
+      "T025",
+      "T040",
+      "T058"
+    ],
+    "sources": [
+      {
+        "id": "S07",
+        "section": "§5, 10"
+      },
+      {
+        "id": "S01",
+        "section": "Bảng 2 tháng 11"
+      }
+    ]
+  },
+  {
+    "id": "R13",
+    "title": "CS1 thu thập và phân tích Canarytoken",
+    "scope": "Case S02",
+    "evidence_at_import": "Đã đối chiếu 50 alert/41 IP; thiết kế đối chứng chưa có",
+    "tasks": [
+      "T014",
+      "T021",
+      "T023",
+      "T024"
+    ],
+    "sources": [
+      {
+        "id": "S07",
+        "section": "§5.3, 9–10"
+      }
+    ]
+  },
+  {
+    "id": "R14",
+    "title": "Báo cáo CS1, timeline, link graph và hạn chế",
+    "scope": "Case S01",
+    "evidence_at_import": "Báo cáo và graph được §10 ghi hoàn thành; bản EN/VI hiện có, phần chỉnh sửa/bản nộp theo dõi riêng",
+    "tasks": [
+      "T015",
+      "T016",
+      "T019",
+      "T020",
+      "T059"
+    ],
+    "sources": [
+      {
+        "id": "S07",
+        "section": "§6–10"
+      },
+      {
+        "id": "S09",
+        "section": "Trang 1"
+      }
+    ]
+  },
+  {
+    "id": "R15",
+    "title": "CS2 External Attack Surface: subdomain, service, tech, metadata, report",
+    "scope": "Bắt buộc S01",
+    "evidence_at_import": "Chưa thấy báo cáo CS2; ảnh thử hcmus không đủ thay thế",
+    "tasks": [
+      "T041"
+    ],
+    "sources": [
+      {
+        "id": "S02",
+        "section": "§5.2"
+      },
+      {
+        "id": "S01",
+        "section": "Bảng 2 tháng 12"
+      }
+    ]
+  },
+  {
+    "id": "R16",
+    "title": "CS3 phishing: domain/CT, pivot hạ tầng, cảnh báo sớm",
+    "scope": "Bắt buộc S01",
+    "evidence_at_import": "Chưa thấy dữ liệu/báo cáo CS3",
+    "tasks": [
+      "T042"
+    ],
+    "sources": [
+      {
+        "id": "S02",
+        "section": "§5.3"
+      },
+      {
+        "id": "S01",
+        "section": "Bảng 2 tháng 12"
+      }
+    ]
+  },
+  {
+    "id": "R17",
+    "title": "Orchestrator mô-đun và plugin/wrapper thay thế độc lập",
+    "scope": "Lõi S01/S05",
+    "evidence_at_import": "Có thiết kế/hướng dẫn; chưa có source chạy được trong gói",
+    "tasks": [
+      "T028",
+      "T029"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "§2.4"
+      },
+      {
+        "id": "S05",
+        "section": "§1"
+      }
+    ]
+  },
+  {
+    "id": "R18",
+    "title": "Seed domain/IP/organization, routing leak/recon/phishing",
+    "scope": "S05; cần chốt seed MVP",
+    "evidence_at_import": "Có mô tả quy trình; chưa có implementation",
+    "tasks": [
+      "T028",
+      "T029"
+    ],
+    "sources": [
+      {
+        "id": "S05",
+        "section": "§2 A–B"
+      }
+    ]
+  },
+  {
+    "id": "R19",
+    "title": "FR-01: tạo project/case, domain và scope",
+    "scope": "Bắt buộc S06",
+    "evidence_at_import": "Có đặc tả",
+    "tasks": [
+      "T030"
+    ],
+    "sources": [
+      {
+        "id": "S06",
+        "section": "§2.3 FR-01"
+      }
+    ]
+  },
+  {
+    "id": "R20",
+    "title": "FR-02: tạo scan và chọn công cụ",
+    "scope": "Bắt buộc S06",
+    "evidence_at_import": "Có đặc tả",
+    "tasks": [
+      "T031"
+    ],
+    "sources": [
+      {
+        "id": "S06",
+        "section": "§2.3 FR-02"
+      }
+    ]
+  },
+  {
+    "id": "R21",
+    "title": "FR-03: lưu trạng thái, thời gian và lỗi tool run",
+    "scope": "Bắt buộc S06",
+    "evidence_at_import": "Có đặc tả",
+    "tasks": [
+      "T031"
+    ],
+    "sources": [
+      {
+        "id": "S06",
+        "section": "§2.3 FR-03"
+      }
+    ]
+  },
+  {
+    "id": "R22",
+    "title": "Lưu raw trước xử lý; không ghi đè lịch sử",
+    "scope": "Theo S06",
+    "evidence_at_import": "Có thiết kế",
+    "tasks": [
+      "T032"
+    ],
+    "sources": [
+      {
+        "id": "S06",
+        "section": "§4.2–4.4, 6.5"
+      }
+    ]
+  },
+  {
+    "id": "R23",
+    "title": "FR-04: chuẩn hóa, lọc scope và dedup giữ provenance",
+    "scope": "Bắt buộc S06",
+    "evidence_at_import": "Có code mẫu; chưa thấy module thực thi",
+    "tasks": [
+      "T033"
+    ],
+    "sources": [
+      {
+        "id": "S06",
+        "section": "§2.3 FR-04, 4.5–4.6"
+      }
+    ]
+  },
+  {
+    "id": "R24",
+    "title": "FR-05: asset, IP, HTTP và nguồn; Overview/History/filter",
+    "scope": "Bắt buộc S06",
+    "evidence_at_import": "Có mẫu màn hình/bảng",
+    "tasks": [
+      "T035"
+    ],
+    "sources": [
+      {
+        "id": "S06",
+        "section": "§2.3 FR-05, §5"
+      }
+    ]
+  },
+  {
+    "id": "R25",
+    "title": "FR-06: so sánh số lượng, unique contribution và thời gian",
+    "scope": "Bắt buộc S06",
+    "evidence_at_import": "Có ví dụ giả lập, chưa có phép đo platform",
+    "tasks": [
+      "T036"
+    ],
+    "sources": [
+      {
+        "id": "S06",
+        "section": "§2.3 FR-06, §5.5"
+      }
+    ]
+  },
+  {
+    "id": "R26",
+    "title": "FR-07: xuất HTML/PDF report",
+    "scope": "Nên có S06; output S05",
+    "evidence_at_import": "Có đặc tả",
+    "tasks": [
+      "T037"
+    ],
+    "sources": [
+      {
+        "id": "S06",
+        "section": "§2.3 FR-07"
+      },
+      {
+        "id": "S05",
+        "section": "§2 D"
+      }
+    ]
+  },
+  {
+    "id": "R27",
+    "title": "FR-08: diff hai scan và asset mới/thay đổi",
+    "scope": "Mở rộng S06; trọng tâm S05",
+    "evidence_at_import": "Chưa thấy implementation; cần chốt phạm vi",
+    "tasks": [
+      "T046"
+    ],
+    "sources": [
+      {
+        "id": "S06",
+        "section": "§2.3 FR-08"
+      },
+      {
+        "id": "S05",
+        "section": "§3.2"
+      }
+    ]
+  },
+  {
+    "id": "R28",
+    "title": "DB projects/scans/tool_runs/assets/asset_sources/raw_results",
+    "scope": "Thiết kế đề xuất S06",
+    "evidence_at_import": "Có schema mẫu, chưa có migration/app DB",
+    "tasks": [
+      "T028",
+      "T034"
+    ],
+    "sources": [
+      {
+        "id": "S06",
+        "section": "§6"
+      }
+    ]
+  },
+  {
+    "id": "R29",
+    "title": "MVP 2–3 công cụ; cuối kỳ tích hợp 5–15 công cụ CLI/API",
+    "scope": "Mốc S01",
+    "evidence_at_import": "Có hướng dẫn; chưa thấy mã nguồn MVP",
+    "tasks": [
+      "T029",
+      "T043"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "§2.5 và Bảng 2 tháng 11"
+      }
+    ]
+  },
+  {
+    "id": "R30",
+    "title": "Input an toàn, argv riêng, timeout, giới hạn tài nguyên, bảo vệ key",
+    "scope": "NFR S06",
+    "evidence_at_import": "Có ví dụ kỹ thuật, chưa thấy kiểm chứng hệ thống",
+    "tasks": [
+      "T038"
+    ],
+    "sources": [
+      {
+        "id": "S06",
+        "section": "§2.4, 7.2, 9.2"
+      }
+    ]
+  },
+  {
+    "id": "R31",
+    "title": "Tái lập: phiên bản, tham số, timestamp, lặp thí nghiệm",
+    "scope": "NFR S06",
+    "evidence_at_import": "Có một số log/ảnh; thiếu raw/script và timezone",
+    "tasks": [
+      "T006",
+      "T017",
+      "T021",
+      "T039"
+    ],
+    "sources": [
+      {
+        "id": "S06",
+        "section": "§2.4, 10"
+      },
+      {
+        "id": "S07",
+        "section": "§9"
+      }
+    ]
+  },
+  {
+    "id": "R32",
+    "title": "Triển khai Docker Compose/laptop 8 GB và đo tài nguyên",
+    "scope": "NFR đề xuất S06",
+    "evidence_at_import": "Có compose mẫu; chưa có bản chạy/đo",
+    "tasks": [
+      "T039"
+    ],
+    "sources": [
+      {
+        "id": "S06",
+        "section": "§2.4, 13.5"
+      }
+    ]
+  },
+  {
+    "id": "R33",
+    "title": "Scheduler giám sát định kỳ",
+    "scope": "Mốc 01/2027 S01",
+    "evidence_at_import": "Có mô tả; chưa có log chạy lịch",
+    "tasks": [
+      "T045"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "Bảng 2 tháng 01/2027"
+      },
+      {
+        "id": "S05",
+        "section": "§3.1"
+      }
+    ]
+  },
+  {
+    "id": "R34",
+    "title": "Cảnh báo email/Telegram/Slack và analyst triage",
+    "scope": "S05; cần chốt mức bàn giao",
+    "evidence_at_import": "Có quy trình dự kiến",
+    "tasks": [
+      "T047"
+    ],
+    "sources": [
+      {
+        "id": "S05",
+        "section": "§3.3–4"
+      }
+    ]
+  },
+  {
+    "id": "R35",
+    "title": "Admiralty Code, chấm nguồn và thông tin, human review",
+    "scope": "Bắt buộc S01",
+    "evidence_at_import": "Có mô tả; chưa có module/bảng điểm theo evidence",
+    "tasks": [
+      "T044"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "§2.4 và Bảng 2 tháng 01/2027"
+      }
+    ]
+  },
+  {
+    "id": "R36",
+    "title": "Bộ KPI runtime, coverage, overlap, error, quality, reproducibility",
+    "scope": "Bắt buộc S01",
+    "evidence_at_import": "Có định nghĩa/ví dụ; CSV CS1 có thống kê riêng",
+    "tasks": [
+      "T048"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "§2.5"
+      },
+      {
+        "id": "S06",
+        "section": "§11"
+      }
+    ]
+  },
+  {
+    "id": "R37",
+    "title": "Ba case; thủ công vs pipeline, lặp và điều kiện đo",
+    "scope": "Bắt buộc S01; cách đo S06",
+    "evidence_at_import": "Chỉ có CS1 công cụ rời; thiếu baseline platform",
+    "tasks": [
+      "T023",
+      "T024",
+      "T025",
+      "T040",
+      "T041",
+      "T042",
+      "T048"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "§2.5–2.6"
+      },
+      {
+        "id": "S06",
+        "section": "§10"
+      }
+    ]
+  },
+  {
+    "id": "R38",
+    "title": "Báo cáo sáu chương và phụ lục khoảng 80–100 trang",
+    "scope": "Sản phẩm 1 S01",
+    "evidence_at_import": "Chưa thấy quyển tổng kết hoàn chỉnh",
+    "tasks": [
+      "T054"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "Bảng 1 sản phẩm 1"
+      },
+      {
+        "id": "S02",
+        "section": "Phần II"
+      }
+    ]
+  },
+  {
+    "id": "R39",
+    "title": "Hướng dẫn xây dựng Lab OSINT",
+    "scope": "Sản phẩm 3 S01",
+    "evidence_at_import": "Có outline và OPSEC; chưa có hướng dẫn dựa trên cấu hình đã xác minh",
+    "tasks": [
+      "T049"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "Bảng 1 sản phẩm 3"
+      },
+      {
+        "id": "S02",
+        "section": "§6.1"
+      }
+    ]
+  },
+  {
+    "id": "R40",
+    "title": "Cheatsheet công cụ theo nhóm, cú pháp và ví dụ",
+    "scope": "Sản phẩm 4 S01",
+    "evidence_at_import": "Có tên công cụ; chưa có bộ tra cứu hoàn chỉnh",
+    "tasks": [
+      "T050"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "Bảng 1 sản phẩm 4"
+      }
+    ]
+  },
+  {
+    "id": "R41",
+    "title": "Ba playbook có kịch bản, quy trình, kết quả, SHA-256",
+    "scope": "Sản phẩm 5 S01",
+    "evidence_at_import": "CS1 có báo cáo; bộ ba chưa đủ",
+    "tasks": [
+      "T051"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "Bảng 1 sản phẩm 5"
+      }
+    ]
+  },
+  {
+    "id": "R42",
+    "title": "Biểu mẫu báo cáo, nhật ký và sơ đồ pivot",
+    "scope": "Sản phẩm 6 S01",
+    "evidence_at_import": "Wiki đã tạo mẫu nháp; cần thử và chốt format",
+    "tasks": [
+      "T052"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "Bảng 1 sản phẩm 6"
+      }
+    ]
+  },
+  {
+    "id": "R43",
+    "title": "Source platform và tài liệu cài đặt/demo/bàn giao",
+    "scope": "Sản phẩm 7 S01; S06 §15",
+    "evidence_at_import": "Có mã minh họa trong tài liệu; chưa thấy repo platform",
+    "tasks": [
+      "T039",
+      "T057"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "Bảng 1 sản phẩm 7"
+      },
+      {
+        "id": "S06",
+        "section": "§15"
+      }
+    ]
+  },
+  {
+    "id": "R44",
+    "title": "SOP giám sát định kỳ và KPI doanh nghiệp",
+    "scope": "Sản phẩm 8 S01",
+    "evidence_at_import": "Có bản mô tả quy trình; thiếu quy trình đã thực chứng",
+    "tasks": [
+      "T053"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "Bảng 1 sản phẩm 8"
+      },
+      {
+        "id": "S05",
+        "section": "Toàn văn"
+      }
+    ]
+  },
+  {
+    "id": "R45",
+    "title": "Slide bảo vệ 25–30 trang",
+    "scope": "Sản phẩm 9 S01",
+    "evidence_at_import": "Chưa thấy slide",
+    "tasks": [
+      "T055"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "Bảng 1 sản phẩm 9"
+      }
+    ]
+  },
+  {
+    "id": "R46",
+    "title": "Góp ý GVHD, diễn tập, bản cuối và bàn giao",
+    "scope": "Mốc 03/2027 S01",
+    "evidence_at_import": "Chưa thấy biên bản/góp ý",
+    "tasks": [
+      "T056",
+      "T057"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "Bảng 2 tháng 03/2027"
+      }
+    ]
+  },
+  {
+    "id": "R47",
+    "title": "Bibliography, related work và dẫn nguồn có thể đối chiếu",
+    "scope": "Theo S01/S02",
+    "evidence_at_import": "Có danh mục dự kiến, chưa được rà trong đợt tổ chức này",
+    "tasks": [
+      "T009"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "§2.4 và Tài liệu tham khảo"
+      },
+      {
+        "id": "S02",
+        "section": "Tài liệu tham khảo"
+      }
+    ]
+  },
+  {
+    "id": "R48",
+    "title": "Thống nhất tên đề tài, mức tự động hóa và lịch 7 tháng",
+    "scope": "Quyết định cần chốt",
+    "evidence_at_import": "S01/S02/S03/S05/S06 khác nhau về độ rộng và lịch",
+    "tasks": [
+      "T001"
+    ],
+    "sources": [
+      {
+        "id": "S01",
+        "section": "§1, 2.5–2.6"
+      },
+      {
+        "id": "S02",
+        "section": "§6.2, III.3.2"
+      },
+      {
+        "id": "S03",
+        "section": "Tên đề tài"
+      },
+      {
+        "id": "S06",
+        "section": "§14"
+      }
+    ]
+  }
+]

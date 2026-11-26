@@ -1,0 +1,5 @@
+# Raw sources and extracted source documents contain internal account/token material.
+90-nguon/goc/
+90-nguon/trich-xuat/
+__pycache__/
+*.pyc
