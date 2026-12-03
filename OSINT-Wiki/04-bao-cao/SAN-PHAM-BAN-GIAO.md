@@ -12,7 +12,7 @@ Danh mục theo [S01 §2.5, Bảng 1](../90-nguon/trich-xuat/S01-de-cuong.md). T
 | D02 | ROE và cam kết phạm vi | Nguyên tắc trong đề cương/guide | Bản điền thật, phê duyệt, scope theo từng case | [T002](../08-tasks/T002.md) |
 | D03 | Hướng dẫn Lab OSINT | Outline và OPSEC | Cấu hình thực, bước cài/reset, log kiểm tra và hướng dẫn tái lập | [T049](../08-tasks/T049.md) |
 | D04 | Cheatsheet >40 công cụ / 9 nhóm | Danh sách tên và vài thử nghiệm | Catalog chuẩn, cú pháp/ví dụ/giới hạn, đánh giá khoảng 15 | [T026](../08-tasks/T026.md), [T027](../08-tasks/T027.md), [T050](../08-tasks/T050.md) |
-| D05 | Ba playbook có kết quả và SHA-256 | CS1 có báo cáo, gói evidence chưa đủ | Hoàn thiện CS1; thực hiện CS2/CS3 và đóng gói | [T051](../08-tasks/T051.md) |
+| D05 | Ba playbook có kết quả và SHA-256 | [CS1 Kế hoạch](../../deliverables/playbooks/cs1/01-ke-hoach-va-thiet-lap.md), [CS1 Điều tra](../../deliverables/playbooks/cs1/02-bao-cao-dieu-tra.md) và báo cáo, gói evidence chưa đủ | Hoàn thiện CS1; thực hiện CS2/CS3 và đóng gói | [T051](../08-tasks/T051.md) |
 | D06 | Mẫu report, investigation log, pivot chart | Wiki đã tạo mẫu nháp; graph CS1 cần sửa | Thử mẫu bằng dữ liệu thật, chốt format nhóm | [T052](../08-tasks/T052.md) |
 | D07 | Source Orchestrator/EASM core | Tài liệu kiến trúc/code mẫu | Repo chạy được, adapters, schema, raw store, UI/report, deploy docs | [T029](../08-tasks/T029.md), [T039](../08-tasks/T039.md), [T043](../08-tasks/T043.md) |
 | D08 | Quy trình và KPI giám sát OSINT | Workflow doanh nghiệp dạng thiết kế | Số liệu thực, analyst review, lịch/diff/alert theo scope chốt | [T048](../08-tasks/T048.md), [T053](../08-tasks/T053.md) |

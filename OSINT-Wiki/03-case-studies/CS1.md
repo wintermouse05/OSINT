@@ -1,6 +1,6 @@
 # CS1 — Điều tra rò rỉ dữ liệu mô phỏng
 
-[Trang chủ](../README.md) · [Bảng việc](../05-ke-hoach/TASKS.md) · [Nguồn](../90-nguon/README.md)
+[Trang chủ](../README.md) · [Bảng việc](../05-ke-hoach/TASKS.md) · [Nguồn](../90-nguon/README.md) · [CS1 Kế hoạch & Thiết lập](../../deliverables/playbooks/cs1/01-ke-hoach-va-thiet-lap.md) · [CS1 Báo cáo Điều tra](../../deliverables/playbooks/cs1/02-bao-cao-dieu-tra.md)
 
 Mốc kiểm kê: 21/11/2026.
 

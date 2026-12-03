@@ -1,6 +1,6 @@
 # Cách dùng WikiHub / WikiLM
 
-[Trang chủ](../README.md) · [Bảng việc](../05-ke-hoach/TASKS.md) · [Nguồn](../90-nguon/README.md)
+[Trang chủ](../README.md) · [Cấu trúc dự án](CAU-TRUC-DU-AN.md) · [Bảng việc](../05-ke-hoach/TASKS.md) · [Nguồn](../90-nguon/README.md)
 
 Mốc kiểm kê: 21/11/2026.
 
