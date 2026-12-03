@@ -4,6 +4,8 @@
 
 Mốc kiểm kê: 21/11/2026.
 
+> **Tài liệu chính thức:** [quy-trinh-va-kpi-doanh-nghiep.md](../../deliverables/van-hanh/quy-trinh-va-kpi-doanh-nghiep.md)
+
 [S05](../90-nguon/trich-xuat/S05-quy-trinh-doanh-nghiep.md) mô tả hướng vận hành liên tục: scheduler → orchestrator → diff dữ liệu → cảnh báo → analyst phân tích → cập nhật dashboard. Đây là thiết kế dự kiến; export chưa có bằng chứng lịch chạy, kênh cảnh báo hoặc triển khai doanh nghiệp.
 
 | Bước | Máy xử lý | Con người kiểm tra | Minh chứng cần lưu |

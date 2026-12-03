@@ -2,7 +2,7 @@
 
 [Trang chủ](../README.md) · [Phạm vi và quyết định](PHAM-VI-VA-QUYET-DINH.md) · [Bảng việc](../05-ke-hoach/TASKS.md)
 
-> **Ghi chú đối chiếu:** Đây là bản chuyển Markdown từ tài liệu đề bài ban đầu (`NghienCuuOSINT.pdf` / nguồn `S03` trong [90-nguon/README.md](../90-nguon/README.md)). Cấu trúc 6 chương và yêu cầu nền tảng được giữ nguyên để tham khảo; tên đề tài, phạm vi Automated OSINT Platform (`D07`) và lộ trình 7 tháng (`09/2026–03/2027`) hiện áp dụng theo Đề cương chính thức (`S01`). Xem [DEC-01](PHAM-VI-VA-QUYET-DINH.md).
+> **Ghi chú đối chiếu:** Đây là bản chuyển Markdown từ tài liệu đề bài ban đầu (`NghienCuuOSINT.pdf` / nguồn `S03` trong [90-nguon/README.md](../90-nguon/README.md)). Tên đề tài chính thức, cấu trúc 6 chương và yêu cầu nền tảng áp dụng theo tài liệu này; phạm vi `platform/` (`D07`) và lộ trình 7 tháng (`09/2026–03/2027`) tham chiếu bổ sung theo Đề cương (`S01`). Xem [DEC-01](PHAM-VI-VA-QUYET-DINH.md).
 
 ---
 

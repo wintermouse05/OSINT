@@ -4,7 +4,7 @@
 
 Mốc kiểm kê: 21/11/2026.
 
-**Trạng thái: có yêu cầu/kế hoạch, chưa thấy bộ dữ liệu và báo cáo CS2 trong export.** Nguồn [S02 §5.2](../90-nguon/trich-xuat/S02-de-tai.md), [S01 kế hoạch tháng 12/2026](../90-nguon/trich-xuat/S01-de-cuong.md), [S06 quy trình thực nghiệm](../90-nguon/trich-xuat/S06-dashboard.md).
+**Trạng thái: Đã hoàn thiện bản thiết kế và hồ sơ áp dụng tại [CS2 Kế hoạch](../../deliverables/kich-ban-thuc-nghiem/cs2/01-ke-hoach-va-thiet-lap.md), [CS2 Báo cáo](../../deliverables/kich-ban-thuc-nghiem/cs2/02-bao-cao-dieu-tra.md) và [CS2 Hồ sơ Áp dụng](../../deliverables/kich-ban-thuc-nghiem/mau-ap-dung/cs2/bao-cao-osint.md); đang chờ chạy lab thật lấy số liệu và ảnh bổ sung.** Nguồn [S02 §5.2](../90-nguon/trich-xuat/S02-de-tai.md), [S01 kế hoạch tháng 12/2026](../90-nguon/trich-xuat/S01-de-cuong.md), [S06 quy trình thực nghiệm](../90-nguon/trich-xuat/S06-dashboard.md).
 
 ## Đầu ra và câu hỏi nghiên cứu
 

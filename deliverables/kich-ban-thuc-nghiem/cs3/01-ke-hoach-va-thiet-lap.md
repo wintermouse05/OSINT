@@ -9,7 +9,7 @@
 | Thương hiệu mục tiêu theo dõi | `paypal.com` (từ khóa giám sát `paypal`) |
 | Thời gian triển khai dự kiến | `Ngày D` đến `Ngày D+3` |
 | Múi giờ chuẩn lưu trữ `log` | `UTC` |
-| Môi trường thực thi | Kali Linux VM và Whonix Gateway, khôi phục snapshot `clean-baseline` theo `setup-lab.md` |
+| Môi trường thực thi | Kali Linux VM và Whonix Gateway, khôi phục snapshot `clean-baseline` theo `cai-dat-lab.md` |
 
 ## 2. Kịch bản, Mô hình Giám sát và Quy chuẩn Phân loại
 
@@ -70,6 +70,8 @@ Bộ quy tắc chấm điểm `Risk Score` theo thang `0–100`, phát cảnh b�
 | Có mặt trong feed `OpenPhish` | `+30` | Xác nhận từ nguồn tình báo cộng đồng và hệ thống phát hiện lừa đảo |
 
 ## 3. Phạm vi và Quy tắc An toàn (`OPSEC`)
+
+Toàn bộ thực nghiệm Case Study 3 tuân thủ bản Quy tắc Giao ước Phạm vi chung tại `deliverables/pham-vi-roe/roe-va-pham-vi.md`.
 
 ### 3.1. Tài sản và nguồn dữ liệu trong phạm vi
 

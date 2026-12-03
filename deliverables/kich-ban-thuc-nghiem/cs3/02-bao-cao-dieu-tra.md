@@ -10,7 +10,7 @@ Thực nghiệm Case Study 3 được triển khai theo phương thức thu th�
 
 ### 2.1. Môi trường thực thi, danh mục công cụ và dòng thời gian
 
-Quá trình thu thập thụ động, phân tích sandbox và vận hành script cảnh báo sớm được thực thi hoàn toàn trong môi trường cô lập theo `setup-lab.md`:
+Quá trình thu thập thụ động, phân tích sandbox và vận hành script cảnh báo sớm được thực thi hoàn toàn trong môi trường cô lập theo `cai-dat-lab.md`:
 
 | Thành phần môi trường | Cấu hình vận hành | Mục đích cô lập |
 | :--- | :--- | :--- |

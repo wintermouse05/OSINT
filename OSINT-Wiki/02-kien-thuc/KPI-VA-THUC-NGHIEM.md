@@ -4,6 +4,8 @@
 
 Mốc kiểm kê: 21/11/2026.
 
+> **Tài liệu chính thức:** [quy-trinh-va-kpi-doanh-nghiep.md](../../deliverables/van-hanh/quy-trinh-va-kpi-doanh-nghiep.md)
+
 Nguồn thiết kế: [S01 §2.5–2.6](../90-nguon/trich-xuat/S01-de-cuong.md), [S06 §10–12](../90-nguon/trich-xuat/S06-dashboard.md). Chưa có bộ đo chính thức cho platform; bảng giả lập S06 không phải kết quả thực nghiệm.
 
 ## Đơn vị đo và công thức

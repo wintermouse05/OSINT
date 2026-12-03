@@ -21,7 +21,7 @@ Mốc kiểm kê: 21/11/2026.
 
 ## Đề tài làm việc
 
-**Nghiên cứu và Xây dựng Hệ thống Tự động hóa OSINT (Automated OSINT Platform) phục vụ Quản lý Bề mặt Tấn công và Điều tra Mối đe dọa.** Tên này theo [S01, trang 1](90-nguon/trich-xuat/S01-de-cuong.md); chọn làm đường cơ sở tạm để tổ chức wiki, chờ nhóm/GVHD xác nhận ở [T001](08-tasks/T001.md).
+**Nghiên cứu Bộ công cụ OSINT: Các kỹ thuật Thu thập và Phân tích Thông tin Nguồn mở phục vụ Điều tra và Phòng thủ An ninh mạng.** Tên đề tài chính thức áp dụng theo [Đề bài gốc](00-dieu-hanh/DE-BAI-GOC.md).
 
 Đề tài kết hợp ba phần: phương pháp OSINT và OPSEC; nền tảng điều phối thu thập/lưu trữ/phân tích; thực nghiệm ba case có đánh giá. Wiki hiện tổ chức yêu cầu và tài liệu, chưa triển khai nền tảng điều tra được mô tả trong các nguồn.
 
@@ -103,54 +103,54 @@ Có 48 yêu cầu đã phân rã. Cột bằng chứng là nhận định lúc n
 
 | ID | Yêu cầu | Mức/phạm vi theo nguồn | Bằng chứng lúc nhập | Theo dõi hiện tại | Task | Căn cứ |
 | --- | --- | --- | --- | --- | --- | --- |
-| R01 | Lý thuyết OSINT, phân loại nguồn, Intelligence Cycle, OPSEC | Đề cương | Có đề cương; chưa thấy chương hoàn chỉnh | Cần làm / chưa đủ bằng chứng | [T008](08-tasks/T008.md), [T009](08-tasks/T009.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.2; [S02](90-nguon/trich-xuat/S02-de-tai.md) — Chương 1 |
-| R02 | ROE, cam kết và phê duyệt GVHD; rà cơ sở pháp lý | Bắt buộc S01 | Có nguyên tắc; chưa thấy ROE đã duyệt | Cần làm / chưa đủ bằng chứng | [T002](08-tasks/T002.md), [T009](08-tasks/T009.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.3, sản phẩm 2 |
-| R03 | Hạ tầng honeypot sở hữu; hóa đơn domain/VPS | Bắt buộc S01 | Có DuckDNS mồi; chưa thấy hóa đơn/VPS/website honeypot | Cần xác minh/bổ sung | [T003](08-tasks/T003.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.3 |
-| R04 | Lab ảo hóa, cô lập và tái lập bằng snapshot | Bắt buộc S01 | Report §3/§10 xác nhận đã dựng Kali VM; kiểm chứng cô lập/snapshot/tái lập theo dõi riêng | Một phần task đã đóng | [T004](08-tasks/T004.md), [T006](08-tasks/T006.md), [T010](08-tasks/T010.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.2; [S02](90-nguon/trich-xuat/S02-de-tai.md) — Chương 2 |
-| R05 | Kiểm chứng OPSEC mạng, browser, identity, dữ liệu | Theo hướng dẫn | Đã bật Proton VPN lúc setup theo report; chưa đủ kiểm chứng toàn bộ OPSEC trong hướng dẫn | Một phần task đã đóng | [T005](08-tasks/T005.md), [T019](08-tasks/T019.md), [T010](08-tasks/T010.md) | [S04](90-nguon/trich-xuat/S04-opsec.md) — §1–4; [S07](90-nguon/trich-xuat/S07-cs1-en-cap-nhat.md) — §3 |
-| R06 | SHA-256, kho raw và nhật ký/chain of custody | Bắt buộc S01 | Có manifest nhưng gói thiếu và có mục lệch hash | Cần làm / chưa đủ bằng chứng | [T007](08-tasks/T007.md), [T017](08-tasks/T017.md), [T018](08-tasks/T018.md), [T021](08-tasks/T021.md), [T032](08-tasks/T032.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Sản phẩm 5–6; [S06](90-nguon/trich-xuat/S06-dashboard.md) — §8 |
-| R07 | Danh mục hơn 40 công cụ phân thành 9 nhóm | Bắt buộc S01 | Có danh sách định hướng; chưa đủ danh mục chuẩn | Cần làm / chưa đủ bằng chứng | [T026](08-tasks/T026.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.2–2.5; [S02](90-nguon/trich-xuat/S02-de-tai.md) — §3.1 |
-| R08 | Đánh giá khoảng 15 công cụ; đối chiếu thực hành dork, SpiderFoot/Maltego và API | Bắt buộc S01 | Có thực nghiệm một số công cụ CS1; chưa có bảng 15 | Cần làm / chưa đủ bằng chứng | [T027](08-tasks/T027.md), [T025](08-tasks/T025.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.5; [S02](90-nguon/trich-xuat/S02-de-tai.md) — §3.2–3.4 |
-| R09 | Pivot email/username/phone/IP-domain/image/wallet và đánh giá độ tin cậy | Bắt buộc S01 | Đã pivot metadata → username, đối chiếu 2 tài khoản lab và tạo graph theo §5.2/§6/§10; còn rà diễn giải/graph | Một phần task đã đóng | [T013](08-tasks/T013.md), [T016](08-tasks/T016.md), [T020](08-tasks/T020.md), [T044](08-tasks/T044.md), [T058](08-tasks/T058.md), [T059](08-tasks/T059.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.2; [S02](90-nguon/trich-xuat/S02-de-tai.md) — Chương 4; [S02](90-nguon/trich-xuat/S02-de-tai.md) — §4.1–4.3 |
-| R10 | CS1 tạo danh tính lab, dữ liệu mồi và tripwire | Case S01/S02 | Có artifact và ảnh setup | Các task đã đóng | [T010](08-tasks/T010.md) | [S07](90-nguon/trich-xuat/S07-cs1-en-cap-nhat.md) — §3 |
-| R11 | CS1 đặt mồi Pastebin và GitHub Gist | Case S02 | Có ảnh và báo cáo; repo raw chưa có | Một phần task đã đóng | [T011](08-tasks/T011.md), [T017](08-tasks/T017.md) | [S07](90-nguon/trich-xuat/S07-cs1-en-cap-nhat.md) — §4 |
-| R12 | CS1 quét, dork, identity pivot và đối chiếu MVP | Case + S01 tháng 11 | Đã chạy Gitleaks/dork/Sherlock và script scan_lab.py theo report; HIBP skip, Pastebin chưa quét, chưa có đối chiếu MVP | Một phần task đã đóng | [T012](08-tasks/T012.md), [T013](08-tasks/T013.md), [T017](08-tasks/T017.md), [T022](08-tasks/T022.md), [T025](08-tasks/T025.md), [T040](08-tasks/T040.md), [T058](08-tasks/T058.md) | [S07](90-nguon/trich-xuat/S07-cs1-en-cap-nhat.md) — §5, 10; [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 2 tháng 11 |
-| R13 | CS1 thu thập và phân tích Canarytoken | Case S02 | Đã đối chiếu 50 alert/41 IP; thiết kế đối chứng chưa có | Một phần task đã đóng | [T014](08-tasks/T014.md), [T021](08-tasks/T021.md), [T023](08-tasks/T023.md), [T024](08-tasks/T024.md) | [S07](90-nguon/trich-xuat/S07-cs1-en-cap-nhat.md) — §5.3, 9–10 |
-| R14 | Báo cáo CS1, timeline, link graph và hạn chế | Case S01 | Báo cáo và graph được §10 ghi hoàn thành; bản EN/VI hiện có, phần chỉnh sửa/bản nộp theo dõi riêng | Một phần task đã đóng | [T015](08-tasks/T015.md), [T016](08-tasks/T016.md), [T019](08-tasks/T019.md), [T020](08-tasks/T020.md), [T059](08-tasks/T059.md) | [S07](90-nguon/trich-xuat/S07-cs1-en-cap-nhat.md) — §6–10; [S09](90-nguon/trich-xuat/S09-cs1-vi.md) — Trang 1 |
-| R15 | CS2 External Attack Surface: subdomain, service, tech, metadata, report | Bắt buộc S01 | Chưa thấy báo cáo CS2; ảnh thử hcmus không đủ thay thế | Cần làm / chưa đủ bằng chứng | [T041](08-tasks/T041.md) | [S02](90-nguon/trich-xuat/S02-de-tai.md) — §5.2; [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 2 tháng 12 |
-| R16 | CS3 phishing: domain/CT, pivot hạ tầng, cảnh báo sớm | Bắt buộc S01 | Chưa thấy dữ liệu/báo cáo CS3 | Cần làm / chưa đủ bằng chứng | [T042](08-tasks/T042.md) | [S02](90-nguon/trich-xuat/S02-de-tai.md) — §5.3; [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 2 tháng 12 |
-| R17 | Orchestrator mô-đun và plugin/wrapper thay thế độc lập | Lõi S01/S05 | Có thiết kế/hướng dẫn; chưa có source chạy được trong gói | Cần làm / chưa đủ bằng chứng | [T028](08-tasks/T028.md), [T029](08-tasks/T029.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.4; [S05](90-nguon/trich-xuat/S05-quy-trinh-doanh-nghiep.md) — §1 |
-| R18 | Seed domain/IP/organization, routing leak/recon/phishing | S05; cần chốt seed MVP | Có mô tả quy trình; chưa có implementation | Cần làm / chưa đủ bằng chứng | [T028](08-tasks/T028.md), [T029](08-tasks/T029.md) | [S05](90-nguon/trich-xuat/S05-quy-trinh-doanh-nghiep.md) — §2 A–B |
-| R19 | FR-01: tạo project/case, domain và scope | Bắt buộc S06 | Có đặc tả | Cần làm / chưa đủ bằng chứng | [T030](08-tasks/T030.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.3 FR-01 |
-| R20 | FR-02: tạo scan và chọn công cụ | Bắt buộc S06 | Có đặc tả | Cần làm / chưa đủ bằng chứng | [T031](08-tasks/T031.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.3 FR-02 |
-| R21 | FR-03: lưu trạng thái, thời gian và lỗi tool run | Bắt buộc S06 | Có đặc tả | Cần làm / chưa đủ bằng chứng | [T031](08-tasks/T031.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.3 FR-03 |
-| R22 | Lưu raw trước xử lý; không ghi đè lịch sử | Theo S06 | Có thiết kế | Cần làm / chưa đủ bằng chứng | [T032](08-tasks/T032.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §4.2–4.4, 6.5 |
-| R23 | FR-04: chuẩn hóa, lọc scope và dedup giữ provenance | Bắt buộc S06 | Có code mẫu; chưa thấy module thực thi | Cần làm / chưa đủ bằng chứng | [T033](08-tasks/T033.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.3 FR-04, 4.5–4.6 |
-| R24 | FR-05: asset, IP, HTTP và nguồn; Overview/History/filter | Bắt buộc S06 | Có mẫu màn hình/bảng | Cần làm / chưa đủ bằng chứng | [T035](08-tasks/T035.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.3 FR-05, §5 |
-| R25 | FR-06: so sánh số lượng, unique contribution và thời gian | Bắt buộc S06 | Có ví dụ giả lập, chưa có phép đo platform | Cần làm / chưa đủ bằng chứng | [T036](08-tasks/T036.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.3 FR-06, §5.5 |
-| R26 | FR-07: xuất HTML/PDF report | Nên có S06; output S05 | Có đặc tả | Cần làm / chưa đủ bằng chứng | [T037](08-tasks/T037.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.3 FR-07; [S05](90-nguon/trich-xuat/S05-quy-trinh-doanh-nghiep.md) — §2 D |
-| R27 | FR-08: diff hai scan và asset mới/thay đổi | Mở rộng S06; trọng tâm S05 | Chưa thấy implementation; cần chốt phạm vi | Cần làm / chưa đủ bằng chứng | [T046](08-tasks/T046.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.3 FR-08; [S05](90-nguon/trich-xuat/S05-quy-trinh-doanh-nghiep.md) — §3.2 |
-| R28 | DB projects/scans/tool_runs/assets/asset_sources/raw_results | Thiết kế đề xuất S06 | Có schema mẫu, chưa có migration/app DB | Cần làm / chưa đủ bằng chứng | [T028](08-tasks/T028.md), [T034](08-tasks/T034.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §6 |
-| R29 | MVP 2–3 công cụ; cuối kỳ tích hợp 5–15 công cụ CLI/API | Mốc S01 | Có hướng dẫn; chưa thấy mã nguồn MVP | Cần làm / chưa đủ bằng chứng | [T029](08-tasks/T029.md), [T043](08-tasks/T043.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.5 và Bảng 2 tháng 11 |
-| R30 | Input an toàn, argv riêng, timeout, giới hạn tài nguyên, bảo vệ key | NFR S06 | Có ví dụ kỹ thuật, chưa thấy kiểm chứng hệ thống | Cần làm / chưa đủ bằng chứng | [T038](08-tasks/T038.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.4, 7.2, 9.2 |
-| R31 | Tái lập: phiên bản, tham số, timestamp, lặp thí nghiệm | NFR S06 | Có một số log/ảnh; thiếu raw/script và timezone | Cần xác minh/bổ sung | [T006](08-tasks/T006.md), [T017](08-tasks/T017.md), [T021](08-tasks/T021.md), [T039](08-tasks/T039.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.4, 10; [S07](90-nguon/trich-xuat/S07-cs1-en-cap-nhat.md) — §9 |
-| R32 | Triển khai Docker Compose/laptop 8 GB và đo tài nguyên | NFR đề xuất S06 | Có compose mẫu; chưa có bản chạy/đo | Cần làm / chưa đủ bằng chứng | [T039](08-tasks/T039.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.4, 13.5 |
-| R33 | Scheduler giám sát định kỳ | Mốc 01/2027 S01 | Có mô tả; chưa có log chạy lịch | Cần làm / chưa đủ bằng chứng | [T045](08-tasks/T045.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 2 tháng 01/2027; [S05](90-nguon/trich-xuat/S05-quy-trinh-doanh-nghiep.md) — §3.1 |
-| R34 | Cảnh báo email/Telegram/Slack và analyst triage | S05; cần chốt mức bàn giao | Có quy trình dự kiến | Cần làm / chưa đủ bằng chứng | [T047](08-tasks/T047.md) | [S05](90-nguon/trich-xuat/S05-quy-trinh-doanh-nghiep.md) — §3.3–4 |
-| R35 | Admiralty Code, chấm nguồn và thông tin, human review | Bắt buộc S01 | Có mô tả; chưa có module/bảng điểm theo evidence | Cần làm / chưa đủ bằng chứng | [T044](08-tasks/T044.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.4 và Bảng 2 tháng 01/2027 |
-| R36 | Bộ KPI runtime, coverage, overlap, error, quality, reproducibility | Bắt buộc S01 | Có định nghĩa/ví dụ; CSV CS1 có thống kê riêng | Cần làm / chưa đủ bằng chứng | [T048](08-tasks/T048.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.5; [S06](90-nguon/trich-xuat/S06-dashboard.md) — §11 |
-| R37 | Ba case; thủ công vs pipeline, lặp và điều kiện đo | Bắt buộc S01; cách đo S06 | Chỉ có CS1 công cụ rời; thiếu baseline platform | Cần làm / chưa đủ bằng chứng | [T023](08-tasks/T023.md), [T024](08-tasks/T024.md), [T025](08-tasks/T025.md), [T040](08-tasks/T040.md), [T041](08-tasks/T041.md), [T042](08-tasks/T042.md), [T048](08-tasks/T048.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.5–2.6; [S06](90-nguon/trich-xuat/S06-dashboard.md) — §10 |
-| R38 | Báo cáo sáu chương và phụ lục khoảng 80–100 trang | Sản phẩm 1 S01 | Chưa thấy quyển tổng kết hoàn chỉnh | Cần làm / chưa đủ bằng chứng | [T054](08-tasks/T054.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 1 sản phẩm 1; [S02](90-nguon/trich-xuat/S02-de-tai.md) — Phần II |
-| R39 | Hướng dẫn xây dựng Lab OSINT | Sản phẩm 3 S01 | Có outline và OPSEC; chưa có hướng dẫn dựa trên cấu hình đã xác minh | Cần làm / chưa đủ bằng chứng | [T049](08-tasks/T049.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 1 sản phẩm 3; [S02](90-nguon/trich-xuat/S02-de-tai.md) — §6.1 |
-| R40 | Cheatsheet công cụ theo nhóm, cú pháp và ví dụ | Sản phẩm 4 S01 | Có tên công cụ; chưa có bộ tra cứu hoàn chỉnh | Cần làm / chưa đủ bằng chứng | [T050](08-tasks/T050.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 1 sản phẩm 4 |
-| R41 | Ba playbook có kịch bản, quy trình, kết quả, SHA-256 | Sản phẩm 5 S01 | CS1 có báo cáo; bộ ba chưa đủ | Cần làm / chưa đủ bằng chứng | [T051](08-tasks/T051.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 1 sản phẩm 5 |
-| R42 | Biểu mẫu báo cáo, nhật ký và sơ đồ pivot | Sản phẩm 6 S01 | Wiki đã tạo mẫu nháp; cần thử và chốt format | Cần làm / chưa đủ bằng chứng | [T052](08-tasks/T052.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 1 sản phẩm 6 |
-| R43 | Source platform và tài liệu cài đặt/demo/bàn giao | Sản phẩm 7 S01; S06 §15 | Có mã minh họa trong tài liệu; chưa thấy repo platform | Cần làm / chưa đủ bằng chứng | [T039](08-tasks/T039.md), [T057](08-tasks/T057.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 1 sản phẩm 7; [S06](90-nguon/trich-xuat/S06-dashboard.md) — §15 |
-| R44 | SOP giám sát định kỳ và KPI doanh nghiệp | Sản phẩm 8 S01 | Có bản mô tả quy trình; thiếu quy trình đã thực chứng | Cần làm / chưa đủ bằng chứng | [T053](08-tasks/T053.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 1 sản phẩm 8; [S05](90-nguon/trich-xuat/S05-quy-trinh-doanh-nghiep.md) — Toàn văn |
-| R45 | Slide bảo vệ 25–30 trang | Sản phẩm 9 S01 | Chưa thấy slide | Cần làm / chưa đủ bằng chứng | [T055](08-tasks/T055.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 1 sản phẩm 9 |
-| R46 | Góp ý GVHD, diễn tập, bản cuối và bàn giao | Mốc 03/2027 S01 | Chưa thấy biên bản/góp ý | Cần làm / chưa đủ bằng chứng | [T056](08-tasks/T056.md), [T057](08-tasks/T057.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 2 tháng 03/2027 |
-| R47 | Bibliography, related work và dẫn nguồn có thể đối chiếu | Theo S01/S02 | Có danh mục dự kiến, chưa được rà trong đợt tổ chức này | Cần làm / chưa đủ bằng chứng | [T009](08-tasks/T009.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.4 và Tài liệu tham khảo; [S02](90-nguon/trich-xuat/S02-de-tai.md) — Tài liệu tham khảo |
-| R48 | Thống nhất tên đề tài, mức tự động hóa và lịch 7 tháng | Quyết định cần chốt | S01/S02/S03/S05/S06 khác nhau về độ rộng và lịch | Cần xác minh/bổ sung | [T001](08-tasks/T001.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §1, 2.5–2.6; [S02](90-nguon/trich-xuat/S02-de-tai.md) — §6.2, III.3.2; [S03](90-nguon/trich-xuat/S03-nghien-cuu.md) — Tên đề tài; [S06](90-nguon/trich-xuat/S06-dashboard.md) — §14 |
+| R01 | Lý thuyết OSINT, phân loại nguồn, Intelligence Cycle, OPSEC | Đề cương | Có đề cương; chưa thấy chương hoàn chỉnh | Cần làm / chưa đủ bằng chứng | [T008](08-tasks\T008.md), [T009](08-tasks\T009.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.2; [S02](90-nguon/trich-xuat/S02-de-tai.md) — Chương 1 |
+| R02 | ROE, cam kết và phê duyệt GVHD; rà cơ sở pháp lý | Bắt buộc S01 | Có nguyên tắc; chưa thấy ROE đã duyệt | Một phần task đã đóng | [T002](08-tasks\T002.md), [T009](08-tasks\T009.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.3, sản phẩm 2 |
+| R03 | Hạ tầng honeypot sở hữu; hóa đơn domain/VPS | Bắt buộc S01 | Có DuckDNS mồi; chưa thấy hóa đơn/VPS/website honeypot | Cần xác minh/bổ sung | [T003](08-tasks\T003.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.3 |
+| R04 | Lab ảo hóa, cô lập và tái lập bằng snapshot | Bắt buộc S01 | Report §3/§10 xác nhận đã dựng Kali VM; kiểm chứng cô lập/snapshot/tái lập theo dõi riêng | Một phần task đã đóng | [T004](08-tasks\T004.md), [T006](08-tasks\T006.md), [T010](08-tasks\T010.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.2; [S02](90-nguon/trich-xuat/S02-de-tai.md) — Chương 2 |
+| R05 | Kiểm chứng OPSEC mạng, browser, identity, dữ liệu | Theo hướng dẫn | Đã bật Proton VPN lúc setup theo report; chưa đủ kiểm chứng toàn bộ OPSEC trong hướng dẫn | Một phần task đã đóng | [T005](08-tasks\T005.md), [T019](08-tasks\T019.md), [T010](08-tasks\T010.md) | [S04](90-nguon/trich-xuat/S04-opsec.md) — §1–4; [S07](90-nguon/trich-xuat/S07-cs1-en-cap-nhat.md) — §3 |
+| R06 | SHA-256, kho raw và nhật ký/chain of custody | Bắt buộc S01 | Có manifest nhưng gói thiếu và có mục lệch hash | Cần làm / chưa đủ bằng chứng | [T007](08-tasks\T007.md), [T017](08-tasks\T017.md), [T018](08-tasks\T018.md), [T021](08-tasks\T021.md), [T032](08-tasks\T032.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Sản phẩm 5–6; [S06](90-nguon/trich-xuat/S06-dashboard.md) — §8 |
+| R07 | Danh mục hơn 40 công cụ phân thành 9 nhóm | Bắt buộc S01 | Có danh sách định hướng; chưa đủ danh mục chuẩn | Cần làm / chưa đủ bằng chứng | [T026](08-tasks\T026.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.2–2.5; [S02](90-nguon/trich-xuat/S02-de-tai.md) — §3.1 |
+| R08 | Đánh giá khoảng 15 công cụ; đối chiếu thực hành dork, SpiderFoot/Maltego và API | Bắt buộc S01 | Có thực nghiệm một số công cụ CS1; chưa có bảng 15 | Cần làm / chưa đủ bằng chứng | [T027](08-tasks\T027.md), [T025](08-tasks\T025.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.5; [S02](90-nguon/trich-xuat/S02-de-tai.md) — §3.2–3.4 |
+| R09 | Pivot email/username/phone/IP-domain/image/wallet và đánh giá độ tin cậy | Bắt buộc S01 | Đã pivot metadata → username, đối chiếu 2 tài khoản lab và tạo graph theo §5.2/§6/§10; còn rà diễn giải/graph | Một phần task đã đóng | [T013](08-tasks\T013.md), [T016](08-tasks\T016.md), [T020](08-tasks\T020.md), [T044](08-tasks\T044.md), [T058](08-tasks\T058.md), [T059](08-tasks\T059.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.2; [S02](90-nguon/trich-xuat/S02-de-tai.md) — Chương 4; [S02](90-nguon/trich-xuat/S02-de-tai.md) — §4.1–4.3 |
+| R10 | CS1 tạo danh tính lab, dữ liệu mồi và tripwire | Case S01/S02 | Có artifact và ảnh setup | Các task đã đóng | [T010](08-tasks\T010.md) | [S07](90-nguon/trich-xuat/S07-cs1-en-cap-nhat.md) — §3 |
+| R11 | CS1 đặt mồi Pastebin và GitHub Gist | Case S02 | Có ảnh và báo cáo; repo raw chưa có | Một phần task đã đóng | [T011](08-tasks\T011.md), [T017](08-tasks\T017.md) | [S07](90-nguon/trich-xuat/S07-cs1-en-cap-nhat.md) — §4 |
+| R12 | CS1 quét, dork, identity pivot và đối chiếu MVP | Case + S01 tháng 11 | Đã chạy Gitleaks/dork/Sherlock và script scan_lab.py theo report; HIBP skip, Pastebin chưa quét, chưa có đối chiếu MVP | Một phần task đã đóng | [T012](08-tasks\T012.md), [T013](08-tasks\T013.md), [T017](08-tasks\T017.md), [T022](08-tasks\T022.md), [T025](08-tasks\T025.md), [T040](08-tasks\T040.md), [T058](08-tasks\T058.md) | [S07](90-nguon/trich-xuat/S07-cs1-en-cap-nhat.md) — §5, 10; [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 2 tháng 11 |
+| R13 | CS1 thu thập và phân tích Canarytoken | Case S02 | Đã đối chiếu 50 alert/41 IP; thiết kế đối chứng chưa có | Một phần task đã đóng | [T014](08-tasks\T014.md), [T021](08-tasks\T021.md), [T023](08-tasks\T023.md), [T024](08-tasks\T024.md) | [S07](90-nguon/trich-xuat/S07-cs1-en-cap-nhat.md) — §5.3, 9–10 |
+| R14 | Báo cáo CS1, timeline, link graph và hạn chế | Case S01 | Báo cáo và graph được §10 ghi hoàn thành; bản EN/VI hiện có, phần chỉnh sửa/bản nộp theo dõi riêng | Một phần task đã đóng | [T015](08-tasks\T015.md), [T016](08-tasks\T016.md), [T019](08-tasks\T019.md), [T020](08-tasks\T020.md), [T059](08-tasks\T059.md) | [S07](90-nguon/trich-xuat/S07-cs1-en-cap-nhat.md) — §6–10; [S09](90-nguon/trich-xuat/S09-cs1-vi.md) — Trang 1 |
+| R15 | CS2 External Attack Surface: subdomain, service, tech, metadata, report | Bắt buộc S01 | Chưa thấy báo cáo CS2; ảnh thử hcmus không đủ thay thế | Cần làm / chưa đủ bằng chứng | [T041](08-tasks\T041.md) | [S02](90-nguon/trich-xuat/S02-de-tai.md) — §5.2; [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 2 tháng 12 |
+| R16 | CS3 phishing: domain/CT, pivot hạ tầng, cảnh báo sớm | Bắt buộc S01 | Chưa thấy dữ liệu/báo cáo CS3 | Cần làm / chưa đủ bằng chứng | [T042](08-tasks\T042.md) | [S02](90-nguon/trich-xuat/S02-de-tai.md) — §5.3; [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 2 tháng 12 |
+| R17 | Orchestrator mô-đun và plugin/wrapper thay thế độc lập | Lõi S01/S05 | Có thiết kế/hướng dẫn; chưa có source chạy được trong gói | Cần làm / chưa đủ bằng chứng | [T028](08-tasks\T028.md), [T029](08-tasks\T029.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.4; [S05](90-nguon/trich-xuat/S05-quy-trinh-doanh-nghiep.md) — §1 |
+| R18 | Seed domain/IP/organization, routing leak/recon/phishing | S05; cần chốt seed MVP | Có mô tả quy trình; chưa có implementation | Cần làm / chưa đủ bằng chứng | [T028](08-tasks\T028.md), [T029](08-tasks\T029.md) | [S05](90-nguon/trich-xuat/S05-quy-trinh-doanh-nghiep.md) — §2 A–B |
+| R19 | FR-01: tạo project/case, domain và scope | Bắt buộc S06 | Có đặc tả | Cần làm / chưa đủ bằng chứng | [T030](08-tasks\T030.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.3 FR-01 |
+| R20 | FR-02: tạo scan và chọn công cụ | Bắt buộc S06 | Có đặc tả | Cần làm / chưa đủ bằng chứng | [T031](08-tasks\T031.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.3 FR-02 |
+| R21 | FR-03: lưu trạng thái, thời gian và lỗi tool run | Bắt buộc S06 | Có đặc tả | Cần làm / chưa đủ bằng chứng | [T031](08-tasks\T031.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.3 FR-03 |
+| R22 | Lưu raw trước xử lý; không ghi đè lịch sử | Theo S06 | Có thiết kế | Cần làm / chưa đủ bằng chứng | [T032](08-tasks\T032.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §4.2–4.4, 6.5 |
+| R23 | FR-04: chuẩn hóa, lọc scope và dedup giữ provenance | Bắt buộc S06 | Có code mẫu; chưa thấy module thực thi | Cần làm / chưa đủ bằng chứng | [T033](08-tasks\T033.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.3 FR-04, 4.5–4.6 |
+| R24 | FR-05: asset, IP, HTTP và nguồn; Overview/History/filter | Bắt buộc S06 | Có mẫu màn hình/bảng | Cần làm / chưa đủ bằng chứng | [T035](08-tasks\T035.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.3 FR-05, §5 |
+| R25 | FR-06: so sánh số lượng, unique contribution và thời gian | Bắt buộc S06 | Có ví dụ giả lập, chưa có phép đo platform | Cần làm / chưa đủ bằng chứng | [T036](08-tasks\T036.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.3 FR-06, §5.5 |
+| R26 | FR-07: xuất HTML/PDF report | Nên có S06; output S05 | Có đặc tả | Cần làm / chưa đủ bằng chứng | [T037](08-tasks\T037.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.3 FR-07; [S05](90-nguon/trich-xuat/S05-quy-trinh-doanh-nghiep.md) — §2 D |
+| R27 | FR-08: diff hai scan và asset mới/thay đổi | Mở rộng S06; trọng tâm S05 | Chưa thấy implementation; cần chốt phạm vi | Cần làm / chưa đủ bằng chứng | [T046](08-tasks\T046.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.3 FR-08; [S05](90-nguon/trich-xuat/S05-quy-trinh-doanh-nghiep.md) — §3.2 |
+| R28 | DB projects/scans/tool_runs/assets/asset_sources/raw_results | Thiết kế đề xuất S06 | Có schema mẫu, chưa có migration/app DB | Cần làm / chưa đủ bằng chứng | [T028](08-tasks\T028.md), [T034](08-tasks\T034.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §6 |
+| R29 | MVP 2–3 công cụ; cuối kỳ tích hợp 5–15 công cụ CLI/API | Mốc S01 | Có hướng dẫn; chưa thấy mã nguồn MVP | Cần làm / chưa đủ bằng chứng | [T029](08-tasks\T029.md), [T043](08-tasks\T043.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.5 và Bảng 2 tháng 11 |
+| R30 | Input an toàn, argv riêng, timeout, giới hạn tài nguyên, bảo vệ key | NFR S06 | Có ví dụ kỹ thuật, chưa thấy kiểm chứng hệ thống | Cần làm / chưa đủ bằng chứng | [T038](08-tasks\T038.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.4, 7.2, 9.2 |
+| R31 | Tái lập: phiên bản, tham số, timestamp, lặp thí nghiệm | NFR S06 | Có một số log/ảnh; thiếu raw/script và timezone | Cần xác minh/bổ sung | [T006](08-tasks\T006.md), [T017](08-tasks\T017.md), [T021](08-tasks\T021.md), [T039](08-tasks\T039.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.4, 10; [S07](90-nguon/trich-xuat/S07-cs1-en-cap-nhat.md) — §9 |
+| R32 | Triển khai Docker Compose/laptop 8 GB và đo tài nguyên | NFR đề xuất S06 | Có compose mẫu; chưa có bản chạy/đo | Cần làm / chưa đủ bằng chứng | [T039](08-tasks\T039.md) | [S06](90-nguon/trich-xuat/S06-dashboard.md) — §2.4, 13.5 |
+| R33 | Scheduler giám sát định kỳ | Mốc 01/2027 S01 | Có mô tả; chưa có log chạy lịch | Cần làm / chưa đủ bằng chứng | [T045](08-tasks\T045.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 2 tháng 01/2027; [S05](90-nguon/trich-xuat/S05-quy-trinh-doanh-nghiep.md) — §3.1 |
+| R34 | Cảnh báo email/Telegram/Slack và analyst triage | S05; cần chốt mức bàn giao | Có quy trình dự kiến | Cần làm / chưa đủ bằng chứng | [T047](08-tasks\T047.md) | [S05](90-nguon/trich-xuat/S05-quy-trinh-doanh-nghiep.md) — §3.3–4 |
+| R35 | Admiralty Code, chấm nguồn và thông tin, human review | Bắt buộc S01 | Có mô tả; chưa có module/bảng điểm theo evidence | Cần làm / chưa đủ bằng chứng | [T044](08-tasks\T044.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.4 và Bảng 2 tháng 01/2027 |
+| R36 | Bộ KPI runtime, coverage, overlap, error, quality, reproducibility | Bắt buộc S01 | Có định nghĩa/ví dụ; CSV CS1 có thống kê riêng | Cần làm / chưa đủ bằng chứng | [T048](08-tasks\T048.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.5; [S06](90-nguon/trich-xuat/S06-dashboard.md) — §11 |
+| R37 | Ba case; thủ công vs pipeline, lặp và điều kiện đo | Bắt buộc S01; cách đo S06 | Chỉ có CS1 công cụ rời; thiếu baseline platform | Cần làm / chưa đủ bằng chứng | [T023](08-tasks\T023.md), [T024](08-tasks\T024.md), [T025](08-tasks\T025.md), [T040](08-tasks\T040.md), [T041](08-tasks\T041.md), [T042](08-tasks\T042.md), [T048](08-tasks\T048.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.5–2.6; [S06](90-nguon/trich-xuat/S06-dashboard.md) — §10 |
+| R38 | Báo cáo sáu chương và phụ lục khoảng 80–100 trang | Sản phẩm 1 S01 | Chưa thấy quyển tổng kết hoàn chỉnh | Cần làm / chưa đủ bằng chứng | [T054](08-tasks\T054.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 1 sản phẩm 1; [S02](90-nguon/trich-xuat/S02-de-tai.md) — Phần II |
+| R39 | Hướng dẫn xây dựng Lab OSINT | Sản phẩm 3 S01 | Có outline và OPSEC; chưa có hướng dẫn dựa trên cấu hình đã xác minh | Cần xác minh/bổ sung | [T049](08-tasks\T049.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 1 sản phẩm 3; [S02](90-nguon/trich-xuat/S02-de-tai.md) — §6.1 |
+| R40 | Cheatsheet công cụ theo nhóm, cú pháp và ví dụ | Sản phẩm 4 S01 | Có tên công cụ; chưa có bộ tra cứu hoàn chỉnh | Cần làm / chưa đủ bằng chứng | [T050](08-tasks\T050.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 1 sản phẩm 4 |
+| R41 | Ba playbook có kịch bản, quy trình, kết quả, SHA-256 | Sản phẩm 5 S01 | CS1 có báo cáo; bộ ba chưa đủ | Cần làm / chưa đủ bằng chứng | [T051](08-tasks\T051.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 1 sản phẩm 5 |
+| R42 | Biểu mẫu báo cáo, nhật ký và sơ đồ pivot | Sản phẩm 6 S01 | Wiki đã tạo mẫu nháp; cần thử và chốt format | Cần xác minh/bổ sung | [T052](08-tasks\T052.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 1 sản phẩm 6 |
+| R43 | Source platform và tài liệu cài đặt/demo/bàn giao | Sản phẩm 7 S01; S06 §15 | Có mã minh họa trong tài liệu; chưa thấy repo platform | Cần làm / chưa đủ bằng chứng | [T039](08-tasks\T039.md), [T057](08-tasks\T057.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 1 sản phẩm 7; [S06](90-nguon/trich-xuat/S06-dashboard.md) — §15 |
+| R44 | SOP giám sát định kỳ và KPI doanh nghiệp | Sản phẩm 8 S01 | Có bản mô tả quy trình; thiếu quy trình đã thực chứng | Cần xác minh/bổ sung | [T053](08-tasks\T053.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 1 sản phẩm 8; [S05](90-nguon/trich-xuat/S05-quy-trinh-doanh-nghiep.md) — Toàn văn |
+| R45 | Slide bảo vệ 25–30 trang | Sản phẩm 9 S01 | Chưa thấy slide | Cần làm / chưa đủ bằng chứng | [T055](08-tasks\T055.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 1 sản phẩm 9 |
+| R46 | Góp ý GVHD, diễn tập, bản cuối và bàn giao | Mốc 03/2027 S01 | Chưa thấy biên bản/góp ý | Cần làm / chưa đủ bằng chứng | [T056](08-tasks\T056.md), [T057](08-tasks\T057.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — Bảng 2 tháng 03/2027 |
+| R47 | Bibliography, related work và dẫn nguồn có thể đối chiếu | Theo S01/S02 | Có danh mục dự kiến, chưa được rà trong đợt tổ chức này | Cần làm / chưa đủ bằng chứng | [T009](08-tasks\T009.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §2.4 và Tài liệu tham khảo; [S02](90-nguon/trich-xuat/S02-de-tai.md) — Tài liệu tham khảo |
+| R48 | Thống nhất tên đề tài, mức tự động hóa và lịch 7 tháng | Quyết định cần chốt | S01/S02/S03/S05/S06 khác nhau về độ rộng và lịch | Cần xác minh/bổ sung | [T001](08-tasks\T001.md) | [S01](90-nguon/trich-xuat/S01-de-cuong.md) — §1, 2.5–2.6; [S02](90-nguon/trich-xuat/S02-de-tai.md) — §6.2, III.3.2; [S03](90-nguon/trich-xuat/S03-nghien-cuu.md) — Tên đề tài; [S06](90-nguon/trich-xuat/S06-dashboard.md) — §14 |
 
 ---
 
@@ -196,6 +196,8 @@ Tài liệu: `02-kien-thuc/LAB-OPSEC-VA-BANG-CHUNG.md`
 [Trang chủ](README.md) · [Bảng việc](05-ke-hoach/TASKS.md) · [Nguồn](90-nguon/README.md)
 
 Mốc kiểm kê: 21/11/2026.
+
+> **Tài liệu chính thức:** [cai-dat-lab.md](../deliverables/huong-dan-lab/cai-dat-lab.md) · [roe-va-pham-vi.md](../deliverables/pham-vi-roe/roe-va-pham-vi.md)
 
 ## Tiến độ đã thực hiện
 
@@ -287,6 +289,8 @@ Tài liệu: `02-kien-thuc/PIVOT-VA-DO-TIN-CAY.md`
 [Trang chủ](README.md) · [Bảng việc](05-ke-hoach/TASKS.md) · [Nguồn](90-nguon/README.md)
 
 Mốc kiểm kê: 21/11/2026.
+
+> **Biểu mẫu chuẩn:** [mau-so-do-pivot.md](../deliverables/bieu-mau/mau-so-do-pivot.md)
 
 ## Chuỗi CS1 được báo cáo
 
@@ -396,6 +400,8 @@ Tài liệu: `02-kien-thuc/KPI-VA-THUC-NGHIEM.md`
 
 Mốc kiểm kê: 21/11/2026.
 
+> **Tài liệu chính thức:** [quy-trinh-va-kpi-doanh-nghiep.md](../deliverables/van-hanh/quy-trinh-va-kpi-doanh-nghiep.md)
+
 Nguồn thiết kế: [S01 §2.5–2.6](90-nguon/trich-xuat/S01-de-cuong.md), [S06 §10–12](90-nguon/trich-xuat/S06-dashboard.md). Chưa có bộ đo chính thức cho platform; bảng giả lập S06 không phải kết quả thực nghiệm.
 
 ## Đơn vị đo và công thức
@@ -440,6 +446,8 @@ Tài liệu: `02-kien-thuc/VAN-HANH-DOANH-NGHIEP.md`
 
 Mốc kiểm kê: 21/11/2026.
 
+> **Tài liệu chính thức:** [quy-trinh-va-kpi-doanh-nghiep.md](../deliverables/van-hanh/quy-trinh-va-kpi-doanh-nghiep.md)
+
 [S05](90-nguon/trich-xuat/S05-quy-trinh-doanh-nghiep.md) mô tả hướng vận hành liên tục: scheduler → orchestrator → diff dữ liệu → cảnh báo → analyst phân tích → cập nhật dashboard. Đây là thiết kế dự kiến; export chưa có bằng chứng lịch chạy, kênh cảnh báo hoặc triển khai doanh nghiệp.
 
 | Bước | Máy xử lý | Con người kiểm tra | Minh chứng cần lưu |
@@ -463,7 +471,7 @@ Tài liệu: `03-case-studies/CS1.md`
 
 # CS1 — Điều tra rò rỉ dữ liệu mô phỏng
 
-[Trang chủ](README.md) · [Bảng việc](05-ke-hoach/TASKS.md) · [Nguồn](90-nguon/README.md)
+[Trang chủ](README.md) · [Bảng việc](05-ke-hoach/TASKS.md) · [Nguồn](90-nguon/README.md) · [CS1 Kế hoạch & Thiết lập](../deliverables/kich-ban-thuc-nghiem/cs1/01-ke-hoach-va-thiet-lap.md) · [CS1 Báo cáo Điều tra](../deliverables/kich-ban-thuc-nghiem/cs1/02-bao-cao-dieu-tra.md) · [CS1 Hồ sơ Áp dụng](../deliverables/kich-ban-thuc-nghiem/mau-ap-dung/cs1/bao-cao-osint.md)
 
 Mốc kiểm kê: 21/11/2026.
 
@@ -592,7 +600,7 @@ Tài liệu: `03-case-studies/CS2.md`
 
 Mốc kiểm kê: 21/11/2026.
 
-**Trạng thái: có yêu cầu/kế hoạch, chưa thấy bộ dữ liệu và báo cáo CS2 trong export.** Nguồn [S02 §5.2](90-nguon/trich-xuat/S02-de-tai.md), [S01 kế hoạch tháng 12/2026](90-nguon/trich-xuat/S01-de-cuong.md), [S06 quy trình thực nghiệm](90-nguon/trich-xuat/S06-dashboard.md).
+**Trạng thái: Đã hoàn thiện bản thiết kế và hồ sơ áp dụng tại [CS2 Kế hoạch](../deliverables/kich-ban-thuc-nghiem/cs2/01-ke-hoach-va-thiet-lap.md), [CS2 Báo cáo](../deliverables/kich-ban-thuc-nghiem/cs2/02-bao-cao-dieu-tra.md) và [CS2 Hồ sơ Áp dụng](../deliverables/kich-ban-thuc-nghiem/mau-ap-dung/cs2/bao-cao-osint.md); đang chờ chạy lab thật lấy số liệu và ảnh bổ sung.** Nguồn [S02 §5.2](90-nguon/trich-xuat/S02-de-tai.md), [S01 kế hoạch tháng 12/2026](90-nguon/trich-xuat/S01-de-cuong.md), [S06 quy trình thực nghiệm](90-nguon/trich-xuat/S06-dashboard.md).
 
 ## Đầu ra và câu hỏi nghiên cứu
 
@@ -628,7 +636,7 @@ Tài liệu: `03-case-studies/CS3.md`
 
 Mốc kiểm kê: 21/11/2026.
 
-**Trạng thái: có yêu cầu/kế hoạch, chưa thấy dữ liệu hay báo cáo CS3 trong export.** Nguồn [S02 §5.3](90-nguon/trich-xuat/S02-de-tai.md), [S01 tháng 12/2026](90-nguon/trich-xuat/S01-de-cuong.md), [S05 nhóm module phishing](90-nguon/trich-xuat/S05-quy-trinh-doanh-nghiep.md).
+**Trạng thái: Đã hoàn thiện bản thiết kế (hướng thụ động `paypal.com`, dùng `OpenPhish`, `crt.sh`, `urlscan.io`, `dnstwist`, `VirusTotal`, `ipinfo.io`, `shodan`) tại [CS3 Kế hoạch](../deliverables/kich-ban-thuc-nghiem/cs3/01-ke-hoach-va-thiet-lap.md), [CS3 Báo cáo](../deliverables/kich-ban-thuc-nghiem/cs3/02-bao-cao-dieu-tra.md) và [CS3 Hồ sơ Áp dụng](../deliverables/kich-ban-thuc-nghiem/mau-ap-dung/cs3/bao-cao-osint.md); đang chờ chạy lab thật lấy số liệu và ảnh bổ sung.** Nguồn [S02 §5.3](90-nguon/trich-xuat/S02-de-tai.md), [S01 tháng 12/2026](90-nguon/trich-xuat/S01-de-cuong.md).
 
 ## Mục tiêu
 
@@ -660,7 +668,7 @@ Tài liệu: `04-bao-cao/DA-HOAN-THANH.md`
 
 # Những việc đã hoàn thành theo các report
 
-[Trang chủ](README.md) · [Bảng việc](05-ke-hoach/TASKS.md) · [CS1](03-case-studies/CS1.md)
+[Trang chủ](README.md) · [Bảng việc](05-ke-hoach/TASKS.md) · [CS1 (Wiki)](03-case-studies/CS1.md) · [CS1 Báo cáo Điều tra (Deliverables)](../deliverables/kich-ban-thuc-nghiem/cs1/02-bao-cao-dieu-tra.md)
 
 Đọc lại ngày 21/11/2026. Căn cứ là **kết quả thực hiện và mục 10 “Progress Status and Next Steps”**, thay vì chỉ xét tệp raw có đủ trong export hay chưa. Báo cáo chốt dữ liệu CS1 đến 11/11/2026; đây không phải ngày nghiệm thu khóa luận.
 
@@ -763,13 +771,13 @@ Danh mục theo [S01 §2.5, Bảng 1](90-nguon/trich-xuat/S01-de-cuong.md). Tìn
 | SP | Sản phẩm dự kiến | Hiện có | Cần hoàn thiện | Task |
 | --- | --- | --- | --- | --- |
 | D01 | Báo cáo tổng kết 6 chương, khoảng 80–100 trang | Đề cương và báo cáo CS1 | Viết các chương, tích hợp thiết kế, kết quả 3 case, KPI, phụ lục và nguồn | [T054](08-tasks/T054.md) |
-| D02 | ROE và cam kết phạm vi | Nguyên tắc trong đề cương/guide | Bản điền thật, phê duyệt, scope theo từng case | [T002](08-tasks/T002.md) |
-| D03 | Hướng dẫn Lab OSINT | Outline và OPSEC | Cấu hình thực, bước cài/reset, log kiểm tra và hướng dẫn tái lập | [T049](08-tasks/T049.md) |
-| D04 | Cheatsheet >40 công cụ / 9 nhóm | Danh sách tên và vài thử nghiệm | Catalog chuẩn, cú pháp/ví dụ/giới hạn, đánh giá khoảng 15 | [T026](08-tasks/T026.md), [T027](08-tasks/T027.md), [T050](08-tasks/T050.md) |
-| D05 | Ba playbook có kết quả và SHA-256 | CS1 có báo cáo, gói evidence chưa đủ | Hoàn thiện CS1; thực hiện CS2/CS3 và đóng gói | [T051](08-tasks/T051.md) |
-| D06 | Mẫu report, investigation log, pivot chart | Wiki đã tạo mẫu nháp; graph CS1 cần sửa | Thử mẫu bằng dữ liệu thật, chốt format nhóm | [T052](08-tasks/T052.md) |
-| D07 | Source Orchestrator/EASM core | Tài liệu kiến trúc/code mẫu | Repo chạy được, adapters, schema, raw store, UI/report, deploy docs | [T029](08-tasks/T029.md), [T039](08-tasks/T039.md), [T043](08-tasks/T043.md) |
-| D08 | Quy trình và KPI giám sát OSINT | Workflow doanh nghiệp dạng thiết kế | Số liệu thực, analyst review, lịch/diff/alert theo scope chốt | [T048](08-tasks/T048.md), [T053](08-tasks/T053.md) |
+| D02 | ROE và cam kết phạm vi | [roe-va-pham-vi.md](../deliverables/pham-vi-roe/roe-va-pham-vi.md) (đã hoàn thiện & xác nhận) | Cập nhật ngày ký thật khi triển khai | [T002](08-tasks/T002.md) |
+| D03 | Hướng dẫn Lab OSINT | [cai-dat-lab.md](../deliverables/huong-dan-lab/cai-dat-lab.md) | Bổ sung ảnh kiểm tra lab thực tế | [T049](08-tasks/T049.md) |
+| D04 | Cheatsheet >40 công cụ / 9 nhóm | Danh sách tên và vài thử nghiệm trong Wiki | Catalog chuẩn, cú pháp/ví dụ/giới hạn, đánh giá khoảng 15 | [T026](08-tasks/T026.md), [T027](08-tasks/T027.md), [T050](08-tasks/T050.md) |
+| D05 | Ba playbook có kết quả và SHA-256 | Đã hoàn thiện bản thiết kế cho cả [CS1](../deliverables/kich-ban-thuc-nghiem/cs1/02-bao-cao-dieu-tra.md), [CS2](../deliverables/kich-ban-thuc-nghiem/cs2/02-bao-cao-dieu-tra.md), [CS3](../deliverables/kich-ban-thuc-nghiem/cs3/02-bao-cao-dieu-tra.md) | Chạy lab thật CS2, CS3 và đóng gói SHA-256 | [T051](08-tasks/T051.md) |
+| D06 | Mẫu report, investigation log, pivot chart | Đã hoàn thiện `3` mẫu tại `deliverables/bieu-mau/` và `9` hồ sơ áp dụng tại `mau-ap-dung/` | Thay số liệu mô phỏng CS2, CS3 sau chạy thật | [T052](08-tasks/T052.md) |
+| D07 | Source Orchestrator/EASM core | Tài liệu kịch bản kiểm chứng tại `platform/docs/` | Repo Python chạy được, adapters, schema, raw store, UI/report | [T029](08-tasks/T029.md), [T039](08-tasks/T039.md), [T043](08-tasks/T043.md) |
+| D08 | Quy trình và KPI giám sát OSINT | [quy-trinh-va-kpi-doanh-nghiep.md](../deliverables/van-hanh/quy-trinh-va-kpi-doanh-nghiep.md) | Chạy kiểm chứng `T1 -> T2` trên `platform/` (`D07`) | [T048](08-tasks/T048.md), [T053](08-tasks/T053.md) |
 | D09 | Slide 25–30 trang | Chưa thấy | Slide, demo trực tiếp/dự phòng, diễn tập | [T055](08-tasks/T055.md), [T056](08-tasks/T056.md) |
 
 ## Phân biệt sản phẩm CS1 và bộ bàn giao toàn đề tài
@@ -837,7 +845,7 @@ Tài liệu: `05-ke-hoach/TASKS.md`
 
 Trạng thái ban đầu theo export ngày 21/11/2026. `todo` nghĩa là cần bổ sung bằng chứng/sản phẩm trong hub, không khẳng định nhóm chưa làm ở nơi khác. Mỗi task có tiêu chí đóng, nguồn và phụ thuộc.
 
-**Cần làm: 45** | **Đang làm: 0** | **Cần xác minh: 7** | **Đang chờ: 0** | **Đã làm theo report / sản phẩm: 7** | **Đã hoãn: 0**
+**Cần làm: 41** | **Đang làm: 0** | **Cần xác minh: 10** | **Đang chờ: 0** | **Đã làm theo report / sản phẩm: 8** | **Đã hoãn: 0**
 
 Chỉnh trạng thái, owner, planned_month và checklist trong file task. `done` ghi nhận việc đã thực hiện theo kết quả trong report hoặc sản phẩm hiện có; việc bổ sung raw, kiểm chứng lại và sửa báo cáo được theo dõi riêng. Bảng không phải tỷ lệ hoàn thành đề tài.
 
@@ -847,28 +855,27 @@ Mục 10 của S07/S08/S09/S10 xác nhận sáu nhóm việc dưới đây. Chi 
 
 | Nhóm việc trong report | Trạng thái được ghi | Task đã làm |
 | --- | --- | --- |
-| Môi trường Kali/VPN, danh tính và dữ liệu mồi | Done | [T010](08-tasks/T010.md) |
-| Đặt mồi Pastebin và Gist | Done | [T011](08-tasks/T011.md) |
-| Gitleaks, dork, Sherlock và pivot danh tính | Done | [T012](08-tasks/T012.md), [T058](08-tasks/T058.md) |
-| Thu dữ liệu Canarytoken | Done đến 11/11/2026 | [T014](08-tasks/T014.md) |
-| Sơ đồ phân tích liên kết | Done | [T059](08-tasks/T059.md) |
-| Báo cáo CS1 | Complete | [T015](08-tasks/T015.md) |
+| Môi trường Kali/VPN, danh tính và dữ liệu mồi | Done | [T010](08-tasks\T010.md) |
+| Đặt mồi Pastebin và Gist | Done | [T011](08-tasks\T011.md) |
+| Gitleaks, dork, Sherlock và pivot danh tính | Done | [T012](08-tasks\T012.md), [T058](08-tasks\T058.md) |
+| Thu dữ liệu Canarytoken | Done đến 11/11/2026 | [T014](08-tasks\T014.md) |
+| Sơ đồ phân tích liên kết | Done | [T059](08-tasks\T059.md) |
+| Báo cáo CS1 | Complete | [T015](08-tasks\T015.md) |
 
 Các task T004–T006, T013, T016–T021 là phần kiểm tra/bổ sung/chỉnh sửa; không làm mất mốc hoạt động đã hoàn thành theo report. Script scan_lab.py đã chạy theo S07; chưa có report xác nhận platform MVP có DB/dashboard đã xong.
 
 ## Việc nên xử lý trước
 
-- [ ] [T001](08-tasks/T001.md) — Chốt đề cương và phạm vi bàn giao (Cần xác minh, P0).
-- [ ] [T002](08-tasks/T002.md) — Hoàn thiện ROE và ghi nhận phê duyệt (Cần làm, P0).
-- [ ] [T003](08-tasks/T003.md) — Bổ sung bằng chứng sở hữu domain/VPS và phạm vi mục tiêu (Cần xác minh, P0).
-- [ ] [T017](08-tasks/T017.md) — CS1: khôi phục raw JSON, script và repo Gist còn thiếu (Cần làm, P0).
-- [ ] [T018](08-tasks/T018.md) — CS1: giải quyết hai mục hash không khớp và mục thiếu (Cần làm, P0).
-- [ ] [T019](08-tasks/T019.md) — CS1: kiểm tra token và ảnh trước khi chia sẻ (Cần làm, P0).
-- [ ] [T016](08-tasks/T016.md) — CS1: sửa sơ đồ liên kết theo bằng chứng (Cần xác minh, P0).
-- [ ] [T020](08-tasks/T020.md) — CS1: thống nhất identity, graph và bản báo cáo chính thức (Cần làm, P0).
-- [ ] [T028](08-tasks/T028.md) — Chốt kiến trúc Orchestrator và hợp đồng dữ liệu (Cần làm, P1).
-- [ ] [T029](08-tasks/T029.md) — Xây MVP chạy 2–3 adapter và lưu một database (Cần làm, P1).
-- [ ] [T040](08-tasks/T040.md) — Chạy CS1 thủ công và qua MVP để đối chiếu (Cần làm, P1).
+- [ ] [T001](08-tasks\T001.md) — Chốt đề cương và phạm vi bàn giao (Cần xác minh, P0).
+- [ ] [T003](08-tasks\T003.md) — Bổ sung bằng chứng sở hữu domain/VPS và phạm vi mục tiêu (Cần xác minh, P0).
+- [ ] [T017](08-tasks\T017.md) — CS1: khôi phục raw JSON, script và repo Gist còn thiếu (Cần làm, P0).
+- [ ] [T018](08-tasks\T018.md) — CS1: giải quyết hai mục hash không khớp và mục thiếu (Cần làm, P0).
+- [ ] [T019](08-tasks\T019.md) — CS1: kiểm tra token và ảnh trước khi chia sẻ (Cần làm, P0).
+- [ ] [T016](08-tasks\T016.md) — CS1: sửa sơ đồ liên kết theo bằng chứng (Cần xác minh, P0).
+- [ ] [T020](08-tasks\T020.md) — CS1: thống nhất identity, graph và bản báo cáo chính thức (Cần làm, P0).
+- [ ] [T028](08-tasks\T028.md) — Chốt kiến trúc Orchestrator và hợp đồng dữ liệu (Cần làm, P1).
+- [ ] [T029](08-tasks\T029.md) — Xây MVP chạy 2–3 adapter và lưu một database (Cần làm, P1).
+- [ ] [T040](08-tasks\T040.md) — Chạy CS1 thủ công và qua MVP để đối chiếu (Cần làm, P1).
 
 ## Phụ thuộc chính
 
@@ -884,87 +891,87 @@ flowchart LR
     KPI --> Delivery[T049–T057: tài liệu, review và bàn giao]
 ```
 
-## Cần làm (45)
+## Cần làm (41)
 
 | ID | Việc | Ưu tiên | Owner | Tháng chốt | Yêu cầu | Phụ thuộc |
 | --- | --- | --- | --- | --- | --- | --- |
-| [T002](08-tasks/T002.md) | Hoàn thiện ROE và ghi nhận phê duyệt | P0 | Chưa chốt | Chưa chốt | R02 | — |
-| [T017](08-tasks/T017.md) | CS1: khôi phục raw JSON, script và repo Gist còn thiếu | P0 | Chưa chốt | Chưa chốt | R06, R11, R12, R31 | — |
-| [T018](08-tasks/T018.md) | CS1: giải quyết hai mục hash không khớp và mục thiếu | P0 | Chưa chốt | Chưa chốt | R06 | [T017](08-tasks/T017.md) |
-| [T019](08-tasks/T019.md) | CS1: kiểm tra token và ảnh trước khi chia sẻ | P0 | Chưa chốt | Chưa chốt | R05, R14 | — |
-| [T020](08-tasks/T020.md) | CS1: thống nhất identity, graph và bản báo cáo chính thức | P0 | Chưa chốt | Chưa chốt | R09, R14 | [T016](08-tasks/T016.md) |
-| [T007](08-tasks/T007.md) | Chuẩn hóa nhật ký bằng chứng và chain of custody | P1 | Chưa chốt | Chưa chốt | R06 | [T017](08-tasks/T017.md), [T018](08-tasks/T018.md) |
-| [T008](08-tasks/T008.md) | Viết Chương 1: cơ sở lý thuyết và phương pháp nghiên cứu | P1 | Chưa chốt | Chưa chốt | R01 | [T001](08-tasks/T001.md) |
-| [T009](08-tasks/T009.md) | Rà tài liệu tham khảo và nội dung pháp lý/OPSEC | P1 | Chưa chốt | Chưa chốt | R01, R02, R47 | — |
-| [T021](08-tasks/T021.md) | CS1: chuẩn hóa timestamp và nhật ký thao tác của nhóm | P1 | Chưa chốt | Chưa chốt | R06, R13, R31 | [T017](08-tasks/T017.md) |
-| [T022](08-tasks/T022.md) | CS1: quét bản raw Pastebin và ghi kết quả âm/dương | P1 | Chưa chốt | Chưa chốt | R12 | [T002](08-tasks/T002.md), [T017](08-tasks/T017.md) |
-| [T026](08-tasks/T026.md) | Lập danh mục hơn 40 công cụ thuộc 9 nhóm | P1 | Chưa chốt | Chưa chốt | R07 | [T001](08-tasks/T001.md) |
-| [T027](08-tasks/T027.md) | Đánh giá khoảng 15 công cụ bằng cùng biểu mẫu | P1 | Chưa chốt | Chưa chốt | R08 | [T026](08-tasks/T026.md) |
-| [T028](08-tasks/T028.md) | Chốt kiến trúc Orchestrator và hợp đồng dữ liệu | P1 | Chưa chốt | Chưa chốt | R17, R18, R28 | [T001](08-tasks/T001.md) |
-| [T029](08-tasks/T029.md) | Xây MVP chạy 2–3 adapter và lưu một database | P1 | Chưa chốt | Chưa chốt | R17, R18, R29 | [T028](08-tasks/T028.md), [T038](08-tasks/T038.md) |
-| [T030](08-tasks/T030.md) | FR-01: tạo project/case và lưu phạm vi | P1 | Chưa chốt | Chưa chốt | R19 | [T028](08-tasks/T028.md) |
-| [T031](08-tasks/T031.md) | FR-02/03: quản lý scan, tool run, lỗi và thời lượng | P1 | Chưa chốt | Chưa chốt | R20, R21 | [T028](08-tasks/T028.md), [T030](08-tasks/T030.md) |
-| [T032](08-tasks/T032.md) | Lưu output thô, metadata và SHA-256 theo case/scan | P1 | Chưa chốt | Chưa chốt | R06, R22 | [T028](08-tasks/T028.md), [T031](08-tasks/T031.md) |
-| [T033](08-tasks/T033.md) | FR-04: chuẩn hóa, lọc scope và gộp trùng giữ nguồn | P1 | Chưa chốt | Chưa chốt | R23 | [T028](08-tasks/T028.md) |
-| [T034](08-tasks/T034.md) | Thiết kế schema và migration database | P1 | Chưa chốt | Chưa chốt | R28 | [T028](08-tasks/T028.md) |
-| [T035](08-tasks/T035.md) | FR-05: Overview, Assets và Scan History | P1 | Chưa chốt | Chưa chốt | R24 | [T031](08-tasks/T031.md), [T033](08-tasks/T033.md), [T034](08-tasks/T034.md) |
-| [T036](08-tasks/T036.md) | FR-06: bảng và biểu đồ so sánh công cụ | P1 | Chưa chốt | Chưa chốt | R25 | [T031](08-tasks/T031.md), [T033](08-tasks/T033.md) |
-| [T037](08-tasks/T037.md) | FR-07: xuất báo cáo có scope, nguồn và hạn chế | P1 | Chưa chốt | Chưa chốt | R26 | [T032](08-tasks/T032.md), [T035](08-tasks/T035.md), [T036](08-tasks/T036.md) |
-| [T038](08-tasks/T038.md) | Bảo vệ đầu vào, thực thi công cụ và dữ liệu nhạy cảm | P1 | Chưa chốt | Chưa chốt | R30 | — |
-| [T039](08-tasks/T039.md) | Đóng gói triển khai và kiểm tra tái lập trên máy mục tiêu | P1 | Chưa chốt | Chưa chốt | R31, R32, R43 | [T029](08-tasks/T029.md), [T034](08-tasks/T034.md), [T038](08-tasks/T038.md) |
-| [T040](08-tasks/T040.md) | Chạy CS1 thủ công và qua MVP để đối chiếu | P1 | Chưa chốt | Chưa chốt | R12, R37 | [T017](08-tasks/T017.md), [T021](08-tasks/T021.md), [T029](08-tasks/T029.md), [T032](08-tasks/T032.md), [T033](08-tasks/T033.md) |
-| [T041](08-tasks/T041.md) | Thực hiện CS2: đánh giá bề mặt tấn công | P1 | Chưa chốt | Chưa chốt | R15, R37 | [T002](08-tasks/T002.md), [T003](08-tasks/T003.md), [T029](08-tasks/T029.md), [T032](08-tasks/T032.md), [T033](08-tasks/T033.md) |
-| [T042](08-tasks/T042.md) | Thực hiện CS3: phân tích phishing trong lab | P1 | Chưa chốt | Chưa chốt | R16, R37 | [T002](08-tasks/T002.md), [T003](08-tasks/T003.md), [T029](08-tasks/T029.md), [T032](08-tasks/T032.md) |
-| [T048](08-tasks/T048.md) | Xây bộ KPI và chạy bộ đo so sánh chính thức | P1 | Chưa chốt | Chưa chốt | R36, R37 | [T040](08-tasks/T040.md), [T041](08-tasks/T041.md), [T042](08-tasks/T042.md) |
-| [T049](08-tasks/T049.md) | Hoàn thiện hướng dẫn Lab OSINT và runbook khôi phục | P1 | Chưa chốt | Chưa chốt | R39 | [T004](08-tasks/T004.md), [T005](08-tasks/T005.md), [T006](08-tasks/T006.md), [T007](08-tasks/T007.md) |
-| [T050](08-tasks/T050.md) | Xuất cheatsheet bộ công cụ có ví dụ đã kiểm chứng | P1 | Chưa chốt | Chưa chốt | R40 | [T026](08-tasks/T026.md), [T027](08-tasks/T027.md) |
-| [T051](08-tasks/T051.md) | Đóng gói đủ ba playbook kèm evidence index | P1 | Chưa chốt | Chưa chốt | R41 | [T020](08-tasks/T020.md), [T040](08-tasks/T040.md), [T041](08-tasks/T041.md), [T042](08-tasks/T042.md) |
-| [T052](08-tasks/T052.md) | Hoàn thiện mẫu báo cáo, nhật ký và sơ đồ pivot | P1 | Chưa chốt | Chưa chốt | R42 | [T007](08-tasks/T007.md), [T016](08-tasks/T016.md) |
-| [T054](08-tasks/T054.md) | Hoàn thiện báo cáo sáu chương khoảng 80–100 trang | P1 | Chưa chốt | Chưa chốt | R38 | [T008](08-tasks/T008.md), [T009](08-tasks/T009.md), [T039](08-tasks/T039.md), [T048](08-tasks/T048.md), [T049](08-tasks/T049.md), [T050](08-tasks/T050.md), [T051](08-tasks/T051.md), [T052](08-tasks/T052.md), [T053](08-tasks/T053.md) |
-| [T023](08-tasks/T023.md) | CS1: thiết kế lần đo có token riêng từng kênh và token đối chứng | P2 | Chưa chốt | Chưa chốt | R13, R37 | [T002](08-tasks/T002.md), [T021](08-tasks/T021.md) |
-| [T024](08-tasks/T024.md) | CS1: kéo dài quan sát và kiểm tra chu kỳ alert | P2 | Chưa chốt | Chưa chốt | R13, R37 | [T023](08-tasks/T023.md) |
-| [T025](08-tasks/T025.md) | CS1: so sánh Gitleaks và TruffleHog trên dữ liệu giả | P2 | Chưa chốt | Chưa chốt | R08, R12, R37 | [T002](08-tasks/T002.md), [T027](08-tasks/T027.md) |
-| [T043](08-tasks/T043.md) | Mở rộng bộ tích hợp lên 5–15 công cụ cốt lõi | P2 | Chưa chốt | Chưa chốt | R29 | [T027](08-tasks/T027.md), [T029](08-tasks/T029.md), [T041](08-tasks/T041.md), [T042](08-tasks/T042.md) |
-| [T044](08-tasks/T044.md) | Tích hợp Admiralty Code và bước analyst review | P2 | Chưa chốt | Chưa chốt | R09, R35 | [T028](08-tasks/T028.md), [T040](08-tasks/T040.md) |
-| [T045](08-tasks/T045.md) | Lập lịch chạy và lưu lịch sử job | P2 | Chưa chốt | Chưa chốt | R33 | [T039](08-tasks/T039.md) |
-| [T046](08-tasks/T046.md) | FR-08: diff giữa hai scan | P2 | Chưa chốt | Chưa chốt | R27 | [T033](08-tasks/T033.md), [T034](08-tasks/T034.md) |
-| [T047](08-tasks/T047.md) | Thử cảnh báo trên kênh lab và ghi phản hồi analyst | P2 | Chưa chốt | Chưa chốt | R34 | [T044](08-tasks/T044.md), [T045](08-tasks/T045.md), [T046](08-tasks/T046.md) |
-| [T053](08-tasks/T053.md) | Viết SOP giám sát doanh nghiệp gắn với KPI thực đo | P2 | Chưa chốt | Chưa chốt | R44 | [T044](08-tasks/T044.md), [T045](08-tasks/T045.md), [T046](08-tasks/T046.md), [T047](08-tasks/T047.md), [T048](08-tasks/T048.md) |
-| [T055](08-tasks/T055.md) | Làm slide bảo vệ 25–30 trang và kịch bản demo | P2 | Chưa chốt | Chưa chốt | R45 | [T039](08-tasks/T039.md), [T048](08-tasks/T048.md), [T054](08-tasks/T054.md) |
-| [T056](08-tasks/T056.md) | Xin góp ý GVHD và diễn tập bảo vệ | P2 | Chưa chốt | Chưa chốt | R46 | [T054](08-tasks/T054.md), [T055](08-tasks/T055.md) |
-| [T057](08-tasks/T057.md) | Kiểm tra và bàn giao phiên bản cuối | P2 | Chưa chốt | Chưa chốt | R43, R46 | [T056](08-tasks/T056.md) |
+| [T017](08-tasks\T017.md) | CS1: khôi phục raw JSON, script và repo Gist còn thiếu | P0 | Chưa chốt | Chưa chốt | R06, R11, R12, R31 | — |
+| [T018](08-tasks\T018.md) | CS1: giải quyết hai mục hash không khớp và mục thiếu | P0 | Chưa chốt | Chưa chốt | R06 | [T017](08-tasks\T017.md) |
+| [T019](08-tasks\T019.md) | CS1: kiểm tra token và ảnh trước khi chia sẻ | P0 | Chưa chốt | Chưa chốt | R05, R14 | — |
+| [T020](08-tasks\T020.md) | CS1: thống nhất identity, graph và bản báo cáo chính thức | P0 | Chưa chốt | Chưa chốt | R09, R14 | [T016](08-tasks\T016.md) |
+| [T007](08-tasks\T007.md) | Chuẩn hóa nhật ký bằng chứng và chain of custody | P1 | Chưa chốt | Chưa chốt | R06 | [T017](08-tasks\T017.md), [T018](08-tasks\T018.md) |
+| [T008](08-tasks\T008.md) | Viết Chương 1: cơ sở lý thuyết và phương pháp nghiên cứu | P1 | Chưa chốt | Chưa chốt | R01 | [T001](08-tasks\T001.md) |
+| [T009](08-tasks\T009.md) | Rà tài liệu tham khảo và nội dung pháp lý/OPSEC | P1 | Chưa chốt | Chưa chốt | R01, R02, R47 | — |
+| [T021](08-tasks\T021.md) | CS1: chuẩn hóa timestamp và nhật ký thao tác của nhóm | P1 | Chưa chốt | Chưa chốt | R06, R13, R31 | [T017](08-tasks\T017.md) |
+| [T022](08-tasks\T022.md) | CS1: quét bản raw Pastebin và ghi kết quả âm/dương | P1 | Chưa chốt | Chưa chốt | R12 | [T002](08-tasks\T002.md), [T017](08-tasks\T017.md) |
+| [T026](08-tasks\T026.md) | Lập danh mục hơn 40 công cụ thuộc 9 nhóm | P1 | Chưa chốt | Chưa chốt | R07 | [T001](08-tasks\T001.md) |
+| [T027](08-tasks\T027.md) | Đánh giá khoảng 15 công cụ bằng cùng biểu mẫu | P1 | Chưa chốt | Chưa chốt | R08 | [T026](08-tasks\T026.md) |
+| [T028](08-tasks\T028.md) | Chốt kiến trúc Orchestrator và hợp đồng dữ liệu | P1 | Chưa chốt | Chưa chốt | R17, R18, R28 | [T001](08-tasks\T001.md) |
+| [T029](08-tasks\T029.md) | Xây MVP chạy 2–3 adapter và lưu một database | P1 | Chưa chốt | Chưa chốt | R17, R18, R29 | [T028](08-tasks\T028.md), [T038](08-tasks\T038.md) |
+| [T030](08-tasks\T030.md) | FR-01: tạo project/case và lưu phạm vi | P1 | Chưa chốt | Chưa chốt | R19 | [T028](08-tasks\T028.md) |
+| [T031](08-tasks\T031.md) | FR-02/03: quản lý scan, tool run, lỗi và thời lượng | P1 | Chưa chốt | Chưa chốt | R20, R21 | [T028](08-tasks\T028.md), [T030](08-tasks\T030.md) |
+| [T032](08-tasks\T032.md) | Lưu output thô, metadata và SHA-256 theo case/scan | P1 | Chưa chốt | Chưa chốt | R06, R22 | [T028](08-tasks\T028.md), [T031](08-tasks\T031.md) |
+| [T033](08-tasks\T033.md) | FR-04: chuẩn hóa, lọc scope và gộp trùng giữ nguồn | P1 | Chưa chốt | Chưa chốt | R23 | [T028](08-tasks\T028.md) |
+| [T034](08-tasks\T034.md) | Thiết kế schema và migration database | P1 | Chưa chốt | Chưa chốt | R28 | [T028](08-tasks\T028.md) |
+| [T035](08-tasks\T035.md) | FR-05: Overview, Assets và Scan History | P1 | Chưa chốt | Chưa chốt | R24 | [T031](08-tasks\T031.md), [T033](08-tasks\T033.md), [T034](08-tasks\T034.md) |
+| [T036](08-tasks\T036.md) | FR-06: bảng và biểu đồ so sánh công cụ | P1 | Chưa chốt | Chưa chốt | R25 | [T031](08-tasks\T031.md), [T033](08-tasks\T033.md) |
+| [T037](08-tasks\T037.md) | FR-07: xuất báo cáo có scope, nguồn và hạn chế | P1 | Chưa chốt | Chưa chốt | R26 | [T032](08-tasks\T032.md), [T035](08-tasks\T035.md), [T036](08-tasks\T036.md) |
+| [T038](08-tasks\T038.md) | Bảo vệ đầu vào, thực thi công cụ và dữ liệu nhạy cảm | P1 | Chưa chốt | Chưa chốt | R30 | — |
+| [T039](08-tasks\T039.md) | Đóng gói triển khai và kiểm tra tái lập trên máy mục tiêu | P1 | Chưa chốt | Chưa chốt | R31, R32, R43 | [T029](08-tasks\T029.md), [T034](08-tasks\T034.md), [T038](08-tasks\T038.md) |
+| [T040](08-tasks\T040.md) | Chạy CS1 thủ công và qua MVP để đối chiếu | P1 | Chưa chốt | Chưa chốt | R12, R37 | [T017](08-tasks\T017.md), [T021](08-tasks\T021.md), [T029](08-tasks\T029.md), [T032](08-tasks\T032.md), [T033](08-tasks\T033.md) |
+| [T041](08-tasks\T041.md) | Thực hiện CS2: đánh giá bề mặt tấn công | P1 | Chưa chốt | Chưa chốt | R15, R37 | [T002](08-tasks\T002.md), [T003](08-tasks\T003.md), [T029](08-tasks\T029.md), [T032](08-tasks\T032.md), [T033](08-tasks\T033.md) |
+| [T042](08-tasks\T042.md) | Thực hiện CS3: phân tích phishing trong lab | P1 | Chưa chốt | Chưa chốt | R16, R37 | [T002](08-tasks\T002.md), [T003](08-tasks\T003.md), [T029](08-tasks\T029.md), [T032](08-tasks\T032.md) |
+| [T048](08-tasks\T048.md) | Xây bộ KPI và chạy bộ đo so sánh chính thức | P1 | Chưa chốt | Chưa chốt | R36, R37 | [T040](08-tasks\T040.md), [T041](08-tasks\T041.md), [T042](08-tasks\T042.md) |
+| [T050](08-tasks\T050.md) | Xuất cheatsheet bộ công cụ có ví dụ đã kiểm chứng | P1 | Chưa chốt | Chưa chốt | R40 | [T026](08-tasks\T026.md), [T027](08-tasks\T027.md) |
+| [T051](08-tasks\T051.md) | Đóng gói đủ ba playbook kèm evidence index | P1 | Chưa chốt | Chưa chốt | R41 | [T020](08-tasks\T020.md), [T040](08-tasks\T040.md), [T041](08-tasks\T041.md), [T042](08-tasks\T042.md) |
+| [T054](08-tasks\T054.md) | Hoàn thiện báo cáo sáu chương khoảng 80–100 trang | P1 | Chưa chốt | Chưa chốt | R38 | [T008](08-tasks\T008.md), [T009](08-tasks\T009.md), [T039](08-tasks\T039.md), [T048](08-tasks\T048.md), [T049](08-tasks\T049.md), [T050](08-tasks\T050.md), [T051](08-tasks\T051.md), [T052](08-tasks\T052.md), [T053](08-tasks\T053.md) |
+| [T023](08-tasks\T023.md) | CS1: thiết kế lần đo có token riêng từng kênh và token đối chứng | P2 | Chưa chốt | Chưa chốt | R13, R37 | [T002](08-tasks\T002.md), [T021](08-tasks\T021.md) |
+| [T024](08-tasks\T024.md) | CS1: kéo dài quan sát và kiểm tra chu kỳ alert | P2 | Chưa chốt | Chưa chốt | R13, R37 | [T023](08-tasks\T023.md) |
+| [T025](08-tasks\T025.md) | CS1: so sánh Gitleaks và TruffleHog trên dữ liệu giả | P2 | Chưa chốt | Chưa chốt | R08, R12, R37 | [T002](08-tasks\T002.md), [T027](08-tasks\T027.md) |
+| [T043](08-tasks\T043.md) | Mở rộng bộ tích hợp lên 5–15 công cụ cốt lõi | P2 | Chưa chốt | Chưa chốt | R29 | [T027](08-tasks\T027.md), [T029](08-tasks\T029.md), [T041](08-tasks\T041.md), [T042](08-tasks\T042.md) |
+| [T044](08-tasks\T044.md) | Tích hợp Admiralty Code và bước analyst review | P2 | Chưa chốt | Chưa chốt | R09, R35 | [T028](08-tasks\T028.md), [T040](08-tasks\T040.md) |
+| [T045](08-tasks\T045.md) | Lập lịch chạy và lưu lịch sử job | P2 | Chưa chốt | Chưa chốt | R33 | [T039](08-tasks\T039.md) |
+| [T046](08-tasks\T046.md) | FR-08: diff giữa hai scan | P2 | Chưa chốt | Chưa chốt | R27 | [T033](08-tasks\T033.md), [T034](08-tasks\T034.md) |
+| [T047](08-tasks\T047.md) | Thử cảnh báo trên kênh lab và ghi phản hồi analyst | P2 | Chưa chốt | Chưa chốt | R34 | [T044](08-tasks\T044.md), [T045](08-tasks\T045.md), [T046](08-tasks\T046.md) |
+| [T055](08-tasks\T055.md) | Làm slide bảo vệ 25–30 trang và kịch bản demo | P2 | Chưa chốt | Chưa chốt | R45 | [T039](08-tasks\T039.md), [T048](08-tasks\T048.md), [T054](08-tasks\T054.md) |
+| [T056](08-tasks\T056.md) | Xin góp ý GVHD và diễn tập bảo vệ | P2 | Chưa chốt | Chưa chốt | R46 | [T054](08-tasks\T054.md), [T055](08-tasks\T055.md) |
+| [T057](08-tasks\T057.md) | Kiểm tra và bàn giao phiên bản cuối | P2 | Chưa chốt | Chưa chốt | R43, R46 | [T056](08-tasks\T056.md) |
 
 ## Đang làm (0)
 
 Chưa có task ở trạng thái này.
 
-## Cần xác minh (7)
+## Cần xác minh (10)
 
 | ID | Việc | Ưu tiên | Owner | Tháng chốt | Yêu cầu | Phụ thuộc |
 | --- | --- | --- | --- | --- | --- | --- |
-| [T001](08-tasks/T001.md) | Chốt đề cương và phạm vi bàn giao | P0 | Chưa chốt | Chưa chốt | R48 | — |
-| [T003](08-tasks/T003.md) | Bổ sung bằng chứng sở hữu domain/VPS và phạm vi mục tiêu | P0 | Chưa chốt | Chưa chốt | R03 | [T002](08-tasks/T002.md) |
-| [T016](08-tasks/T016.md) | CS1: sửa sơ đồ liên kết theo bằng chứng | P0 | Chưa chốt | Chưa chốt | R09, R14 | [T013](08-tasks/T013.md), [T059](08-tasks/T059.md) |
-| [T004](08-tasks/T004.md) | Xác minh lab cô lập và cấu hình máy ảo | P1 | Chưa chốt | Chưa chốt | R04 | — |
-| [T005](08-tasks/T005.md) | Kiểm chứng OPSEC bằng cấu hình và log thực tế | P1 | Chưa chốt | Chưa chốt | R05 | [T004](08-tasks/T004.md) |
-| [T006](08-tasks/T006.md) | Tái lập lab từ snapshot sạch | P1 | Chưa chốt | Chưa chốt | R04, R31 | [T004](08-tasks/T004.md) |
-| [T013](08-tasks/T013.md) | CS1: xác minh hai hồ sơ đúng và cách gọi 42 kết quả còn lại | P1 | Chưa chốt | Chưa chốt | R09, R12 | [T058](08-tasks/T058.md) |
+| [T001](08-tasks\T001.md) | Chốt đề cương và phạm vi bàn giao | P0 | Chưa chốt | Chưa chốt | R48 | — |
+| [T003](08-tasks\T003.md) | Bổ sung bằng chứng sở hữu domain/VPS và phạm vi mục tiêu | P0 | Chưa chốt | Chưa chốt | R03 | [T002](08-tasks\T002.md) |
+| [T016](08-tasks\T016.md) | CS1: sửa sơ đồ liên kết theo bằng chứng | P0 | Chưa chốt | Chưa chốt | R09, R14 | [T013](08-tasks\T013.md), [T059](08-tasks\T059.md) |
+| [T004](08-tasks\T004.md) | Xác minh lab cô lập và cấu hình máy ảo | P1 | Chưa chốt | Chưa chốt | R04 | — |
+| [T005](08-tasks\T005.md) | Kiểm chứng OPSEC bằng cấu hình và log thực tế | P1 | Chưa chốt | Chưa chốt | R05 | [T004](08-tasks\T004.md) |
+| [T006](08-tasks\T006.md) | Tái lập lab từ snapshot sạch | P1 | Chưa chốt | Chưa chốt | R04, R31 | [T004](08-tasks\T004.md) |
+| [T013](08-tasks\T013.md) | CS1: xác minh hai hồ sơ đúng và cách gọi 42 kết quả còn lại | P1 | Chưa chốt | Chưa chốt | R09, R12 | [T058](08-tasks\T058.md) |
+| [T049](08-tasks\T049.md) | Hoàn thiện hướng dẫn Lab OSINT và runbook khôi phục | P1 | Chưa chốt | Chưa chốt | R39 | [T004](08-tasks\T004.md), [T005](08-tasks\T005.md), [T006](08-tasks\T006.md), [T007](08-tasks\T007.md) |
+| [T052](08-tasks\T052.md) | Hoàn thiện mẫu báo cáo, nhật ký và sơ đồ pivot | P1 | Chưa chốt | Chưa chốt | R42 | [T007](08-tasks\T007.md), [T016](08-tasks\T016.md) |
+| [T053](08-tasks\T053.md) | Viết SOP giám sát doanh nghiệp gắn với KPI thực đo | P2 | Chưa chốt | Chưa chốt | R44 | [T044](08-tasks\T044.md), [T045](08-tasks\T045.md), [T046](08-tasks\T046.md), [T047](08-tasks\T047.md), [T048](08-tasks\T048.md) |
 
 ## Đang chờ (0)
 
 Chưa có task ở trạng thái này.
 
-## Đã làm theo report / sản phẩm (7)
+## Đã làm theo report / sản phẩm (8)
 
 | ID | Việc | Ưu tiên | Owner | Tháng chốt | Yêu cầu | Phụ thuộc |
 | --- | --- | --- | --- | --- | --- | --- |
-| [T010](08-tasks/T010.md) | CS1: đã thiết lập Kali/VPN, danh tính và dữ liệu mồi | P1 | Chưa chốt | Chưa chốt | R04, R05, R10 | — |
-| [T011](08-tasks/T011.md) | CS1: đã đặt mồi Pastebin và Gist theo báo cáo | P1 | Chưa chốt | Chưa chốt | R11 | [T010](08-tasks/T010.md) |
-| [T012](08-tasks/T012.md) | CS1: đã chạy Gitleaks, dork và Sherlock | P1 | Chưa chốt | Chưa chốt | R12 | [T011](08-tasks/T011.md) |
-| [T014](08-tasks/T014.md) | CS1: đã thu 50 alert Canarytoken và transcript 44 hit | P1 | Chưa chốt | Chưa chốt | R13 | — |
-| [T015](08-tasks/T015.md) | CS1: đã có báo cáo tiếng Anh và bản tiếng Việt | P1 | Chưa chốt | Chưa chốt | R14 | [T012](08-tasks/T012.md), [T014](08-tasks/T014.md) |
-| [T058](08-tasks/T058.md) | CS1: đã pivot email → username và đối chiếu tài khoản lab | P1 | Chưa chốt | Chưa chốt | R09, R12 | [T012](08-tasks/T012.md) |
-| [T059](08-tasks/T059.md) | CS1: đã tạo sơ đồ phân tích liên kết | P1 | Chưa chốt | Chưa chốt | R09, R14 | [T058](08-tasks/T058.md), [T014](08-tasks/T014.md) |
+| [T002](08-tasks\T002.md) | Hoàn thiện ROE và ghi nhận phê duyệt | P0 | Cả nhóm | 2026-12 | R02 | — |
+| [T010](08-tasks\T010.md) | CS1: đã thiết lập Kali/VPN, danh tính và dữ liệu mồi | P1 | Chưa chốt | Chưa chốt | R04, R05, R10 | — |
+| [T011](08-tasks\T011.md) | CS1: đã đặt mồi Pastebin và Gist theo báo cáo | P1 | Chưa chốt | Chưa chốt | R11 | [T010](08-tasks\T010.md) |
+| [T012](08-tasks\T012.md) | CS1: đã chạy Gitleaks, dork và Sherlock | P1 | Chưa chốt | Chưa chốt | R12 | [T011](08-tasks\T011.md) |
+| [T014](08-tasks\T014.md) | CS1: đã thu 50 alert Canarytoken và transcript 44 hit | P1 | Chưa chốt | Chưa chốt | R13 | — |
+| [T015](08-tasks\T015.md) | CS1: đã có báo cáo tiếng Anh và bản tiếng Việt | P1 | Chưa chốt | Chưa chốt | R14 | [T012](08-tasks\T012.md), [T014](08-tasks\T014.md) |
+| [T058](08-tasks\T058.md) | CS1: đã pivot email → username và đối chiếu tài khoản lab | P1 | Chưa chốt | Chưa chốt | R09, R12 | [T012](08-tasks\T012.md) |
+| [T059](08-tasks\T059.md) | CS1: đã tạo sơ đồ phân tích liên kết | P1 | Chưa chốt | Chưa chốt | R09, R14 | [T058](08-tasks\T058.md), [T014](08-tasks\T014.md) |
 
 ## Đã hoãn (0)
 

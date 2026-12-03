@@ -1,6 +1,6 @@
 # Những việc đã hoàn thành theo các report
 
-[Trang chủ](../README.md) · [Bảng việc](../05-ke-hoach/TASKS.md) · [CS1 (Wiki)](../03-case-studies/CS1.md) · [CS1 Báo cáo Điều tra (Deliverables)](../../deliverables/playbooks/cs1/02-bao-cao-dieu-tra.md)
+[Trang chủ](../README.md) · [Bảng việc](../05-ke-hoach/TASKS.md) · [CS1 (Wiki)](../03-case-studies/CS1.md) · [CS1 Báo cáo Điều tra (Deliverables)](../../deliverables/kich-ban-thuc-nghiem/cs1/02-bao-cao-dieu-tra.md)
 
 Đọc lại ngày 21/11/2026. Căn cứ là **kết quả thực hiện và mục 10 “Progress Status and Next Steps”**, thay vì chỉ xét tệp raw có đủ trong export hay chưa. Báo cáo chốt dữ liệu CS1 đến 11/11/2026; đây không phải ngày nghiệm thu khóa luận.
 

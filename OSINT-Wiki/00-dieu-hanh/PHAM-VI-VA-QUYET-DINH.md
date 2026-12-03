@@ -6,7 +6,7 @@ Mốc kiểm kê: 21/11/2026.
 
 ## Đề tài làm việc
 
-**Nghiên cứu và Xây dựng Hệ thống Tự động hóa OSINT (Automated OSINT Platform) phục vụ Quản lý Bề mặt Tấn công và Điều tra Mối đe dọa.** Tên này theo [S01, trang 1](../90-nguon/trich-xuat/S01-de-cuong.md); chọn làm đường cơ sở tạm để tổ chức wiki, chờ nhóm/GVHD xác nhận ở [T001](../08-tasks/T001.md).
+**Nghiên cứu Bộ công cụ OSINT: Các kỹ thuật Thu thập và Phân tích Thông tin Nguồn mở phục vụ Điều tra và Phòng thủ An ninh mạng.** Tên đề tài chính thức áp dụng theo [Đề bài gốc](DE-BAI-GOC.md).
 
 Đề tài kết hợp ba phần: phương pháp OSINT và OPSEC; nền tảng điều phối thu thập/lưu trữ/phân tích; thực nghiệm ba case có đánh giá. Wiki hiện tổ chức yêu cầu và tài liệu, chưa triển khai nền tảng điều tra được mô tả trong các nguồn.
 

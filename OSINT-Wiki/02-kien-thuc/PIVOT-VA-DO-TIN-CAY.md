@@ -4,6 +4,8 @@
 
 Mốc kiểm kê: 21/11/2026.
 
+> **Biểu mẫu chuẩn:** [mau-so-do-pivot.md](../../deliverables/bieu-mau/mau-so-do-pivot.md)
+
 ## Chuỗi CS1 được báo cáo
 
 Commit Gist → metadata email/author lab → username → tìm bằng Sherlock → kiểm tra hai tài khoản lab. Đây là chuỗi có ý nghĩa vì liên kết đầu xuất phát từ metadata rò rỉ theo S07 §5.1–5.2. Export hiện có screenshot của finding, chưa có raw JSON/repo để kiểm tra lại toàn bộ chuỗi.

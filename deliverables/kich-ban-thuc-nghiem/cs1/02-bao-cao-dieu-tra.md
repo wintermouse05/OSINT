@@ -8,7 +8,7 @@ Nhóm nghiên cứu mô phỏng sự cố lộ tệp cấu hình `.env` trên Pa
 
 ### 2.1. Môi trường thực thi, danh mục công cụ và dòng thời gian
 
-Quá trình thu thập và đóng gói bằng chứng được vận hành trên hạ tầng máy ảo cô lập cài đặt theo `setup-lab.md`:
+Quá trình thu thập và đóng gói bằng chứng được vận hành trên hạ tầng máy ảo cô lập cài đặt theo `cai-dat-lab.md`:
 
 | Thành phần môi trường | Cấu hình vận hành | Mục đích cô lập |
 | :--- | :--- | :--- |

@@ -4,7 +4,7 @@
 
 Mốc kiểm kê: 21/11/2026.
 
-**Trạng thái: có yêu cầu/kế hoạch, chưa thấy dữ liệu hay báo cáo CS3 trong export.** Nguồn [S02 §5.3](../90-nguon/trich-xuat/S02-de-tai.md), [S01 tháng 12/2026](../90-nguon/trich-xuat/S01-de-cuong.md), [S05 nhóm module phishing](../90-nguon/trich-xuat/S05-quy-trinh-doanh-nghiep.md).
+**Trạng thái: Đã hoàn thiện bản thiết kế (hướng thụ động `paypal.com`, dùng `OpenPhish`, `crt.sh`, `urlscan.io`, `dnstwist`, `VirusTotal`, `ipinfo.io`, `shodan`) tại [CS3 Kế hoạch](../../deliverables/kich-ban-thuc-nghiem/cs3/01-ke-hoach-va-thiet-lap.md), [CS3 Báo cáo](../../deliverables/kich-ban-thuc-nghiem/cs3/02-bao-cao-dieu-tra.md) và [CS3 Hồ sơ Áp dụng](../../deliverables/kich-ban-thuc-nghiem/mau-ap-dung/cs3/bao-cao-osint.md); đang chờ chạy lab thật lấy số liệu và ảnh bổ sung.** Nguồn [S02 §5.3](../90-nguon/trich-xuat/S02-de-tai.md), [S01 tháng 12/2026](../90-nguon/trich-xuat/S01-de-cuong.md).
 
 ## Mục tiêu
 

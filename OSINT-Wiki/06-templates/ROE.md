@@ -4,6 +4,8 @@
 
 Mốc kiểm kê: 21/11/2026.
 
+> **Bản chính thức đang sử dụng:** [roe-va-pham-vi.md](../../deliverables/pham-vi-roe/roe-va-pham-vi.md)
+
 **Trạng thái: mẫu trống, chưa phê duyệt; không cấp quyền thực hiện thao tác.**
 
 | Trường | Nội dung cần điền |

@@ -4,6 +4,8 @@
 
 Mốc kiểm kê: 21/11/2026.
 
+> **Bản áp dụng thực tế:** [cs1](../../deliverables/kich-ban-thuc-nghiem/mau-ap-dung/cs1/bao-cao-osint.md), [cs2](../../deliverables/kich-ban-thuc-nghiem/mau-ap-dung/cs2/bao-cao-osint.md), [cs3](../../deliverables/kich-ban-thuc-nghiem/mau-ap-dung/cs3/bao-cao-osint.md)
+
 **Case ID/tên:** … · **Owner/reviewer:** … · **Status:** todo
 **RQ / mục tiêu:** … · **Requirement IDs:** …
 

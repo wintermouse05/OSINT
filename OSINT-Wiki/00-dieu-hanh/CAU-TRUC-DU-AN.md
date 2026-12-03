@@ -41,24 +41,24 @@ osint/
 │   └── scripts/                         # Script dựng/reset lab hoặc thu thập thủ công
 │
 ├── deliverables/                        # [TRÊN GIT] Toàn bộ bản thảo chữ (.md -> .tex) để xuất bản nộp
-│   ├── bao-cao-tong-ket/                # Báo cáo khóa luận 6 chương (80–100 trang) + main.tex + build/ [IGNORE]
-│   ├── roe/                             # Văn bản Rules of Engagement chuẩn để in ký tên
-│   ├── huong-dan-lab/                   # Tài liệu hướng dẫn Lab OSINT nộp trường
+│   ├── README.md                        # Mục lục điều hướng sản phẩm D02–D08
+│   ├── bao-cao-tong-ket/                # Báo cáo dự án tốt nghiệp 6 chương (80–100 trang) + main.tex + build/ [IGNORE]
+│   ├── pham-vi-roe/                     # Văn bản ROE và cam kết phạm vi (roe-va-pham-vi.md)
+│   ├── huong-dan-lab/                   # Tài liệu hướng dẫn Lab OSINT (cai-dat-lab.md)
 │   ├── bo-cong-cu/                      # Cheatsheet >40 tool & đánh giá ~15 tool
-│   ├── playbooks/                       # Hồ sơ 3 Case Study (cs1/, cs2/, cs3/)
-│   │   ├── cs1/
-│   │   │   ├── 01-ke-hoach-va-thiet-lap.md
-│   │   │   └── 02-bao-cao-dieu-tra.md
+│   ├── kich-ban-thuc-nghiem/            # Hồ sơ 3 Case Study (cs1/, cs2/, cs3/) và mau-ap-dung/
+│   │   ├── cs1/                         # (01-ke-hoach-va-thiet-lap.md, 02-bao-cao-dieu-tra.md)
 │   │   ├── cs2/                         # (01-ke-hoach-va-thiet-lap.md, 02-bao-cao-dieu-tra.md)
-│   │   └── cs3/                         # (01-ke-hoach-va-thiet-lap.md, 02-bao-cao-dieu-tra.md)
-│   ├── bieu-mau/                        # Bộ biểu mẫu chuẩn (Report, Log, Pivot)
-│   ├── sop-kpi/                         # Quy trình vận hành SOP & bảng KPI
+│   │   ├── cs3/                         # (01-ke-hoach-va-thiet-lap.md, 02-bao-cao-dieu-tra.md)
+│   │   └── mau-ap-dung/                 # Hồ sơ điền theo 3 biểu mẫu chuẩn cho CS1, CS2, CS3
+│   ├── bieu-mau/                        # Bộ 3 biểu mẫu chuẩn (Report, Log, Pivot)
+│   ├── van-hanh/                        # Quy trình vận hành doanh nghiệp & bảng KPI
 │   └── slides/                          # Nguồn slide bảo vệ & kịch bản demo
 │
 └── data/                                # [CỤC BỘ - TẢI TỪ DRIVE - IGNORE KHỎI GIT]
-    ├── README.md                        # [TRÊN GIT] Link Drive & hướng dẫn giải nén
+    ├── README.md                        # [TRÊN GIT] Cấu trúc kho dữ liệu & danh mục ảnh
     ├── manifests/                       # [TRÊN GIT] File cs1.sha256, cs2.sha256, cs3.sha256
-    ├── cs1/                             # assets/ (ảnh không che 01-*, 02-*) + raw/ (JSON, CSV, logs)
+    ├── cs1/                             # assets/ (ảnh đã che thông tin cá nhân) + raw/ (JSON, CSV, logs)
     ├── cs2/                             # assets/ + raw/
     ├── cs3/                             # assets/ + raw/
     ├── lab/                             # Ảnh chứng minh Kali/VPN/Tor/Snapshot/Honeypot

@@ -1,13 +1,27 @@
-# Kho Dữ liệu & Bằng chứng (`data/`)
+# Kho Dữ liệu và Bằng chứng (`data/`)
 
-Thư mục này chứa toàn bộ **ảnh gốc không che**, **file raw nặng** (JSON/CSV/log/script) và **giấy tờ nhạy cảm** tải từ thư mục `OSINT-Data/` trên Google Drive.
+Thư mục này lưu trữ **ảnh bằng chứng đã che thông tin cá nhân (`redacted`)**, **dữ liệu thu thập thô** (`raw/`, `logs/`, `CSV`, `JSON`) và **bảng băm toàn vẹn `manifests/*.sha256`** phục vụ đối chiếu kết quả cho toàn bộ dự án tốt nghiệp.
 
-- **Không đẩy lên Git:** Toàn bộ thư mục con (`cs1/`, `cs2/`, `cs3/`, `lab/`, `tools/`, `bao-cao/`, `slides/`, `phap-ly-va-secrets/`) đều bị ignore khỏi Git.
-- **Giữ trên Git:** Chỉ giữ file `README.md` này và thư mục `manifests/*.sha256` để kiểm tra tính toàn vẹn sau khi tải từ Drive về.
+- **Không đẩy lên Git:** Toàn bộ ảnh và dữ liệu thô trong `cs1/`, `cs2/`, `cs3/`, `lab/` được loại trừ qua `.git/info/exclude` để tránh đẩy tệp nhị phân nặng hoặc dữ liệu chưa kiểm tra lên kho lưu trữ.
+- **Ảnh gốc chưa che:** Luôn lưu riêng tại `_local/raw_unredacted/`, tuyệt đối không đưa vào `data/`.
+- **Giữ trên Git:** Chỉ theo dõi `data/README.md` và thư mục `manifests/*.sha256`.
 
-## Cách đồng bộ từ Google Drive
-1. Tải toàn bộ thư mục **`OSINT-Data/`** trên Google Drive.
-2. Giải nén đè trực tiếp vào `osint/data/`.
-3. Kiểm tra lại toàn bộ đường dẫn ảnh trong `deliverables/` (tự động khớp 100%) trước khi biên dịch `.tex`/PDF.
+## 1. Cấu trúc Thư mục Chuẩn của `data/`
 
-Xem cấu trúc đầy đủ của dự án và cây thư mục Google Drive tại [CAU-TRUC-DU-AN.md](../OSINT-Wiki/00-dieu-hanh/CAU-TRUC-DU-AN.md).
+```text
+data/
+├── README.md
+├── lab/                          <- Ảnh cấu hình môi trường Host, Whonix, Kali (D03)
+├── cs1/assets/                   <- Ảnh và dữ liệu bằng chứng Case Study 1
+├── cs2/assets/                   <- 8 ảnh cần bổ sung cho Case Study 2
+├── cs3/assets/                   <- 6 ảnh cần bổ sung cho Case Study 3
+└── manifests/                    <- Tệp *.sha256 kiểm chứng toàn vẹn từng gói bằng chứng
+```
+
+## 2. Danh mục Ảnh Cần Có Theo Từng Case Study
+
+- **`data/cs1/assets/`:** Đã có `12` tệp bằng chứng (ảnh `duck-dns.png` đã được che; giữ `3` ảnh cần bổ sung theo báo cáo CS1).
+- **`data/cs2/assets/`:** `01-domain-dns-setup.png`, `02-vps-nginx-ssl-setup.png`, `03-crtsh-ct-indexed.png`, `04-subdomain-enum.png`, `05a-dns-httpx-headers.png`, `05b-urlscan-tech.png`, `06-shodan-ports.png`, `07-exiftool-metadata.png`.
+- **`data/cs3/assets/`:** `01-cs3-monitor-setup.png`, `02-candidates-collection.png`, `03a-virustotal-checks.png`, `03b-urlscan-sandbox.png`, `04-infra-pivot.png`, `05-early-warning-alerts.png`.
+
+Xem cấu trúc tổng thể của toàn dự án tại [CAU-TRUC-DU-AN.md](../OSINT-Wiki/00-dieu-hanh/CAU-TRUC-DU-AN.md).

@@ -4,6 +4,8 @@
 
 Mốc kiểm kê: 21/11/2026.
 
+> **Tài liệu chính thức:** [cai-dat-lab.md](../../deliverables/huong-dan-lab/cai-dat-lab.md) · [roe-va-pham-vi.md](../../deliverables/pham-vi-roe/roe-va-pham-vi.md)
+
 ## Tiến độ đã thực hiện
 
 Report S07 §3/§10 ghi đã thiết lập Kali VM, bật Proton VPN trên host lúc setup, tạo danh tính/domain/mồi và cấu hình canary có alert thử. Phần này được ghi done tại [T010](../08-tasks/T010.md). Bảng dưới chỉ ra phần cấu hình/kiểm tra còn cần bổ sung, không có nghĩa môi trường chưa được dựng.

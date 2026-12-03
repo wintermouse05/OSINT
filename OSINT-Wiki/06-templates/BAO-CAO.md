@@ -4,6 +4,8 @@
 
 Mốc kiểm kê: 21/11/2026.
 
+> **Bản biểu mẫu chuẩn:** [mau-bao-cao-osint.md](../../deliverables/bieu-mau/mau-bao-cao-osint.md)
+
 **Mã báo cáo:** … · **Case:** … · **Phiên bản:** … · **Người viết/review:** …
 **Data cut-off và timezone:** … · **Scope/ROE:** … · **Phân loại dữ liệu:** …
 

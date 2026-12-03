@@ -4,6 +4,8 @@
 
 Mốc kiểm kê: 21/11/2026.
 
+> **Bản biểu mẫu chuẩn:** [mau-nhat-trinh-dieu-tra.md](../../deliverables/bieu-mau/mau-nhat-trinh-dieu-tra.md)
+
 Dùng [CSV trống](NHAT-KY.csv) để ghi thao tác; tạo record theo hành động thực tế, giữ thời gian gốc và chỉ chuẩn hóa khi có căn cứ timezone.
 
 | Trường | Ý nghĩa |

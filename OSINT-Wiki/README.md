@@ -1,12 +1,12 @@
 # OSINT WikiHub
 
-**Nghiên cứu và Xây dựng Hệ thống Tự động hóa OSINT phục vụ Quản lý Bề mặt Tấn công và Điều tra Mối đe dọa.**
+**Nghiên cứu Bộ công cụ OSINT: Các kỹ thuật Thu thập và Phân tích Thông tin Nguồn mở phục vụ Điều tra và Phòng thủ An ninh mạng.**
 
 Từ 36 tệp nguồn: 10 tài liệu/biến thể chuyển Markdown, 48 yêu cầu và 59 đầu việc. Mốc kiểm kê ban đầu 21/11/2026; đường cơ sở tạm theo đề cương S01 (09/2026–03/2027), chờ nhóm/GVHD xác nhận.
 
-**Bảng việc hiện tại:** 7 đã làm theo report/sản phẩm · 7 cần xác minh · 45 cần làm · 0 đang làm · 0 đang chờ · 0 đã hoãn. Đây là số task, không phải tỷ lệ hoàn thành khóa luận.
+**Bảng việc hiện tại:** 8 đã làm theo report/sản phẩm · 10 cần xác minh · 41 cần làm · 0 đang làm · 0 đang chờ · 0 đã hoãn. Đây là số task, không phải tỷ lệ hoàn thành khóa luận.
 
-[Mở bảng việc / TODO](05-ke-hoach/TASKS.md) · [Ma trận yêu cầu](01-yeu-cau/MA-TRAN.md) · [Roadmap](05-ke-hoach/ROADMAP.md) · [Cách cập nhật](00-dieu-hanh/HUONG-DAN.md) · [Gói WikiLM](WIKILM.md)
+[Mở bảng việc / TODO](05-ke-hoach/TASKS.md) · [Ma trận yêu cầu](01-yeu-cau/MA-TRAN.md) · [Roadmap](05-ke-hoach/ROADMAP.md) · [Giải thích nội bộ](09-giai-thich-noi-bo/README.md) · [Cách cập nhật](00-dieu-hanh/HUONG-DAN.md) · [Gói WikiLM](WIKILM.md)
 
 ## Đã hoàn thành theo report CS1
 
@@ -26,16 +26,15 @@ Mục 10 của các report ghi xong: **môi trường/danh tính/mồi → đặ
 
 ## Ưu tiên bắt đầu
 
-- [ ] [T001](08-tasks/T001.md) — Chốt đề cương và phạm vi bàn giao.
-- [ ] [T002](08-tasks/T002.md) — Hoàn thiện ROE và ghi nhận phê duyệt.
-- [ ] [T003](08-tasks/T003.md) — Bổ sung bằng chứng sở hữu domain/VPS và phạm vi mục tiêu.
-- [ ] [T017](08-tasks/T017.md) — CS1: khôi phục raw JSON, script và repo Gist còn thiếu.
-- [ ] [T018](08-tasks/T018.md) — CS1: giải quyết hai mục hash không khớp và mục thiếu.
-- [ ] [T019](08-tasks/T019.md) — CS1: kiểm tra token và ảnh trước khi chia sẻ.
-- [ ] [T016](08-tasks/T016.md) — CS1: sửa sơ đồ liên kết theo bằng chứng.
-- [ ] [T020](08-tasks/T020.md) — CS1: thống nhất identity, graph và bản báo cáo chính thức.
-- [ ] [T028](08-tasks/T028.md) — Chốt kiến trúc Orchestrator và hợp đồng dữ liệu.
-- [ ] [T029](08-tasks/T029.md) — Xây MVP chạy 2–3 adapter và lưu một database.
+- [ ] [T001](08-tasks\T001.md) — Chốt đề cương và phạm vi bàn giao.
+- [ ] [T003](08-tasks\T003.md) — Bổ sung bằng chứng sở hữu domain/VPS và phạm vi mục tiêu.
+- [ ] [T017](08-tasks\T017.md) — CS1: khôi phục raw JSON, script và repo Gist còn thiếu.
+- [ ] [T018](08-tasks\T018.md) — CS1: giải quyết hai mục hash không khớp và mục thiếu.
+- [ ] [T019](08-tasks\T019.md) — CS1: kiểm tra token và ảnh trước khi chia sẻ.
+- [ ] [T016](08-tasks\T016.md) — CS1: sửa sơ đồ liên kết theo bằng chứng.
+- [ ] [T020](08-tasks\T020.md) — CS1: thống nhất identity, graph và bản báo cáo chính thức.
+- [ ] [T028](08-tasks\T028.md) — Chốt kiến trúc Orchestrator và hợp đồng dữ liệu.
+- [ ] [T029](08-tasks\T029.md) — Xây MVP chạy 2–3 adapter và lưu một database.
 
 ## Bản đồ wiki
 

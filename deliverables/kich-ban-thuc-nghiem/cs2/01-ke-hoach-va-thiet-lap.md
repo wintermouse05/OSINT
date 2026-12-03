@@ -8,7 +8,7 @@
 | Chủ đề thực nghiệm | Đánh giá External Attack Surface (EASM) và đo lường độ phủ công cụ OSINT |
 | Thời gian triển khai dự kiến | `Ngày D` đến `Ngày D+7` |
 | Múi giờ chuẩn lưu trữ log | `UTC` |
-| Môi trường thực thi | Kali Linux VM và Whonix Gateway, khôi phục snapshot `clean-baseline` theo `setup-lab.md` |
+| Môi trường thực thi | Kali Linux VM và Whonix Gateway, khôi phục snapshot `clean-baseline` theo `cai-dat-lab.md` |
 
 ## 2. Kịch bản và Thiết kế Hạ tầng Mục tiêu
 
@@ -71,6 +71,8 @@ Giải thích kiến trúc ba tầng từ gốc đến ngọn:
 
 ## 3. Phạm vi và Quy tắc An toàn
 
+Toàn bộ thực nghiệm Case Study 2 tuân thủ bản Quy tắc Giao ước Phạm vi chung tại `deliverables/pham-vi-roe/roe-va-pham-vi.md`.
+
 ### 3.1. Tài sản trong phạm vi
 
 - **Tên miền thuộc sở hữu nhóm:** `osint-lab-cs2.tech` đăng ký tại `tenten.vn`, kèm ảnh chụp hóa đơn đã che thông tin thanh toán làm bằng chứng sở hữu.
@@ -84,7 +86,7 @@ Giải thích kiến trúc ba tầng từ gốc đến ngọn:
 
 ## 4. Quy trình Thiết lập Hạ tầng Mục tiêu
 
-Quá trình chuẩn bị máy trạm phân tích tuân thủ mô hình cô lập tại `setup-lab.md`, kết hợp dựng hạ tầng mục tiêu trên đám mây:
+Quá trình chuẩn bị máy trạm phân tích tuân thủ mô hình cô lập tại `cai-dat-lab.md`, kết hợp dựng hạ tầng mục tiêu trên đám mây:
 
 | Thành phần môi trường | Cấu hình vận hành | Mục đích sử dụng |
 | :--- | :--- | :--- |

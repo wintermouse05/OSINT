@@ -9,9 +9,9 @@ KHOA CÔNG NGHỆ THÔNG TIN
 
 # ĐỀ CƯƠNG THỰC TẬP DỰ ÁN TỐT NGHIỆP
 
-**Nghiên cứu và Xây dựng Hệ thống Tự động hóa OSINT (Automated OSINT Platform) phục vụ Quản lý Bề mặt Tấn công và Điều tra Mối đe dọa**
+**Nghiên cứu Bộ công cụ OSINT: Các kỹ thuật Thu thập và Phân tích Thông tin Nguồn mở phục vụ Điều tra và Phòng thủ An ninh mạng**
 
-*Research and Development of an Automated OSINT Platform for Attack Surface Management and Threat Investigation*
+*Research on OSINT Toolkits: Open Source Information Collection and Analysis Techniques for Cybersecurity Investigation and Defense*
 
 ## 1. THÔNG TIN CHUNG
 

@@ -1,14 +1,19 @@
-# DNTN — OSINT project hub
+# Dự án Tốt nghiệp OSINT — Nghiên cứu Bộ công cụ và Giám sát Phòng thủ
 
-Mở [OSINT WikiHub](OSINT-Wiki/README.md) để xem tổng quan, yêu cầu, case study, báo cáo và các việc cần hoàn thiện.
+**Đề tài:** Nghiên cứu Bộ công cụ OSINT: Các kỹ thuật Thu thập và Phân tích Thông tin Nguồn mở phục vụ Điều tra và Phòng thủ An ninh mạng (`09/2026–03/2027`).
 
-- [Cấu trúc chuẩn dự án & Google Drive](OSINT-Wiki/00-dieu-hanh/CAU-TRUC-DU-AN.md)
-- [Đề cương chính thức](OSINT-Wiki/00-dieu-hanh/DE-CUONG-CHINH-THUC.md)
+## 1. Cấu trúc Thư mục Chính
+
+| Thư mục | Vai trò | Liên kết điều hướng |
+| :--- | :--- | :--- |
+| **`deliverables/`** | Bộ tài liệu bàn giao chính (`ROE`, hướng dẫn lab, `3` Case Study, biểu mẫu, quy trình doanh nghiệp) | [deliverables/README.md](deliverables/README.md) |
+| **`platform/`** | Mã nguồn công cụ tổng hợp Python (`D07`, đang triển khai) | Chưa khởi tạo |
+| **`data/`** | Ảnh bằng chứng đã che thông tin cá nhân, dữ liệu thô và `manifests/*.sha256` | [data/README.md](data/README.md) |
+| **`OSINT-Wiki/`** | Kho tài liệu đề bài, đề cương và ghi chú tham khảo nền tảng | [OSINT-Wiki/README.md](OSINT-Wiki/README.md) |
+
+## 2. Tài liệu Điều hành Nhanh
+
 - [Đề bài gốc của Giảng viên](OSINT-Wiki/00-dieu-hanh/DE-BAI-GOC.md)
-- [Bảng việc / TODO](OSINT-Wiki/05-ke-hoach/TASKS.md)
-- [Roadmap đến 03/2027](OSINT-Wiki/05-ke-hoach/ROADMAP.md)
-- [Ma trận yêu cầu → bằng chứng → task](OSINT-Wiki/01-yeu-cau/MA-TRAN.md)
-- [Hướng dẫn cập nhật wiki](OSINT-Wiki/00-dieu-hanh/HUONG-DAN.md)
-- [Gói ngữ cảnh WikiLM](OSINT-Wiki/WIKILM.md)
-
-Tài liệu được hệ thống hóa từ export OSINT cung cấp ngày 21/11/2026. Trạng thái chỉ phản ánh bằng chứng trong export, có thể bổ sung những việc đã làm ở nơi khác.
+- [Đề cương chính thức](OSINT-Wiki/00-dieu-hanh/DE-CUONG-CHINH-THUC.md)
+- [Cấu trúc chuẩn dự án & Google Drive](OSINT-Wiki/00-dieu-hanh/CAU-TRUC-DU-AN.md)
+- [Quy chuẩn biên soạn tài liệu](AGENTS.md)

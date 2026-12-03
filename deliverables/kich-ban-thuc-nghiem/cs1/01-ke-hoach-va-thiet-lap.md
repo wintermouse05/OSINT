@@ -8,7 +8,7 @@
 | Chủ đề thực nghiệm | Phát hiện rò rỉ dữ liệu mô phỏng và liên kết tài khoản |
 | Thời gian triển khai | `01/11/2026 – 11/11/2026` |
 | Múi giờ chuẩn lưu trữ log | `UTC` |
-| Môi trường thực thi | Kali Linux VM và Whonix Gateway, khôi phục snapshot `clean-baseline` theo `setup-lab.md` |
+| Môi trường thực thi | Kali Linux VM và Whonix Gateway, khôi phục snapshot `clean-baseline` theo `cai-dat-lab.md` |
 
 ## 2. Kịch bản và Thiết kế Dữ liệu Mồi
 
@@ -68,10 +68,11 @@ Bản `config.env` đẩy lên GitHub Gist giữ nguyên cấu trúc `09` dòng 
 
 - Toàn bộ tệp cấu hình mồi phải gắn banner cảnh báo dữ liệu giả ở hai dòng đầu tiên và không chứa bất kỳ khóa truy cập, mật khẩu hay tên miền thật nào của tổ chức bên ngoài.
 - Quá trình thu thập chỉ sử dụng kỹ thuật Tình báo nguồn mở (OSINT) thụ động trên nguồn công khai, không thử đăng nhập bằng thông tin thu được và không rà quét chủ động vào hạ tầng ngoài danh mục tại mục 3.1.
+- Toàn bộ thực nghiệm Case Study 1 tuân thủ bản Quy tắc Giao ước Phạm vi chung tại `deliverables/pham-vi-roe/roe-va-pham-vi.md`.
 
 ## 4. Quy trình Thiết lập Môi trường Thực nghiệm
 
-Toàn bộ hoạt động thiết lập được thực hiện trên mô hình máy ảo cô lập cài đặt theo `setup-lab.md`:
+Toàn bộ hoạt động thiết lập được thực hiện trên mô hình máy ảo cô lập cài đặt theo `cai-dat-lab.md`:
 
 | Thành phần môi trường | Cấu hình vận hành | Mục đích cô lập |
 | :--- | :--- | :--- |
