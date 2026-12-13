@@ -1,0 +1,208 @@
+\documentclass[12pt,a4paper]{report}
+
+% Co chu chuan 13pt theo quy dinh Khoa CNTT (extreport khong ho tro 13pt va se ha ve 10pt)
+\usepackage[fontsize=13pt]{fontsize}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.88]
+
+\usepackage{amsmath,amssymb}
+\usepackage[top=3cm, bottom=3.5cm, left=3.5cm, right=2cm]{geometry}
+\usepackage{setspace}
+% Gian dong 1.5 chuan LaTeX (dong bo Thesis_Template.pdf va toi uu mat do trang)
+\onehalfspacing
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{
+  font={small,stretch=1.15},
+  labelfont=bf,
+  justification=centering
+}
+\captionsetup[table]{position=top, skip=6pt}
+\captionsetup[figure]{position=bottom, skip=6pt}
+
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{pagecolor}
+\usepackage{framed}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc, fit, backgrounds}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{etoolbox}
+\makeatletter
+% Loai bo khoang trong du 10pt giua cac chuong trong Danh muc hinh ve va Danh muc bang bieu
+\patchcmd{\@chapter}{\addtocontents{lof}{\protect\addvspace{10\p@}}}{}{}{}
+\patchcmd{\@chapter}{\addtocontents{lot}{\protect\addvspace{10\p@}}}{}{}{}
+\makeatother
+\usepackage[backend=biber, style=numeric, sorting=nyt, defernumbers=true, maxbibnames=6]{biblatex}
+\addbibresource{references.bib}
+\usepackage[unicode, colorlinks=true, linkcolor=black, citecolor=blue!55!black, urlcolor=blue!65!black]{hyperref}
+
+% Bang mau chuan cho trang bia (dung mau xanh duong #0000CC chu vang #FFFF00 cua mau Khoa CNTT) va ma nguon
+\definecolor{coverblue}{RGB}{0, 0, 204}
+\definecolor{coveryellow}{RGB}{255, 255, 0}
+\definecolor{codebg}{RGB}{248, 249, 250}
+\definecolor{codeborder}{RGB}{208, 215, 222}
+\definecolor{codekw}{RGB}{0, 51, 153}
+\definecolor{codecomment}{RGB}{42, 122, 68}
+\definecolor{codestring}{RGB}{163, 21, 21}
+\definecolor{codenum}{RGB}{110, 118, 129}
+
+% Thiet lap ten tieng Viet chuan
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh mục hình vẽ}
+\renewcommand{\listtablename}{Danh mục bảng biểu}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\bibname}{Danh mục tài liệu tham khảo}
+
+% Dinh dang tieu de Chuong va Muc theo quy dinh Khoa CNTT
+\titleformat{\chapter}[display]
+  {\normalfont\centering\bfseries\fontsize{16pt}{20pt}\selectfont}
+  {CHƯƠNG \thechapter}
+  {8pt}
+  {\fontsize{15pt}{19pt}\selectfont\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{6pt}{18pt}
+
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{14pt}{18pt}\selectfont}
+  {\thesection.}
+  {0.6em}
+  {}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{13pt}{17pt}\selectfont}
+  {\thesubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\bfseries\itshape\fontsize{13pt}{17pt}\selectfont}
+  {\thesubsubsection.}
+  {0.6em}
+  {}
+
+% Header va Footer: so trang giua ben duoi
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\thepage}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \cfoot{\thepage}
+}
+
+% Dinh dang bang: giu gian dong gon trong bang de tranh vo trang
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\parindent}{1.0cm}
+\setlength{\parskip}{2pt}
+
+% Dinh dang khoi ma nguon / lenh CLI co mau cu phap va danh so dong (theo Thesis_Template)
+\lstset{
+  basicstyle=\ttfamily\fontsize{9.5pt}{11.5pt}\selectfont,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestring},
+  numberstyle=\tiny\color{codenum},
+  numbers=left,
+  numbersep=8pt,
+  stepnumber=1,
+  breaklines=true,
+  breakatwhitespace=true,
+  frame=single,
+  rulecolor=\color{codeborder},
+  backgroundcolor=\color{codebg},
+  xleftmargin=18pt,
+  xrightmargin=6pt,
+  aboveskip=5pt,
+  belowskip=5pt,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  tabsize=2,
+  literate=
+    {á}{{\'a}}1 {à}{{\`a}}1 {ả}{{\h{a}}}1 {ã}{{\~a}}1 {ạ}{{\d{a}}}1
+    {ă}{{\u{a}}}1 {ắ}{{\'{\u{a}}}}1 {ằ}{{\`{\u{a}}}}1 {ẳ}{{\h{\u{a}}}}1 {ẵ}{{\~{\u{a}}}}1 {ặ}{{\d{\u{a}}}}1
+    {â}{{\^a}}1 {ấ}{{\'{\^a}}}1 {ầ}{{\`{\^a}}}1 {ẩ}{{\h{\^a}}}1 {ẫ}{{\~{\^a}}}1 {ậ}{{\d{\^a}}}1
+    {é}{{\'e}}1 {è}{{\`e}}1 {ẻ}{{\h{e}}}1 {ẽ}{{\~e}}1 {ẹ}{{\d{e}}}1
+    {ê}{{\^e}}1 {ế}{{\'{\^e}}}1 {ề}{{\`{\^e}}}1 {ể}{{\h{\^e}}}1 {ễ}{{\~{\^e}}}1 {ệ}{{\d{\^e}}}1
+    {í}{{\'i}}1 {ì}{{\`i}}1 {ỉ}{{\h{i}}}1 {ĩ}{{\~i}}1 {ị}{{\d{i}}}1
+    {ó}{{\'o}}1 {ò}{{\`o}}1 {ỏ}{{\h{o}}}1 {õ}{{\~o}}1 {ọ}{{\d{o}}}1
+    {ô}{{\^o}}1 {ố}{{\'{\^o}}}1 {ồ}{{\`{\^o}}}1 {ổ}{{\h{\^o}}}1 {ỗ}{{\~{\^o}}}1 {ộ}{{\d{\^o}}}1
+    {ơ}{{\ohorn}}1 {ớ}{{\'{\ohorn}}}1 {ờ}{{\`{\ohorn}}}1 {ở}{{\h{\ohorn}}}1 {ỡ}{{\~{\ohorn}}}1 {ợ}{{\d{\ohorn}}}1
+    {ú}{{\'u}}1 {ù}{{\`u}}1 {ủ}{{\h{u}}}1 {ũ}{{\~u}}1 {ụ}{{\d{u}}}1
+    {ư}{{\uhorn}}1 {ứ}{{\'{\uhorn}}}1 {ừ}{{\`{\uhorn}}}1 {ử}{{\h{\uhorn}}}1 {ữ}{{\~{\uhorn}}}1 {ự}{{\d{\uhorn}}}1
+    {ý}{{\'y}}1 {ỳ}{{\`y}}1 {ỷ}{{\h{y}}}1 {ỹ}{{\~y}}1 {ỵ}{{\d{y}}}1
+    {đ}{{\dj}}1 {Đ}{{\DJ}}1
+}
+
+% Hop ghi chu so lieu uoc tinh (giu de theo doi cap nhat so do that)
+\definecolor{estbg}{RGB}{252,248,235}
+\definecolor{estframe}{RGB}{180,120,20}
+\newenvironment{estnote}{%
+  \def\FrameCommand{\fboxsep=6pt\fcolorbox{estframe}{estbg}}%
+  \MakeFramed{\advance\hsize-\width\FrameRestore}\noindent\setstretch{1.15}\small\RaggedRight
+}{\endMakeFramed}
+
+% Macro chen anh that hoac khung cho chup, co dinh vi tri [H] chong nhay trang
+\newcommand{\osintfig}[4]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{#1}{%
+      \includegraphics[width=0.90\textwidth,height=0.32\textheight,keepaspectratio]{#1}%
+    }{%
+      \begin{tikzpicture}
+        \node[draw=black!65, dashed, line width=0.8pt, fill=black!3,
+              text width=13.8cm, minimum height=2.1cm, align=center,
+              inner sep=8pt] {%
+          \textbf{\small [ẢNH CÒN THIẾU --- CẦN CHỤP BỔ SUNG]}\\[4pt]
+          {\small\ttfamily \detokenize{#1}}\\[4pt]
+          {\small\itshape #3}%
+        };
+      \end{tikzpicture}%
+    }%
+    \caption{#2}
+    \label{#4}
+  \end{figure}%
+}
+
+\begin{document}
+
+% ============================================================
+% TRANG BIA CHINH, TRANG PHU BIA VA CAC PHAN DAU (SO LA MA)
+% ============================================================
+\include{tex/00-mo-dau}
+
+% ============================================================
+% NOI DUNG CHINH (SO TRANG A-RAP TU 1)
+% ============================================================
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\include{tex/00b-phan-mo-dau-noi-dung}
+\include{tex/01-chuong1}
+\include{tex/02-chuong2}
+\include{tex/03-chuong3}
+\include{tex/04-chuong4}
+\include{tex/05-chuong5}
+\include{tex/06-chuong6}
+\include{tex/07-tai-lieu-phu-luc}
+
+\end{document}
