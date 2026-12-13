@@ -1,19 +1,22 @@
 \documentclass[12pt,a4paper]{article}
+
 \usepackage{fontspec}
 \setmainfont{Times New Roman}
-\usepackage[left=2.2cm, right=2.0cm, top=2.0cm, bottom=2.0cm]{geometry}
+\usepackage[left=2.0cm, right=2.0cm, top=1.75cm, bottom=1.5cm, footskip=0.6cm]{geometry}
 \usepackage{array}
 \usepackage{longtable}
 \usepackage{tabularx}
 \usepackage{enumitem}
-\usepackage{setspace}
 \usepackage{fancyhdr}
-\usepackage{titlesec}
 \usepackage{ragged2e}
 
-\setstretch{1.15}
+\makeatletter
+\renewcommand{\normalsize}{\@setfontsize\normalsize{13pt}{16.8pt}}
+\makeatother
+\normalsize
+
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt}
+\setlength{\parskip}{4pt}
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -22,51 +25,51 @@
 
 \newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
-\renewcommand{\arraystretch}{1.28}
+\renewcommand{\arraystretch}{1.22}
 
 \begin{document}
 
-% Header hai cot giong mau Word
-\begin{tabular}{@{}C{0.46\textwidth}@{}C{0.54\textwidth}@{}}
-\textbf{TRƯỜNG ĐH KHOA HỌC TỰ NHIÊN} & \textbf{CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM} \\
-\textbf{KHOA CÔNG NGHỆ THÔNG TIN} & \textbf{Độc lập -- Tự do -- Hạnh phúc} \\
+% Header hai cot giong mau Word (left regular/bold, right bold + gach chan)
+\noindent
+\begin{tabular}{@{}C{8.2cm}@{}C{8.8cm}@{}}
+{\fontsize{12pt}{15pt}\selectfont TRƯỜNG ĐH KHOA HỌC TỰ NHIÊN} & {\fontsize{12pt}{15pt}\selectfont\textbf{CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM}} \\
+{\fontsize{12pt}{15pt}\selectfont\textbf{KHOA CÔNG NGHỆ THÔNG TIN}} & {\fontsize{12pt}{15pt}\selectfont\textbf{Độc lập – Tự do – Hạnh phúc}} \\[-7pt]
+\rule{5.2cm}{0.5pt} & \rule{5.0cm}{0.5pt} \\
 \end{tabular}
 
-\vspace{0.55cm}
+\vspace{0.45cm}
 
 \begin{center}
-\textbf{\large BÁO CÁO TÌNH HÌNH THỰC HIỆN} \\[2pt]
-\textbf{\large ĐỀ TÀI KHÓA LUẬN/THỰC TẬP/THỰC TẬP DỰ ÁN TỐT NGHIỆP} \\[2pt]
+{\fontsize{14pt}{19pt}\selectfont\textbf{BÁO CÁO TÌNH HÌNH THỰC HIỆN}}\\[2pt]
+{\fontsize{14pt}{19pt}\selectfont\textbf{ĐỀ TÀI KHÓA LUẬN/THỰC TẬP/THỰC TẬP DỰ ÁN TỐT NGHIỆP}}\\[2pt]
 (bảo vệ tháng 04/2027)
 \end{center}
 
-\vspace{0.25cm}
+\vspace{0.15cm}
 
 % Muc 1
 \textbf{1. Thông tin sinh viên và đề tài}
 
-\vspace{2pt}
-\hspace*{0.5cm}MSSV -- Họ và tên sinh viên:
+\hspace*{1.25cm}MSSV -- Họ và tên sinh viên:
 
-\hspace*{1.0cm}[1] 23127081 -- Nguyễn Phan Hùng Linh
+\hspace*{1.75cm}[1] 23127081 -- Nguyễn Phan Hùng Linh
 
-\hspace*{1.0cm}[2] 23127171 -- Đỗ Duy Đông
+\hspace*{1.75cm}[2] 23127171 -- Đỗ Duy Đông
 
-\hspace*{1.0cm}[3] 23127353 -- Lương Văn Dũng
+\hspace*{1.75cm}[3] 23127353 -- Lương Văn Dũng
 
-\hspace*{1.0cm}[4] 23127437 -- Trần Hữu Nghĩa
+\hspace*{1.75cm}[4] 23127437 -- Trần Hữu Nghĩa
 
-\hspace*{0.5cm}Hội đồng bảo vệ: Hội đồng Mạng máy tính và Viễn thông
+\hspace*{1.25cm}Hội đồng bảo vệ: Hội đồng Mạng máy tính và Viễn thông
 
-\hspace*{0.5cm}Mã đề tài: CLC\_T327\_3101
+\hspace*{1.25cm}Mã đề tài: CLC\_T327\_3101
 
-\hspace*{0.5cm}\begin{tabular}[t]{@{}p{3.8cm}@{}p{\dimexpr\textwidth-4.3cm\relax}@{}}
-Tên đề tài thực hiện: & Nghiên cứu và Xây dựng Hệ thống Tự động hóa OSINT (Automated OSINT Platform) phục vụ Quản lý Bề mặt Tấn công và Điều tra Mối đe dọa \\
-\end{tabular}
+{\leftskip=1.25cm
+Tên đề tài thực hiện: Nghiên cứu và Xây dựng Hệ thống Tự động hóa OSINT (\mbox{Automated} OSINT Platform) phục vụ Quản lý Bề mặt Tấn công và Điều tra Mối đe dọa\par}
 
-\hspace*{0.5cm}Giảng viên hướng dẫn: ThS. Đỗ Hoàng Cường; ThS. Huỳnh Thụy Bảo Trân
+\hspace*{1.25cm}Giảng viên hướng dẫn: ThS. Đỗ Hoàng Cường; ThS. Huỳnh Thụy Bảo Trân
 
-\vspace{0.2cm}
+\vspace{0.15cm}
 
 % Muc 2
 \textbf{2. Tình hình thực hiện và kết quả đạt được}
@@ -74,7 +77,7 @@ Tên đề tài thực hiện: & Nghiên cứu và Xây dựng Hệ thống Tự
 \textbf{\textit{2.1 Tiến độ và nội dung công việc đã thực hiện}}
 
 \vspace{2pt}
-\begin{longtable}{|C{0.8cm}|L{3.5cm}|L{8.8cm}|C{1.9cm}|}
+\begin{longtable}{|C{1.0cm}|L{3.5cm}|L{8.6cm}|C{2.1cm}|}
 \hline
 \textbf{STT} & \textbf{Công việc} & \textbf{Nội dung -- kết quả đạt được} & \textbf{Mức độ hoàn thành (\%)} \\
 \hline
@@ -93,7 +96,7 @@ Tên đề tài thực hiện: & Nghiên cứu và Xây dựng Hệ thống Tự
 -- Đã xây dựng bản thảo bộ quy trình và KPI giám sát OSINT cho doanh nghiệp; chưa có số liệu thực đo để hiệu chỉnh. & 85\% \\
 \hline
 3 & Danh mục và đánh giá bộ công cụ OSINT &
--- Đã lập bảng tra cứu nhanh 44 công cụ OSINT thuộc 9 nhóm mục tiêu kèm tài liệu thực hành từng nhóm và kỹ thuật Google Dorking. \newline
+-- Đã lập bảng tra cứu nhanh 44 công cụ \mbox{OSINT} thuộc 9 nhóm mục tiêu kèm tài liệu thực hành từng nhóm và kỹ thuật Google Dorking. \newline
 -- Đã lập tài liệu đánh giá 15 công cụ CLI/API với số liệu ước tính và xác định 10 công cụ tích hợp vào nền tảng điều phối; cần chạy kiểm chứng thực tế. & 85\% \\
 \hline
 4 & Nền tảng điều phối Orchestrator &
@@ -112,37 +115,38 @@ Tên đề tài thực hiện: & Nghiên cứu và Xây dựng Hệ thống Tự
 \vspace{0.1cm}
 \textbf{\textit{2.2 Các hoạt động học thuật liên quan đến đề tài}}
 
-\hspace*{0.5cm}Tham dự seminar/ hội thảo: Không có.
+\hspace*{1.25cm}Tham dự seminar/ hội thảo: Không có.
 
-\hspace*{0.5cm}Công bố bài báo: Không có.
+\hspace*{1.25cm}Công bố bài báo: Không có.
 
-\vspace{0.2cm}
+\vspace{0.15cm}
 
 % Muc 3
+\newpage
 \textbf{3. Khó khăn gặp phải và hướng khắc phục}
 
-\hspace*{0.5cm}\begin{tabular}[t]{@{}p{2.2cm}@{}p{\dimexpr\textwidth-2.7cm\relax}@{}}
+\hspace*{1.25cm}\begin{tabular}[t]{@{}L{2.3cm}@{}L{\dimexpr\textwidth-3.55cm\relax}@{}}
 Khó khăn: &
 -- Các dịch vụ API công cộng như Shodan, HIBP, VirusTotal và crt.sh giới hạn tốc độ hoặc lượt truy vấn miễn phí, ảnh hưởng đến tiến độ thu thập dữ liệu tự động. \newline
 -- Quá trình đồng bộ dữ liệu thô, múi giờ UTC và kiểm tra chéo mã băm SHA-256 giữa các thành viên trong Case Study 1 phát sinh một số sai lệch cần đối chiếu lại. \newline
--- Quỹ thời gian đến hạn nộp đơn đăng ký bảo vệ và báo cáo trước bảo vệ ngày 18/02/2027 khá gấp so với khối lượng lập trình nền tảng Orchestrator và chạy thật 2 Case Study còn lại. \\
+-- Quỹ thời gian đến hạn nộp đơn đăng ký bảo vệ và báo cáo trước bảo vệ ngày 18/02/2027 khá gấp so với khối lượng lập trình nền tảng \mbox{Orchestrator} và chạy thật 2 Case Study còn lại. \\
 \end{tabular}
 
 \vspace{4pt}
-\hspace*{0.5cm}\begin{tabular}[t]{@{}p{3.9cm}@{\hspace{8pt}}p{\dimexpr\textwidth-4.7cm\relax}@{}}
+\hspace*{1.25cm}\begin{tabular}[t]{@{}L{2.3cm}@{}L{\dimexpr\textwidth-3.55cm\relax}@{}}
 Giải pháp đã thực hiện: &
 -- Kết hợp các công cụ mã nguồn mở miễn phí thay thế tương đương, thiết lập cơ chế giới hạn tần suất truy vấn và lưu dữ liệu thô kèm kiểm chứng mã băm SHA-256 theo múi giờ UTC. \newline
 -- Tổ chức lại kho tài liệu theo cấu trúc thống nhất, rà soát và bổ sung nhật trình thao tác cùng dữ liệu thô của Case Study 1. \newline
--- Trao đổi và thống nhất với Giảng viên hướng dẫn về việc điều chỉnh tên đề tài, xác định rõ nền tảng điều phối Orchestrator là công cụ tự động hóa chuỗi công cụ phục vụ thực nghiệm và giám sát, đồng thời đẩy sớm tiến độ lập trình MVP trong tháng 12/2026. \\
+-- Trao đổi và thống nhất với Giảng viên hướng dẫn về việc điều chỉnh tên đề tài, xác định rõ nền tảng điều phối \mbox{Orchestrator} là công cụ tự động hóa chuỗi công cụ phục vụ thực nghiệm và giám sát, đồng thời đẩy sớm tiến độ lập trình MVP trong tháng 12/2026. \\
 \end{tabular}
 
-\vspace{0.2cm}
+\vspace{0.15cm}
 
 % Muc 4
 \textbf{4. Kế hoạch thực hiện trong thời gian tiếp theo}
 
 \vspace{2pt}
-\begin{longtable}{|C{0.9cm}|L{11.4cm}|C{3.2cm}|}
+\begin{longtable}{|C{1.1cm}|L{11.0cm}|C{3.5cm}|}
 \hline
 \textbf{TT} & \textbf{Công việc thực hiện} & \textbf{Thời điểm thực hiện} \\
 \hline
@@ -174,43 +178,42 @@ Giải pháp đã thực hiện: &
 \vspace{0.15cm}
 
 % Muc 5
-\newpage
 \textbf{5. Kiến nghị, đề xuất}
 
-\hspace*{0.5cm}-- Thay đổi/ điều chỉnh tên đề tài:
+\hspace*{1.25cm}-- Thay đổi/ điều chỉnh tên đề tài:
 
-\hspace*{1.0cm}\begin{tabular}[t]{@{}p{3.9cm}@{\hspace{8pt}}p{\dimexpr\textwidth-5.2cm\relax}@{}}
+\hspace*{1.75cm}\begin{tabular}[t]{@{}p{4.0cm}@{\hspace{8pt}}p{\dimexpr\textwidth-6.05cm\relax}@{}}
 + Tên đề tài thay đổi: & Nghiên cứu bộ công cụ OSINT: Các kỹ thuật thu thập và phân tích thông tin nguồn mở phục vụ điều tra và phòng thủ an ninh mạng \\
 + Lý do điều chỉnh: & Trong quá trình triển khai, nhóm thực hiện nhận thấy trọng tâm chuyên môn của đề tài là nghiên cứu, hệ thống hóa bộ công cụ OSINT, kỹ thuật phân tích Pivot và quy trình điều tra hợp pháp trên môi trường lab; trong đó nền tảng điều phối Orchestrator đóng vai trò công cụ tự động hóa chuỗi công cụ phục vụ thực nghiệm và giám sát, thay vì xây dựng một hệ thống phần mềm độc lập quy mô lớn. Trên cơ sở trao đổi và được sự đồng ý của Giảng viên hướng dẫn, nhóm đề xuất điều chỉnh tên đề tài để phản ánh chính xác phạm vi nghiên cứu và bộ sản phẩm bàn giao. \\
 \end{tabular}
 
-\hspace*{0.5cm}-- Các đề xuất khác: Không có.
+\hspace*{1.25cm}-- Các đề xuất khác: Không có.
 
 % Muc 6
-\vspace{0.35cm}
+\vspace{0.25cm}
 \textbf{6. Nhận xét của giảng viên hướng dẫn} \textit{(GVHD điền)}
 
 \vspace{6pt}
-\noindent\makebox[\textwidth]{\dotfill}
+\noindent\hspace*{1.25cm}\makebox[\dimexpr\textwidth-1.25cm\relax]{\dotfill}
 
 \vspace{6pt}
-\noindent\makebox[\textwidth]{\dotfill}
+\noindent\hspace*{1.25cm}\makebox[\dimexpr\textwidth-1.25cm\relax]{\dotfill}
 
 \vspace{6pt}
-\noindent\makebox[\textwidth]{\dotfill}
+\noindent\hspace*{1.25cm}\makebox[\dimexpr\textwidth-1.25cm\relax]{\dotfill}
 
 \vspace{6pt}
-\noindent\makebox[\textwidth]{\dotfill}
+\noindent\hspace*{1.25cm}\makebox[\dimexpr\textwidth-1.25cm\relax]{\dotfill}
 
-\vspace{0.55cm}
+\vspace{0.45cm}
 
 % Khoi ten cuoi trang (liet ke ho ten, khong chua khoang ky)
 \noindent
-\begin{tabular}{@{}C{0.45\textwidth}@{}C{0.55\textwidth}@{}}
-\textbf{Giảng viên hướng dẫn} & \textit{TP.HCM, ngày 11 tháng 12 năm 2026} \\[2pt]
-ThS. Đỗ Hoàng Cường & \textbf{Nhóm sinh viên} \\
-ThS. Huỳnh Thụy Bảo Trân & Nguyễn Phan Hùng Linh \\
-& Đỗ Duy Đông \\
+\begin{tabular}{@{}C{8.5cm}@{}C{8.5cm}@{}}
+ & \textit{TP.HCM, ngày 11 tháng 12 năm 2026} \\[2pt]
+\textbf{Giảng viên hướng dẫn} & \textbf{Nhóm sinh viên} \\[2pt]
+ThS. Đỗ Hoàng Cường & Nguyễn Phan Hùng Linh \\
+ThS. Huỳnh Thụy Bảo Trân & Đỗ Duy Đông \\
 & Lương Văn Dũng \\
 & Trần Hữu Nghĩa \\
 \end{tabular}
