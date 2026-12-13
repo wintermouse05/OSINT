@@ -132,6 +132,7 @@ for d in $(cat raw/tp_domains.txt); do
     ip=$(dig "$d" A +short | head -n 1)
     echo "IP: $ip" >> raw/infra_pivot.txt
     [ -n "$ip" ] && curl -s "https://ipinfo.io/$ip/json" | jq -c '{ip, org, country}' >> raw/infra_pivot.txt
+    [ -n "$ip" ] && shodan host "$ip" >> raw/infra_pivot.txt
 done
 ```
 

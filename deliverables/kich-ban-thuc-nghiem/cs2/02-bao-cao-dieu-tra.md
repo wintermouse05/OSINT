@@ -125,6 +125,7 @@ Kết quả đối chiếu đa nguồn xác nhận thêm từ `curl -sI` rằng 
 Truy vấn cơ sở dữ liệu Shodan đối với địa chỉ `203.0.113.10` mà không gửi gói tin quét port chủ động tới máy chủ:
 
 ```bash
+shodan init "<NHAP_KHOA_API_SHODAN_TAI_DAY>"
 shodan host 203.0.113.10 > raw/shodan_host.txt 2>&1 | tee logs/shodan.log
 ```
 

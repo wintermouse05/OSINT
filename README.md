@@ -7,7 +7,7 @@
 | Thư mục | Vai trò | Liên kết điều hướng |
 | :--- | :--- | :--- |
 | **`deliverables/`** | Bộ tài liệu bàn giao chính (`ROE`, hướng dẫn lab, `3` Case Study, biểu mẫu, quy trình doanh nghiệp) | [deliverables/README.md](deliverables/README.md) |
-| **`platform/`** | Mã nguồn công cụ tổng hợp Python (`D07`, đang triển khai) | Chưa khởi tạo |
+| **`platform/`** | Mã nguồn công cụ tổng hợp Python (`D07`) và tài liệu kiểm chứng vận hành | [platform/docs/kiem-chung-van-hanh.md](platform/docs/kiem-chung-van-hanh.md) |
 | **`data/`** | Ảnh bằng chứng đã che thông tin cá nhân, dữ liệu thô và `manifests/*.sha256` | [data/README.md](data/README.md) |
 | **`OSINT-Wiki/`** | Kho tài liệu đề bài, đề cương và ghi chú tham khảo nền tảng | [OSINT-Wiki/README.md](OSINT-Wiki/README.md) |
 

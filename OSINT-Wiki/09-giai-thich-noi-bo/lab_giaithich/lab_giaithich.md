@@ -260,9 +260,17 @@ graph TD
 - **Cơ chế Snapshot (`Differencing Disk`):** VirtualBox khóa đĩa `.vdi` gốc thành **chỉ đọc** và ghi mọi thay đổi mới vào tệp sai khác (*Differencing Disk*). Khi khôi phục `clean-baseline`, VirtualBox chỉ cần xóa tệp sai khác đó để quay lại trạng thái sạch.
 
 #### Phần B — Thao tác thực hiện
-1. Chạy lệnh cài đặt và kiểm tra phiên bản công cụ theo Mục 4.6 của `setup-lab.md`.
-2. Chạy `sudo apt clean` và `sudo poweroff` trên cả hai máy ảo. Chỉnh **Settings > General > Advanced > Shared Clipboard** của Kali về **Disabled**.
-3. Trong VirtualBox, chọn từng máy ảo > bấm biểu tượng menu ba gạch > **Snapshots > Take** > đặt tên `clean-baseline` > chụp ảnh **`06-clean-snapshot.png`**.
+1. Chạy lệnh cài đặt và kiểm tra phiên bản công cụ theo Mục `4.6` của `cai-dat-lab.md`.
+2. Cài bổ sung `3` gói dùng chung cho `CS2` và `CS3` trước khi chụp snapshot `clean-baseline`:
+   ```bash
+   sudo apt install -y jq python3-requests
+   pipx install shodan
+   ```
+   - `jq`: Trình lọc dữ liệu JSON trên dòng lệnh (dùng ở `CS2` và `CS3`).
+   - `python3-requests`: Thư viện Python gửi yêu cầu HTTP/HTTPS cho kịch bản `phishing_monitor.py` ở `CS3`.
+   - `pipx install shodan`: Cài công cụ CLI `shodan` trong môi trường ảo riêng (dùng tra cứu `port` phơi lộ ở `CS2` và `CS3` sau khi chạy `shodan init`).
+3. Chạy `sudo apt clean` và `sudo poweroff` trên cả hai máy ảo. Chỉnh **Settings > General > Advanced > Shared Clipboard** của Kali về **Disabled**.
+4. Trong VirtualBox, chọn từng máy ảo > bấm biểu tượng menu ba gạch > **Snapshots > Take** > đặt tên `clean-baseline` > chụp ảnh **`06-clean-snapshot.png`**.
 
 ---
 
