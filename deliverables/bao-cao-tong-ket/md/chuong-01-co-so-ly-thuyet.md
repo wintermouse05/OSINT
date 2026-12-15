@@ -12,6 +12,8 @@ Trong thực hành an ninh mạng, tri thức tình báo được chuyển hóa 
 
 Để định vị đúng ranh giới kỹ thuật và phạm vi hợp pháp của đề tài, Bảng 1.1 đối chiếu OSINT với bốn nhánh tình báo truyền thống trong lĩnh vực an ninh thông tin:
 
+**Bảng 1.1:** So sánh OSINT với các nhánh tình báo truyền thống.
+
 | Nhánh tình báo | Nguồn thu thập chính | Phương thức tiếp cận | Rào cản pháp lý và chi phí | Vai trò trong an ninh mạng |
 | :--- | :--- | :--- | :--- | :--- |
 | Tình báo nguồn mở (OSINT) | Trang web công khai, DNS, nhật ký chứng chỉ số, kho mã nguồn | Thu thập thụ động hoặc bán chủ động hợp pháp | Thấp nếu tuân thủ ROE và luật bảo vệ dữ liệu | Trinh sát bề mặt tấn công, phát hiện rò rỉ, giám sát thương hiệu |
@@ -52,6 +54,8 @@ flowchart LR
 Mô hình trên Hình 1.1 không vận hành như một tuyến tính một chiều mà tạo thành chu trình khép kín nhờ bước phản hồi ở giai đoạn 6 quay trở lại giai đoạn 1. Cơ chế phản hồi này cho phép cập nhật danh mục tài sản hợp lệ, điều chỉnh câu hỏi điều tra và loại bỏ dần các nguồn dữ liệu phát sinh nhiều cảnh báo giả trong các chu kỳ giám sát kế tiếp.
 
 Để cụ thể hóa yêu cầu vận hành ở mức phương pháp luận chung cho từng giai đoạn, Bảng 1.2 khái quát đầu vào, đầu ra bắt buộc, nhóm công cụ hỗ trợ điển hình và các rủi ro cần kiểm soát xuyên suốt vòng đời:
+
+**Bảng 1.2:** Đầu vào, đầu ra, công cụ và rủi ro qua 6 giai đoạn vòng đời OSINT.
 
 | Giai đoạn | Đầu vào chính | Đầu ra bắt buộc | Nhóm công cụ và kỹ thuật hỗ trợ | Rủi ro cần kiểm soát |
 | :--- | :--- | :--- | :--- | :--- |
@@ -119,6 +123,8 @@ Với hướng tự động hóa hoàn toàn bằng mã nguồn mở, SpiderFoot
 ### 1.5.3. Tổng hợp đối chiếu và khoảng trống nghiên cứu
 
 Để làm rõ vị trí và đóng góp riêng của đề tài trước bối cảnh nghiên cứu và công cụ hiện hữu, Bảng 1.3 đối chiếu sáu nhóm công trình, nền tảng tiêu biểu với hướng giải quyết mà đề tài triển khai:
+
+**Bảng 1.3:** Đối chiếu các nghiên cứu, nền tảng hiện hữu với hướng giải quyết của đề tài.
 
 | Công trình / Nền tảng | Tự động hóa và tích hợp | Gắn pháp lý Việt Nam và ROE | Bảo toàn SHA-256 và Admiralty Code | Chi phí, tính mở và khả năng tùy biến |
 | :--- | :--- | :--- | :--- | :--- |

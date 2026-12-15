@@ -14,6 +14,8 @@ Theo tài liệu nghiệp vụ của NATO [1] và phương pháp điều tra th�
 
 Đề tài hệ thống hóa sáu điểm chuyển đổi đầu mối phổ biến trong các chiến dịch OSINT tại Bảng 4.1 và chuẩn hóa quy tắc chuyển đổi thực thể liên tầng từ đầu vào sang đầu ra tương ứng tại Bảng 4.2.
 
+**Bảng 4.1:** Phân loại sáu điểm chuyển đổi đầu mối và giới hạn suy luận.
+
 | Điểm chuyển đổi | Đầu mối gốc | Hướng mở rộng kỹ thuật | Giới hạn suy luận |
 | :--- | :--- | :--- | :--- |
 | Email | Địa chỉ email trong commit hoặc tài liệu | Tìm sự cố rò rỉ, kiểm tra dịch vụ qua Holehe, tách tên người dùng | Email trong cấu hình Git cục bộ có thể bị giả mạo |
@@ -24,6 +26,8 @@ Theo tài liệu nghiệp vụ của NATO [1] và phương pháp điều tra th�
 | Ví tiền mã hóa | Địa chỉ ví công khai | Theo dõi giao dịch trên sổ cái và cụm địa chỉ | Ví sàn tập trung không đại diện một cá nhân |
 
 Việc phân định ranh giới suy luận ngay tại Bảng 4.1 giúp loại bỏ sai lầm phổ biến khi đồng nhất dữ liệu định danh (như email tác giả Git hay tên tài khoản trùng chuỗi) với bằng chứng quy kết chủ thể. Đối với hạ tầng mạng, sự xuất hiện của lớp trung gian phân phối nội dung (CDN) đòi hỏi nhà phân tích phải tách biệt địa chỉ IP biên với máy chủ gốc thông qua dữ liệu chứng chỉ lịch sử.
+
+**Bảng 4.2:** Ma trận chuyển đổi thực thể liên tầng trong điều tra OSINT.
 
 | Điểm chuyển đổi | Công cụ thực thi | Thực thể mới sinh ra | Điều kiện bước nhảy kế tiếp |
 | :--- | :--- | :--- | :--- |
@@ -50,11 +54,15 @@ flowchart LR
     Email -. "Cấm nối thiếu căn cứ" .-> Infra["Tài khoản quản trị hạ tầng (ngoài phạm vi công khai)"]
 ```
 
+**Hình 4.1:** Chuỗi Pivot trên Case Study 1 phân tách quan sát xác minh và cạnh giả thuyết.
+
 Quan sát Hình 4.1 cho thấy chỉ có hai nhánh xuất phát từ siêu dữ liệu commit Gist dẫn tới kết quả kiểm chứng hợp lệ (01 phát hiện khóa giả bằng Gitleaks và 02 tài khoản lab trên GitHub cùng Pastebin). Toàn bộ 42 liên kết còn lại từ Sherlock và tài khoản quản trị hạ tầng DuckDNS được giữ tách biệt bằng khung viền nét đứt vì thiếu điểm neo trung gian công khai. Cách biểu diễn trực quan này giúp ngăn chặn suy diễn bắc cầu khi trình bày đồ thị điều tra.
 
 ### 4.1.3. Quy tắc kiểm soát sai lệch suy diễn
 
 Nhằm ngăn ngừa lỗi quy kết chủ quan khi tổng hợp dữ liệu đa nguồn, đề tài áp dụng bốn quy tắc kiểm soát sai lệch suy diễn được hệ thống hóa từ quy tắc đến ví dụ sai lệch và biện pháp kỹ thuật tương ứng tại Bảng 4.3.
+
+**Bảng 4.3:** Bốn quy tắc kiểm soát sai lệch suy diễn trong phân tích liên kết.
 
 | Quy tắc kiểm soát | Ví dụ suy diễn sai lệch | Biện pháp kiểm soát kỹ thuật |
 | :--- | :--- | :--- |
@@ -71,6 +79,8 @@ Việc chuyển hóa các quy tắc tại Bảng 4.3 thành điều kiện kiể
 
 Dữ liệu thu thập từ các nguồn mở có độ ổn định và mức độ xác thực không đồng đều. Theo chuẩn mực đánh giá tình báo của NATO [1], đề tài áp dụng mô hình Admiralty Code gồm hai trục độc lập là thang đánh giá độ tin cậy của nguồn từ A đến F (Bảng 4.4) và thang đánh giá độ xác thực của thông tin từ 1 đến 6 (Bảng 4.5).
 
+**Bảng 4.4:** Thang đánh giá độ tin cậy của nguồn thu thập.
+
 | Mức | Ý nghĩa đánh giá | Áp dụng trong thực nghiệm OSINT |
 | :--- | :--- | :--- |
 | A | Hoàn toàn đáng tin cậy | Hạ tầng sở hữu trực tiếp, kho mã nguồn xác thực hoặc nhật ký chứng chỉ công khai |
@@ -82,6 +92,8 @@ Dữ liệu thu thập từ các nguồn mở có độ ổn định và mức �
 
 Trong bảng phân loại nguồn tại Bảng 4.4, các nguồn kiểm chứng trực tiếp như `httpx-toolkit` hay dữ liệu từ hạ tầng tự sở hữu được xếp hạng A, trong khi công cụ dễ sinh phản hồi dương tính giả theo mã HTTP 200 như Sherlock chỉ được xếp mức D. Cách phân tầng này phản ánh đúng rủi ro nhiễu đặc thù của từng giao thức thu thập.
 
+**Bảng 4.5:** Thang đánh giá độ xác thực của thông tin.
+
 | Mức | Ý nghĩa đánh giá | Tiêu chí xác nhận bằng chứng |
 | :--- | :--- | :--- |
 | 1 | Đã được xác nhận | Khẳng định bởi tối thiểu hai nguồn độc lập hoặc kiểm tra trực tiếp |
@@ -92,6 +104,8 @@ Trong bảng phân loại nguồn tại Bảng 4.4, các nguồn kiểm chứng 
 | 6 | Không thể đánh giá | Dữ liệu thô chưa có cơ sở kiểm chứng đúng sai |
 
 Thang đánh giá thông tin tại Bảng 4.5 tách biệt uy tín công cụ với chất lượng của từng bản ghi cụ thể. Ngay cả một nguồn tin cậy mức A hoặc B vẫn chỉ đạt mức thông tin 3 hoặc 6 nếu bản ghi đó thiếu phép đo đối chứng độc lập hoặc còn ở trạng thái dữ liệu thô. Để chuyển hóa hai thang đo thành quyết định xử lý nhất quán, Bảng 4.6 định nghĩa ma trận phối hợp $6 \times 6$.
+
+**Bảng 4.6:** Ma trận hành động phân loại 6x6 theo cặp điểm Admiralty Code.
 
 | Nguồn \ Thông tin | 1 (Xác nhận) | 2 (Khả năng) | 3 (Có thể) | 4 (Nghi ngờ) | 5 (Khó đúng) | 6 (Chưa rõ) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -143,6 +157,8 @@ Mẫu bản ghi thẩm định chuẩn hóa lưu kèm mỗi phát hiện trong h
 Công cụ điều phối Orchestrator tại thư mục `platform/` được thiết kế theo kiến trúc đơn khối gọn nhẹ (phiên bản khả dụng tối thiểu) sử dụng FastAPI, cơ sở dữ liệu SQLite và giao diện Web dựng từ khuôn mẫu Jinja2 kết hợp Bootstrap và HTMX. Toàn bộ hệ thống chạy trực tiếp dưới dạng một tiến trình ứng dụng trên máy ảo Kali Linux (3584 MB RAM, 2 vCPU, định tuyến qua Whonix Gateway 1280 MB RAM đã thiết lập ở Chương 2) mà không phụ thuộc cụm container Docker Compose đa dịch vụ hay bộ lập lịch chạy nền phức tạp.
 
 Khi cần thực hiện chu kỳ giám sát định kỳ từ $T_1$ sang $T_2$, quản trị viên kích hoạt trực tiếp qua giao diện Web, gọi điểm cuối REST API cục bộ hoặc cấu hình tác vụ định kỳ hệ điều hành (`cron`) gửi yêu cầu kích hoạt tới ứng dụng. Bảng 4.7 phân tách các phân hệ chức năng và Hình 4.2 mô tả luồng xử lý dữ liệu xuyên suốt từ lúc tiếp nhận yêu cầu đến lúc xuất báo cáo biến động.
+
+**Bảng 4.7:** Ánh xạ cấu trúc thư mục mã nguồn và các phân hệ công cụ điều phối Orchestrator.
 
 | Phân hệ | Công nghệ / Thành phần | Vai trò xử lý chính | Tài nguyên / Lưu trữ |
 | :--- | :--- | :--- | :--- |
@@ -203,11 +219,15 @@ flowchart LR
     DIFF --> REP["Web Dashboard và Báo cáo HTML/JSON"]
 ```
 
+**Hình 4.2:** Kiến trúc đơn khối và luồng xử lý dữ liệu của công cụ điều phối Orchestrator.
+
 Hình 4.2 minh họa nguyên tắc xử lý khép kín theo một chiều từ tiếp nhận đầu vào qua Web Dashboard hoặc API tới lưu trữ nguyên bản, chuẩn hóa và phát hiện biến động. Mọi kết quả sau khi chạy đều được ghi qua khối Raw Store trước khi đi vào bộ phân tích và lưu vào SQLite, bảo đảm không có dữ liệu nào bị biến đổi trước khi tạo mã băm toàn vẹn SHA-256.
 
 ### 4.4.2. Cơ chế kiểm soát phạm vi và an toàn thực thi
 
 Vì công cụ điều phối gọi trực tiếp các tiện ích dòng lệnh trên máy ảo Kali Linux định tuyến qua Whonix, một lỗi kiểm tra đầu vào có thể dẫn tới truy vấn ngoài phạm vi ROE, chèn lệnh hệ điều hành hoặc tấn công giả mạo yêu cầu phía máy chủ (SSRF). Đặc biệt, hệ thống phải phân biệt rõ loại thực thể đầu vào thông qua tham số `target_type` (`domain`, `ip`, `username`, `email`, `repo_path`, `file_path`) để bảo vệ ranh giới tên miền/IP mà không chặn nhầm đầu vào hợp lệ của các adapter phi hạ tầng như `maigret`, `holehe`, `gitleaks` và `exiftool`. Bảng 4.8 tổng hợp các lớp phòng vệ thực thi.
+
+**Bảng 4.8:** Cơ chế phòng vệ của Scope Guard và tầng thực thi an toàn.
 
 | Nguy cơ an toàn | Ví dụ đầu vào sai lệch | Cơ chế chặn của hệ thống | Kết quả xử lý |
 | :--- | :--- | :--- | :--- |
@@ -305,11 +325,15 @@ stateDiagram-v2
     NORMALIZING --> FAILED: Lỗi Raw Store hoặc SQLite
 ```
 
+**Hình 4.3:** Máy trạng thái thực thi phiên quét và xử lý lỗi cô lập trên Orchestrator.
+
 Hình 4.3 thể hiện rõ nguyên tắc cô lập lỗi cục bộ: khi một tiến trình con bị ngắt do hết thời gian chờ hoặc thiếu khóa API, phiên quét không rơi vào trạng thái thất bại toàn phần mà chuyển sang `PARTIAL_SUCCESS` để giữ nguyên kết quả hợp lệ từ các adapter còn lại.
 
 Để tránh nghẽn mạch mạng Tor trên Whonix Gateway và ngăn chặn bị giới hạn tốc độ từ máy chủ công khai, tầng điều phối `core/orchestrator.py` áp dụng hai cơ chế kiểm soát lưu lượng bất đồng bộ:
 1. **Giới hạn đồng thời bằng `asyncio.Semaphore(4)`:** Hệ thống chỉ cho phép tối đa bốn tác vụ con chạy song song thông qua `asyncio.create_subprocess_exec(..., shell=False)`, đồng thời cân đối giữa công cụ nặng tài nguyên như Amass hoặc Maigret với các tác vụ nhẹ nhằm phù hợp cấu hình 2 vCPU và 3584 MB RAM của máy ảo Kali Linux.
 2. **Chờ lũy tiến kèm nhiễu ngẫu nhiên:** Khi truy vấn REST API gặp mã lỗi `HTTP 429`, `502` hoặc `504`, bộ điều phối áp dụng độ trễ $t_{\text{wait}} = 2^k + \text{jitter}$ (lần lượt 2 giây, 4 giây và 8 giây, tối đa 3 lần thử lại) trước khi hạ cấp an toàn theo Bảng 4.9.
+
+**Bảng 4.9:** Cơ chế xử lý ngoại lệ theo từng tình huống lỗi của Adapter.
 
 | Tình huống ngoại lệ | Công cụ | Hành vi xử lý của nền tảng |
 | :--- | :--- | :--- |
@@ -372,6 +396,8 @@ class BasePlugin(ABC):
 ```
 
 Trình tự thực thi trong bộ điều phối luôn cưỡng chế nguyên tắc lưu thô trước khi phân tích (**Raw-First SHA-256**): luồng dữ liệu stdout hoặc tệp xuất từ tiến trình con được ghi nguyên bản xuống đĩa thông qua `core/raw_store.py` để tính ngay mã băm SHA-256 trước khi gọi hàm `parse_raw()`. Nhờ bất biến này, mọi thay đổi định dạng ở công cụ bên ngoài vẫn bảo toàn được tệp gốc phục vụ đối chiếu lại. Bảng 4.10 đặc tả thông số vận hành của đủ 10 Adapter tích hợp đồng bộ với Chương 3.
+
+**Bảng 4.10:** Đặc tả kỹ thuật 10 Adapter tích hợp chính thức trong nền tảng.
 
 | Adapter | Lệnh / Endpoint lõi | Loại tài sản | Nguồn | Xử lý lỗi đặc biệt | Timeout |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -507,7 +533,11 @@ erDiagram
     }
 ```
 
+**Hình 4.4:** Lược đồ thực thể liên kết ER Diagram sáu bảng SQLite của công cụ điều phối.
+
 Mô hình dữ liệu tại Hình 4.4 tách bạch rõ bảng `assets` (thực thể đã gộp trùng lặp theo từng phiên quét) với bảng liên kết `asset_sources` (lưu từng nguồn công cụ đã phát hiện). Nhờ vậy, hệ thống vừa chống trùng lặp trên giao diện người dùng, vừa tính được chính xác tỷ lệ trùng lặp và đóng góp riêng của từng công cụ.
+
+**Bảng 4.11:** Đặc tả sáu bảng dữ liệu trong cơ sở dữ liệu SQLite.
 
 | Tên bảng | Khóa chính / Ngoại | Các trường dữ liệu chính | Vai trò lưu trữ |
 | :--- | :--- | :--- | :--- |
@@ -546,7 +576,11 @@ sequenceDiagram
     DB-->>U: Hien thi canh bao Web va xuat HTML/JSON
 ```
 
+**Hình 4.5:** Biểu đồ tuần tự quy trình điều phối, lưu vết SHA-256 và xuất báo cáo biến động.
+
 Biểu đồ tuần tự tại Hình 4.5 nhấn mạnh thứ tự ràng buộc bất biến của kiến trúc: xác thực phạm vi `target_type` và ROE phải hoàn tất trước khi tạo tiến trình con, tiếp đến là lưu tệp thô kèm mã băm SHA-256 rồi mới chuẩn hóa vào bảng `assets` và kích hoạt đối chiếu biến động.
+
+**Bảng 4.12:** Đặc tả tám điểm cuối REST API và tuyến Web tương ứng của Orchestrator.
 
 | Phương thức | Đường dẫn API / Web | Chức năng xử lý |
 | :--- | :--- | :--- |
@@ -597,6 +631,8 @@ Ví dụ cấu trúc dữ liệu gửi lên `POST /api/projects/2/scans` và ph�
 ```
 
 Bảng 4.13 tổng hợp các chỉ tiêu hiệu năng thiết kế của công cụ điều phối Orchestrator trên máy ảo Kali Linux:
+
+**Bảng 4.13:** Chỉ tiêu hiệu năng thiết kế của công cụ điều phối Orchestrator.
 
 | Tham số thiết kế | Giá trị mục tiêu | Ghi chú kỹ thuật |
 | :--- | :--- | :--- |

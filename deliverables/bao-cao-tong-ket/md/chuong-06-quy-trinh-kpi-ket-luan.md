@@ -16,7 +16,11 @@ flowchart TD
     O2 --> S4
 ```
 
+**Hình 6.1:** Kiến trúc vận hành quy trình giám sát OSINT phòng thủ cho doanh nghiệp.
+
 Mô hình tại Hình 6.1 vận hành theo vòng lặp khép kín bốn bước, bảo đảm mọi biến động phát hiện tự động đều trải qua khâu xác minh thủ công để loại trừ cảnh báo giả trước khi cập nhật lại tập tài sản gốc cho chu kỳ kế tiếp. Nhờ tách đầu ra theo hai nhánh quy mô tổ chức, cùng một kiến trúc đơn khối có thể triển khai linh hoạt từ môi trường doanh nghiệp nhỏ đến trung tâm giám sát an toàn thông tin tập trung.
+
+**Bảng 6.1:** Ba luồng giám sát định kỳ và chu kỳ khuyến nghị trên nền tảng `platform/`.
 
 | Luồng giám sát | Thành phần và nguồn thực thi | Chu kỳ quét | Đầu ra cảnh báo |
 | :--- | :--- | :--- | :--- |
@@ -38,6 +42,8 @@ Trách nhiệm vận hành được phân định rõ giữa bốn nhóm nhân s
 
 Để chuẩn hóa phản ứng vận hành từ lúc phát sinh cảnh báo tới khi nghiệm thu đóng sự cố, Bảng 6.2 quy định ngưỡng kích hoạt, hạn mức thời gian ưu tiên, kênh thông báo và điều kiện nghiệm thu cho năm loại cảnh báo trọng tâm.
 
+**Bảng 6.2:** Ma trận ngưỡng kích hoạt và quy trình ứng phó theo loại cảnh báo.
+
 | Loại cảnh báo | Ngưỡng kích hoạt | Ưu tiên / Kênh | Hành động xử lý và đóng sự cố |
 | :--- | :--- | :--- | :--- |
 | Rò rỉ bí mật Git / Pastebin | `gitleaks` phát hiện khóa hoặc token khớp quy tắc | P0 ($\le$ 1 giờ), Web / SIEM JSON | Xoay vòng ngay toàn bộ khóa, làm sạch lịch sử bằng `git filter-repo`, rà nhật ký |
@@ -54,6 +60,8 @@ Ma trận tại Bảng 6.2 liên kết trực tiếp từng ngưỡng kỹ thu�
 
 Đề tài xây dựng bộ 07 chỉ số đo lường hiệu quả (KPI) định lượng nhằm đánh giá tốc độ phát hiện, độ chính xác cảnh báo và hiệu quả thu hẹp bề mặt tấn công tại Bảng 6.3.
 
+**Bảng 6.3:** Bộ bảy chỉ số đo lường hiệu quả (KPI) hoạt động OSINT phòng thủ.
+
 | Mã | Tên chỉ số | Cách đo | Ngưỡng | Hành động vượt ngưỡng |
 | :--- | :--- | :--- | :--- | :--- |
 | KPI-01 | Thời gian phát hiện trung bình | Hiệu mốc nguồn công khai và mốc cảnh báo | $\le$ 15 phút (chứng chỉ), $\le$ 24 giờ (Git) | Rút ngắn chu kỳ lịch `cron` hoặc bổ sung nguồn thời gian thực |
@@ -69,6 +77,8 @@ Bộ chỉ số trong Bảng 6.3 cân bằng giữa hai nhóm mục tiêu thư�
 ### 6.2.2. Ví dụ đánh giá một tháng vận hành và lộ trình ba giai đoạn
 
 Bảng 6.4 minh họa kết quả tổng hợp KPI trong mô phỏng 01 tháng vận hành tại một doanh nghiệp thương mại điện tử phát sinh 15 cảnh báo (12 phát hiện đúng và 03 cảnh báo giả).
+
+**Bảng 6.4:** Kết quả đánh giá mô phỏng bộ chỉ số KPI trong chu kỳ 01 tháng.
 
 | Mã KPI | Số liệu ghi nhận trong tháng | Kết quả tính | Đánh giá ngưỡng |
 | :--- | :--- | :--- | :--- |

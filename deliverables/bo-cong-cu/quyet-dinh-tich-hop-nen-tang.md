@@ -32,6 +32,8 @@ flowchart TD
     ADM --> DB["Lưu PostgreSQL và hiển thị Dashboard"]
 ```
 
+**Hình 1:** Luồng điều phối từ nạp mục tiêu đến chuẩn hóa dữ liệu và chấm điểm `Admiralty Code`.
+
 Cấu trúc bản ghi chuẩn hóa (`Normalized Finding`) sau khi đi qua lớp `Adapter` bảo đảm mọi công cụ dù khác nhau về định dạng xuất vẫn quy về cùng một lược đồ:
 
 - `asset_type`: Phân loại thực thể (`subdomain`, `ip`, `port`, `email`, `username`, `secret`, `metadata`).

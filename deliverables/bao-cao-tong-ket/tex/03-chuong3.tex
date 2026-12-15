@@ -153,20 +153,7 @@ Wayback Machine & CDX Server API & URL ký tự đại diện & JSON / tệp & K
 }
 \end{table}
 
-Trong kịch bản thực thi chuẩn của Nhóm 01, Subfinder và Amass ở chế độ thụ động được dùng làm nguồn thu thập tên miền phụ chính, đối chiếu qua crt.sh, kiểm tra đường dẫn lịch sử từ Wayback Machine CDX API rồi dẫn luồng qua httpx-toolkit để kiểm chứng trạng thái hoạt động:
-
-\begin{lstlisting}[language=bash]
-subfinder -d osint-lab-cs2.tech -all -silent -json -o subfinder.json
-curl -s "https://crt.sh/?q=%25.osint-lab-cs2.tech&deduplicate=Y&output=json" | jq '.[0:1]'
-curl -s -G "https://web.archive.org/cdx/search/cdx" \
-  --data-urlencode "url=osint-lab-cs2.tech/*" --data-urlencode "output=json" \
-  --data-urlencode "fl=timestamp,original,mimetype,statuscode" \
-  --data-urlencode "filter=statuscode:200" --data-urlencode "collapse=urlkey" \
-  --data-urlencode "limit=3"
-echo "osint-lab-cs2.tech" | httpx-toolkit -sc -title -td -ip -server -tls-grab -rl 5 -json
-\end{lstlisting}
-
-Ý nghĩa kiểm soát của các tham số trọng yếu trong kịch bản Nhóm 01 được tóm tắt như sau:
+Trong kịch bản thực thi chuẩn của Nhóm 01, Subfinder (\texttt{-all -silent -json}) và Amass ở chế độ thụ động được dùng làm nguồn thu thập tên miền phụ chính, đối chiếu qua crt.sh (\texttt{deduplicate=Y}), kiểm tra đường dẫn lịch sử từ Wayback Machine CDX API rồi dẫn luồng qua httpx-toolkit để kiểm chứng trạng thái hoạt động. Ý nghĩa kiểm soát của các tham số trọng yếu trong kịch bản Nhóm 01 được tóm tắt như sau:
 \begin{itemize}[leftmargin=1.2cm, itemsep=2pt]
   \item \texttt{-all} và \texttt{-silent} (Subfinder): truy vấn toàn bộ nguồn thụ động khả dụng đồng thời ẩn phần giới thiệu giao diện để ghi dữ liệu JSONL sạch.
   \item \texttt{deduplicate=Y} (crt.sh): gộp hai bản ghi tiền chứng chỉ và chứng chỉ phát hành chính thức trùng nhau nhằm tránh đếm lặp tên miền phụ.
@@ -175,27 +162,7 @@ echo "osint-lab-cs2.tech" | httpx-toolkit -sc -title -td -ip -server -tls-grab -
   \item \texttt{-tls-grab} (httpx-toolkit): trích xuất danh sách tên mở rộng SAN từ chứng chỉ HTTPS trong quá trình bắt tay TLS.
 \end{itemize}
 
-Mẫu đầu ra chuẩn của crt.sh và httpx-toolkit thể hiện rõ mối liên kết giữa chứng chỉ lịch sử và trạng thái vận hành hiện hành:
-
-\begin{lstlisting}
-{
-  "issuer_name": "C=US, O=Let's Encrypt, CN=R10",
-  "common_name": "www.osint-lab-cs2.tech",
-  "name_value": "api.osint-lab-cs2.tech\nwww.osint-lab-cs2.tech",
-  "not_before": "2026-01-10T00:00:00",
-  "not_after": "2026-04-10T00:00:00"
-}
-{
-  "url": "https://osint-lab-cs2.tech",
-  "status_code": 200,
-  "title": "OSINT Lab CS2 Portal",
-  "webserver": "Nginx/1.24.0 (Ubuntu)",
-  "host": "203.0.113.10",
-  "tech": ["Nginx:1.24.0", "Ubuntu"]
-}
-\end{lstlisting}
-
-Trường \texttt{name\_value} trên crt.sh thường gộp nhiều tên miền phụ trong cùng một chứng chỉ SAN phân tách bởi ký tự xuống dòng, giúp phát hiện các tên miền phụ nội bộ dù không được liên kết công khai trên trang chủ. Tuy nhiên, nhật ký chứng chỉ và Wayback Machine mang tính lưu trữ lịch sử nên chứa cả các tên miền phụ đã xóa bản ghi DNS, bắt buộc phải kiểm chứng sống qua httpx-toolkit. Ngoài ra, BuiltWith hỗ trợ nhận biết trường hợp máy chủ ẩn sau lớp đệm phân phối nội dung (CDN) để chuyển hướng sang dữ liệu lịch sử chứng chỉ ở Nhóm 02. Về mặt an toàn tác nghiệp, httpx-toolkit gửi kết nối HTTP trực tiếp nên sẽ để lại địa chỉ IP nguồn trong nhật ký máy chủ web và tường lửa ứng dụng, còn crt.sh cùng CDX API dễ trả mã lỗi \texttt{502/504} hoặc \texttt{429} nếu truy vấn dồn dập; do đó cần giữ mức \texttt{-rl} thấp và kiểm tra đúng tên miền thuộc ROE.
+Khi đối chiếu đầu ra JSON giữa crt.sh và httpx-toolkit, trường \texttt{name\_value} trên crt.sh (cùng \texttt{issuer\_name}, \texttt{common\_name}, \texttt{not\_before} và \texttt{not\_after}) thường gộp nhiều tên miền phụ trong cùng một chứng chỉ SAN phân tách bởi ký tự xuống dòng, giúp phát hiện các tên miền phụ nội bộ dù không được liên kết công khai trên trang chủ. Trong khi đó, httpx-toolkit trả về các trường \texttt{url}, \texttt{status\_code}, \texttt{title}, \texttt{webserver}, \texttt{host} và \texttt{tech} để xác nhận dịch vụ đang chạy thực tế. Vì nhật ký chứng chỉ và Wayback Machine mang tính lưu trữ lịch sử nên chứa cả các tên miền phụ đã xóa bản ghi DNS, bắt buộc phải kiểm chứng sống qua httpx-toolkit. Ngoài ra, BuiltWith hỗ trợ nhận biết trường hợp máy chủ ẩn sau lớp đệm phân phối nội dung (CDN) để chuyển hướng sang dữ liệu lịch sử chứng chỉ ở Nhóm 02. Về mặt an toàn tác nghiệp, httpx-toolkit gửi kết nối HTTP trực tiếp nên sẽ để lại địa chỉ IP nguồn trong nhật ký máy chủ web và tường lửa ứng dụng, còn crt.sh cùng CDX API dễ trả mã lỗi \texttt{502/504} hoặc \texttt{429} nếu truy vấn dồn dập; do đó cần giữ mức \texttt{-rl} thấp và kiểm tra đúng tên miền thuộc ROE.
 
 \subsection{Nhóm 02: Tìm kiếm thiết bị và dịch vụ phơi lộ (5 công cụ)}
 
@@ -212,23 +179,13 @@ Nhóm 02 khai thác các kho chỉ mục không gian IP công khai, biểu ngữ
 Shodan & Quét biểu ngữ toàn cầu & \texttt{org:}, \texttt{port:}, \texttt{ssl:} & Giới hạn kết quả/tháng & Chi tiết cổng, biểu ngữ, ASN, CVE \\ \hline
 Censys & Cổng và chứng chỉ & \texttt{CenQL} & 250 truy vấn/tháng & Chuỗi tin cậy X.509, dấu vân tay JARM \\ \hline
 FOFA & Chỉ mục thiết bị web & Chuỗi \texttt{qbase64} & 50 dòng/API cơ bản & Mạnh về dấu vân tay ứng dụng web \\ \hline
-GreyNoise & Cảm biến mồi & \texttt{GNQL}, \texttt{community} & Theo ngày & Tách nhiễu \texttt{riot}/\texttt{benign} và \texttt{malicious} \\ \hline
+GreyNoise & Cảm biến mồi & \texttt{GNQL}, \texttt{community} & Theo ngày & Tách nhiễu \texttt{riot}/\allowbreak\texttt{benign} và \texttt{malicious} \\ \hline
 LeakIX & Dịch vụ và rò rỉ & \texttt{+ip:}, \texttt{+host:} & Theo ngày & Tách riêng luồng \texttt{service} và \texttt{leak} \\ \hline
 \end{tabular}
 }
 \end{table}
 
-Trong kịch bản điều tra hạ tầng từ địa chỉ \texttt{203.0.113.10}, các truy vấn trọng tâm trên Shodan CLI~\cite{shodan}, Censys CLI kết hợp GreyNoise và LeakIX REST API giúp đánh giá đồng thời bề mặt cổng mở lẫn dấu hiệu cấu hình lỗi:
-
-\begin{lstlisting}[language=bash]
-shodan host 203.0.113.10
-censys search "services.port: 8080 and ip: 203.0.113.0/24" --index-type hosts
-curl -s "https://api.greynoise.io/v3/community/203.0.113.10" | jq '{ip, noise, riot, message}'
-curl -s -H "Accept: application/json" "https://leakix.net/host/203.0.113.10" \
-  | jq '{Services_count: (.Services | length), Leaks_count: (.Leaks | length)}'
-\end{lstlisting}
-
-Các tham số và bộ lọc trọng tâm của Nhóm 02 phục vụ kiểm soát truy vấn như sau:
+Trong kịch bản điều tra hạ tầng từ địa chỉ \texttt{203.0.113.10}, các truy vấn trọng tâm trên Shodan CLI~\cite{shodan}, Censys CLI kết hợp GreyNoise và LeakIX REST API giúp đánh giá đồng thời bề mặt cổng mở lẫn dấu hiệu cấu hình lỗi. Các tham số và bộ lọc trọng tâm của Nhóm 02 phục vụ kiểm soát truy vấn như sau:
 \begin{itemize}[leftmargin=1.2cm, itemsep=2pt]
   \item \texttt{shodan host <ip>}: lấy toàn bộ hồ sơ cổng mở, biểu ngữ dịch vụ, tên miền trỏ về IP và mã hệ tự trị ASN từ chỉ mục Shodan.
   \item \texttt{--index-type hosts} và trường lọc \texttt{services.tls.\allowbreak certificates.\allowbreak leaf\_data.\allowbreak names} (Censys CenQL): giới hạn truy vấn trên kho chỉ mục máy chủ hoặc tìm các IP dùng chung chứng chỉ SSL/TLS nhằm phát hiện máy chủ gốc ẩn sau lớp CDN.
@@ -236,24 +193,7 @@ Các tham số và bộ lọc trọng tâm của Nhóm 02 phục vụ kiểm so�
   \item \texttt{Accept: application/json} (LeakIX): nhận trực tiếp cấu trúc JSON để đếm số lượng dịch vụ mở (\texttt{Services}) và sự cố phơi lộ cấu hình (\texttt{Leaks}).
 \end{itemize}
 
-Mẫu đầu ra minh họa từ Shodan, GreyNoise và LeakIX cho thấy khả năng đối chiếu đa chiều từ cùng một địa chỉ IP:
-
-\begin{lstlisting}
-203.0.113.10
-Hostnames:      osint-lab-cs2.tech
-Organization:   Example Cloud VN Co., Ltd
-Number of open ports: 4
-Ports:
-     22/tcp   OpenSSH 9.6p1 Ubuntu 3ubuntu13
-     80/tcp   nginx 1.24.0
-    443/tcp   nginx 1.24.0 (Let's Encrypt TLSv1.3)
-   8080/tcp   nginx 1.24.0
-
-{"ip": "203.0.113.10", "noise": false, "riot": false, "message": "IP not observed scanning the internet or contained in RIOT data set."}
-{"Services_count": 2, "Leaks_count": 0}
-\end{lstlisting}
-
-Phối hợp các công cụ trong Nhóm 02 mang lại lớp kiểm chứng chéo hiệu quả: Shodan và Censys phát hiện cổng dịch vụ ngoài cặp HTTP chuẩn (như \texttt{8080/tcp}), LeakIX kiểm tra xem dịch vụ trên cổng đó có làm lộ thư mục \texttt{.git}, tệp \texttt{.env} hoặc cơ sở dữ liệu mở ở luồng \texttt{leak} hay không, còn GreyNoise giúp xác định địa chỉ IP tổ chức có đột ngột mang cờ quét mạng độc hại do bị chiếm quyền hay không. Hạn chế cố hữu của nhóm này là độ trễ đồng bộ chỉ mục từ 24 đến 72 giờ, có thể gây cảnh báo giả nếu dịch vụ vừa được đóng hoặc IP cấp động mang nhãn lịch sử cũ, bên cạnh sự tồn tại của các máy chủ bẫy giả lập cấu hình lỗi trên LeakIX. Khi phát hiện cơ sở dữ liệu mở qua chỉ mục, người phân tích tuyệt đối không kết nối thử hay trích xuất dữ liệu bên trong.
+Phối hợp các công cụ trong Nhóm 02 mang lại lớp kiểm chứng chéo hiệu quả trên cùng một địa chỉ IP: Shodan và Censys phát hiện các cổng dịch vụ ngoài cặp HTTP chuẩn (như bốn cổng \texttt{22/tcp}, \texttt{80/tcp}, \texttt{443/tcp} và \texttt{8080/tcp} trên máy chủ thử nghiệm), LeakIX kiểm tra xem dịch vụ trên cổng đó có làm lộ thư mục \texttt{.git}, tệp \texttt{.env} hoặc cơ sở dữ liệu mở ở luồng \texttt{leak} hay không, còn GreyNoise trả về các cờ \texttt{noise} và \texttt{riot} giúp xác định địa chỉ IP tổ chức có đột ngột mang cờ quét mạng độc hại do bị chiếm quyền hay không. Hạn chế cố hữu của nhóm này là độ trễ đồng bộ chỉ mục từ 24 đến 72 giờ, có thể gây cảnh báo giả nếu dịch vụ vừa được đóng hoặc IP cấp động mang nhãn lịch sử cũ, bên cạnh sự tồn tại của các máy chủ bẫy giả lập cấu hình lỗi trên LeakIX. Khi phát hiện cơ sở dữ liệu mở qua chỉ mục, người phân tích tuyệt đối không kết nối thử hay trích xuất dữ liệu bên trong.
 
 \subsection{Nhóm 03: Điều tra email và định danh tài khoản (5 công cụ)}
 
@@ -271,20 +211,12 @@ Maigret & Tên tài khoản & Hơn 3.000 trang, phân tích HTML & JSON, HTML & 
 Sherlock & Tên tài khoản & Khoảng 400 trang, HTTP/URL & TXT / CSV & Cao ở trang trả mã 200 giả \\ \hline
 Holehe & Email & Hơn 120 luồng quên mật khẩu & Console / CSV & Rất thấp, xác thực theo phản hồi \\ \hline
 Hunter.io & Tên miền, email & Tìm theo miền, kiểm tra SMTP & JSON & Giảm độ chính xác nếu \texttt{accept-all} \\ \hline
-EmailRep & Email & Điểm uy tín, \texttt{data\_breach} & JSON & Dễ gắn \texttt{low} với email mới tạo \\ \hline
+EmailRep & Email & Điểm uy tín, \texttt{data\_\allowbreak breach} & JSON & Dễ gắn \texttt{low} với email mới tạo \\ \hline
 \end{tabular}
 }
 \end{table}
 
-Sự khác biệt về cơ chế kiểm chứng giữa các công cụ cùng nhóm thể hiện qua kịch bản chạy Maigret, Holehe và truy vấn EmailRep:
-
-\begin{lstlisting}[language=bash]
-maigret osint_lab_test --top-sites 50 --no-recursion --timeout 10 -J simple --folderoutput ./out
-holehe test-lab@osint-lab-cs2.tech --only-used --no-color --no-clear -C
-curl -s -H "User-Agent: OSINT-Lab-Study" "https://emailrep.io/test-lab@osint-lab-cs2.tech" | jq .
-\end{lstlisting}
-
-Ý nghĩa các cờ tham số kiểm soát trong Nhóm 03 gồm:
+Sự khác biệt về cơ chế kiểm chứng giữa các công cụ cùng nhóm thể hiện qua kịch bản chạy Maigret, Holehe và truy vấn EmailRep với các cờ tham số kiểm soát sau:
 \begin{itemize}[leftmargin=1.2cm, itemsep=2pt]
   \item \texttt{--top-sites 50} và \texttt{--no-recursion} (Maigret): giới hạn rà soát 50 nền tảng phổ biến và tắt truy vấn đệ quy sang các định danh phụ tìm được nhằm tránh phình phạm vi điều tra.
   \item \texttt{--timeout 10} và \texttt{-J simple} (Maigret): đặt ngưỡng chờ 10 giây mỗi trang để tránh treo tiến trình qua mạng Tor, đồng thời xuất tệp JSON cấu trúc phẳng thuận tiện cho bước phân tích tự động.
@@ -293,31 +225,7 @@ curl -s -H "User-Agent: OSINT-Lab-Study" "https://emailrep.io/test-lab@osint-lab
   \item \texttt{-H "User-Agent: ..."} (EmailRep): truyền định danh ứng dụng hợp lệ trong tiêu đề HTTP để đáp ứng yêu cầu hạn mức truy vấn công khai của dịch vụ.
 \end{itemize}
 
-Đầu ra minh họa từ Hunter.io (\texttt{email-verifier}) và EmailRep hỗ trợ đối chiếu đồng thời tính hợp lệ kỹ thuật của hộp thư và lịch sử hồ sơ liên kết:
-
-\begin{lstlisting}
-{
-  "email": "test-lab@osint-lab-cs2.tech",
-  "status": "valid",
-  "score": 94,
-  "mx_records": true,
-  "smtp_check": true
-}
-{
-  "email": "test-lab@osint-lab-cs2.tech",
-  "reputation": "low",
-  "suspicious": false,
-  "references": 2,
-  "details": {
-    "credentials_leaked": false,
-    "data_breach": false,
-    "disposable": false,
-    "profiles": ["github", "gravatar"]
-  }
-}
-\end{lstlisting}
-
-Khi đối chiếu Maigret với Sherlock, Maigret phân tích sâu cấu trúc thẻ HTML hồ sơ nên loại bỏ được các trang trả về mã \texttt{HTTP 200} kèm thông báo lỗi mềm khi không tìm thấy người dùng, trong khi Holehe và EmailRep cung cấp thêm danh sách dịch vụ đăng ký thực tế (như GitHub, Gravatar) cùng nguồn xuất hiện công khai từ Hunter.io. Người vận hành cần lưu ý trạng thái giới hạn tần suất (ký hiệu \texttt{[x]}) trên Holehe và trường hợp máy chủ thư cấu hình \texttt{status: accept\_all} khiến phép kiểm tra SMTP không phân biệt được hộp thư tồn tại thật. Mọi dữ liệu email và tài khoản phát sinh chỉ phục vụ kiểm chứng trong phòng lab, phải ẩn danh hóa và không sử dụng cho mục đích gửi thư rác hoặc kỹ thuật xã hội ngoài ROE theo Nghị định 13/2023/NĐ-CP~\cite{nd132023}.
+Khi đối chiếu Maigret với Sherlock, Maigret phân tích sâu cấu trúc thẻ HTML hồ sơ nên loại bỏ được các trang trả về mã \texttt{HTTP 200} kèm thông báo lỗi mềm khi không tìm thấy người dùng. Trong khi đó, kết quả JSON từ Hunter.io (\texttt{status}, \texttt{score}, \texttt{mx\_records}, \texttt{smtp\_check}) và EmailRep (\texttt{reputation}, \texttt{credentials\_leaked}, \texttt{data\_breach}, \texttt{disposable}, \texttt{profiles}) hỗ trợ đối chiếu đồng thời tính hợp lệ kỹ thuật của hộp thư lẫn danh sách dịch vụ đã đăng ký (như GitHub, Gravatar). Người vận hành cần lưu ý trạng thái giới hạn tần suất (ký hiệu \texttt{[x]}) trên Holehe và trường hợp máy chủ thư cấu hình \texttt{status: accept\_all} khiến phép kiểm tra SMTP không phân biệt được hộp thư tồn tại thật. Mọi dữ liệu email và tài khoản phát sinh chỉ phục vụ kiểm chứng trong phòng lab, phải ẩn danh hóa và không sử dụng cho mục đích gửi thư rác hoặc kỹ thuật xã hội ngoài ROE theo Nghị định 13/2023/NĐ-CP~\cite{nd132023}.
 
 \subsection{Nhóm 04: Thu thập dữ liệu mạng xã hội (4 công cụ)}
 
@@ -339,18 +247,7 @@ X Advanced Search & Nền tảng X & Toán tử Web & \texttt{from:}, \texttt{ge
 }
 \end{table}
 
-Kịch bản sử dụng Instaloader và OSINT Industries API v2 trên tài khoản lab minh họa cách trích xuất định danh bất biến mà không tải xuống tệp đa phương tiện dung lượng lớn:
-
-\begin{lstlisting}[language=bash]
-instaloader --no-pictures --no-videos --no-compress-json --geotags --count=5 osint_lab_test
-curl -s -G "https://api.osint.industries/v2/request" \
-  --data-urlencode "type=email" \
-  --data-urlencode "query=researcher@osint-lab-cs2.tech" \
-  -H "api-key: ${OSINT_INDUSTRIES_API_KEY}" \
-  | jq '.[] | {module, status, username: .spec_format[0].username.value}'
-\end{lstlisting}
-
-Các tham số kiểm soát băng thông và giới hạn tần suất trong Nhóm 04 gồm:
+Kịch bản sử dụng Instaloader và OSINT Industries API v2 trên tài khoản lab minh họa cách trích xuất định danh cố định mà không tải xuống tệp đa phương tiện dung lượng lớn. Các tham số kiểm soát băng thông và giới hạn tần suất trong Nhóm 04 gồm:
 \begin{itemize}[leftmargin=1.2cm, itemsep=2pt]
   \item \texttt{--no-pictures} và \texttt{--no-videos} (Instaloader): bỏ qua tải hình ảnh và video, giảm lưu lượng truyền qua mạng Tor khi chỉ cần phân tích cấu trúc bài đăng.
   \item \texttt{--no-compress-json} và \texttt{--geotags} (Instaloader): giữ tệp siêu dữ liệu ở dạng JSON thuần để đọc ngay bằng \texttt{jq} và trích xuất thông tin vị trí gắn công khai nếu có.
@@ -358,21 +255,7 @@ Các tham số kiểm soát băng thông và giới hạn tần suất trong Nh�
   \item \texttt{type=email} và tiêu đề \texttt{api-key} (OSINT Industries API v2): chỉ định loại đầu mối email và nạp khóa API từ biến môi trường, tuyệt đối không ghi cứng khóa trong mã lệnh.
 \end{itemize}
 
-Trích đoạn JSON thu về cho phép ánh xạ từ định danh ổn định sang các nhánh điều tra khác:
-
-\begin{lstlisting}
-{
-  "node": {
-    "taken_at_timestamp": 1773476122,
-    "owner": {"id": "64819203412", "username": "osint_lab_test"},
-    "location": {"name": "Thu Duc, Ho Chi Minh City", "lat": 10.8506, "lng": 106.7719}
-  }
-}
-{"module": "github", "status": "found", "username": "osint-lab-test"}
-{"module": "gravatar", "status": "found", "username": "osintlabcs2"}
-\end{lstlisting}
-
-Trong cấu trúc đầu ra, trường \texttt{owner.id} giúp cố định thực thể ngay cả khi tài khoản đổi tên hiển thị, mốc \texttt{taken\_at\_timestamp} hỗ trợ phân tích khung giờ hoạt động theo chuẩn UTC, tọa độ \texttt{location} chuyển sang Nhóm 05 để đối chiếu thực địa, còn tên tài khoản GitHub chuyển sang Nhóm 06 rà soát mã nguồn rò rỉ. Vì các mạng xã hội tự động xóa siêu dữ liệu EXIF gốc khi tải ảnh lên và áp đặt cơ chế chống tự động hóa nghiêm ngặt (\texttt{401/429}), bốn công cụ nhóm này không được tích hợp vào lớp quét định kỳ của Orchestrator và mọi dữ liệu cá nhân bên thứ ba không liên quan đều bị loại trừ khỏi kết quả báo cáo.
+Trong cấu trúc JSON đầu ra của Instaloader và OSINT Industries, trường \texttt{owner.id} giúp cố định thực thể ngay cả khi tài khoản đổi tên hiển thị, mốc \texttt{taken\_at\_timestamp} hỗ trợ phân tích khung giờ hoạt động theo chuẩn UTC, tọa độ \texttt{location} (gồm tên địa điểm, vĩ độ và kinh độ) chuyển sang Nhóm 05 để đối chiếu thực địa, còn tên tài khoản liên kết qua \texttt{module} (như GitHub, Gravatar) chuyển sang Nhóm 06 rà soát mã nguồn rò rỉ. Vì các mạng xã hội tự động xóa siêu dữ liệu EXIF gốc khi tải ảnh lên và áp đặt cơ chế chống tự động hóa nghiêm ngặt (\texttt{401/429}), bốn công cụ nhóm này không được tích hợp vào lớp quét định kỳ của Orchestrator và mọi dữ liệu cá nhân bên thứ ba không liên quan đều bị loại trừ khỏi kết quả báo cáo.
 
 \subsection{Nhóm 05: Phân tích hình ảnh và định vị địa lý (5 công cụ)}
 
@@ -389,23 +272,13 @@ Nhóm 05 gồm năm công cụ nền tảng Web phục vụ tìm kiếm hình �
 Google Lens & Nhận diện và đọc chữ & Web / chọn vùng & Đọc bảng hiệu, địa danh & Hạn chế khuôn mặt; yếu ảnh ít đặc trưng \\ \hline
 Yandex Images & Mạng CNN kiến trúc & Web / ảnh tương tự & Khớp ảnh cắt, góc nghiêng & Cảnh báo giả cao với nội thất chung \\ \hline
 TinEye & Vân tay ảnh cảm nhận & Web (hơn 60 tỷ) & Tìm mốc xuất hiện sớm & Không nhận diện vật thể khác góc chụp \\ \hline
-GeoSpy AI & AI suy luận WGS84 & Web API & Khoanh vùng 3--5 km & Rủi ro ảo giác địa lý nếu tin tuyệt đối \\ \hline
+GeoSpy AI & AI suy luận WGS84 & Web API & Khoanh vùng 3--5 km & Rủi ro ảo giác địa lý nếu tin hoàn toàn \\ \hline
 SunCalc & Thiên văn góc mặt trời & URL tham số & Kiểm chứng giờ qua bóng & Cần biết đúng tọa độ và ngày chụp \\ \hline
 \end{tabular}
 }
 \end{table}
 
-Quy trình phối hợp chuẩn trên ảnh mẫu tự chụp đã xóa siêu dữ liệu EXIF (\texttt{lab\_\allowbreak sample\_\allowbreak building.jpg}, độ phân giải 1920$\times$1080, cố định mã băm SHA-256) diễn ra theo chuỗi lọc tuần tự từ đọc chữ trên bảng hiệu đến kiểm chứng bóng đổ thiên văn:
-
-\begin{lstlisting}
-Input: lab_sample_building.jpg (1920x1080)
-Step 1 - Google Lens (Crop Box): "KHU CONG NGHE CAO TP.HCM"
-Step 2 - Yandex Images & GeoSpy AI: 10.8506, 106.7719 (2026-03-14)
-Step 3 - SunCalc shadow verification (1 m pole, 09:30 UTC+7):
-https://www.suncalc.org/#/10.8506,106.7719,17/2026.03.14/09:30/1/3
-\end{lstlisting}
-
-Các yếu tố thao tác và tham số kiểm soát chính trong Nhóm 05 bao gồm:
+Quy trình phối hợp chuẩn trên ảnh mẫu tự chụp đã xóa siêu dữ liệu EXIF (\texttt{lab\_\allowbreak sample\_\allowbreak building.jpg}, độ phân giải 1920$\times$1080, cố định mã băm SHA-256) diễn ra theo chuỗi lọc ba bước tuần tự: dùng Google Lens đọc chữ trên bảng hiệu, khoanh vùng tọa độ bằng Yandex Images và GeoSpy AI, sau đó kiểm chứng bóng đổ thiên văn bằng SunCalc. Các yếu tố thao tác và tham số kiểm soát chính trong Nhóm 05 bao gồm:
 \begin{itemize}[leftmargin=1.2cm, itemsep=2pt]
   \item Vùng chọn \texttt{Crop Box} (Google Lens): khoanh gọn bảng hiệu hoặc chi tiết kiến trúc đặc trưng để tăng độ chính xác nhận diện ký tự quang học và giảm nhiễu từ khung cảnh xung quanh.
   \item Thẻ \texttt{Similar images} (Yandex Images) và bộ lọc \texttt{Oldest} (TinEye): mở rộng góc chụp lân cận của cùng một công trình hoặc truy tìm mốc thời gian ảnh xuất hiện sớm nhất trên Internet.
@@ -427,10 +300,10 @@ Nhóm 06 tập trung phát hiện thông tin xác thực và khóa bí mật API
 \hline
 \textbf{Công cụ} & \textbf{Phạm vi quét} & \textbf{Cơ chế} & \textbf{Đầu ra} & \textbf{Xử lý bảo mật / Ranh giới} \\ \hline
 Gitleaks & Kho Git và lịch sử & Biểu thức chính quy, độ ngẫu nhiên & JSON / SARIF & Cờ \texttt{--redact} che bí mật; mã thoát 1 \\ \hline
-TruffleHog & Git, S3, Docker, ảnh & Độ ngẫu nhiên, kiểm tra API & JSON & Dùng \texttt{--no-verification} giữ thụ động \\ \hline
-GitHub Dorking & Chỉ mục mã nguồn & \texttt{org:}, \texttt{NOT is:fork} & Web & Chỉ quét nhánh chính và tệp dưới 384 KB \\ \hline
+TruffleHog & Git, S3, Docker, ảnh & Độ ngẫu nhiên, kiểm tra API & JSON & Dùng \texttt{--no-\allowbreak verification} giữ thụ động \\ \hline
+GitHub Dorking & Chỉ mục mã nguồn & \texttt{org:}, \texttt{NOT is:\allowbreak fork} & Web & Chỉ quét nhánh chính và tệp dưới 384 KB \\ \hline
 Grep.app & Hơn 500.000 kho Git & Tìm kiếm toàn văn & Web & Không bao phủ kho mới hoặc ít \texttt{star} \\ \hline
-HaveIBeen\allowbreak Pwned & Rò rỉ và mật khẩu & API v3, \texttt{k-anonymity} & JSON / Range & Chỉ gửi 5 ký tự đầu mã băm SHA-1 \\ \hline
+HaveIBeen\allowbreak Pwned & Rò rỉ và mật khẩu & API v3, \texttt{k-\allowbreak anonymity} & JSON / Range & Chỉ gửi 5 ký tự đầu mã băm SHA-1 \\ \hline
 \end{tabular}
 }
 \end{table}
@@ -469,42 +342,19 @@ Nhóm 07 khai thác siêu dữ liệu nhúng bên trong tệp ảnh, tài liệu
 ExifTool & Hơn 400 loại ảnh, PDF, Office & CLI Perl & Đọc/ghi EXIF, GPS & Chuẩn hóa đầu ra JSON dưới 1 giây \\ \hline
 MAT2 & PDF, Office, ảnh, âm thanh & CLI Python & Xóa sạch tạo \texttt{.cleaned} & Chế độ mặc định chuyển trang PDF thành ảnh \\ \hline
 Metagoofil & PDF, DOC/X, XLS/X & CLI Python & Tìm qua web \texttt{filetype:} & Dễ bị CAPTCHA/\texttt{429} qua Tor; rủi ro macro \\ \hline
-pdfinfo & Tệp PDF & CLI C++ & Đọc \texttt{/Info}, \texttt{-isodates} & Không đọc được siêu dữ liệu ảnh nhúng con \\ \hline
+pdfinfo & Tệp PDF & CLI C++ & Đọc \texttt{/Info}, \texttt{-iso\allowbreak dates} & Không đọc được siêu dữ liệu ảnh nhúng con \\ \hline
 \end{tabular}
 }
 \end{table}
 
-Quy trình phối hợp kết hợp pdfinfo, ExifTool để phát hiện lộ thông tin và MAT2 để kiểm chứng kết quả làm sạch tài liệu:
-
-\begin{lstlisting}[language=bash]
-pdfinfo -isodates company_profile.pdf
-exiftool -a -u -g1 -s -json company_profile.pdf > exif.json
-mat2 --show company_profile.pdf && mat2 company_profile.pdf && mat2 --show company_profile.cleaned.pdf
-\end{lstlisting}
-
-Các cờ tham số kiểm soát trích xuất và làm sạch siêu dữ liệu trong Nhóm 07 gồm:
+Quy trình phối hợp kết hợp pdfinfo (\texttt{-isodates}), ExifTool (\texttt{-a -u -g1 -s -json}) để phát hiện lộ thông tin và MAT2 để kiểm chứng kết quả làm sạch tài liệu. Các cờ tham số kiểm soát trích xuất và làm sạch siêu dữ liệu trong Nhóm 07 gồm:
 \begin{itemize}[leftmargin=1.2cm, itemsep=2pt]
   \item \texttt{-isodates} (pdfinfo): chuẩn hóa toàn bộ dấu thời gian tạo và chỉnh sửa tài liệu về định dạng ISO 8601 phục vụ đối chiếu dòng thời gian.
   \item \texttt{-a -u -g1 -s -json} (ExifTool): cho phép hiển thị cả thẻ trùng tên (\texttt{-a}), thẻ mở rộng không chuẩn (\texttt{-u}), phân nhóm theo cấu trúc (\texttt{-g1}), giữ tên thẻ ngắn gọn (\texttt{-s}) và xuất định dạng JSON.
-  \item \texttt{--show} và \texttt{--lightweight} (MAT2): liệt kê các trường siêu dữ liệu trước khi xóa để kiểm chứng, hoặc dùng chế độ nhẹ nhằm giữ nguyên lớp văn bản chọn được trong tệp PDF sau làm sạch.
+  \item \texttt{--show} và \texttt{--lightweight} (MAT2): liệt kê các trường siêu dữ liệu trước khi xóa để kiểm chứng (tạo tệp \texttt{.cleaned.pdf} sạch hoàn toàn siêu dữ liệu), hoặc dùng chế độ nhẹ nhằm giữ nguyên lớp văn bản chọn được trong tệp PDF sau làm sạch.
 \end{itemize}
 
-Mẫu đầu ra minh họa từ \texttt{pdfinfo -isodates} và \texttt{mat2 --show} thể hiện rõ sự thay đổi trước và sau bước loại bỏ siêu dữ liệu:
-
-\begin{lstlisting}
-Title:           Ho so nang luc OSINT Lab CS2
-Author:          nguyen.van.a
-Creator:         Writer
-Producer:        LibreOffice 7.6
-CreationDate:    2025-10-02T14:15:00+07
-JavaScript:      no
-Form:            none
-[+] Metadata for company_profile.pdf:
-  Author: nguyen.van.a | Creator: Microsoft Word 2019
-[+] No metadata found in company_profile.cleaned.pdf.
-\end{lstlisting}
-
-Trường \texttt{Author: nguyen.van.a} tiết lộ quy ước đặt tên tài khoản nội bộ để đối chiếu sang Nhóm 03, trong khi hai trường \texttt{JavaScript} và \texttt{Form} trên pdfinfo hỗ trợ sàng lọc nhanh nguy cơ nhúng mã tương tác độc hại. Vì tài liệu tải về qua Metagoofil có thể chứa macro nguy hiểm, toàn bộ thao tác phân tích phải đặt trong máy ảo cô lập và chỉ đọc siêu dữ liệu bằng công cụ dòng lệnh thay vì mở trực tiếp bằng phần mềm văn phòng.
+Trên tệp mẫu \texttt{company\_profile.pdf}, đầu ra từ \texttt{pdfinfo -isodates} và \texttt{mat2 --show} ghi nhận các trường \texttt{Title}, \texttt{Author: nguyen.van.a}, \texttt{Creator}, \texttt{Producer} và \texttt{CreationDate}, tiết lộ quy ước đặt tên tài khoản nội bộ để đối chiếu sang Nhóm 03, trong khi hai trường \texttt{JavaScript} và \texttt{Form} hỗ trợ sàng lọc nhanh nguy cơ nhúng mã tương tác độc hại. Sau khi chạy MAT2, lệnh \texttt{mat2 --show} trên tệp \texttt{.cleaned.pdf} xác nhận không còn siêu dữ liệu nhúng. Vì tài liệu tải về qua Metagoofil có thể chứa macro nguy hiểm, toàn bộ thao tác phân tích phải đặt trong máy ảo cô lập và chỉ đọc siêu dữ liệu bằng công cụ dòng lệnh thay vì mở trực tiếp bằng phần mềm văn phòng.
 
 \subsection{Nhóm 08: Trực quan hóa liên kết và khung tích hợp (4 công cụ)}
 
@@ -526,30 +376,14 @@ OSINT Framework & Cây phân cấp \texttt{D3.js} & Không lưu trữ & Chỉ l�
 }
 \end{table}
 
-Hai kịch bản chạy thử nghiệm SpiderFoot ở chế độ giới hạn mô-đun thụ động và Recon-ng bằng tệp kịch bản tự động minh họa cấu trúc đầu ra điển hình của nhóm:
-
-\begin{lstlisting}[language=bash]
-spiderfoot -s osint-lab-cs2.tech -m sfp_whois,sfp_crt,sfp_dnsresolve -o json -q
-recon-ng -w lab_osint_cs2 -r thu_thap_domain.rc --no-check
-\end{lstlisting}
-
-Ý nghĩa kiểm soát luồng thu thập của các cờ tham số trong Nhóm 08 gồm:
+Hai kịch bản chạy thử nghiệm SpiderFoot ở chế độ giới hạn mô-đun thụ động (\texttt{-m sfp\_whois,sfp\_crt,sfp\_dnsresolve}) và Recon-ng bằng tệp kịch bản tự động minh họa cấu trúc đầu ra điển hình của nhóm. Ý nghĩa kiểm soát luồng thu thập của các cờ tham số trong Nhóm 08 gồm:
 \begin{itemize}[leftmargin=1.2cm, itemsep=2pt]
   \item \texttt{-s} và \texttt{-m} (SpiderFoot): khai báo mục tiêu gốc và khóa chặt danh sách mô-đun thụ động cần chạy thay vì bật chế độ toàn phần (\texttt{-u all}) gây nhiễu dữ liệu và phát sinh lưu lượng ngoài kiểm soát.
   \item \texttt{-o json -q} (SpiderFoot): xuất kết quả dạng JSON ở chế độ im lặng để phục vụ kiểm tra tự động hóa.
   \item \texttt{-w}, \texttt{-r} và \texttt{--no-check} (Recon-ng): chọn không gian làm việc SQLite độc lập, thực thi tuần tự tập lệnh \texttt{.rc} và bỏ qua bước kiểm tra phiên bản trực tuyến khi khởi chạy.
 \end{itemize}
 
-Mẫu đầu ra JSON thu từ SpiderFoot minh họa cách xâu chuỗi sự kiện giữa các mô-đun:
-
-\begin{lstlisting}
-[
-  {"module": "sfp_crt", "type": "INTERNET_NAME", "data": "portal.osint-lab-cs2.tech"},
-  {"module": "sfp_dnsresolve", "type": "IP_ADDRESS", "data": "203.0.113.45", "source": "portal.osint-lab-cs2.tech"}
-]
-\end{lstlisting}
-
-Qua thực nghiệm, chuỗi sự kiện \texttt{sfp\_crt} nối tiếp \texttt{sfp\_dnsresolve} của SpiderFoot và bảng \texttt{hosts} trên Recon-ng cho thấy lợi ích của việc chuẩn hóa thực thể tự động. Tuy nhiên, các khung điều phối có sẵn đều bộc lộ ba khoảng trống kiến trúc quan trọng: thiếu lớp kiểm soát phạm vi cưỡng chế tên miền/IP cho phép trước khi gọi tiến trình con, thiếu tính năng so sánh biến động giữa hai chu kỳ quét và khó tích hợp cơ chế chấm điểm độ tin cậy Admiralty Code kèm mã băm toàn vẹn SHA-256 trên từng tệp kết quả thô. Những khoảng trống này là động lực trực tiếp để xây dựng nền tảng Orchestrator tại Chương 4.
+Qua thực nghiệm, chuỗi sự kiện JSON (\texttt{module}, \texttt{type}, \texttt{data}, \texttt{source}) với \texttt{sfp\_crt} (\texttt{INTERNET\_NAME}) nối tiếp \texttt{sfp\_dnsresolve} (\texttt{IP\_ADDRESS}) của SpiderFoot và bảng \texttt{hosts} trên Recon-ng cho thấy lợi ích của việc chuẩn hóa thực thể tự động. Tuy nhiên, các khung điều phối có sẵn đều bộc lộ ba khoảng trống kiến trúc quan trọng: thiếu lớp kiểm soát chặt chẽ phạm vi tên miền/IP được phép trước khi gọi tiến trình con, thiếu tính năng so sánh biến động giữa hai chu kỳ quét và khó tích hợp cơ chế chấm điểm độ tin cậy Admiralty Code kèm mã băm toàn vẹn SHA-256 trên từng tệp kết quả thô. Những khoảng trống này là động lực trực tiếp để xây dựng nền tảng Orchestrator tại Chương 4.
 
 \subsection{Nhóm 09: Tìm kiếm nâng cao và giám sát bề mặt ẩn (4 công cụ)}
 
@@ -565,39 +399,20 @@ Nhóm 09 tổng hợp kỹ thuật tìm kiếm nâng cao trên máy tìm kiếm 
 \textbf{Công cụ} & \textbf{Không gian} & \textbf{Môi trường} & \textbf{Chức năng} & \textbf{Ranh giới triển khai} \\ \hline
 Google Dorks & Web bề mặt & Trình duyệt & Tìm \texttt{Index of /}, \texttt{.pdf} & Tránh gửi kịch bản tự động dồn dập \\ \hline
 Ahmia & Chỉ mục \texttt{.onion} & Web / Whonix & Tra từ khóa không vào trực tiếp & Đã lọc trước nội dung vi phạm \\ \hline
-OnionScan & Dịch vụ ẩn Tor v3 & Kali + Tor 9050 & Kiểm toán \texttt{mod\_status}, EXIF & Chỉ chạy trên \texttt{.onion} tự dựng \\ \hline
+OnionScan & Dịch vụ ẩn Tor v3 & Kali + Tor 9050 & Kiểm toán \texttt{mod\_\allowbreak status}, EXIF & Chỉ chạy trên \texttt{.onion} tự dựng \\ \hline
 Intelligence X & Web, \texttt{pastes}, \texttt{leaks} & Web / \texttt{intelx.py} & Theo dõi miền, CIDR, email & Gói miễn phí chỉ xem \texttt{redacted} \\ \hline
 \end{tabular}
 }
 \end{table}
 
-Trong môi trường thử nghiệm Whonix-Gateway kết hợp Whonix-Workstation, các truy vấn OnionScan trên dịch vụ \texttt{.onion} tự dựng trong phòng lab và Intelligence X SDK minh họa khả năng phát hiện lộ danh tính kỹ thuật giữa mạng Tor và mạng Internet công khai:
-
-\begin{lstlisting}[language=bash]
-./onionscan --torProxyAddress=127.0.0.1:9050 --depth=20 --timeout=60 --jsonReport labtestexamplev3address.onion
-python3 intelx.py -search "osint-lab-cs2.tech" -limit 10 -buckets "pastes,web.public"
-\end{lstlisting}
-
-Các tham số kiểm soát môi trường ẩn danh và phạm vi truy vấn trong Nhóm 09 gồm:
+Trong môi trường thử nghiệm Whonix-Gateway kết hợp Whonix-Workstation, các truy vấn OnionScan trên dịch vụ \texttt{.onion} tự dựng trong phòng lab và Intelligence X SDK minh họa khả năng phát hiện lộ danh tính kỹ thuật giữa mạng Tor và mạng Internet công khai. Các tham số kiểm soát môi trường ẩn danh và phạm vi truy vấn trong Nhóm 09 gồm:
 \begin{itemize}[leftmargin=1.2cm, itemsep=2pt]
   \item \texttt{--torProxyAddress=127.0.0.1:9050} (OnionScan): bắt buộc định tuyến toàn bộ lưu lượng kiểm toán dịch vụ ẩn qua cổng SOCKS5 cục bộ của Tor.
   \item \texttt{--depth=20}, \texttt{--timeout=60} và \texttt{--jsonReport} (OnionScan): giới hạn độ sâu rà soát đường dẫn nội bộ, đặt ngưỡng chờ 60 giây phù hợp độ trễ mạng Tor và xuất báo cáo JSON có cấu trúc.
   \item \texttt{-search}, \texttt{-limit 10} và \texttt{-buckets "pastes,web.public"} (Intelligence X): khoanh vùng từ khóa mục tiêu, giới hạn 10 bản ghi mỗi lượt và chỉ truy vấn trong hai nhóm dữ liệu dán văn bản và web công khai.
 \end{itemize}
 
-Mẫu đầu ra JSON của OnionScan chỉ rõ các điểm rò rỉ cấu hình điển hình trên dịch vụ ẩn thử nghiệm:
-
-\begin{lstlisting}
-{
-  "hiddenService": "labtestexamplev3address.onion",
-  "serverVersion": "Apache/2.4.57 (Debian)",
-  "foundApacheModStatus": true,
-  "linkedSites": ["https://osint-lab-cs2.tech/assets/logo.png"],
-  "exifImages": [{"location": "/images/anh_mau.jpg", "exifTags": [{"name": "Software", "value": "Adobe Photoshop 24.0 (Windows)"}]}]
-}
-\end{lstlisting}
-
-Kết quả JSON phản ánh ba lỗi mất an toàn phổ biến: mở công khai trang trạng thái \texttt{/server-status} của máy chủ Apache, nhúng tài nguyên ảnh từ tên miền bề mặt \texttt{osint-lab-cs2.tech} làm phá vỡ tính tách biệt ẩn danh, và giữ nguyên thẻ phần mềm chỉnh sửa trong siêu dữ liệu EXIF. Vì OnionScan gửi truy vấn trực tiếp tới dịch vụ \texttt{.onion}, nhóm chỉ vận hành công cụ này trên dịch vụ ẩn phòng thí nghiệm do nhóm tự khởi tạo; mọi thao tác giám sát từ khóa trên Ahmia và Intelligence X chỉ sử dụng định danh thuộc ROE và tối thiểu hóa dữ liệu lưu trữ theo Nghị định 13/2023/NĐ-CP~\cite{nd132023}.
+Trên dịch vụ ẩn thử nghiệm, báo cáo JSON của OnionScan (\texttt{hiddenService}, \texttt{serverVersion}, \texttt{foundApacheModStatus}, \texttt{linkedSites}, \texttt{exifImages}) chỉ rõ ba lỗi mất an toàn phổ biến: mở công khai trang trạng thái \texttt{/server-status} của máy chủ Apache, nhúng tài nguyên ảnh từ tên miền bề mặt \texttt{osint-lab-cs2.tech} làm phá vỡ tính tách biệt ẩn danh, và giữ nguyên thẻ phần mềm chỉnh sửa trong siêu dữ liệu EXIF. Vì OnionScan gửi truy vấn trực tiếp tới dịch vụ \texttt{.onion}, nhóm chỉ vận hành công cụ này trên dịch vụ ẩn phòng thí nghiệm do nhóm tự khởi tạo; mọi thao tác giám sát từ khóa trên Ahmia và Intelligence X chỉ sử dụng định danh thuộc ROE và tối thiểu hóa dữ liệu lưu trữ theo Nghị định 13/2023/NĐ-CP~\cite{nd132023}.
 
 \section{Kỹ thuật Google Dorking và tự động hóa cơ bản}
 
@@ -613,22 +428,16 @@ Google Dorking là kỹ thuật kết hợp các toán tử lọc chỉ mục c�
 \begin{tabular}{|L{3.2cm}|L{6.4cm}|L{4.1cm}|}
 \hline
 \textbf{Mục tiêu rà soát} & \textbf{Mẫu truy vấn Google Dork} & \textbf{Rủi ro cần phát hiện} \\ \hline
-Tệp cấu hình môi trường & \texttt{site:example.org (ext:env OR ext:yml OR ext:ini) intext:"PASSWORD"} & Lộ thông tin kết nối cơ sở dữ liệu và khóa API \\ \hline
-Thư mục sao lưu mở công khai & \texttt{site:example.org intitle:"Index of /" (backup OR sql OR dump)} & Cho phép tải xuống bản sao lưu mã nguồn và dữ liệu \\ \hline
-Tài liệu nội bộ gắn nhãn & \texttt{site:example.org filetype:pdf ("Confidential" OR "Nội bộ")} & Rò rỉ sơ đồ mạng, quy trình và thông tin nhân sự \\ \hline
-Trang đăng nhập quản trị & \texttt{site:example.org (inurl:admin OR inurl:login OR inurl:dashboard)} & Xác định điểm vào hệ thống quản trị chưa giới hạn IP \\ \hline
-Nhật ký lỗi máy chủ & \texttt{site:example.org ext:log ("Exception" OR "Fatal error")} & Lộ đường dẫn thư mục gốc và phiên bản phần mềm \\ \hline
+Tệp cấu hình môi trường & \texttt{site:\allowbreak example.org (ext:\allowbreak env OR \allowbreak ext:\allowbreak yml OR \allowbreak ext:\allowbreak ini) intext:\allowbreak "PASSWORD"} & Lộ thông tin kết nối cơ sở dữ liệu và khóa API \\ \hline
+Thư mục sao lưu mở công khai & \texttt{site:\allowbreak example.org intitle:\allowbreak "Index of /" (backup OR \allowbreak sql OR \allowbreak dump)} & Cho phép tải xuống bản sao lưu mã nguồn và dữ liệu \\ \hline
+Tài liệu nội bộ gắn nhãn & \texttt{site:\allowbreak example.org filetype:\allowbreak pdf ("Confidential" OR \allowbreak "Nội bộ")} & Rò rỉ sơ đồ mạng, quy trình và thông tin nhân sự \\ \hline
+Trang đăng nhập quản trị & \texttt{site:\allowbreak example.org (inurl:\allowbreak admin OR \allowbreak inurl:\allowbreak login OR \allowbreak inurl:\allowbreak dashboard)} & Xác định điểm vào hệ thống quản trị chưa giới hạn IP \\ \hline
+Nhật ký lỗi máy chủ & \texttt{site:\allowbreak example.org ext:\allowbreak log ("Exception" OR \allowbreak "Fatal error")} & Lộ đường dẫn thư mục gốc và phiên bản phần mềm \\ \hline
 \end{tabular}
 }
 \end{table}
 
-Trong thao tác kiểm tra mở rộng cho tên miền thử nghiệm, quản trị viên có thể kết hợp toán tử loại trừ để lọc bớt các trang công cộng thông thường trước khi rà soát:
-
-\begin{lstlisting}
-site:osint-lab-cs2.tech -site:www.osint-lab-cs2.tech (ext:env OR ext:pdf OR ext:log)
-\end{lstlisting}
-
-Mặc dù tiện lợi cho kiểm tra thủ công, Google Dorking bộc lộ hai hạn chế lớn về kỹ thuật triển khai và biện pháp phòng thủ:
+Trong thao tác kiểm tra mở rộng cho tên miền thử nghiệm, quản trị viên có thể kết hợp toán tử loại trừ như \texttt{site:\allowbreak osint-lab-cs2.tech -site:\allowbreak www.osint-lab-cs2.tech (ext:\allowbreak env OR \allowbreak ext:\allowbreak pdf OR \allowbreak ext:\allowbreak log)} để lọc bớt các trang công cộng thông thường trước khi rà soát. Mặc dù tiện lợi cho kiểm tra thủ công, Google Dorking bộc lộ hai hạn chế lớn về kỹ thuật triển khai và biện pháp phòng thủ:
 \begin{itemize}[leftmargin=1.2cm, itemsep=2pt]
   \item Hạn chế khi triển khai qua mạng ẩn danh Tor: Do các nút thoát Tor là địa chỉ IP công cộng dùng chung cho lượng lớn người dùng, lưu lượng tìm kiếm đi qua Whonix Gateway thường bị bộ lọc chống bot của Google gắn mức uy tín thấp. Khi gửi chuỗi truy vấn chứa nhiều toán tử nâng cao hoặc chạy kịch bản thu thập tự động qua Tor, máy tìm kiếm nhanh chóng yêu cầu xác thực CAPTCHA hoặc chặn tạm thời với mã \texttt{HTTP 429}, khiến kỹ thuật này không phù hợp để nhúng vào quy trình tự động hóa chạy ngầm.
   \item Biện pháp phòng thủ kết hợp thực chất: Nhiều quản trị viên chỉ thêm đường dẫn nhạy cảm vào tệp \texttt{robots.txt}, nhưng thực tế tệp này mang tính công khai và vô tình chỉ điểm chính xác các thư mục cần che giấu (như \texttt{/backup/} hay \texttt{/internal-api/}). Khi phát hiện tài liệu hoặc tệp cấu hình lộ trên chỉ mục tìm kiếm, quản trị viên phải khóa truy cập trực tiếp tại lớp máy chủ web (Nginx hoặc Apache), xóa tệp khỏi thư mục công khai, xoay vòng ngay các khóa bí mật bị lộ, bổ sung tiêu đề HTTP \texttt{X-Robots-Tag: noindex} và gửi yêu cầu xóa URL khỏi bộ nhớ đệm tìm kiếm thông qua công cụ quản trị tìm kiếm.
@@ -638,15 +447,7 @@ Mặc dù tiện lợi cho kiểm tra thủ công, Google Dorking bộc lộ hai
 
 Trước khi thiết kế công cụ điều phối riêng, đề tài khảo sát khả năng tự động hóa của hai công cụ phổ biến thuộc Nhóm 08 là SpiderFoot~\cite{spiderfoot} và Maltego CE~\cite{maltego} kết hợp kết nối REST API trực tiếp.
 
-SpiderFoot vận hành theo kiến trúc hướng sự kiện dây chuyền, hỗ trợ cả giao diện Web cục bộ trên cổng \texttt{5001} và chế độ dòng lệnh chọn lọc mô-đun thụ động nhằm giới hạn phạm vi:
-
-\begin{lstlisting}[language=bash]
-spiderfoot -s osint-lab-cs2.tech \
-  -m sfp_crt,sfp_dnsresolve,sfp_shodan,sfp_virustotal \
-  -o json > spiderfoot_cs2.json
-\end{lstlisting}
-
-Công cụ này thuận tiện cho bước khảo sát nhanh trên từng mục tiêu đơn lẻ, nhưng cấu trúc đầu ra dạng danh sách sự kiện JSON lồng ghép phức tạp gây khó khăn cho việc tách bạch và chuẩn hóa trực tiếp vào lược đồ bảng tài sản quan hệ để so sánh biến động theo chu kỳ.
+SpiderFoot vận hành theo kiến trúc hướng sự kiện dây chuyền, hỗ trợ cả giao diện Web cục bộ trên cổng \texttt{5001} và chế độ dòng lệnh chọn lọc mô-đun thụ động nhằm giới hạn phạm vi (ví dụ chạy \texttt{spiderfoot -s osint-lab-cs2.tech} kèm nhóm mô-đun \texttt{sfp\_crt}, \texttt{sfp\_dnsresolve}, \texttt{sfp\_shodan}, \texttt{sfp\_virustotal} xuất ra JSON). Công cụ này thuận tiện cho bước khảo sát nhanh trên từng mục tiêu đơn lẻ, nhưng cấu trúc đầu ra dạng danh sách sự kiện JSON lồng ghép phức tạp gây khó khăn cho việc tách bạch và chuẩn hóa trực tiếp vào lược đồ bảng tài sản quan hệ để so sánh biến động theo chu kỳ.
 
 Với hướng trực quan hóa đồ thị trên Maltego CE, nhóm xây dựng Local Transform viết bằng Python để đọc giá trị IP đầu vào từ tham số dòng lệnh \texttt{sys.argv[1]}, truy vấn API Shodan~\cite{shodan} và xuất cấu trúc XML \texttt{MaltegoMessage} chuẩn hóa:
 
@@ -682,7 +483,7 @@ if __name__ == "__main__":
         print(tao_maltego_xml(ket_qua))
 \end{lstlisting}
 
-Bên cạnh giới hạn trả về tối đa 12 thực thể mỗi lượt chạy Transform trên phiên bản cộng đồng Maltego CE, việc kết nối trực tiếp tới các dịch vụ API tình báo cũng đối mặt với hạn mức nghiêm ngặt: VirusTotal giới hạn 4 yêu cầu mỗi phút và 500 yêu cầu mỗi ngày qua tiêu đề \texttt{x-apikey}, Shodan phân bổ hạn mức truy vấn theo gói tài khoản, còn HaveIBeenPwned v3 yêu cầu khóa trả phí theo tháng. Những rào cản về giới hạn nút đồ thị, cấu trúc JSON lồng sâu của SpiderFoot, thiếu cơ chế cưỡng chế phạm vi ROE và nhu cầu xử lý ngoại lệ khi cạn hạn mức API là lý do trực tiếp thúc đẩy nhóm tiến hành đo kiểm định lượng 15 công cụ ở Mục 3.4 làm nền tảng thiết kế công cụ điều phối riêng tại Chương 4.
+Bên cạnh giới hạn trả về tối đa 12 thực thể mỗi lượt chạy Transform trên phiên bản cộng đồng Maltego CE, việc kết nối trực tiếp tới các dịch vụ API tình báo cũng đối mặt với hạn mức nghiêm ngặt: VirusTotal giới hạn 4 yêu cầu mỗi phút và 500 yêu cầu mỗi ngày qua tiêu đề \texttt{x-apikey}, Shodan phân bổ hạn mức truy vấn theo gói tài khoản, còn HaveIBeenPwned v3 yêu cầu khóa trả phí theo tháng. Những rào cản về giới hạn nút đồ thị, cấu trúc JSON lồng sâu của SpiderFoot, thiếu cơ chế kiểm soát nghiêm ngặt phạm vi ROE và nhu cầu xử lý ngoại lệ khi cạn hạn mức API là lý do trực tiếp thúc đẩy nhóm tiến hành đo kiểm định lượng 15 công cụ ở Mục 3.4 làm nền tảng thiết kế công cụ điều phối riêng tại Chương 4.
 
 \section{Đánh giá định lượng 15 công cụ CLI và API}
 
@@ -745,11 +546,11 @@ Hai ảnh chụp thực nghiệm tại Hình~\ref{fig:tool_sub} và Hình~\ref{f
 \begin{longtable}{|C{0.75cm}|L{1.85cm}|C{1.15cm}|C{1.15cm}|C{0.85cm}|L{1.75cm}|C{1.25cm}|L{4.15cm}|}
 \caption{Tổng hợp đánh giá 11 công cụ thuộc các nhóm còn lại} \label{tab:eval_other} \\
 \hline
-\textbf{Mã} & \textbf{Công cụ} & \textbf{Nhóm} & \textbf{TG (s)} & \textbf{Thoát} & \textbf{Phát hiện đúng} & \textbf{Cảnh báo giả} & \textbf{Độ chính xác / Ghi chú đơn vị} \\
+\textbf{Mã} & \textbf{Công cụ} & \textbf{Nhóm} & \textbf{TG (s)} & \textbf{Thoát} & \textbf{TP} & \textbf{FP} & \textbf{Độ chính xác / Ghi chú đơn vị} \\
 \hline
 \endfirsthead
 \hline
-\textbf{Mã} & \textbf{Công cụ} & \textbf{Nhóm} & \textbf{TG (s)} & \textbf{Thoát} & \textbf{Phát hiện đúng} & \textbf{Cảnh báo giả} & \textbf{Độ chính xác / Ghi chú đơn vị} \\
+\textbf{Mã} & \textbf{Công cụ} & \textbf{Nhóm} & \textbf{TG (s)} & \textbf{Thoát} & \textbf{TP} & \textbf{FP} & \textbf{Độ chính xác / Ghi chú đơn vị} \\
 \hline
 \endhead
 T06 & Shodan CLI & 02 & 1,8 & 0 & 4 cổng & 0 & 100,0\% (4/4 cổng thật: 22, 80, 443, 8080; trễ 24--72 giờ) \\ \hline
@@ -766,7 +567,7 @@ T03 & Recon-ng & 08 & 16,5 & 0 & 5 tài sản & 1 & 83,3\% (5/6 tài sản chu�
 \end{longtable}
 }
 
-Kết quả đối chiếu tại Bảng~\ref{tab:eval_other} cho thấy sự chênh lệch đáng kể về độ tin cậy giữa các công cụ cùng chức năng: trong Nhóm 03, Maigret đạt độ chính xác 80,0\% nhờ phân tích cấu trúc HTML hồ sơ, vượt trội so với mức 44,4\% của Sherlock vốn dễ bị đánh lừa bởi các trang trả mã HTTP 200 giả. Ở các tác vụ xử lý cục bộ, Gitleaks và ExifTool đều đạt độ chính xác 100,0\% với thời gian thực thi dưới 1 giây (cần lưu ý quy ước mã thoát 1 của Gitleaks tương ứng trạng thái tìm thấy bí mật), trong khi Metagoofil thất bại với mã thoát 2 do gặp thử thách CAPTCHA của Google khi định tuyến qua mạng Tor.
+Kết quả đối chiếu tại Bảng~\ref{tab:eval_other} cho thấy sự chênh lệch đáng kể về độ tin cậy giữa các công cụ cùng chức năng: trong Nhóm 03, Maigret đạt độ chính xác 80,0\% nhờ phân tích cấu trúc HTML hồ sơ, cao hơn đáng kể so với mức 44,4\% của Sherlock vốn dễ bị đánh lừa bởi các trang trả mã HTTP 200 giả. Ở các tác vụ xử lý cục bộ, Gitleaks và ExifTool đều đạt độ chính xác 100,0\% với thời gian thực thi dưới 1 giây (cần lưu ý quy ước mã thoát 1 của Gitleaks tương ứng trạng thái tìm thấy bí mật), trong khi Metagoofil thất bại với mã thoát 2 do gặp thử thách CAPTCHA của Google khi định tuyến qua mạng Tor.
 
 \begin{estnote}
 \textbf{[SỐ LIỆU ƯỚC TÍNH --- CẦN THAY BẰNG SỐ THẬT KHI CHẠY THẬT]:} Toàn bộ thời gian chạy, số lượng phát hiện đúng và cảnh báo giả, chỉ số Overlap và Precision trong Bảng~\ref{tab:eval_domain} và Bảng~\ref{tab:eval_other} là số liệu ước tính dùng cho khung đánh giá Tầng 2; cần chạy đo thực nghiệm đủ 15 công cụ trên máy ảo Kali Linux và thay bằng giá trị thực đo kèm mã thoát thật.
@@ -821,7 +622,7 @@ Tập 10 công cụ trong Bảng~\ref{tab:tools_selected} bao phủ trọn vẹn
 Censys & Gói miễn phí giới hạn 250 truy vấn/tháng, cần API riêng & Dễ cạn hạn mức khi quét định kỳ nhiều chu kỳ & Thay bằng Adapter \texttt{crt.sh} kết hợp \texttt{Shodan} \\ \hline
 Recon-ng & Vỏ tương tác gắn cơ sở dữ liệu SQLite cục bộ riêng & Trùng lặp lưu trữ với SQLite của \texttt{platform/} & Thay bằng Adapter \texttt{Subfinder}/\texttt{Amass} \\ \hline
 Sherlock & Độ chính xác 44,4\% do nhiều trang trả \texttt{HTTP 200} giả & Làm phình hàng đợi thẩm định bằng cảnh báo giả & Thay bằng \texttt{Maigret} lọc HTML \\ \hline
-TruffleHog & Mặc định gửi API kiểm tra xác thực khóa trực tuyến & Nguy cơ chạm hệ thống ngoài phạm vi ROE & Dùng thủ công với \texttt{--no-verification} \\ \hline
+TruffleHog & Mặc định gửi API kiểm tra xác thực khóa trực tuyến & Nguy cơ chạm hệ thống ngoài phạm vi ROE & Dùng thủ công với \texttt{--no-\allowbreak verification} \\ \hline
 Metagoofil & Phụ thuộc tìm kiếm Google qua mạng Tor & Dễ lỗi CAPTCHA và \texttt{HTTP 429} làm gián đoạn luồng & Thay bằng tải chọn lọc và \texttt{ExifTool} \\ \hline
 SpiderFoot & JSON sự kiện lồng sâu và chế độ \texttt{-u all} nhiều nhiễu & Khó chuẩn hóa thẳng vào bảng đơn \texttt{assets} & Dùng Web UI khảo sát bổ trợ đơn lẻ \\ \hline
 \end{tabular}
@@ -829,3 +630,5 @@ SpiderFoot & JSON sự kiện lồng sâu và chế độ \texttt{-u all} nhiề
 \end{table}
 
 Việc loại trừ có chọn lọc 6 công cụ tại Bảng~\ref{tab:tools_rejected} giúp nền tảng điều phối tránh lặp lại tầng lưu trữ, hạn chế nghẽn mạch qua Tor và kiểm soát chặt chẽ tỷ lệ cảnh báo giả ngay từ đầu vào. Các công cụ như TruffleHog hay SpiderFoot vẫn giữ giá trị thực tiễn cao khi nhà phân tích vận hành độc lập trong các pha điều tra chuyên sâu thủ công.
+
+Từ tập 10 công cụ ổn định đã được sàng lọc với định dạng đầu ra có cấu trúc và ngưỡng thời gian chờ riêng biệt, bài toán tiếp theo là tích hợp chúng vào một quy trình điều tra thống nhất. Chương 4 sẽ trình bày phương pháp phân tích liên kết thực thể, cơ chế chuẩn hóa dữ liệu và chấm điểm độ tin cậy theo thang Admiralty Code, đồng thời thiết kế chi tiết kiến trúc công cụ điều phối Orchestrator nhằm tự động hóa thu thập, kiểm soát phạm vi ROE và lưu trữ bằng chứng toàn vẹn.

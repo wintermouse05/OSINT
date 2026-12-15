@@ -35,6 +35,8 @@
 
 Mọi phiên thực nghiệm tại phòng lab phải tuân thủ khung giới hạn tại `deliverables/pham-vi-roe/roe-va-pham-vi.md` và vượt qua đủ sáu mục kiểm tra trước khi chạy lệnh như trình bày tại Bảng A.1.
 
+**Bảng A.1:** Bảng kiểm an toàn bắt buộc trước mỗi phiên thực nghiệm.
+
 | STT | Hạng mục kiểm tra trước phiên | Trạng thái |
 | :--- | :--- | :--- |
 | 01 | Máy host đã bật Proton VPN giao thức WireGuard và kích hoạt Kill Switch | Bắt buộc |
@@ -147,6 +149,8 @@ Mẫu bản ghi chuẩn hóa thống nhất đầu ra giữa các Adapter trư�
 
 Bảng D.1 liệt kê các bằng chứng hiện có của Case Study 1; cột mã băm SHA-256 được chốt đầy đủ vào tệp `evidence.sha256` khi hoàn tất đối chiếu và đóng gói bộ tệp thô gốc gồm `scan_lab.py`, `gitleaks_report.json` và thư mục `gist_repo/`.
 
+**Bảng C.1:** Danh mục mã nguồn, nhật ký và tệp bằng chứng lưu trữ.
+
 | Mã | Tên tệp | Giai đoạn | Nội dung minh chứng |
 | :--- | :--- | :--- | :--- |
 | EV-01 | `account-proton-email.png` | Thiết lập | Hộp thư xác minh đăng ký Pastebin |
@@ -178,6 +182,8 @@ Nhóm sinh viên thực hiện đề tài *Nghiên cứu bộ công cụ OSINT: 
 
 Để phục vụ đối chiếu tính hợp pháp trước hội đồng bảo vệ, Bảng E.1 theo dõi trạng thái hồ sơ sở hữu đối với toàn bộ hạ tầng thử nghiệm của đồ án; thông tin thanh toán cá nhân trên bản gốc hóa đơn được che mờ theo quy tắc trong ROE và lưu riêng tại `_local/raw_unredacted/`.
 
+**Bảng D.1:** Danh mục tài sản thử nghiệm tự sở hữu phục vụ thực nghiệm.
+
 | Mã | Tài sản thử nghiệm | Hình thức sở hữu | Minh chứng và trạng thái |
 | :--- | :--- | :--- | :--- |
 | OWN-01 | `osint-lab.duckdns.org` và `osinlab353` | Tên miền động DuckDNS, tài khoản Gist/Pastebin lab | Ảnh cấu hình đã che token (`duck-dns.png`, đã có) |
@@ -190,6 +196,8 @@ Danh mục sở hữu tại Bảng E.1 bảo đảm mọi mục tiêu kiểm th�
 ### E.3. Xác nhận cam kết thực hiện
 
 Bảng E.2 ghi nhận thông tin thành viên nhóm thực hiện và giảng viên hướng dẫn tham gia phê duyệt phạm vi nghiên cứu của đề tài.
+
+**Bảng D.2:** Xác nhận trách nhiệm thực hiện của nhóm sinh viên.
 
 | Vai trò | Họ và tên / Mã số | Ghi chú xác nhận |
 | :--- | :--- | :--- |

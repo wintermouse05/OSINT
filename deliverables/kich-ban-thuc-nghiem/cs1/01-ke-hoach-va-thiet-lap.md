@@ -2,6 +2,8 @@
 
 ## 1. Thông tin chung
 
+**Bảng 1:** Thông tin chung và cấu hình môi trường thực nghiệm Case Study 1.
+
 | Thuộc tính | Nội dung |
 | :--- | :--- |
 | Mã tình huống | Case Study 1 |
@@ -28,6 +30,10 @@ graph LR
     Paste --> Detect["Thu thập thụ động và Theo dõi DNS"]
     Gist --> Detect
 ```
+
+**Hình 1.1a:** Luồng phân bổ danh tính lab, hạ tầng bẫy và hai kênh công khai dữ liệu mồi.
+
+Sơ đồ trên minh họa cách hai kênh phát tán (`Pastebin` và `GitHub Gist`) cùng sử dụng chung một nhóm danh tính lab và bẫy `DNS Canarytoken`, giúp đối chiếu độc lập khả năng phát hiện của các công cụ thu thập thụ động.
 
 ### 2.2. Bản rõ dữ liệu mồi và vai trò từng thành phần
 
@@ -56,6 +62,8 @@ Bản `config.env` đẩy lên GitHub Gist giữ nguyên cấu trúc `09` dòng 
 
 ### 3.1. Tài sản trong phạm vi
 
+**Bảng 2:** Danh mục tài sản giả lập và giới hạn phạm vi cho phép trong Case Study 1.
+
 | Thành phần tài sản | Định danh mô phỏng | Vai trò trong kịch bản | Phạm vi cho phép |
 | :--- | :--- | :--- | :--- |
 | Hộp thư định danh lab | `osintlab123@protonmail.com` | Nhận cảnh báo Canarytoken và đăng ký tài khoản | Chỉ phục vụ kịch bản lab |
@@ -74,6 +82,8 @@ Bản `config.env` đẩy lên GitHub Gist giữ nguyên cấu trúc `09` dòng 
 
 Toàn bộ hoạt động thiết lập được thực hiện trên mô hình máy ảo cô lập cài đặt theo `cai-dat-lab.md`:
 
+**Bảng 3:** Cấu hình môi trường phòng lab cô lập áp dụng cho Case Study 1.
+
 | Thành phần môi trường | Cấu hình vận hành | Mục đích cô lập |
 | :--- | :--- | :--- |
 | Máy Host | Windows 11, Proton VPN giao thức `WireGuard` bật `Kill Switch` | Ẩn IP thật ở lớp mạng ngoài |
@@ -82,6 +92,8 @@ Toàn bộ hoạt động thiết lập được thực hiện trên mô hình m
 | Trạng thái và trình duyệt | Snapshot `clean-baseline`; Firefox ESR dùng `Container CS1`, tắt WebRTC | Chống nhiễu chéo và cô lập cookie |
 
 Dòng thời gian thiết lập và đặt dữ liệu mồi:
+
+**Bảng 4:** Dòng thời gian thiết lập dữ liệu mồi và kích hoạt bẫy thụ động.
 
 | Thời điểm ghi nhận | Múi giờ nguồn | Hoạt động thiết lập |
 | :--- | :--- | :--- |
@@ -130,8 +142,12 @@ sequenceDiagram
     participant VM as Kali Linux VM
     participant DNS as DNS Resolver qua Tor
     VM->>DNS: dig osint-lab.duckdns.org A
-    DNS-->>VM: ANSWER SECTION -> 45.87.213.227
+    DNS-->>VM: ANSWER SECTION: 45.87.213.227
 ```
+
+**Hình 1.4a:** Luồng phân giải tên miền DuckDNS qua DNS Resolver của mạng Tor.
+
+Kết quả phân giải cho thấy truy vấn `A record` đi qua bộ phân giải của Whonix Gateway vẫn nhận đúng địa chỉ IP điểm thoát đã đăng ký mà không làm lộ DNS nội địa của máy Host.
 
 ### 4.2. Cấu hình DNS Canarytoken và dữ liệu mồi
 
@@ -203,7 +219,13 @@ flowchart LR
     Gist -->|"Lộ metadata commit và dòng 8"| Target["Đối tượng thu thập OSINT"]
 ```
 
+**Hình 1.9a:** Chuỗi đẩy dữ liệu mồi `config.env` lên GitHub Gist công khai.
+
+Thao tác `git push` công khai tệp cấu hình giả kèm siêu dữ liệu commit, tạo điểm khởi đầu hợp pháp cho bước quét bí mật bằng Gitleaks và phân tích liên kết từ địa chỉ email tác giả.
+
 ## 5. Kế hoạch Công cụ và Dữ liệu Dự kiến
+
+**Bảng 5:** Kế hoạch phân bổ công cụ OSINT và đầu ra dự kiến cho Case Study 1.
 
 | Công cụ | Nhóm nhiệm vụ | Mục đích thực hiện | Đầu ra dự kiến |
 | :--- | :--- | :--- | :--- |

@@ -18,13 +18,15 @@ Thứ tư là yêu cầu về toàn vẹn dữ liệu và truy vết chuỗi b�
 
 ### 2.2.1. Cấu hình phần cứng và phần mềm
 
-Hệ thống áp dụng mô hình hai máy ảo chạy trên nền phần mềm ảo hóa Oracle VirtualBox 7.1, trong đó Whonix Gateway CLI đảm nhiệm vai trò cổng định tuyến Tor bắt buộc và Kali Linux đóng vai trò máy trạm thực thi công cụ phân tích. Bảng 2.1 tổng hợp chi tiết cấu hình tài nguyên và vai trò kỹ thuật của sáu lớp trong kiến trúc phòng lab:
+Hệ thống áp dụng mô hình hai máy ảo chạy trên nền phần mềm ảo hóa Oracle VirtualBox 7.2.22, trong đó Whonix Gateway CLI đảm nhiệm vai trò cổng định tuyến Tor bắt buộc và Kali Linux đóng vai trò máy trạm thực thi công cụ phân tích. Bảng 2.1 tổng hợp cấu hình tài nguyên và vai trò kỹ thuật của sáu lớp trong kiến trúc phòng lab:
+
+**Bảng 2.1:** Kiến trúc phân lớp và cấu hình phòng lab OSINT.
 
 | Lớp kiến trúc | Thành phần triển khai | Cấu hình tài nguyên | Vai trò kỹ thuật |
 | :--- | :--- | :--- | :--- |
 | Lớp máy chủ vật lý (Host) | Windows 11 64-bit, bật ảo hóa VT-x hoặc AMD-V | Tối thiểu 16 GB RAM, 80 GB dung lượng đĩa trống | Chạy trình quản lý ảo hóa và lưu trữ gói bằng chứng |
 | Lớp mạng ngoài | Proton VPN giao thức WireGuard, bật Kill Switch | Kết nối chủ động trước khi khởi động máy ảo | Ẩn địa chỉ IP thật trước điểm vào mạng Tor |
-| Lớp ảo hóa | Oracle VirtualBox 7.1 | Quản lý mạng nội bộ ảo hóa và snapshot | Cô lập phần cứng ảo và phục hồi trạng thái sạch |
+| Lớp ảo hóa | Oracle VirtualBox 7.2.22 | Quản lý mạng nội bộ ảo hóa và snapshot | Cô lập phần cứng ảo và phục hồi trạng thái sạch |
 | Lớp định tuyến Tor | Whonix Gateway CLI | 1280 MB RAM, 1 vCPU, 2 giao diện mạng | Ép toàn bộ lưu lượng TCP và DNS đi qua mạng Tor |
 | Lớp máy trạm | Kali Linux VirtualBox Image 64-bit | 3584 MB RAM, 2 vCPU, 60 GB đĩa động | Thực thi bộ công cụ OSINT trong mạng nội bộ `Whonix` |
 | Lớp trình duyệt | Firefox ESR tích hợp sẵn | Profile mặc định sạch, tách Container, tắt WebRTC | Cô lập phiên duyệt web và chặn rò rỉ IP nội bộ |
@@ -49,7 +51,7 @@ flowchart TB
         WG -->|"Ngoài chuẩn"| Drop
     end
 
-    Tor["Mạng Tor 3 chặng<br/>(Entry -> Middle -> Exit)"]
+    Tor["Mạng Tor 3 chặng<br/>(Entry - Middle - Exit)"]
 
     subgraph Host["Lớp máy chủ vật lý (Host)"]
         VPN["Proton VPN + Kill Switch<br/>(Qua VirtualBox NAT - WireGuard)"]
@@ -73,11 +75,13 @@ Sơ đồ trên Hình 2.1 cho thấy nhánh loại bỏ gói tin UDP/ICMP tại 
 
 ### 2.3.1. Nguồn tải chính thức, kiểm tra toàn vẹn và lớp VPN trên Host
 
-Để bảo đảm tính tái lập hoàn chỉnh cho người đọc và giữ thân chương báo cáo tinh gọn, các thao tác giao diện chi tiết được ghi nhận đầy đủ trong tài liệu hướng dẫn cài đặt phòng lab đi kèm đề tài (`deliverables/huong-dan-lab/cai-dat-lab.md`). Bảng 2.2 cung cấp danh mục đầy đủ sáu phần mềm, tiện ích cốt lõi cùng nguồn tải chính thức từ nhà phát hành:
+Để bảo đảm tính tái lập hoàn chỉnh cho người đọc và giữ thân chương báo cáo tinh gọn, các thao tác giao diện được ghi nhận đầy đủ trong tài liệu hướng dẫn cài đặt phòng lab đi kèm đề tài (`deliverables/huong-dan-lab/cai-dat-lab.md`). Bảng 2.2 cung cấp danh mục sáu phần mềm, tiện ích cốt lõi cùng nguồn tải chính thức từ nhà phát hành:
+
+**Bảng 2.2:** Nguồn tải chính thức và gói cài đặt chuẩn cho phòng lab OSINT.
 
 | Thành phần / Phần mềm | Gói cài đặt chuẩn | Nguồn tải chính thức |
 | :--- | :--- | :--- |
-| Oracle VirtualBox 7.1 | `VirtualBox-7.1.x-Win.exe` | <https://www.virtualbox.org/wiki/Downloads> |
+| Oracle VirtualBox 7.2.22 | `VirtualBox-7.2.x-Win.exe` | <https://www.virtualbox.org/wiki/Downloads> |
 | Proton VPN | `ProtonVPN_win_x64.exe` | <https://protonvpn.com/download> |
 | Whonix Gateway CLI | `Whonix-CLI-*.ova` | <https://www.whonix.org/wiki/VirtualBox/CLI> |
 | Kali Linux VirtualBox Image | `kali-linux-*-virtualbox-amd64.7z` | <https://www.kali.org/get-kali/> (mục Virtual Machines) |
@@ -90,7 +94,7 @@ Mọi tệp cài đặt tải từ các nguồn trong Bảng 2.2 đều phải �
 Get-FileHash .\<ten-tep-cai-dat> -Algorithm SHA256
 ```
 
-Sau khi kích hoạt tính năng ảo hóa phần cứng VT-x (Intel) hoặc AMD-V (AMD) trong BIOS/UEFI và cài đặt Oracle VirtualBox 7.1, người thực hiện cài đặt Proton VPN trên máy chủ vật lý, chọn giao thức WireGuard làm mặc định (chỉ chuyển sang OpenVPN nếu mạng cục bộ chặn lưu lượng UDP) và bật tính năng Kill Switch trước khi khởi chạy bất kỳ máy ảo nào (Hình 2.2).
+Sau khi kích hoạt tính năng ảo hóa phần cứng VT-x (Intel) hoặc AMD-V (AMD) trong BIOS/UEFI và cài đặt Oracle VirtualBox 7.2.22, người thực hiện cài đặt Proton VPN trên máy chủ vật lý, chọn giao thức WireGuard làm mặc định và bật tính năng Kill Switch trước khi khởi chạy bất kỳ máy ảo nào (Hình 2.2). Giao thức OpenVPN chỉ dùng thay thế khi mạng cục bộ chặn lưu lượng UDP.
 
 ![Hình 2.2: Trạng thái kết nối Proton VPN và cấu hình Kill Switch trên máy Host](../../data/lab/01-protonvpn-killswitch.png)
 
@@ -102,7 +106,7 @@ Hình 2.2 xác nhận đường hầm mã hóa trên máy chủ vật lý đã s
 
 Quá trình dựng hai máy ảo cô lập và gia cố trình duyệt được triển khai tuần tự theo năm bước kỹ thuật dưới đây, bảo đảm mỗi thành phần đều được kiểm chứng trước khi đóng băng trạng thái gốc.
 
-**Bước 1. Thiết lập cổng định tuyến Whonix Gateway:** Người thực hiện nhập tệp `Whonix-CLI-*.ova` vào VirtualBox tại thư mục minh họa `D:\OSINT-Lab\Whonix-Gateway\`. Nếu gói `.ova` nhập kèm máy ảo `Whonix-Workstation`, cần xóa bỏ máy ảo này để tiết kiệm dung lượng đĩa do Kali Linux đảm nhiệm vai trò máy trạm thay thế. Thiết lập phần cứng với 1280 MB RAM, 1 vCPU; gán `Adapter 1` ở chế độ `NAT` và `Adapter 2` ở chế độ `Internal Network` với tên mạng `Whonix`. Khởi động Whonix Gateway, hoàn tất thiết lập mặc định trên dòng lệnh, cập nhật gói bằng `sudo apt update && sudo apt full-upgrade -y` và xác nhận kết nối mạng Tor thông qua lệnh `whonixcheck` (Hình 2.3).
+**Bước 1. Thiết lập cổng định tuyến Whonix Gateway:** Người thực hiện nhập tệp `Whonix-CLI-*.ova` vào VirtualBox tại thư mục `<VM_STORAGE_DIR>/Whonix-Gateway-CLI/`. Nếu gói `.ova` nhập kèm máy ảo `Whonix-Workstation`, cần xóa bỏ máy ảo này để tiết kiệm dung lượng đĩa do Kali Linux đảm nhiệm vai trò máy trạm thay thế. Thiết lập phần cứng với 1280 MB RAM, 1 vCPU; gán `Adapter 1` ở chế độ `NAT` và `Adapter 2` ở chế độ `Internal Network` với tên mạng `Whonix`. Khởi động Whonix Gateway, hoàn tất thiết lập mặc định trên dòng lệnh, cập nhật gói bằng `upgrade-nonroot` và xác nhận kết nối mạng Tor thông qua lệnh `whonixcheck` (Hình 2.3).
 
 ![Hình 2.3: Kết quả kiểm tra kết nối Tor và trạng thái hệ thống bằng lệnh whonixcheck](../../data/lab/02-whonix-gateway-check.png)
 
@@ -110,7 +114,7 @@ Quá trình dựng hai máy ảo cô lập và gia cố trình duyệt được 
 
 Kết quả `whonixcheck` không báo lỗi trên Hình 2.3 chứng tỏ trình nền Tor, đồng bộ thời gian hệ thống và cấu hình proxy trong suốt của Whonix Gateway đã hoạt động đồng bộ. Đây là điều kiện tiên quyết trước khi mở máy trạm Kali Linux.
 
-**Bước 2. Cô lập máy ảo Kali Linux:** Giải nén ảnh máy ảo `kali-linux-*-virtualbox-amd64.7z` vào đường dẫn minh họa `D:\OSINT-Lab\Kali-OSINT\` (người dùng tùy chỉnh phân vùng lưu trữ phù hợp trên máy thực tế nhưng tuyệt đối không đặt trong thư mục người dùng chứa tên thật) và mở tệp `.vbox` bằng VirtualBox. Cấp phát 3584 MB RAM, 2 vCPU và 60 GB đĩa động. Trong mục `Settings > General > Advanced`, đặt `Drag'n'Drop` ở trạng thái `Disabled` và giữ mục `Shared Folders` hoàn toàn trống; người dùng có thể đặt tạm `Shared Clipboard` là `Bidirectional` để thuận tiện sao chép lệnh cài đặt ban đầu nhưng bắt buộc chuyển về `Disabled` trước khi tạo snapshot sạch. Tại mục `Settings > Network > Adapter 1`, chỉ bật chế độ `Internal Network` tên `Whonix`, nhấn tạo địa chỉ MAC mới và không gắn thêm card `NAT` (Hình 2.4).
+**Bước 2. Cô lập máy ảo Kali Linux:** Giải nén ảnh máy ảo `kali-linux-*-virtualbox-amd64.7z` vào thư mục `<VM_STORAGE_DIR>/Kali-OSINT/` trên phân vùng lưu trữ tách biệt và mở tệp `.vbox` bằng VirtualBox. Cấp phát 3584 MB RAM, 2 vCPU và 60 GB đĩa động. Trong mục `Settings > General > Advanced`, đặt `Drag'n'Drop` ở trạng thái `Disabled` và giữ mục `Shared Folders` hoàn toàn trống; người dùng có thể đặt tạm `Shared Clipboard` là `Bidirectional` để thuận tiện sao chép lệnh cài đặt ban đầu nhưng bắt buộc chuyển về `Disabled` trước khi tạo snapshot sạch. Tại mục `Settings > Network > Adapter 1`, chỉ bật chế độ `Internal Network` tên `Whonix`, nhấn tạo địa chỉ MAC mới và không gắn thêm card `NAT` (Hình 2.4).
 
 ![Hình 2.4: Cấu hình Internal Network Whonix và thiết lập cô lập máy ảo Kali Linux](../../data/lab/03-kali-vm-isolation.png)
 
@@ -162,6 +166,8 @@ Mốc chụp `clean-baseline` tại Hình 2.7 đóng vai trò điểm neo chuẩ
 
 Bảng 2.3 ghi nhận các thông số vận hành của phòng lab nhằm đánh giá tính khả thi về tài nguyên phần cứng và độ trễ mạng khi thực thi công cụ OSINT qua định tuyến kép:
 
+**Bảng 2.3:** Thông số vận hành và kiểm chứng tái lập phòng lab.
+
 | Thông số kiểm chứng | Giá trị ghi nhận | Mục đích kiểm chứng |
 | :--- | :--- | :--- |
 | Dung lượng đĩa hai máy ảo ở trạng thái `clean-baseline` | 32 GB | Phù hợp với ngưỡng đĩa trống tối thiểu 80 GB |
@@ -175,6 +181,8 @@ Bảng 2.3 ghi nhận các thông số vận hành của phòng lab nhằm đán
 Thông số độ trễ mạng 380--550 ms qua đường truyền kết hợp VPN và Tor tại Bảng 2.3 là căn cứ kỹ thuật trực tiếp để nhóm hiệu chỉnh ngưỡng thời gian chờ (timeout) và giới hạn tốc độ truy vấn cho các công cụ dòng lệnh cũng như các bộ chuyển đổi trong công cụ điều phối ở Chương 4. Đồng thời, thời gian khôi phục snapshot ngắn giúp quy trình làm sạch môi trường giữa các kịch bản hoàn toàn khả thi về mặt vận hành.
 
 Để chuẩn hóa bước nghiệm thu an toàn trước khi thu thập dữ liệu, Bảng 2.4 quy định năm hạng mục xác minh chống rò rỉ bắt buộc trước mỗi phiên thực nghiệm:
+
+**Bảng 2.4:** Bảng kiểm xác minh chống rò rỉ năm hạng mục trước mỗi phiên thực nghiệm.
 
 | STT | Hạng mục kiểm tra chống rò rỉ | Cách thức và lệnh kiểm chứng | Tiêu chí đạt chuẩn |
 | :--- | :--- | :--- | :--- |
@@ -210,7 +218,7 @@ find raw/ logs/ screenshots/ -type f | sort | xargs sha256sum > evidence.sha256
 tar -czvf case-0X-evidence.tar.gz raw/ logs/ screenshots/ evidence.sha256
 ```
 
-Quy trình xuất gói dữ liệu ra khỏi máy ảo gồm ba thao tác chặt chẽ nhằm ngăn kết nối mạng song song với chia sẻ tệp: trước tiên, bỏ tích `Cable Connected` trong mục `Settings > Network > Adapter 1` của Kali Linux để ngắt hoàn toàn mạng máy ảo; tiếp theo, gắn tạm thư mục trao đổi minh họa `D:\OSINT-Lab\exchange\` (người dùng thay đổi đường dẫn theo máy thực tế nhưng không đặt trong thư mục chứa tên cá nhân) vào mục `Shared Folders` để sao chép tệp nén `case-0X-evidence.tar.gz` ra ngoài rồi gỡ bỏ ngay thư mục chia sẻ khỏi cài đặt máy ảo; cuối cùng, tắt máy ảo và khôi phục cả Whonix Gateway lẫn Kali Linux về snapshot `clean-baseline`.
+Quy trình xuất gói dữ liệu ra khỏi máy ảo gồm ba thao tác chặt chẽ nhằm ngăn kết nối mạng song song với chia sẻ tệp: trước tiên, bỏ tích `Cable Connected` trong mục `Settings > Network > Adapter 1` của Kali Linux để ngắt hoàn toàn mạng máy ảo; tiếp theo, gắn tạm thư mục trao đổi `<VM_EXCHANGE_DIR>` vào mục `Shared Folders` để sao chép tệp nén `case-0X-evidence.tar.gz` ra ngoài rồi gỡ bỏ ngay thư mục chia sẻ khỏi cài đặt máy ảo; cuối cùng, tắt máy ảo và khôi phục cả Whonix Gateway lẫn Kali Linux về snapshot `clean-baseline`.
 
 Trong quá trình thử nghiệm liên tiếp trên cùng một nghiên cứu tình huống, hai máy ảo được giữ trạng thái để làm việc liên tục. Việc khôi phục cả Whonix Gateway lẫn Kali Linux về snapshot `clean-baseline` được thực hiện bắt buộc khi kết thúc hoàn toàn một kịch bản để chuyển sang kịch bản mới, ngay sau khi truy cập các trang web nghi ngờ chứa mã độc, hoặc khi hệ thống phát sinh lỗi cấu hình.
 

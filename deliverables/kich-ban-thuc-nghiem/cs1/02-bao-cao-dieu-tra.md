@@ -10,6 +10,8 @@ Nhóm nghiên cứu mô phỏng sự cố lộ tệp cấu hình `.env` trên Pa
 
 Quá trình thu thập và đóng gói bằng chứng được vận hành trên hạ tầng máy ảo cô lập cài đặt theo `cai-dat-lab.md`:
 
+**Bảng 1:** Cấu hình môi trường phòng lab cô lập khi điều tra Case Study 1.
+
 | Thành phần môi trường | Cấu hình vận hành | Mục đích cô lập |
 | :--- | :--- | :--- |
 | Máy Host | Windows 11, Proton VPN giao thức `WireGuard` bật `Kill Switch` | Ẩn IP thật ở lớp mạng ngoài |
@@ -18,6 +20,8 @@ Quá trình thu thập và đóng gói bằng chứng được vận hành trên
 | Trạng thái và trình duyệt | Snapshot `clean-baseline`; Firefox ESR dùng `Container CS1`, tắt WebRTC | Chống nhiễu chéo và cô lập cookie |
 
 Danh mục đầy đủ các công cụ đã sử dụng trong Case Study 1:
+
+**Bảng 2:** Bộ công cụ thu thập và đầu ra lưu trữ trong Case Study 1.
 
 | Công cụ | Chức năng chính | Đầu ra lưu trữ | Ghi chú thực thi |
 | :--- | :--- | :--- | :--- |
@@ -31,6 +35,8 @@ Danh mục đầy đủ các công cụ đã sử dụng trong Case Study 1:
 | `sha256sum` và `tar` | Tạo hash `SHA-256` toàn vẹn và nén gói bằng chứng | `evidence.sha256`, `case-01-evidence.tar.gz` | Đóng gói dữ liệu trước khi khôi phục snapshot |
 
 Dòng thời gian giai đoạn thu thập và phân tích:
+
+**Bảng 3:** Nhật trình thực hiện thu thập và quan sát Case Study 1.
 
 | Thời điểm ghi nhận | Múi giờ nguồn | Hoạt động thực hiện | Tệp bằng chứng |
 | :--- | :--- | :--- | :--- |
@@ -91,6 +97,8 @@ Công cụ trả về `44` kết quả trên các nền tảng công khai. Đố
 
 Sau khoảng `63 giờ` quan sát, xuất tệp `canary_alerts.csv` từ giao diện quản trị Canarytoken trong container `CS1` vào `~/osint-cases/case-01/raw/canary_alerts.csv`. Hệ thống ghi nhận `50` cảnh báo DNS từ `41` địa chỉ IP resolver khác nhau, toàn bộ đều không phải Tor relay và `50/50` thuộc dải mạng hosting:
 
+**Bảng 4:** Thống kê tổng hợp cảnh báo DNS Canarytoken thu nhận được.
+
 | Chỉ số thống kê | Giá trị ghi nhận |
 | :--- | :--- |
 | Tổng số cảnh báo | `50` trên kênh DNS, `0` Tor relay |
@@ -149,6 +157,8 @@ flowchart LR
 
 ### 3.2. Bảng phát hiện và đánh giá Admiralty Code
 
+**Bảng 5:** Tổng hợp phát hiện và đánh giá độ tin cậy Admiralty Code.
+
 | Mã phát hiện | Quan sát thực tế | Bằng chứng đối chiếu | Admiralty Code | Giới hạn suy luận |
 | :--- | :--- | :--- | :--- | :--- |
 | `F-01` | Tệp `config.env` dòng 8 chứa chuỗi khớp định dạng AWS key với entropy `4,08` | `gitleaksRp.png`, `scan_log.png` | `A1` | Chứng minh khớp rule định dạng, không chứng minh khóa có hiệu lực truy cập |
@@ -164,7 +174,9 @@ Giải thích tiêu chí chấm điểm Admiralty Code:
 
 Dựa trên các phát hiện đã xác minh ở mục `3.2`, nếu sự cố lộ tệp cấu hình `.env` tương tự xảy ra trên hệ thống vận hành thật của một tổ chức, tác động trực tiếp lên tính bí mật, tính toàn vẹn và tính sẵn sàng được phân tích theo bốn nhóm tài sản sau:
 
-| Tài sản hoặc dấu vết lộ lọt | Kênh phát hiện và bằng chứng | Mức độ rủi ro | Tác động ước tính nếu xảy ra trên hệ thống thật |
+**Bảng 6:** Đánh giá mức độ rủi ro và tác động của các dấu vết rò rỉ.
+
+| Tài sản hoặc dấu vết rò rỉ | Kênh phát hiện và bằng chứng | Mức độ rủi ro | Tác động ước tính nếu xảy ra trên hệ thống thật |
 | :--- | :--- | :--- | :--- |
 | Khóa truy cập định dạng AWS (`AKIA...`) | `Gitleaks` phát hiện dòng `8` tệp `config.env` trong lịch sử commit Gist | Cao | Kẻ tấn công có thể chiếm quyền dịch vụ đám mây, trích xuất dữ liệu lưu trữ hoặc tạo tài nguyên gây thiệt hại chi phí |
 | Biến mật khẩu `DB_PASS` và `SMTP_PASS` | Tồn tại trong tệp `config.env` và `lab.env` nhưng bị rule mặc định `Gitleaks` bỏ sót | Cao | Nguy cơ truy cập trái phép cơ sở dữ liệu nội bộ, đánh cắp dữ liệu khách hàng hoặc lạm dụng máy chủ thư gửi email giả mạo |
@@ -209,6 +221,8 @@ Kết quả thực nghiệm của Case Study 1 xác định ba yêu cầu thiế
 3. **Phòng ngừa và phát hiện dài hạn:** Tích hợp `Gitleaks` hoặc `TruffleHog` kèm rule tùy chỉnh cho `DB_PASS`, `SMTP_PASS` vào pre-commit hook và pipeline CI/CD; nạp bí mật qua trình quản lý tập trung thay vì lưu cứng trong mã nguồn; khi giám sát bẫy thụ động cần tạo Canarytoken riêng cho từng kênh kèm token đối chứng nội bộ và đồng bộ toàn bộ `log` theo múi giờ `UTC`.
 
 ### 5.4. Danh mục Bằng chứng
+
+**Bảng 7:** Danh mục bằng chứng và mã băm kiểm chứng toàn vẹn SHA-256.
 
 | Mã bằng chứng | Tên tệp | Giai đoạn | SHA-256 | Nội dung minh chứng |
 | :--- | :--- | :--- | :--- | :--- |

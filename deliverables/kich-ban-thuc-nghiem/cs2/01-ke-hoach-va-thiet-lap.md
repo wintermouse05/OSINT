@@ -2,6 +2,8 @@
 
 ## 1. Thông tin chung
 
+**Bảng 1:** Thông tin chung và cấu hình mục tiêu thực nghiệm Case Study 2.
+
 | Thuộc tính | Nội dung |
 | :--- | :--- |
 | Mã tình huống | Case Study 2 |
@@ -48,6 +50,8 @@ flowchart TD
     FW --> SH
 ```
 
+**Hình 2.1a:** Kiến trúc hạ tầng giả lập ba tầng phục vụ kiểm chứng bề mặt tấn công bên ngoài.
+
 Giải thích kiến trúc ba tầng từ gốc đến ngọn:
 
 - **Tầng 1** là phần danh bạ tên miền do quản trị viên tổ chức cấu hình tại `tenten.vn`, nơi các `A record` cùng trỏ về một địa chỉ IP `203.0.113.10`. Riêng `old-test.` ban đầu được trỏ về máy chủ để xin chứng chỉ, sau đó bị xóa `A record` nhằm tạo tình huống hệ thống cũ đã tắt nhưng dấu vết lịch sử vẫn còn.
@@ -59,6 +63,8 @@ Giải thích kiến trúc ba tầng từ gốc đến ngọn:
 ### 2.2. Danh sách tài sản mục tiêu làm chuẩn đối chiếu
 
 Để đo lường chính xác tỷ lệ phát hiện đúng và tỷ lệ bỏ sót của từng công cụ ở File `02`, nhóm thiết lập `06` `subdomain` và `04` `port` dịch vụ chuẩn trên `osint-lab-cs2.tech` và `203.0.113.10`:
+
+**Bảng 2:** Danh mục tài sản giả lập và mục đích kiểm chứng OSINT trong Case Study 2.
 
 | Tài sản giả lập | Vai trò trong tổ chức | Trạng thái và cấu hình chính | Mục đích kiểm chứng OSINT |
 | :--- | :--- | :--- | :--- |
@@ -88,6 +94,8 @@ Toàn bộ thực nghiệm Case Study 2 tuân thủ bản Quy tắc Giao ước 
 
 Quá trình chuẩn bị máy trạm phân tích tuân thủ mô hình cô lập tại `cai-dat-lab.md`, kết hợp dựng hạ tầng mục tiêu trên đám mây:
 
+**Bảng 3:** Cấu hình môi trường phòng lab cô lập áp dụng cho Case Study 2.
+
 | Thành phần môi trường | Cấu hình vận hành | Mục đích sử dụng |
 | :--- | :--- | :--- |
 | Máy Host | Windows 11, Proton VPN giao thức `WireGuard` bật `Kill Switch` | Ẩn IP thật khi thao tác quản trị |
@@ -97,6 +105,8 @@ Quá trình chuẩn bị máy trạm phân tích tuân thủ mô hình cô lập
 | Hạ tầng mục tiêu | Cloud VM Ubuntu (`203.0.113.10`) và tên miền `osint-lab-cs2.tech` | Đóng vai hạ tầng tổ chức giả lập |
 
 Lộ trình thời gian thiết lập dự kiến trước khi chạy thu thập:
+
+**Bảng 4:** Dòng thời gian thiết lập hạ tầng giả lập Case Study 2 theo chuẩn UTC.
 
 | Mốc thời gian (`UTC`) | Hoạt động thiết lập | Kết quả cần đạt |
 | :--- | :--- | :--- |
@@ -111,6 +121,8 @@ Bước này dựng máy chủ ảo Ubuntu trên đám mây, mở các port mạ
 1. Khởi tạo máy ảo Ubuntu Server gói miễn phí trên AWS EC2 hoặc GCP Compute Engine, ghi nhận địa chỉ IP công cộng `203.0.113.10`.
 2. Trong mục **Security Group** trên AWS hoặc **VPC Firewall** trên GCP, mở kết nối `Inbound TCP` cho các port `22`, `80`, `443` và `8080`.
 3. Đăng nhập trang quản trị DNS của `tenten.vn`, khai báo đầy đủ các `DNS record` theo bảng chuẩn sau:
+
+**Bảng 5:** Cấu hình bản ghi DNS của tên miền `osint-lab-cs2.tech` trước khi thu thập.
 
 | Loại `record` | Tên bản ghi (`Host`) | Giá trị trỏ về (`Value`) | `TTL` (giây) |
 | :--- | :--- | :--- | :--- |
@@ -223,7 +235,13 @@ flowchart LR
     DeleteDNS --> GroundTruth["Tạo xong 5 subdomain sống và 1 subdomain chết"]
 ```
 
+**Hình 2.3a:** Quy trình tạo lập 5 subdomain hoạt động và 1 subdomain ngưng trỏ DNS.
+
+Việc xóa bản ghi `A` của `old-test.` sau khi chứng chỉ SSL/TLS đã được ghi nhận vào nhật ký minh bạch chứng chỉ (`crt.sh`) tạo ra đối chứng rõ ràng để phân biệt khả năng phát hiện tài sản lịch sử với công cụ kiểm tra trạng thái sống.
+
 ## 5. Kế hoạch Công cụ và Dữ liệu Dự kiến
+
+**Bảng 6:** Kế hoạch phân bổ công cụ OSINT và đầu ra dự kiến cho Case Study 2.
 
 | Công cụ | Nhóm nhiệm vụ | Mục đích thực hiện | Đầu ra dự kiến |
 | :--- | :--- | :--- | :--- |

@@ -13,9 +13,13 @@ flowchart TD
     Live -->|"curl + exiftool [EV-08]"| Meta["company_profile.pdf (Author & GPS) + robots.txt"]
 ```
 
+**Hình 1:** Sơ đồ liên kết thực thể Pivot cho Case Study 2.
+
 Quy ước hiển thị: đường nét liền biểu diễn **Quan sát xác thực trực tiếp**; đường nét đứt biểu diễn **Tài sản lịch sử đã ngừng hoạt động**.
 
 ## 2. Bảng Tham chiếu Cạnh Liên kết
+
+**Bảng 1:** Tham chiếu các cạnh liên kết và điều kiện xác nhận trong Case Study 2.
 
 | Mã cạnh | Thực thể nguồn | Thực thể đích | Công cụ và bằng chứng | `Admiralty Code` | Phân loại | Điều kiện xác nhận hoặc bác bỏ |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -25,6 +29,8 @@ Quy ước hiển thị: đường nét liền biểu diễn **Quan sát xác th
 | `E-04` | `www.` | `Author & GPS giả` | `exiftool` (`EV-08`) | `A1` | Quan sát | Trích trực tiếp từ `metadata` tệp `company_profile.pdf` |
 
 ## 3. Bảng Kiểm kê Nút Thực thể
+
+**Bảng 2:** Kiểm kê các nút thực thể và trạng thái xác minh trong Case Study 2.
 
 | Mã nút | Loại thực thể | Giá trị | Trạng thái xác minh | Tham chiếu phát hiện |
 | :--- | :--- | :--- | :--- | :--- |

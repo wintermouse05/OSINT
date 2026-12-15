@@ -12,6 +12,10 @@ flowchart LR
     T2 --> T3["Tầng 3: Tích hợp 10 công cụ vào platform/"]
 ```
 
+**Hình 1:** Mô hình phân tầng sàng lọc 44 công cụ OSINT vào nền tảng tự động hóa.
+
+**Bảng 1:** Tổng hợp số lượng công cụ và mục tiêu của ba tầng phân loại.
+
 | Tầng | Số lượng | Mục đích | Tài liệu tương ứng |
 | :--- | :--- | :--- | :--- |
 | Tầng 1: Danh mục | `44` công cụ (`9` nhóm) | Bao quát cơ chế, cú pháp và giới hạn từng công cụ | `tong-quan-bo-cong-cu.md`, `thuc-hanh-nhom/nhom-01..09` |
@@ -56,6 +60,10 @@ flowchart TD
     G3 & G5 & G6 --> G8
     G8 -->|"chỉ số tổng hợp, từ khóa"| G9["Nhóm 09: Giám sát mở rộng"]
 ```
+
+**Hình 2:** Luồng phối hợp dữ liệu giữa 9 nhóm công cụ OSINT trong hệ thống.
+
+**Bảng 2:** Ma trận phối hợp liên nhóm theo từng loại đầu mối ban đầu.
 
 | Loại đầu mối ban đầu | Chuỗi nhóm phối hợp | Kết quả mục tiêu thu về |
 | :--- | :--- | :--- |

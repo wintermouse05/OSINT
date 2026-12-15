@@ -12,6 +12,8 @@ Thực nghiệm Case Study 3 được triển khai theo phương thức thu th�
 
 Quá trình thu thập thụ động, phân tích sandbox và vận hành script cảnh báo sớm được thực thi hoàn toàn trong môi trường cô lập theo `cai-dat-lab.md`:
 
+**Bảng 1:** Cấu hình môi trường phòng lab cô lập khi điều tra Case Study 3.
+
 | Thành phần môi trường | Cấu hình vận hành | Mục đích cô lập |
 | :--- | :--- | :--- |
 | Máy Host | Windows 11, Proton VPN giao thức `WireGuard` bật `Kill Switch` | Ẩn IP thật ở lớp mạng ngoài |
@@ -20,6 +22,8 @@ Quá trình thu thập thụ động, phân tích sandbox và vận hành script
 | Trạng thái và trình duyệt | Snapshot `clean-baseline`; Firefox ESR dùng `Container CS3`, tắt WebRTC | Xem ảnh chụp `urlscan.io` và `VirusTotal` an toàn |
 
 Danh mục công cụ sử dụng trong Case Study 3:
+
+**Bảng 2:** Bộ công cụ thu thập và đầu ra lưu trữ trong Case Study 3.
 
 | Công cụ | Chức năng chính | Đầu ra lưu trữ | Ghi chú thực thi |
 | :--- | :--- | :--- | :--- |
@@ -33,6 +37,8 @@ Danh mục công cụ sử dụng trong Case Study 3:
 | `sha256sum` và `tar` | Tạo `hash SHA-256` toàn vẹn và nén bằng chứng | `evidence.sha256`, `case-03-evidence.tar.gz` | Đóng gói trước khi khôi phục snapshot |
 
 Dòng thời gian thực thi thu thập:
+
+**Bảng 3:** Nhật trình thực hiện thu thập và quan sát Case Study 3 theo chuẩn UTC.
 
 | Phiên chạy (`UTC`) | Hoạt động thực hiện | Tệp bằng chứng |
 | :--- | :--- | :--- |
@@ -59,6 +65,8 @@ python3 scripts/phishing_monitor.py 2>&1 | tee logs/monitor.log
 ```
 
 Bảng so sánh lượng ứng viên thô và mẫu đại diện chọn lọc từ bốn nguồn:
+
+**Bảng 4:** Thống kê số lượng bản ghi và đóng góp đặc trưng của từng nguồn thu thập.
 
 | Nguồn thu thập | Tổng bản ghi thô | Số ứng viên hợp lệ sau lọc trùng | Đóng góp đặc trưng |
 | :--- | :--- | :--- | :--- |
@@ -91,6 +99,8 @@ done
 ```
 
 Kết quả phân loại `12` ứng viên theo bộ nhãn chuẩn:
+
+**Bảng 5:** Kết quả đối chiếu mẫu ứng viên trên VirusTotal và sandbox `urlscan.io`.
 
 | Tên miền mẫu | Nguồn phát hiện | `VirusTotal` (`Malicious`) | Ảnh chụp `urlscan.io` | Nhãn phân loại |
 | :--- | :--- | :--- | :--- | :--- |
@@ -190,7 +200,13 @@ flowchart TD
     IP1 --> SH["Shodan: port 22, 80, 443 (Nginx)"]
 ```
 
+**Hình 3.1:** Sơ đồ liên kết hạ tầng giữa các tên miền lừa đảo và máy chủ lưu trữ.
+
+Sơ đồ trên Hình 3.1 cho thấy cụm hai tên miền lừa đảo phân giải về cùng một địa chỉ IP `198.51.100.45` và dùng chung chứng chỉ đa tên miền Let's Encrypt, cung cấp dấu hiệu nhận diện cụm hạ tầng của kẻ tấn công.
+
 ### 3.2. Bảng phát hiện và đánh giá `Admiralty Code`
+
+**Bảng 6:** Tổng hợp phát hiện và đánh giá độ tin cậy `Admiralty Code`.
 
 | Mã phát hiện | Quan sát thực tế | Bằng chứng đối chiếu | Mức độ rủi ro | `Admiralty Code` | Giới hạn suy luận |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -235,6 +251,8 @@ Thực nghiệm Case Study 3 đã xây dựng và kiểm chứng hoàn chỉnh q
 3. **Yêu cầu gỡ bỏ (`Takedown`):** Tổng hợp gói bằng chứng gồm bản ghi `WHOIS`, `CT log`, ảnh chụp `urlscan.io` và kết quả `VirusTotal` để gửi yêu cầu thu hồi tên miền và ngưng dịch vụ tới nhà đăng ký cùng nhà cung cấp hosting tương ứng.
 
 ### 5.4. Danh mục Bằng chứng
+
+**Bảng 7:** Danh mục bằng chứng và mã băm kiểm chứng toàn vẹn SHA-256.
 
 | Mã bằng chứng | Tên tệp | Giai đoạn | SHA-256 | Nội dung minh chứng |
 | :--- | :--- | :--- | :--- | :--- |

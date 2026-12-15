@@ -1,7 +1,6 @@
 TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN
 KHOA CÔNG NGHỆ THÔNG TIN
 
----
 
 # ĐỀ CƯƠNG THỰC TẬP DỰ ÁN TỐT NGHIỆP
 
@@ -11,7 +10,6 @@ Platform) phục vụ Quản lý Bề mặt Tấn công và Điều tra Mối đ
 *Research and Development of an Automated OSINT Platform for Attack
 Surface Management and Threat Investigation*
 
----
 
 ## 1. THÔNG TIN CHUNG
 
@@ -32,7 +30,6 @@ Surface Management and Threat Investigation*
 
 **Thời gian thực hiện:** Từ tháng 09/2026 đến tháng 03/2027
 
----
 
 ## 2. NỘI DUNG THỰC HIỆN
 
@@ -112,7 +109,6 @@ Bảng 2: Kế hoạch thực hiện và phân công công việc
 | 02/2027 | Xây dựng bộ chỉ số đo lường hiệu quả (KPI). Tổng hợp toàn bộ tài liệu, hoàn thiện 6 chương báo cáo và thiết kế slide bảo vệ. | Quyển báo cáo hoàn chỉnh và slide trình bày. Hoàn thành bản thảo Chương 6. | Duy Đông, Hữu Nghĩa |
 | 03/2027 | Tiếp nhận ý kiến, chỉnh sửa báo cáo theo góp ý của giảng viên hướng dẫn. Tổ chức diễn tập bảo vệ thử. | Bản in báo cáo hoàn chỉnh, sẵn sàng bảo vệ chính thức trước Hội đồng. | Hùng Linh, Hữu Nghĩa |
 
----
 
 ## Tài liệu tham khảo
 
@@ -144,7 +140,6 @@ Bảng 2: Kế hoạch thực hiện và phân công công việc
 
 [14] R. Azevedo, I. Medeiros, and A. Bessani, "PURE: Generating Quality Threat Intelligence by Clustering and Correlating OSINT," in *2019 18th IEEE International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom)*, 2019. [Online]. Available: <https://www.researchgate.net/publication/334288293_PURE_Generating_Quality_Threat_Intelligence_by_Clustering_and_Correlating_OSINT>.
 
----
 
 XÁC NHẬN CỦA NGƯỜI HƯỚNG DẪN                    TP. Hồ Chí Minh, ngày ___ tháng ___ năm ______
 (Ký và ghi rõ Họ tên)                             NHÓM SINH VIÊN THỰC HIỆN

@@ -12,6 +12,8 @@ Thực nghiệm đánh giá External Attack Surface (EASM) được tiến hành
 
 Quá trình thu thập và đóng gói bằng chứng được vận hành trên hạ tầng máy ảo cô lập cài đặt theo `cai-dat-lab.md`:
 
+**Bảng 1:** Cấu hình môi trường phòng lab cô lập khi điều tra Case Study 2.
+
 | Thành phần môi trường | Cấu hình vận hành | Mục đích cô lập |
 | :--- | :--- | :--- |
 | Máy Host | Windows 11, Proton VPN giao thức `WireGuard` bật `Kill Switch` | Ẩn IP thật ở lớp mạng ngoài |
@@ -20,6 +22,8 @@ Quá trình thu thập và đóng gói bằng chứng được vận hành trên
 | Trạng thái và trình duyệt | Snapshot `clean-baseline`; Firefox ESR dùng `Container CS2`, tắt WebRTC | Chống nhiễu chéo và cô lập cookie |
 
 Danh mục công cụ sử dụng trong Case Study 2:
+
+**Bảng 2:** Bộ công cụ thu thập và đầu ra lưu trữ trong Case Study 2.
 
 | Công cụ | Chức năng chính | Đầu ra lưu trữ | Ghi chú thực thi |
 | :--- | :--- | :--- | :--- |
@@ -34,6 +38,8 @@ Danh mục công cụ sử dụng trong Case Study 2:
 | `sha256sum` và `tar` | Tạo hash `SHA-256` toàn vẹn và nén gói bằng chứng | `evidence.sha256`, `case-02-evidence.tar.gz` | Đóng gói dữ liệu trước khi khôi phục snapshot |
 
 Dòng thời gian thực thi thu thập:
+
+**Bảng 3:** Nhật trình thực hiện thu thập và quan sát Case Study 2 theo chuẩn UTC.
 
 | Phiên chạy (`UTC`) | Hoạt động thực hiện | Tệp bằng chứng |
 | :--- | :--- | :--- |
@@ -65,6 +71,8 @@ comm -23 raw/crtsh.txt <(cat raw/subfinder.txt raw/amass.txt | sort -u) | wc -l
 ```
 
 Bảng so sánh hiệu quả giữa ba nguồn thu thập:
+
+**Bảng 4:** So sánh hiệu quả phát hiện subdomain giữa các công cụ độc lập.
 
 | Công cụ | Tổng phát hiện (`Total`) | Đóng góp riêng (`Unique`) | Thời gian chạy (`Runtime`) | Lỗi ghi nhận (`Error`) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -99,6 +107,8 @@ done
 ```
 
 Bảng phân loại trạng thái hoạt động và công nghệ phát hiện được đối chiếu với `01-ke-hoach-va-thiet-lap.md`:
+
+**Bảng 5:** Hồ sơ trạng thái DNS, HTTP và cấu hình kỹ thuật của từng subdomain.
 
 | `Subdomain` | Trạng thái DNS | `HTTP status code` | Công nghệ và `HTTP header` ghi nhận | Phân loại |
 | :--- | :--- | :--- | :--- | :--- |
@@ -182,7 +192,13 @@ flowchart TD
     Files --> Meta["Metadata PDF: Author, Creator, GPS giả"]
 ```
 
+**Hình 3.1:** Sơ đồ liên kết bề mặt tấn công bên ngoài của `osint-lab-cs2.tech`.
+
+Sơ đồ trên Hình 3.1 tổng hợp các nhánh phơi lộ từ tên miền gốc đến 5 subdomain đang hoạt động, các cổng dịch vụ mở trên Shodan, thiếu sót `Security Header` và siêu dữ liệu nhạy cảm nhúng trong tệp PDF công khai.
+
 ### 3.2. Bảng kiểm kê tài sản phơi lộ
+
+**Bảng 6:** Kiểm kê tài sản phơi lộ theo từng lớp hạ tầng trong Case Study 2.
 
 | Lớp tài sản | Thực thể phát hiện | Trạng thái | Nguồn xác nhận |
 | :--- | :--- | :--- | :--- |
@@ -195,6 +211,8 @@ flowchart TD
 
 ### 3.3. Ma trận công nghệ sử dụng và lỗi cấu hình
 
+**Bảng 7:** Tổng hợp công nghệ nhận diện và vấn đề bảo mật tương ứng.
+
 | Lớp công nghệ | Thành phần phát hiện | Nguồn phát hiện | Vấn đề bảo mật ghi nhận |
 | :--- | :--- | :--- | :--- |
 | Hệ điều hành và SSH | `Ubuntu` và `OpenSSH` (`port` `22`) | `shodan`, `curl -sI` | Mở `port` `22` công khai toàn Internet |
@@ -203,6 +221,8 @@ flowchart TD
 | Frontend và TLS | `Bootstrap 5`, `Let's Encrypt` (`TLS 1.2/1.3`) | `httpx-toolkit`, `URLScan`, `BuiltWith` | Thiếu `HSTS`, `X-Frame-Options` và `CSP` |
 
 ### 3.4. Bảng phát hiện, mức độ rủi ro và đánh giá Admiralty Code
+
+**Bảng 8:** Tổng hợp phát hiện và đánh giá độ tin cậy Admiralty Code.
 
 | Mã phát hiện | Quan sát thực tế | Bằng chứng đối chiếu | Mức độ rủi ro | Admiralty Code | Giới hạn suy luận |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -243,6 +263,8 @@ Thực nghiệm Case Study 2 hoàn thành đầy đủ bốn mục tiêu đánh 
 3. **Cải thiện ngắn hạn (Rủi ro Trung bình và Thấp):** Bổ sung đầy đủ `Security Header` gồm `Strict-Transport-Security`, `X-Frame-Options` và `Content-Security-Policy`; nâng cấp chính sách `SPF` từ `~all` lên `-all` kèm bản ghi `DMARC`.
 
 ### 5.4. Danh mục Bằng chứng
+
+**Bảng 9:** Danh mục bằng chứng và mã băm kiểm chứng toàn vẹn SHA-256.
 
 | Mã bằng chứng | Tên tệp | Giai đoạn | SHA-256 | Nội dung minh chứng |
 | :--- | :--- | :--- | :--- | :--- |

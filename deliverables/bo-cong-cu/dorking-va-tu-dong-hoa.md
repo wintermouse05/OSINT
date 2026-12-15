@@ -38,6 +38,8 @@ flowchart LR
     Q3 --> Q4["Thu hồi quyền truy cập trên máy chủ và xóa cache chỉ mục"]
 ```
 
+**Hình 1:** Quy trình xử lý phòng thủ khi phát hiện tài liệu nhạy cảm qua Google Dorking.
+
 Khi phát hiện tệp cấu hình và bản sao lưu xuất hiện trên kết quả tìm kiếm, quản trị viên cần cấu hình chặn truy cập trực tiếp tại máy chủ web (`Nginx` và `Apache`), xóa tệp khỏi thư mục công khai, xoay vòng khóa bí mật bị lộ và gửi yêu cầu xóa URL khỏi bộ nhớ đệm qua Google Search Console thay vì chỉ thêm quy tắc vào `robots.txt`.
 
 > **[SỐ LIỆU MÔ PHỎNG — CẦN THAY BẰNG SỐ THẬT KHI CHẠY THẬT]:** Các ví dụ `osint-lab-cs2.tech` và `example.org` ở trên là mẫu cú pháp chuẩn; khi thực nghiệm cần chạy trên tên miền hợp pháp của nhóm và đính kèm ảnh chụp màn hình kết quả tìm kiếm thực tế.

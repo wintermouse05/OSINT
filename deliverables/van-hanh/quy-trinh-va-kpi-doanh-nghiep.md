@@ -13,9 +13,15 @@ flowchart TD
     Out1 & Out2 --> Resp["4. Xác minh thủ công, Ứng phó Sự cố & Cập nhật Tập tài sản gốc"]
 ```
 
+**Hình 1:** Kiến trúc vận hành giám sát OSINT phòng thủ tự động dựa trên nền tảng `platform/`.
+
+Mô hình trên Hình 1 kết hợp thu thập định kỳ, so sánh biến động và kiểm chứng thủ công thành một vòng lặp khép kín, hỗ trợ xuất cảnh báo linh hoạt cho cả doanh nghiệp vừa và nhỏ lẫn tổ chức có trung tâm `SOC`.
+
 ## 2. Quy trình Vận hành `platform/` và Phân công Trách nhiệm
 
 ### 2.1. Ba luồng giám sát tự động trong `platform/`
+
+**Bảng 1:** Ba luồng giám sát tự động và chu kỳ khuyến nghị trên nền tảng `platform/`.
 
 | Cụm module trên `platform/` | Nguồn dữ liệu điều phối | Chu kỳ khuyến nghị | Đầu ra tự động |
 | :--- | :--- | :--- | :--- |
@@ -25,12 +31,16 @@ flowchart TD
 
 ### 2.2. Hai mô hình tích hợp theo quy mô doanh nghiệp
 
+**Bảng 2:** Hai mô hình tích hợp theo quy mô hạ tầng doanh nghiệp.
+
 | Mô hình triển khai | Đối tượng phù hợp | Cách tích hợp với hạ tầng sẵn có |
 | :--- | :--- | :--- |
 | **Mô hình doanh nghiệp vừa và nhỏ** | Tổ chức chưa có đội trực `SOC` riêng | Cài đặt `platform/` chạy định kỳ qua `Cron`, tự xuất báo cáo `HTML/JSON` và gửi cảnh báo qua `Webhook` hoặc `Email` |
 | **Mô hình doanh nghiệp lớn** | Ngân hàng, tổ chức tài chính, doanh nghiệp có `SOC` | Đẩy luồng cảnh báo `JSON` từ `platform/` vào `SIEM` (`Wazuh`, `Splunk`), hệ thống xử lý phiếu (`Jira`, `TheHive`) và danh sách chặn tại `Proxy`/`Email Gateway` |
 
 ### 2.3. Phân công trách nhiệm và nguyên tắc xác minh
+
+**Bảng 3:** Phân công trách nhiệm vận hành giữa các bộ phận trong doanh nghiệp.
 
 | Bộ phận | Trách nhiệm chính trong quy trình |
 | :--- | :--- |
@@ -40,6 +50,8 @@ flowchart TD
 | **Quản lý và Vận hành** | Theo dõi bảng `KPI` định kỳ hàng tháng và điều phối nguồn lực khi phát sinh sự cố mức Cao |
 
 ## 3. Bộ Chỉ số Đo lường Hiệu quả (`KPI`)
+
+**Bảng 4:** Bộ bảy chỉ số đo lường hiệu quả (`KPI`) cho hoạt động OSINT phòng thủ.
 
 | Mã `KPI` | Tên chỉ số | Công thức hoặc cách đo | Ngưỡng mục tiêu | Ý nghĩa vận hành và hành động khi vượt ngưỡng |
 | :--- | :--- | :--- | :--- | :--- |
@@ -58,6 +70,8 @@ Trong vận hành thực tế, doanh nghiệp thiết lập tập tài sản g�
 ### 4.1. Ví dụ bảng tổng hợp `KPI` cuối tháng tại một doanh nghiệp mẫu
 
 Dựa trên giả lập `01` tháng vận hành tại một doanh nghiệp thương mại điện tử gồm `15` cảnh báo phát ra (`12` `True Positive`, `03` `False Positive`), bảng kết quả xuất ra từ `platform/` như sau:
+
+**Bảng 5:** Ví dụ bảng tổng hợp chỉ số `KPI` cuối tháng tại doanh nghiệp mẫu.
 
 | Mã `KPI` | Số liệu ghi nhận trong tháng | Kết quả tính toán | Đánh giá so với ngưỡng mục tiêu |
 | :--- | :--- | :--- | :--- |

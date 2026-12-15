@@ -13,9 +13,13 @@ flowchart TD
     IP1 -.->|"Giả thuyết cùng hạ tầng: Shodan [EV-04]"| Ports["Port 22, 80, 443 (Nginx)"]
 ```
 
+**Hình 1:** Sơ đồ liên kết thực thể Pivot cho Case Study 3.
+
 Quy ước hiển thị: đường nét liền biểu diễn **Quan sát xác thực trực tiếp**; đường nét đứt biểu diễn **Giả thuyết cần kiểm chứng hoặc False Positive**.
 
 ## 2. Bảng Tham chiếu Cạnh Liên kết
+
+**Bảng 1:** Tham chiếu các cạnh liên kết và điều kiện xác nhận trong Case Study 3.
 
 | Mã cạnh | Thực thể nguồn | Thực thể đích | Công cụ và bằng chứng | `Admiralty Code` | Phân loại | Điều kiện xác nhận hoặc bác bỏ |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -25,6 +29,8 @@ Quy ước hiển thị: đường nét liền biểu diễn **Quan sát xác th
 | `E-04` | `paypal.com` | `paypal-careers-blog.org` | `crt.sh`, `urlscan.io` (`EV-03b`) | `A1` | Bác bỏ (`FP`) | `00/93` engine và ảnh chụp là trang *parked domain* |
 
 ## 3. Bảng Kiểm kê Nút Thực thể
+
+**Bảng 2:** Kiểm kê các nút thực thể và trạng thái xác minh trong Case Study 3.
 
 | Mã nút | Loại thực thể | Giá trị | Trạng thái xác minh | Tham chiếu phát hiện |
 | :--- | :--- | :--- | :--- | :--- |

@@ -4,6 +4,8 @@
 
 Tài liệu này quy định Quy tắc Phạm vi Thực nghiệm (`ROE`) và cam kết tuân thủ pháp lý cho hoạt động thu thập thông tin nguồn mở thuộc **Đề cương Thực tập Dự án Tốt nghiệp** tại **Khoa Công nghệ Thông tin, Trường Đại học Khoa học Tự nhiên**. Mọi kịch bản chỉ thực hiện trên hạ tầng do nhóm tự sở hữu hoặc qua truy vấn thụ động từ dữ liệu công khai hợp pháp, tuân thủ Luật An ninh mạng `2018` và Nghị định `13/2023/NĐ-CP` về bảo vệ dữ liệu cá nhân.
 
+**Bảng 1:** Thông tin chung và chuẩn vận hành của đề tài.
+
 | Thuộc tính | Nội dung quy định |
 | :--- | :--- |
 | Đề tài | Nghiên cứu Bộ công cụ OSINT: Các kỹ thuật Thu thập và Phân tích Thông tin Nguồn mở phục vụ Điều tra và Phòng thủ An ninh mạng |
@@ -18,6 +20,8 @@ Tài liệu này quy định Quy tắc Phạm vi Thực nghiệm (`ROE`) và cam
 ## 2. Ma trận Kỹ thuật, Giới hạn Tốc độ và Chính sách Che Thông tin
 
 ### 2.1. Phân cấp kỹ thuật được phép và giới hạn truy vấn
+
+**Bảng 2:** Phân cấp kỹ thuật thu thập được phép và giới hạn thực thi.
 
 | Phân nhóm kỹ thuật | Công cụ áp dụng | Điều kiện và giới hạn thực thi |
 | :--- | :--- | :--- |
@@ -38,6 +42,8 @@ Trước khi đưa ảnh chụp màn hình hoặc tệp đầu ra vào thư mụ
 
 ### 3.1. Case Study 1 — Điều tra Rò rỉ Dữ liệu Giả lập
 
+**Bảng 3:** Hồ sơ phạm vi và cam kết cho Case Study 1.
+
 | Hạng mục | Quy định áp dụng cho `Case Study 1` |
 | :--- | :--- |
 | **Tài sản trong phạm vi** | Hộp thư `osintlab123@protonmail.com`, tài khoản `osinlab353` trên Pastebin, GitHub Gist lab, tên miền `osint-lab.duckdns.org` và `DNS Canarytoken` |
@@ -47,6 +53,8 @@ Trước khi đưa ảnh chụp màn hình hoặc tệp đầu ra vào thư mụ
 
 ### 3.2. Case Study 2 — Đánh giá External Attack Surface
 
+**Bảng 4:** Hồ sơ phạm vi và cam kết cho Case Study 2.
+
 | Hạng mục | Quy định áp dụng cho `Case Study 2` |
 | :--- | :--- |
 | **Tài sản trong phạm vi** | Tên miền tự sở hữu `osint-lab-cs2.tech` đăng ký tại `tenten.vn` và Cloud VM `203.0.113.10` mở `04` `port` gồm `22`, `80`, `443`, `8080` |
@@ -55,6 +63,8 @@ Trước khi đưa ảnh chụp màn hình hoặc tệp đầu ra vào thư mụ
 | **Thu hồi sau thực nghiệm** | Tắt Cloud VM và đóng `port` thử nghiệm `8080` sau khi hoàn tất thu thập và đối chiếu `Shodan` |
 
 ### 3.3. Case Study 3 — Giám sát Phát hiện Chiến dịch Phishing
+
+**Bảng 5:** Hồ sơ phạm vi và cam kết cho Case Study 3.
 
 | Hạng mục | Quy định áp dụng cho `Case Study 3` |
 | :--- | :--- |
@@ -73,6 +83,12 @@ flowchart TD
     E1 -->|"Cấp 3: Cloud VM CS2 có truy cập bất thường"| A3["Đóng Firewall, thu hồi VM và báo GVHD trong 2 giờ"]
 ```
 
+**Hình 1:** Lưu đồ phân cấp sự cố và quy trình xử lý khẩn cấp trong quá trình thực nghiệm.
+
+Lưu đồ trên Hình 1 phân tách ba mức phản ứng tương ứng với mức độ rủi ro kỹ thuật và pháp lý, bảo đảm mọi sự cố vượt phạm vi hoặc nghi ngờ rò rỉ thông tin đều được ngắt kết nối ngay lập tức và báo cáo kịp thời.
+
+**Bảng 6:** Chi tiết phân cấp sự cố, thời hạn báo cáo và đầu mối xử lý.
+
 | Cấp độ | Tình huống điển hình | Thời hạn báo cáo | Đầu mối tiếp nhận và xử lý |
 | :--- | :--- | :--- | :--- |
 | **Cấp 1** | Máy chủ `crt.sh` trả lỗi `502` hoặc `VirusTotal` báo `429` | Ghi vào `log` phiên | Tăng thời gian chờ `sleep`, không gửi lặp liên tục |
@@ -82,6 +98,8 @@ flowchart TD
 ## 5. Bảng Kiểm Trước Phiên và Xác nhận Cam kết
 
 ### 5.1. Bảng kiểm trước mỗi phiên chạy lab
+
+**Bảng 7:** Danh mục kiểm tra an toàn bắt buộc trước mỗi phiên chạy lab.
 
 | STT | Hạng mục kiểm tra trước khi thực thi | Xác nhận |
 | :--- | :--- | :--- |
@@ -95,6 +113,8 @@ flowchart TD
 ### 5.2. Xác nhận Cam kết Thực hiện Theo Từng Case Study
 
 Nhóm sinh viên gồm `Nguyễn Phan Hùng Linh`, `Đỗ Duy Đông`, `Lương Văn Dũng` và `Trần Hữu Nghĩa` cam kết tuân thủ quy định về phạm vi, đạo đức nghiên cứu và bảo mật thông tin nêu trên trong suốt quá trình thực hiện dự án tốt nghiệp:
+
+**Bảng 8:** Xác nhận trách nhiệm thực hiện theo từng Case Study.
 
 | Case Study | Thành viên phụ trách chính | Thời gian thực hiện (`UTC`) | Bằng chứng sở hữu hoặc phạm vi | Trạng thái xác nhận |
 | :--- | :--- | :--- | :--- | :--- |

@@ -13,6 +13,11 @@
 % ============================================================
 \appendix
 \renewcommand{\chaptername}{Phụ lục}
+\titlecontents{chapter}[0pt]
+  {\addvspace{4pt}\bfseries}
+  {Phụ lục \thecontentslabel.\quad}
+  {}
+  {\titlerule*[0.5pc]{.}\contentspage}
 \titleformat{\chapter}[display]
   {\normalfont\centering\bfseries\fontsize{15pt}{19pt}\selectfont}
   {PHỤ LỤC \thechapter}
@@ -32,7 +37,7 @@ Mọi phiên thực nghiệm tại phòng lab phải tuân thủ khung giới h�
 \hline
 \textbf{STT} & \textbf{Hạng mục kiểm tra trước phiên} & \textbf{Trạng thái} \\ \hline
 01 & Máy host đã bật Proton VPN giao thức WireGuard và kích hoạt Kill Switch & Bắt buộc \\ \hline
-02 & Whonix Gateway và máy ảo Kali Linux đã khôi phục về snapshot \texttt{clean-baseline} & Bắt buộc \\ \hline
+02 & Whonix Gateway và máy ảo Kali Linux đã khôi phục về snapshot \texttt{clean-\allowbreak baseline} & Bắt buộc \\ \hline
 03 & Trình duyệt Firefox ESR mở đúng hồ sơ Container riêng cho kịch bản và tắt WebRTC & Bắt buộc \\ \hline
 04 & Đồng hồ ghi nhật ký sử dụng chuẩn UTC qua lệnh \texttt{date -u} & Bắt buộc \\ \hline
 05 & Mục tiêu thực thi nằm đúng trong hồ sơ phạm vi của nghiên cứu tình huống tương ứng & Bắt buộc \\ \hline
@@ -45,16 +50,16 @@ Việc đối chiếu đầy đủ sáu hạng mục tại Bảng~\ref{tab:roe_c
 
 \chapter{Cấu trúc bộ ba biểu mẫu chuẩn OSINT}
 
-Bộ biểu mẫu chuẩn hóa tại \texttt{deliverables/bieu-mau/} gồm ba thành phần liên kết chặt chẽ với nhau nhằm đồng bộ quy trình ghi nhận thủ công và tự động:
+Bộ biểu mẫu chuẩn hóa tại \texttt{deliverables/\allowbreak bieu-mau/} gồm ba thành phần liên kết chặt chẽ với nhau nhằm đồng bộ quy trình ghi nhận thủ công và tự động:
 \begin{itemize}[leftmargin=1.2cm, itemsep=2pt]
-  \item \texttt{mau-bao-cao-osint.md}: Gồm 7 mục chuẩn hóa từ thông tin hồ sơ (phân loại chia sẻ thông tin TLP, mốc UTC), tóm tắt kết quả, phạm vi và công cụ, sơ đồ liên kết, bảng phát hiện gắn Admiralty Code, chỉ số định lượng, khuyến nghị theo mức độ ưu tiên và phụ lục danh mục bằng chứng kèm mã băm SHA-256.
-  \item \texttt{mau-nhat-trinh-dieu-tra.md}: Chuẩn hóa cấu trúc ghi nhật ký từng phiên thao tác gồm mốc bắt đầu và kết thúc UTC, lệnh chạy, tham số đã che khóa API, mã thoát và đường dẫn tệp đầu ra thô.
-  \item \texttt{mau-so-do-pivot.md}: Quy định ký hiệu chuẩn phân tách nút thực thể đã xác minh (viền liền) với nút đang ở dạng giả thuyết (viền đứt) nhằm loại trừ sai sót khi diễn giải liên kết.
+  \item \texttt{mau-bao-\allowbreak cao-osint.md}: Gồm 7 mục chuẩn hóa từ thông tin hồ sơ (phân loại chia sẻ thông tin TLP, mốc UTC), tóm tắt kết quả, phạm vi và công cụ, sơ đồ liên kết, bảng phát hiện gắn Admiralty Code, chỉ số định lượng, khuyến nghị theo mức độ ưu tiên và phụ lục danh mục bằng chứng kèm mã băm SHA-256.
+  \item \texttt{mau-nhat-\allowbreak trinh-dieu-tra.md}: Chuẩn hóa cấu trúc ghi nhật ký từng phiên thao tác gồm mốc bắt đầu và kết thúc UTC, lệnh chạy, tham số đã che khóa API, mã thoát và đường dẫn tệp đầu ra thô.
+  \item \texttt{mau-so-\allowbreak do-pivot.md}: Quy định ký hiệu chuẩn phân tách nút thực thể đã xác minh (viền liền) với nút đang ở dạng giả thuyết (viền đứt) nhằm loại trừ sai sót khi diễn giải liên kết.
 \end{itemize}
 
 \chapter{Lược đồ cơ sở dữ liệu SQLite và mẫu JSON Adapter}
 
-Lược đồ SQLite trong tệp \texttt{platform/db/schema.sql} định nghĩa sáu bảng chính cùng bốn chỉ mục kết hợp phục vụ lưu trữ bất biến và đối chiếu biến động cho công cụ điều phối Orchestrator:
+Lược đồ SQLite trong tệp \texttt{platform/db/schema.sql} định nghĩa sáu bảng chính cùng bốn chỉ mục kết hợp phục vụ lưu trữ nguyên bản và đối chiếu biến động cho công cụ điều phối Orchestrator:
 
 \begin{lstlisting}[language=SQL]
 PRAGMA foreign_keys = ON;
@@ -125,7 +130,7 @@ CREATE INDEX IF NOT EXISTS idx_scans_project_started
     ON scans (project_id, started_at DESC);
 \end{lstlisting}
 
-Lược đồ SQLite trên sử dụng khóa ngoại liên kết tầng kèm tùy chọn \texttt{ON DELETE CASCADE} để bảo đảm tính toàn vẹn tham chiếu khi dọn dẹp dự án thử nghiệm, đồng thời ép chuẩn dấu thời gian UTC dạng ISO 8601 thông qua hàm \texttt{strftime}. Ràng buộc duy nhất \texttt{UNIQUE (scan\_id, asset\_type, value)} kết hợp bảng trung gian \texttt{asset\_sources} cho phép gộp trùng lặp tài sản mà không mất dấu vết công cụ phát hiện.
+Lược đồ SQLite trên sử dụng khóa ngoại liên kết tầng kèm tùy chọn \texttt{ON DELETE CASCADE} để bảo đảm tính toàn vẹn tham chiếu khi dọn dẹp dự án thử nghiệm, đồng thời ép chuẩn dấu thời gian UTC dạng ISO 8601 thông qua hàm \texttt{strftime}. Ràng buộc duy nhất \texttt{UNIQUE (scan\_\allowbreak id, asset\_\allowbreak type, value)} kết hợp bảng trung gian \texttt{asset\_\allowbreak sources} cho phép gộp trùng lặp tài sản mà không mất dấu vết công cụ phát hiện.
 
 Mẫu bản ghi chuẩn hóa thống nhất đầu ra giữa các Adapter trước khi nạp vào bảng \texttt{assets}:
 
@@ -154,16 +159,16 @@ Bảng~\ref{tab:cs1_evidence} liệt kê các bằng chứng hiện có của Ca
 \begin{tabular}{|C{1.4cm}|L{5.1cm}|L{2.2cm}|L{5.0cm}|}
 \hline
 \textbf{Mã} & \textbf{Tên tệp} & \textbf{Giai đoạn} & \textbf{Nội dung minh chứng} \\ \hline
-EV-01 & \texttt{account-proton-email.png} & Thiết lập & Hộp thư xác minh đăng ký Pastebin \\ \hline
-EV-02 & \texttt{account-pastebin.png} & Thiết lập & Hồ sơ Pastebin sạch trước đặt mồi \\ \hline
-EV-03 & \texttt{duck-dns.png}, \texttt{duckdns\_dig.txt} & Thiết lập & Cấu hình DuckDNS đã che và bản ghi A \\ \hline
-EV-04 & \texttt{create\_token\_canary.png}, \texttt{alert-Canary.png} & Thiết lập & Tạo DNS Canarytoken và cảnh báo thử \\ \hline
-EV-05 & \texttt{fake-data.png}, \texttt{lab.env} & Thiết lập & Nội dung tệp cấu hình giả lập \\ \hline
-EV-06 & \texttt{post-pastebin.png} & Đặt mồi & Bài đăng \texttt{OSINT-LAB-CS1-env} trên Pastebin \\ \hline
-EV-07 & \texttt{scan\_log.png} & Thu thập & Nhật ký chạy \texttt{scan\_lab.py} \\ \hline
+EV-01 & \texttt{account-\allowbreak proton-\allowbreak email.png} & Thiết lập & Hộp thư xác minh đăng ký Pastebin \\ \hline
+EV-02 & \texttt{account-\allowbreak pastebin.png} & Thiết lập & Hồ sơ Pastebin sạch trước đặt mồi \\ \hline
+EV-03 & \texttt{duck-dns.png}, \texttt{duckdns\_\allowbreak dig.txt} & Thiết lập & Cấu hình DuckDNS đã che và bản ghi A \\ \hline
+EV-04 & \texttt{create\_\allowbreak token\_\allowbreak canary.png}, \texttt{alert-\allowbreak Canary.png} & Thiết lập & Tạo DNS Canarytoken và cảnh báo thử \\ \hline
+EV-05 & \texttt{fake-\allowbreak data.png}, \texttt{lab.env} & Thiết lập & Nội dung tệp cấu hình giả lập \\ \hline
+EV-06 & \texttt{post-\allowbreak pastebin.png} & Đặt mồi & Bài đăng \texttt{OSINT-\allowbreak LAB-\allowbreak CS1-env} trên Pastebin \\ \hline
+EV-07 & \texttt{scan\_\allowbreak log.png} & Thu thập & Nhật ký chạy \texttt{scan\_\allowbreak lab.py} \\ \hline
 EV-08 & \texttt{gitleaksRp.png} & Thu thập & Kết quả quét Gitleaks phát hiện khóa giả \\ \hline
 EV-09 & \texttt{sherlock.png}, \texttt{sherlock} & Thu thập & Kết quả Sherlock 44 liên kết \\ \hline
-EV-10 & \texttt{canary\_alerts.csv}, \texttt{canary\_alerts\_map.png} & Phân tích & Dữ liệu 50 cảnh báo DNS và bản đồ phân bố \\ \hline
+EV-10 & \texttt{canary\_\allowbreak alerts.csv}, \texttt{canary\_\allowbreak alerts\_\allowbreak map.png} & Phân tích & Dữ liệu 50 cảnh báo DNS và bản đồ phân bố \\ \hline
 \end{tabular}
 }
 \end{table}
@@ -177,11 +182,11 @@ Mười mã bằng chứng trong Bảng~\ref{tab:cs1_evidence} bao phủ xuyên 
 Nhóm sinh viên thực hiện đề tài \textit{Nghiên cứu bộ công cụ OSINT: Các kỹ thuật thu thập và phân tích thông tin nguồn mở phục vụ điều tra và phòng thủ an ninh mạng} cam kết tuân thủ nghiêm ngặt năm điều khoản đạo đức và pháp lý xuyên suốt quá trình nghiên cứu và bảo vệ đồ án:
 
 \begin{enumerate}[leftmargin=1.2cm, itemsep=2pt]
-  \item \textbf{Tuân thủ tuyệt đối phạm vi ROE:} Mọi công cụ thu thập chủ động ở mức nhẹ (\texttt{httpx-toolkit}, \texttt{curl}, \texttt{onionscan}) chỉ được thực thi trên hạ tầng, tài khoản thử nghiệm hoặc dịch vụ ẩn do chính nhóm khởi tạo và sở hữu; tuyệt đối không quét cổng, dò tìm lỗ hổng (\texttt{nmap}, \texttt{masscan}, \texttt{nuclei}, \texttt{hydra}, \texttt{sqlmap}) lên máy chủ hoặc dải mạng bên ngoài chưa được ủy quyền.
-  \item \textbf{Bảo vệ dữ liệu cá nhân và tuân thủ pháp luật Việt Nam:} Nghiêm chỉnh chấp hành Luật An ninh mạng số 24/2018/QH14, Điều 288 Bộ luật Hình sự 2015 và Nghị định 13/2023/NĐ-CP. Dữ liệu thu thập chỉ giới hạn ở thông tin công khai phục vụ mục tiêu phòng thủ; toàn bộ tên người, email ngoài phạm vi, khóa API, số thẻ thanh toán và đường dẫn hệ điều hành thật đều được che mờ trước khi đưa vào báo cáo.
-  \item \textbf{Không khai thác vượt quyền và không giữ danh tính giả danh bên thứ ba:} Không sử dụng mật khẩu, token hoặc điểm yếu cấu hình phát hiện từ kho dữ liệu mở để đăng nhập hoặc trích xuất dữ liệu; không tạo tài khoản giả danh bên thứ ba trong các kịch bản tự động.
-  \item \textbf{An toàn gián tiếp với liên kết độc hại:} Trong nghiên cứu tình huống phòng thủ lừa đảo (Case Study 3), mọi quan sát giao diện nghi ngờ đều thực hiện gián tiếp qua sandbox \texttt{urlscan.io} trong môi trường trình duyệt cô lập trên Whonix và Kali Linux, không truy cập trực tiếp từ mạng máy host cá nhân.
-  \item \textbf{Trung thực dữ liệu và bảo toàn chuỗi lưu vết SHA-256:} Tách bạch minh bạch giữa số liệu thật đã thực nghiệm (Case Study 1) với các bộ số liệu thiết kế phục vụ kiểm chứng (Case Study 2, Case Study 3, 15 công cụ và Orchestrator); bảo toàn dữ liệu thô kèm dấu thời gian UTC và mã băm SHA-256.
+  \item \textit{Tuân thủ nghiêm ngặt phạm vi ROE:} Mọi công cụ thu thập chủ động ở mức nhẹ (\texttt{httpx-toolkit}, \texttt{curl}, \texttt{onionscan}) chỉ được thực thi trên hạ tầng, tài khoản thử nghiệm hoặc dịch vụ ẩn do chính nhóm khởi tạo và sở hữu; tuyệt đối không quét cổng, dò tìm lỗ hổng (\texttt{nmap}, \texttt{masscan}, \texttt{nuclei}, \texttt{hydra}, \texttt{sqlmap}) lên máy chủ hoặc dải mạng bên ngoài chưa được ủy quyền.
+  \item \textit{Bảo vệ dữ liệu cá nhân và tuân thủ pháp luật Việt Nam:} Nghiêm chỉnh chấp hành Luật An ninh mạng số 24/2018/QH14, Điều 288 Bộ luật Hình sự 2015 và Nghị định 13/2023/NĐ-CP. Dữ liệu thu thập chỉ giới hạn ở thông tin công khai phục vụ mục tiêu phòng thủ; toàn bộ tên người, email ngoài phạm vi, khóa API, số thẻ thanh toán và đường dẫn hệ điều hành thật đều được che mờ trước khi đưa vào báo cáo.
+  \item \textit{Không khai thác vượt quyền và không giữ danh tính giả danh bên thứ ba:} Không sử dụng mật khẩu, token hoặc điểm yếu cấu hình phát hiện từ kho dữ liệu mở để đăng nhập hoặc trích xuất dữ liệu; không tạo tài khoản giả danh bên thứ ba trong các kịch bản tự động.
+  \item \textit{An toàn gián tiếp với liên kết độc hại:} Trong nghiên cứu tình huống phòng thủ lừa đảo (Case Study 3), mọi quan sát giao diện nghi ngờ đều thực hiện gián tiếp qua sandbox \texttt{urlscan.io} trong môi trường trình duyệt cô lập trên Whonix và Kali Linux, không truy cập trực tiếp từ mạng máy host cá nhân.
+  \item \textit{Trung thực dữ liệu và bảo toàn chuỗi lưu vết SHA-256:} Tách bạch minh bạch giữa số liệu thật đã thực nghiệm (Case Study 1) với các bộ số liệu thiết kế phục vụ kiểm chứng (Case Study 2, Case Study 3, 15 công cụ và Orchestrator); bảo toàn dữ liệu thô kèm dấu thời gian UTC và mã băm SHA-256.
 \end{enumerate}
 
 \section{Danh mục theo dõi minh chứng quyền sở hữu hạ tầng}
@@ -197,7 +202,7 @@ Nhóm sinh viên thực hiện đề tài \textit{Nghiên cứu bộ công cụ 
 \hline
 \textbf{Mã} & \textbf{Tài sản thử nghiệm} & \textbf{Hình thức sở hữu} & \textbf{Minh chứng và trạng thái} \\ \hline
 OWN-01 & \texttt{osint-lab.\allowbreak duckdns.org} và \texttt{osinlab353} & Tên miền động DuckDNS, tài khoản Gist/Pastebin lab & Ảnh cấu hình đã che token (\texttt{duck-dns.png}, đã có) \\ \hline
-OWN-02 & Tên miền \texttt{osint-lab-cs2.tech} & Tên miền đăng ký riêng thuộc quyền sở hữu nhóm & Biên nhận đăng ký và minh chứng cấu hình bản ghi DNS tại trang quản trị tên miền đã ẩn danh thông tin tài khoản \\ \hline
+OWN-02 & Tên miền \texttt{osint-\allowbreak lab-\allowbreak cs2.tech} & Tên miền đăng ký riêng thuộc quyền sở hữu nhóm & Biên nhận đăng ký và minh chứng cấu hình bản ghi DNS tại trang quản trị tên miền đã ẩn danh thông tin tài khoản \\ \hline
 OWN-03 & Máy chủ đám mây \texttt{203.0.113.10} & Máy chủ đám mây thuộc quyền quản trị nhóm & Hóa đơn dịch vụ đã che số thẻ và ảnh màn hình quản trị máy chủ \\ \hline
 OWN-04 & Dịch vụ ẩn \texttt{.onion} thử nghiệm & Container cô lập trong mạng nội bộ Whonix & Tệp cấu hình cục bộ phục vụ kiểm tra \texttt{onionscan} ngoại tuyến \\ \hline
 \end{tabular}

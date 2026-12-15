@@ -14,6 +14,8 @@ Nhóm nghiên cứu mô phỏng sự cố rò rỉ tệp cấu hình chứa thô
 
 Quá trình triển khai kịch bản được phân tách rõ theo bốn mốc thời gian thống nhất múi giờ UTC như tổng hợp tại Bảng 5.1.
 
+**Bảng 5.1:** Dòng thời gian thực hiện thu thập và quan sát Case Study 1 (chuẩn UTC).
+
 | Thời điểm ghi nhận (UTC) | Giai đoạn | Hoạt động thực hiện | Tệp bằng chứng |
 | :--- | :--- | :--- | :--- |
 | `2026-11-01` (UTC) | Thiết lập và đặt mồi | Khởi tạo danh tính lab, tạo Canarytoken và đăng tải bản mồi Pastebin | `account-pastebin.png`, `post-pastebin.png` |
@@ -37,6 +39,8 @@ Kết quả chi tiết từ tệp `gitleaks_report.json` tại Hình 5.2 cung c�
 ![Hình 5.3: Kết quả tìm kiếm tài khoản theo tên người dùng bằng Sherlock phiên bản 0.16.0](../../data/cs1/assets/sherlock.png)
 
 Hình 5.3 phản ánh hạn chế nhiễu đặc thù của kỹ thuật đối chiếu URL hàng loạt trên Sherlock khi trả về tới 44 kết quả chỉ từ một chuỗi tên người dùng ngắn. Việc chỉ có 02 tài khoản thực sự thuộc danh tính lab cho thấy nhu cầu tách bạch tập chưa xác minh khỏi tập đã kiểm chứng để không làm sai lệch tỷ lệ phát hiện.
+
+**Bảng 5.2:** Phân bố theo ASN và nhịp thời gian của 50 cảnh báo DNS Canarytoken.
 
 | Hệ tự trị (ASN) | Số lượt | Tỷ lệ | Phân bố cụm thời gian (UTC) và ghi chú |
 | :--- | :--- | :--- | :--- |
@@ -76,6 +80,8 @@ flowchart LR
 
 Sơ đồ tại Hình 5.5 tách bạch rành mạch nhánh quan sát xác thực (từ commit Gist sang Gitleaks và 02 tài khoản lab) với nhánh dữ liệu thô chưa có căn cứ đối chứng (42 kết quả trùng tên của Sherlock). Đồng thời, nút DNS Canarytoken thể hiện rõ giới hạn dùng chung cho cả Pastebin lẫn GitHub Gist nên không thể quy kết tách kênh bằng dữ liệu truy vấn đơn lẻ.
 
+**Bảng 5.3:** Bảng phát hiện và đánh giá Admiralty Code của Case Study 1.
+
 | Mã | Quan sát thực tế | Bằng chứng | Admiralty | Giới hạn suy luận |
 | :--- | :--- | :--- | :--- | :--- |
 | F-01 | `config.env` dòng 8 lộ chuỗi khóa AWS entropy 4,08 | `gitleaksRp.png`, `scan_log.png` | A1 | Chỉ khẳng định khớp định dạng, chưa chứng minh hiệu lực khóa |
@@ -93,6 +99,8 @@ Trong Bảng 5.3, phát hiện F-01 đạt mức A1 do dữ liệu xuất phát 
 
 **Ma trận kiểm soát ngăn chặn, phát hiện và khắc phục theo chuẩn NIST:** Áp dụng khung hướng dẫn kiểm thử và ứng phó an toàn thông tin của NIST SP 800-115 [15] cùng thực hành tốt bảo mật vòng đời phát triển phần mềm, Bảng 5.4 chuẩn hóa bộ biện pháp kiểm soát ba lớp cho sự cố lộ tệp cấu hình.
 
+**Bảng 5.4:** Ma trận kiểm soát ngăn chặn, phát hiện và khắc phục rò rỉ bí mật theo NIST.
+
 | Nhóm kiểm soát | Ưu tiên / Hạn mức | Đối tượng áp dụng | Biện pháp kỹ thuật triển khai |
 | :--- | :--- | :--- | :--- |
 | Ngăn chặn | Thường trực | Máy trạm lập trình và quy trình Git | Cài `gitleaks protect --staged` tại móc `pre-commit`; tách biến mật qua trình quản lý bí mật tập trung; chặn đẩy tệp `.env` bằng `.gitignore` |
@@ -107,6 +115,8 @@ Cách tiếp cận ba lớp tại Bảng 5.4 khắc phục được nhược đi
 ### 5.2.1. Mục tiêu và thiết lập kịch bản
 
 Nghiên cứu tình huống thứ hai nhằm kiểm chứng năng lực đánh giá bề mặt tấn công bên ngoài (EASM) theo phương thức thụ động kết hợp kiểm tra web mức nhẹ trên hạ tầng do nhóm tự sở hữu, đồng thời đo lường độ phủ, tỷ lệ trùng lặp và đóng góp riêng giữa các nguồn liệt kê tên miền phụ độc lập. Kịch bản được thiết lập trên tên miền `osint-lab-cs2.tech` và máy chủ đám mây `203.0.113.10` theo thông số thiết kế chuẩn tại Bảng 5.5. Toàn bộ phiên chạy thực thi từ máy ảo Kali Linux định tuyến ẩn danh qua Whonix Gateway và Proton VPN.
+
+**Bảng 5.5:** Thông số thiết lập mục tiêu và tài sản đối chiếu của Case Study 2.
 
 | Thành phần mục tiêu | Cấu hình giả lập | Mục đích kiểm chứng OSINT |
 | :--- | :--- | :--- |
@@ -125,12 +135,16 @@ Quy trình thu thập dữ liệu diễn ra tuần tự qua ba nhánh kỹ thu�
 2. **Kiểm chứng trạng thái sống, công nghệ và cổng dịch vụ:** Kết hợp `dig`, `httpx-toolkit`, `curl -sI`, URLScan và `shodan host 203.0.113.10` để phân loại trạng thái hoạt động, kiểm tra thiếu sót HTTP header bảo mật và phát hiện cổng mở thừa `8080/tcp` (Bảng 5.7, Hình 5.7 và Hình 5.8).
 3. **Trích xuất siêu dữ liệu tài liệu công khai:** Tải tệp `robots.txt` và `company_profile.pdf`, chạy `exiftool` thu được tên tác giả giả, phần mềm biên soạn và tọa độ GPS giả, đồng thời ghi nhận hai đường dẫn nội bộ bị chặn lập chỉ mục `/backup/` và `/internal-api/` (Hình 5.9).
 
+**Bảng 5.6:** So sánh hiệu quả liệt kê tên miền phụ của ba nguồn độc lập.
+
 | Nguồn thu thập | Tổng số | Đóng góp riêng | Thời gian | Vai trò đối chiếu |
 | :--- | :--- | :--- | :--- | :--- |
 | `subfinder` | 4 | 0 | 25 giây | Thu nhanh 4 tên miền web sống (trùng lặp 80% với `crt.sh`) |
 | `amass -passive` | 5 | 1 (`mail.`) | 4 phút | Khai thác bản ghi DNS thư tín không có chứng chỉ TLS |
 | `crt.sh` | 5 | 1 (`old-test.`) | 3 giây | Phát hiện tên miền phụ lịch sử từ nhật ký chứng chỉ |
 | **Hợp nhất** | **6** | **100% chuẩn** | | **Bao phủ đầy đủ mọi nhánh hạ tầng** |
+
+**Bảng 5.7:** Hồ sơ chi tiết trạng thái, công nghệ và lỗi cấu hình 6 tên miền phụ.
 
 | Tên miền phụ | Bản ghi DNS | HTTP | Công nghệ và Header ghi nhận | Phân loại |
 | :--- | :--- | :--- | :--- | :--- |
@@ -170,6 +184,8 @@ Phân tích tương quan giữa các nguồn tại Bảng 5.6 cho thấy tỷ l�
 
 Bảng 5.8 tổng hợp sáu phát hiện rủi ro kèm đánh giá độ tin cậy theo Admiralty Code và giới hạn suy luận tương ứng.
 
+**Bảng 5.8:** Bảng phát hiện và đánh giá Admiralty Code của Case Study 2.
+
 | Mã | Quan sát thực tế | Bằng chứng | Rủi ro | Admiralty |
 | :--- | :--- | :--- | :--- | :--- |
 | F-01 | Tập hợp nhất 06 tên miền phụ gồm 04 web sống (`admin.`, `dev.` mở công khai) | `all_subdomains.txt`, `httpx_live.json` | Cao | A1 |
@@ -184,6 +200,8 @@ Trong Bảng 5.8, năm phát hiện được xác thực trực tiếp qua đa n
 ### 5.2.4. Đánh giá tác động và khuyến nghị khắc phục
 
 Sự kết hợp giữa cổng mở thừa `8080/tcp`, trang quản trị `admin.` công khai và tiết lộ phiên bản `PHP/8.2.10` tạo ra bề mặt tấn công trực diện cho các kỹ thuật dò tìm lỗ hổng tự động và tấn công vét cạn mật khẩu trên cổng SSH `22/tcp`. Đồng thời, siêu dữ liệu trong tài liệu PDF và đường dẫn liệt kê trong `robots.txt` hỗ trợ kẻ tấn công khoanh vùng mục tiêu lưu trữ sao lưu và định hình chiến dịch lừa đảo nhắm vào nhân sự kỹ thuật. Bảng 5.9 chuẩn hóa kế hoạch thu hẹp bề mặt tấn công theo ba mức độ ưu tiên kèm tiêu chí nghiệm thu rõ ràng.
+
+**Bảng 5.9:** Kế hoạch khắc phục rủi ro bề mặt tấn công theo mức độ ưu tiên.
 
 | Ưu tiên | Phát hiện | Hành động thu hẹp bề mặt | Tiêu chí nghiệm thu |
 | :--- | :--- | :--- | :--- |
@@ -202,6 +220,8 @@ Ba yêu cầu kỹ thuật rút ra từ Case Study 2 được đưa thẳng vào
 Nghiên cứu tình huống thứ ba kiểm chứng khả năng phát hiện sớm các tên miền giả mạo thương hiệu từ dữ liệu công khai bằng phương pháp thu thập thụ động 100%, đồng thời đánh giá hiệu quả giảm cảnh báo giả của mô hình chấm điểm đa tiêu chí so với lọc từ khóa đơn thuần. Kịch bản sử dụng mục tiêu thương hiệu công khai `paypal.com` và trích xuất ứng viên từ bốn nguồn độc lập gồm `dnstwist --registered`, nhật ký chứng chỉ `crt.sh`, dịch vụ lập chỉ mục `urlscan.io` và nguồn dữ liệu lừa đảo cộng đồng OpenPhish.
 
 Kịch bản `phishing_monitor.py` thực hiện chuẩn hóa biến thể ký tự tương đồng (`1/l`, `0/o`, `4/a`, `3/e`, `5/s`, `rn/m`), tính độ tương đồng chuỗi bằng `SequenceMatcher` với ngưỡng tối thiểu 0,80 và chấm điểm rủi ro theo thang 0–100 (ngưỡng kích hoạt cảnh báo $\ge 60$) dựa trên bốn trọng số tại Bảng 5.10. Để bảo đảm an toàn tuyệt đối, mọi bước kiểm tra giao diện trang nghi ngờ đều thực hiện gián tiếp thông qua ảnh chụp sandbox trên `urlscan.io` bên trong trình duyệt cô lập của máy ảo Kali Linux.
+
+**Bảng 5.10:** Trọng số chấm điểm rủi ro trong kịch bản `phishing_monitor.py`.
 
 | Tiêu chí đánh giá | Trọng số | Cơ sở phân tích kỹ thuật |
 | :--- | :--- | :--- |
@@ -224,6 +244,8 @@ Quá trình thu thập và kiểm chứng diễn ra theo ba bước:
 > **[ẢNH CÒN THIẾU — CẦN CHỤP BỔ SUNG]:** Chụp terminal Kali Linux hiển thị số lượng ứng viên thu được từ bốn nguồn thụ động, lưu tại `data/cs3/assets/02-candidates-collection.png`.
 
 Kết quả tại Hình 5.10 minh họa sự chênh lệch giữa khối lượng dữ liệu thô từ nhật ký chứng chỉ (340 bản ghi) với lượng ứng viên hợp lệ sau bước lọc trùng và chuẩn hóa tên miền (34 ứng viên). Nếu không có bước lọc tự động ban đầu, đội ngũ phân tích sẽ bị quá tải khi kiểm tra thủ công từng bản ghi trùng lặp.
+
+**Bảng 5.11:** Kết quả kiểm chứng 12 ứng viên mẫu trên VirusTotal và `urlscan.io`.
 
 | Tên miền ứng viên | Nguồn | VirusTotal | Sandbox `urlscan.io` | Phân loại |
 | :--- | :--- | :--- | :--- | :--- |
@@ -261,6 +283,8 @@ Cuối cùng, Hình 5.13 ghi nhận chuỗi cảnh báo chuẩn hóa theo múi g
 
 Phân tích liên kết hạ tầng chỉ ra đặc điểm chung của cả 05 tên miền phát hiện đúng: tất cả đều đăng ký mới dưới 05 ngày với các đuôi tên miền giá rẻ (`.xyz`, `.top`, `.cfd`, `.icu`) và sử dụng chứng chỉ miễn phí Let's Encrypt. Đặc biệt, hai tên miền `secure-paypal-verify.xyz` và `pp-verify-center.cfd` cùng phân giải về địa chỉ IP `198.51.100.45` trên một máy chủ mở cổng 22, 80, 443 và sử dụng chung chứng chỉ đa tên miền. Bảng 5.12 tổng hợp mức độ tin cậy Admiralty Code cho bốn phát hiện chính của kịch bản.
 
+**Bảng 5.12:** Bảng phát hiện và đánh giá Admiralty Code của Case Study 3.
+
 | Mã | Quan sát thực tế | Bằng chứng | Admiralty | Giới hạn suy luận |
 | :--- | :--- | :--- | :--- | :--- |
 | F-01 | 05 tên miền phát hiện đúng giả mạo giao diện PayPal | `vt_checks.json`, `urlscan_results.json` | A1 | Chỉ khẳng định trên mẫu đã có ảnh chụp sandbox |
@@ -285,6 +309,8 @@ Trong chiến dịch thực tế, việc kẻ tấn công kết hợp tên miề
 
 Như đã nêu ở đầu chương, ba nghiên cứu tình huống tại Mục 5.1 đến Mục 5.3 được nhóm thực hiện bằng quy trình thủ công và các tập lệnh chuyên biệt để khảo sát sâu từng công cụ đặc thù (bao gồm Canarytoken, `dnstwist`, OpenPhish và `urlscan.io` vốn không nằm trong danh sách 10 Adapter cố định). Để đánh giá giá trị tự động hóa của kiến trúc đơn khối Mức 2 tại thư mục `platform/`, nhóm đối chiếu thời gian và mức độ toàn vẹn dữ liệu giữa thao tác dòng lệnh rời rạc với việc thực thi qua Orchestrator trên ba luồng tác vụ mà 10 Adapter hỗ trợ trực tiếp (Bảng 5.13).
 
+**Bảng 5.13:** Đối chiếu hiệu năng giữa thao tác thủ công và công cụ điều phối Orchestrator.
+
 | Luồng tác vụ đối chiếu | Thủ công | Orchestrator | Giảm TG | Chuẩn hóa và băm SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
 | Rò rỉ bí mật và định danh (`gitleaks`, `maigret`, `holehe`) | 22 phút | 3,5 phút | 84,1% | 100% tự lưu `raw_store/`, che bí mật và gắn SHA-256 |
@@ -303,6 +329,8 @@ Chức năng theo dõi biến động (`diff_engine/comparator.py`) của công 
 ### 5.4.3. Bộ 12 kịch bản kiểm thử chấp nhận (`TC-01` đến `TC-12`)
 
 Để xác thực đầy đủ các yêu cầu chức năng (FR-01 đến FR-08) và yêu cầu an toàn phi chức năng của ứng dụng đơn khối `platform/`, Bảng 5.14 quy định bộ 12 kịch bản kiểm thử tích hợp bắt buộc.
+
+**Bảng 5.14:** Bộ 12 kịch bản kiểm thử chấp nhận cho công cụ điều phối Orchestrator.
 
 | Mã TC | Hạng mục kiểm thử | Điều kiện đầu vào / Thao tác | Kết quả kỳ vọng |
 | :--- | :--- | :--- | :--- |

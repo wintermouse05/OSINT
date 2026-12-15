@@ -10,19 +10,20 @@ Từ kết quả thiết kế công cụ điều phối Orchestrator và ba nghi
 \centering
 \begin{tikzpicture}[
   stepb/.style={rectangle, draw=black!80, rounded corners=3pt, fill=black!4,
-                text width=4.0cm, align=center, minimum height=1.0cm, font=\small}
+                text width=3.6cm, align=center, minimum height=1.0cm, font=\small}
 ]
   \node[stepb] (s1) at (0,0) {1. Khai báo tài sản gốc và phạm vi ROE};
   \node[stepb] (s2) at (4.8,0) {2. FastAPI/SQLite chạy quét qua Web hoặc \texttt{cron}};
   \node[stepb] (s3) at (9.6,0) {3. Chuẩn hóa, Diff, SHA-256 và tính KPI};
-  \node[stepb, text width=4.3cm] (o1) at (2.1,-2.1) {Doanh nghiệp vừa/nhỏ: Web Dashboard, HTML/JSON};
-  \node[stepb, text width=4.3cm] (o2) at (7.5,-2.1) {Doanh nghiệp có SOC: Nạp JSON sang SIEM, Ticket};
-  \node[stepb, text width=5.0cm] (s4) at (4.8,-4.0) {4. Xác minh thủ công và cập nhật tập tài sản gốc};
+  \node[stepb, text width=4.2cm] (o1) at (1.8,-3.1) {Doanh nghiệp vừa/nhỏ: Web Dashboard, HTML/JSON};
+  \node[stepb, text width=4.2cm] (o2) at (7.8,-3.1) {Doanh nghiệp có SOC: Nạp JSON sang SIEM, Ticket};
+  \node[stepb, text width=4.8cm] (s4) at (4.8,-5.1) {4. Xác minh thủ công và cập nhật tập tài sản gốc};
 
   \draw[-{Stealth}] (s1) -- (s2);
   \draw[-{Stealth}] (s2) -- (s3);
-  \draw[-{Stealth}] (s3.south) -- ++(0,-0.45) -| (o1.north);
-  \draw[-{Stealth}] (s3.south) -- ++(0,-0.45) -| (o2.north);
+  \draw (s3.south) -- ++(0,-0.45) coordinate (branch);
+  \draw[-{Stealth}] (branch) -| (o1.north);
+  \draw[-{Stealth}] (branch) -| (o2.north);
   \draw[-{Stealth}] (o1.south) |- (s4.west);
   \draw[-{Stealth}] (o2.south) |- (s4.east);
 \end{tikzpicture}
@@ -40,7 +41,7 @@ Mô hình tại Hình~\ref{fig:soc_workflow} vận hành theo vòng lặp khép 
 \begin{tabular}{|L{3.1cm}|L{4.1cm}|L{2.7cm}|L{3.8cm}|}
 \hline
 \textbf{Luồng giám sát} & \textbf{Thành phần và nguồn thực thi} & \textbf{Chu kỳ quét} & \textbf{Đầu ra cảnh báo} \\ \hline
-Giám sát rò rỉ bí mật & Adapter \texttt{gitleaks} trên kho Git và bẫy DNS Canarytoken & Tại \texttt{pre-commit} và hằng ngày & Khóa bí mật đã che kèm mã commit và entropy \\ \hline
+Giám sát rò rỉ bí mật & Adapter \texttt{gitleaks} trên kho Git và bẫy DNS Canarytoken & Tại \texttt{pre-\allowbreak commit} và hằng ngày & Khóa bí mật đã che kèm mã commit và entropy \\ \hline
 Quản lý bề mặt tấn công (EASM) & Orchestrator (\texttt{subfinder}, \texttt{amass}, \texttt{crtsh}, \texttt{httpx}, \texttt{shodan}, \texttt{exiftool}) & Hằng tuần và trước khi đăng PDF & Tài sản mới, cổng mở thừa và HTTP header thiếu \\ \hline
 Giám sát lừa đảo thương hiệu & Tập lệnh phụ trợ (\texttt{dnstwist}, \texttt{crt.sh}, \texttt{urlscan.io}, OpenPhish) & Mỗi 15 phút (chứng chỉ), hằng ngày (\texttt{dnstwist}) & Cảnh báo điểm rủi ro $\ge 60$ chuẩn UTC dạng JSON \\ \hline
 \end{tabular}
@@ -53,8 +54,8 @@ Việc phân tách chu kỳ tại Bảng~\ref{tab:soc_modules} cân đối giữ
 
 Để phù hợp với điều kiện hạ tầng và nhân sự tại Việt Nam, quy trình hỗ trợ hai mô hình triển khai trên nền kiến trúc Mức 2:
 \begin{enumerate}[leftmargin=1.2cm, itemsep=2pt]
-  \item \textbf{Doanh nghiệp vừa và nhỏ chưa có đội trực SOC:} Cài đặt trực tiếp ứng dụng đơn khối FastAPI và SQLite trên một máy chủ Linux nội bộ, kích hoạt quét định kỳ qua giao diện Web hoặc tác vụ \texttt{cron} gọi API cục bộ để xem cảnh báo biến động trên Web Dashboard và xuất báo cáo HTML/JSON gửi quản trị viên.
-  \item \textbf{Doanh nghiệp lớn có trung tâm SOC:} Cấu hình bộ thu thập định kỳ lấy dữ liệu JSON từ các điểm cuối \texttt{/api/scans/\{id\}/diff} và \texttt{/api/scans/\{id\}/report} để nạp vào hệ thống SIEM (như Wazuh hoặc Splunk), tự động mở phiếu xử lý sự cố (Jira hoặc TheHive) và cập nhật danh sách chặn tên miền giả mạo lên tường lửa hoặc cổng thư tín.
+  \item \textit{Doanh nghiệp vừa và nhỏ chưa có đội trực SOC:} Cài đặt trực tiếp ứng dụng đơn khối FastAPI và SQLite trên một máy chủ Linux nội bộ, kích hoạt quét định kỳ qua giao diện Web hoặc tác vụ \texttt{cron} gọi API cục bộ để xem cảnh báo biến động trên Web Dashboard và xuất báo cáo HTML/JSON gửi quản trị viên.
+  \item \textit{Doanh nghiệp lớn có trung tâm SOC:} Cấu hình bộ thu thập định kỳ lấy dữ liệu JSON từ các điểm cuối \texttt{/api/\allowbreak scans/\{id\}/diff} và \texttt{/api/\allowbreak scans/\{id\}/report} để nạp vào hệ thống SIEM (như Wazuh hoặc Splunk), tự động mở phiếu xử lý sự cố (Jira hoặc TheHive) và cập nhật danh sách chặn tên miền giả mạo lên tường lửa hoặc cổng thư tín.
 \end{enumerate}
 
 Trách nhiệm vận hành được phân định rõ giữa bốn nhóm nhân sự: đội an toàn thông tin khai báo phạm vi ROE, xác minh thủ công loại bỏ cảnh báo giả và gửi hồ sơ gỡ bỏ tên miền lừa đảo; đội hạ tầng và hệ thống đóng cổng mở thừa, bổ sung HTTP header bảo mật và cấu hình bản ghi DNS; đội phát triển phần mềm xoay vòng khóa bí mật, làm sạch lịch sử Git và duy trì kiểm tra \texttt{pre-commit}; cấp quản lý theo dõi bảng KPI hằng tháng và điều phối ứng phó khi phát sinh sự cố mức cao.
@@ -71,8 +72,8 @@ Trách nhiệm vận hành được phân định rõ giữa bốn nhóm nhân s
 \begin{tabular}{|L{2.7cm}|L{3.5cm}|C{2.2cm}|L{5.2cm}|}
 \hline
 \textbf{Loại cảnh báo} & \textbf{Ngưỡng kích hoạt} & \textbf{Ưu tiên / Kênh} & \textbf{Hành động xử lý và đóng sự cố} \\ \hline
-Rò rỉ bí mật Git / Pastebin & \texttt{gitleaks} phát hiện khóa hoặc token khớp quy tắc & P0 ($\le$ 1 giờ), Web / SIEM JSON & Xoay vòng ngay toàn bộ khóa, làm sạch lịch sử bằng \texttt{git filter-repo}, rà nhật ký \\ \hline
-Biến động EASM (\texttt{NEW\_ASSET}) & Cổng lạ (\texttt{8080/tcp}) hoặc \texttt{admin.}/\texttt{dev.} sống mới & P0 ($\le$ 24 giờ), Web / Ticket & Đóng cổng tường lửa, đưa trang quản trị sau VPN, chạy đối chiếu lại xác nhận đóng \\ \hline
+Rò rỉ bí mật Git / Pastebin & \texttt{gitleaks} phát hiện khóa hoặc token khớp quy tắc & P0 ($\le$ 1 giờ), Web / SIEM JSON & Xoay vòng ngay toàn bộ khóa, làm sạch lịch sử bằng \texttt{git filter-\allowbreak repo}, rà nhật ký \\ \hline
+Biến động EASM (\texttt{NEW\_\allowbreak ASSET}) & Cổng lạ (\texttt{8080/tcp}) hoặc \texttt{admin.}/\texttt{dev.} sống mới & P0 ($\le$ 24 giờ), Web / Ticket & Đóng cổng tường lửa, đưa trang quản trị sau VPN, chạy đối chiếu lại xác nhận đóng \\ \hline
 Lừa đảo thương hiệu & Điểm rủi ro $\ge 60$ từ nhật ký chứng chỉ và feed & P0 (0--2 giờ), JSON / Proxy SOC & Xác minh qua sandbox \texttt{urlscan.io}, chặn tại proxy/email và gửi yêu cầu gỡ bỏ \\ \hline
 Tài liệu lộ siêu dữ liệu & \texttt{exiftool} phát hiện tác giả nội bộ hoặc tọa độ GPS & P1 ($\le$ 7 ngày), Báo cáo HTML & Gỡ bản cũ, làm sạch bằng \texttt{mat2} trước khi tái phát hành và kiểm tra lại \\ \hline
 Lỗi phạm vi ROE / Phòng lab & Mục tiêu lệch phạm vi hoặc truy cập lạ trên máy ảo & P0 ($\le$ 30 phút), Khẩn / GVHD & Ngắt kết nối TCP, dừng hàng đợi tác vụ, giữ nguyên nhật ký và khôi phục snapshot \\ \hline
@@ -132,7 +133,7 @@ KPI-06 & 18/20 tài liệu PDF đăng tải sạch siêu dữ liệu & 90\% & Ch
 }
 \end{table}
 
-Kết quả tại Bảng~\ref{tab:kpi_sim} chỉ ra rằng mặc dù thời gian phát hiện và ứng phó đạt ngưỡng mục tiêu, tỷ lệ tài liệu PDF sạch siêu dữ liệu mới đạt 90\% (chỉ tiêu KPI-06 không đạt). Điều này đòi hỏi tổ chức phải cưỡng chế bước kiểm tra \texttt{exiftool} và làm sạch bằng \texttt{mat2} trước khi đăng tải tài liệu lên cổng thông tin.
+Kết quả tại Bảng~\ref{tab:kpi_sim} chỉ ra rằng mặc dù thời gian phát hiện và ứng phó đạt ngưỡng mục tiêu, tỷ lệ tài liệu PDF sạch siêu dữ liệu mới đạt 90\% (chỉ tiêu KPI-06 không đạt). Điều này đòi hỏi tổ chức phải áp dụng bắt buộc bước kiểm tra \texttt{exiftool} và làm sạch bằng \texttt{mat2} trước khi đăng tải tài liệu lên cổng thông tin.
 
 \begin{estnote}
 \textbf{[SỐ LIỆU ƯỚC TÍNH --- CẦN THAY BẰNG SỐ THẬT KHI CHẠY THẬT]:} Các số liệu KPI trong Bảng~\ref{tab:kpi_sim} là giá trị mô phỏng cho 01 tháng vận hành giả định; cần cập nhật theo kết quả đo đạc thực tế khi chạy kiểm chứng \texttt{platform/} trong chu kỳ T1 đến T2.
@@ -166,8 +167,8 @@ Doanh nghiệp có thể áp dụng quy trình theo lộ trình ba giai đoạn:
 
 Từ nền tảng kết quả đạt được, đề tài xác định bốn hướng mở rộng kỹ thuật trong giai đoạn tiếp theo:
 \begin{enumerate}[leftmargin=1.2cm, itemsep=2pt]
-  \item \textbf{Mở rộng lớp Adapter cho bài toán lừa đảo và giám sát thời gian thực:} Tích hợp bổ sung các bộ kết nối cho \texttt{dnstwist}, \texttt{urlscan.io}, OpenPhish và luồng chứng chỉ thời gian thực CertStream kết hợp so khớp mã băm biểu tượng trang web trên Shodan nhằm rút ngắn độ trễ phát hiện tên miền giả mạo.
-  \item \textbf{Ứng dụng mô hình ngôn ngữ cục bộ hỗ trợ phân loại cảnh báo:} Triển khai mô hình ngôn ngữ chạy hoàn toàn nội bộ để tóm tắt ngữ cảnh từ bằng chứng thô và gợi ý phân loại cảnh báo đúng hoặc cảnh báo giả mà không gửi dữ liệu ra máy chủ bên thứ ba.
-  \item \textbf{Phát triển phân hệ đánh giá dấu vết ngược (Counter-OSINT):} Xây dựng bộ công cụ kiểm tra định kỳ mức độ phơi lộ thông tin của chính hạ tầng phân tích và tài khoản doanh nghiệp để hỗ trợ làm sạch dấu vết chủ động.
-  \item \textbf{Tích hợp hai chiều với hệ thống điều phối an ninh:} Xây dựng bộ kết nối chuẩn hóa cho phép tự động đồng bộ sự cố từ API JSON sang Wazuh hoặc TheHive và tự động cập nhật tập tài sản gốc ngay sau khi đội hạ tầng xác nhận hoàn tất khắc phục.
+  \item \textit{Mở rộng lớp Adapter cho bài toán lừa đảo và giám sát thời gian thực:} Tích hợp bổ sung các bộ kết nối cho \texttt{dnstwist}, \texttt{urlscan.io}, OpenPhish và luồng chứng chỉ thời gian thực CertStream kết hợp so khớp mã băm biểu tượng trang web trên Shodan nhằm rút ngắn độ trễ phát hiện tên miền giả mạo.
+  \item \textit{Ứng dụng mô hình ngôn ngữ cục bộ hỗ trợ phân loại cảnh báo:} Triển khai mô hình ngôn ngữ chạy hoàn toàn nội bộ để tóm tắt ngữ cảnh từ bằng chứng thô và gợi ý phân loại cảnh báo đúng hoặc cảnh báo giả mà không gửi dữ liệu ra máy chủ bên thứ ba.
+  \item \textit{Phát triển phân hệ đánh giá dấu vết ngược (Counter-OSINT):} Xây dựng bộ công cụ kiểm tra định kỳ mức độ phơi lộ thông tin của chính hạ tầng phân tích và tài khoản doanh nghiệp để hỗ trợ làm sạch dấu vết chủ động.
+  \item \textit{Tích hợp hai chiều với hệ thống điều phối an ninh:} Xây dựng bộ kết nối chuẩn hóa cho phép tự động đồng bộ sự cố từ API JSON sang Wazuh hoặc TheHive và tự động cập nhật tập tài sản gốc ngay sau khi đội hạ tầng xác nhận hoàn tất khắc phục.
 \end{enumerate}

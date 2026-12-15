@@ -2,6 +2,8 @@
 
 ## 1. Thông tin chung
 
+**Bảng 1:** Thông tin chung và cấu hình giám sát mục tiêu Case Study 3.
+
 | Thuộc tính | Nội dung |
 | :--- | :--- |
 | Mã tình huống | Case Study 3 |
@@ -44,6 +46,8 @@ flowchart TD
     N3 --> O3
 ```
 
+**Hình 3.1a:** Luồng xử lý ba tầng của hệ thống phát hiện và phân loại tên miền lừa đảo.
+
 Giải thích kiến trúc ba tầng từ đầu vào đến đầu ra:
 
 - **Tầng 1** thu nhận đồng thời các tên miền nghi ngờ từ bốn nguồn độc lập: `dnstwist` tạo biến thể gõ nhầm theo từ điển, `crt.sh` bắt các `SSL/TLS certificate` mới cấp chứa chuỗi `paypal`, `urlscan.io` cung cấp ảnh chụp trang web mới xuất hiện, còn `OpenPhish` cung cấp danh sách URL đã được cộng đồng báo cáo.
@@ -54,6 +58,8 @@ Giải thích kiến trúc ba tầng từ đầu vào đến đầu ra:
 
 Mọi ứng viên thu thập được đều được phân loại theo ba nhãn chuẩn trước khi tính toán chỉ số `False Positive Rate`:
 
+**Bảng 2:** Quy tắc phân loại nhãn ứng viên tên miền lừa đảo theo bằng chứng.
+
 | Nhãn phân loại | Điều kiện xác nhận bằng chứng | Cách xử lý trong báo cáo |
 | :--- | :--- | :--- |
 | `True Positive` | `VirusTotal` có tối thiểu `03` engine gắn cờ độc hại hoặc ảnh chụp `urlscan.io` xác nhận giao diện giả mạo `PayPal` | Đưa vào nhóm phân tích hạ tầng kẻ tấn công |
@@ -61,6 +67,8 @@ Mọi ứng viên thu thập được đều được phân loại theo ba nhãn
 | `Needs Review` | Tên miền mới cấp `SSL/TLS certificate` chưa có ảnh chụp `urlscan.io` và `0` cảnh báo trên `VirusTotal` | Đưa vào hàng đợi theo dõi bổ sung sau `24 giờ` |
 
 Bộ quy tắc chấm điểm `Risk Score` theo thang `0–100`, phát cảnh báo sớm khi đạt từ `60` điểm trở lên trong `phishing_monitor.py`:
+
+**Bảng 3:** Trọng số chấm điểm rủi ro đa tiêu chí cho ứng viên tên miền.
 
 | Tiêu chí đánh giá | Trọng số điểm | Cơ sở kỹ thuật |
 | :--- | :--- | :--- |
@@ -85,6 +93,8 @@ Toàn bộ thực nghiệm Case Study 3 tuân thủ bản Quy tắc Giao ước 
 - **Quản lý khóa API an toàn:** Khóa `VT_API_KEY` của `VirusTotal` chỉ nạp qua biến môi trường phiên làm việc trên Kali Linux, không lưu cứng trong mã nguồn script hay tệp báo cáo.
 
 ## 4. Quy trình Thiết lập Môi trường và Pipeline Cảnh báo Sớm
+
+**Bảng 4:** Cấu hình môi trường phòng lab cô lập áp dụng cho Case Study 3.
 
 | Thành phần môi trường | Cấu hình vận hành | Mục đích sử dụng |
 | :--- | :--- | :--- |
@@ -268,6 +278,8 @@ EOF
 > **[ẢNH CÒN THIẾU — CẦN CHỤP BỔ SUNG]:** Chụp cửa sổ terminal trên Kali Linux hiển thị cấu trúc thư mục `~/osint-cases/case-03` và kiểm tra cú pháp `python3 -m py_compile scripts/phishing_monitor.py` thành công. Lưu tệp tại `data/cs3/assets/01-cs3-monitor-setup.png`.
 
 ## 5. Kế hoạch Công cụ và Dữ liệu Dự kiến
+
+**Bảng 5:** Kế hoạch phân bổ công cụ OSINT và đầu ra dự kiến cho Case Study 3.
 
 | Công cụ | Nhóm nhiệm vụ | Mục đích thực hiện | Đầu ra dự kiến |
 | :--- | :--- | :--- | :--- |

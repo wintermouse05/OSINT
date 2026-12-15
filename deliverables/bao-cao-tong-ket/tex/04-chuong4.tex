@@ -4,17 +4,11 @@
 
 \subsection{Khái niệm và mô hình đồ thị liên kết}
 
-Theo tài liệu nghiệp vụ của NATO~\cite{nato2001} và phương pháp điều tra thực hành của Michael Bazzell~\cite{bazzell2023}, phân tích liên kết (Pivot) là kỹ thuật lấy một mẩu dữ liệu đã xác minh từ nguồn mở làm điểm tựa để truy vấn mở rộng sang các thực thể liên quan thuộc tầng định danh hoặc tầng hạ tầng. Về mặt hình thức, đồ thị điều tra OSINT được biểu diễn dưới dạng đa đồ thị có hướng gắn nhãn $G = (V, E, \tau, \varepsilon)$, trong đó mỗi đỉnh $v \in V$ thuộc một kiểu thực thể xác định (\texttt{domain}, \texttt{ip}, \texttt{port}, \texttt{email}, \texttt{username}, \texttt{file\_hash}, \texttt{wallet}), còn mỗi cạnh có hướng $e = (u, v) \in E$ bắt buộc gắn nhãn phương pháp thu thập, mã bằng chứng \texttt{evidence\_id} và trạng thái xác minh (\texttt{verified} hoặc \texttt{hypothesis}).
-
-Để tránh suy diễn sai lệch trong quá trình mở rộng đầu mối, mọi bước nhảy trên đồ thị liên kết phải tuân thủ hai nguyên tắc nền tảng phù hợp với chuẩn phân tách sự kiện và nhận định của NATO~\cite{nato2001, bazzell2023}:
-\begin{enumerate}[leftmargin=1.2cm, itemsep=2pt]
-  \item Chỉ thực hiện bước chuyển đổi đầu mối từ điểm dữ liệu gốc có bằng chứng lưu trữ nguyên bản kèm mã băm toàn vẹn SHA-256.
-  \item Tách bạch dứt khoát giữa quan sát kỹ thuật đã kiểm chứng bằng chứng với diễn giải giả thuyết cần kiểm tra chéo từ nguồn độc lập.
-\end{enumerate}
+Theo tài liệu nghiệp vụ của NATO~\cite{nato2001} và phương pháp điều tra của Bazzell~\cite{bazzell2023}, phân tích liên kết (Pivot) là kỹ thuật dùng một thực thể đã xác minh làm điểm tựa mở rộng sang các thực thể liên quan thuộc tầng định danh hoặc hạ tầng. Về mặt hình thức, đồ thị điều tra OSINT được biểu diễn dưới dạng đa đồ thị có hướng gắn nhãn $G = (V, E, \tau, \varepsilon)$, trong đó mỗi đỉnh $v \in V$ mang kiểu thực thể xác định (\texttt{domain}, \texttt{ip}, \texttt{port}, \texttt{email}, \texttt{username}, \texttt{file\_hash}, \texttt{wallet}), còn mỗi cạnh $e = (u, v) \in E$ bắt buộc gắn phương pháp thu thập, mã bằng chứng \texttt{evidence\_id} và trạng thái (\texttt{verified} hoặc \texttt{hypothesis}). Để tránh suy diễn sai lệch, mọi bước nhảy trên đồ thị chỉ xuất phát từ dữ liệu gốc có mã băm toàn vẹn SHA-256 và phải tách bạch quan sát kiểm chứng với giả thuyết chưa đối chứng~\cite{nato2001, bazzell2023}.
 
 \subsection{Sáu điểm chuyển đổi đầu mối trọng tâm}
 
-Đề tài hệ thống hóa sáu điểm chuyển đổi đầu mối phổ biến trong các chiến dịch OSINT tại Bảng~\ref{tab:pivot_points} và chuẩn hóa quy tắc chuyển đổi thực thể liên tầng từ đầu vào sang đầu ra tương ứng tại Bảng~\ref{tab:pivot_transitions}.
+Đề tài hệ thống hóa sáu điểm chuyển đổi đầu mối phổ biến tại Bảng~\ref{tab:pivot_points} và chuẩn hóa điều kiện chuyển đổi thực thể liên tầng tại Bảng~\ref{tab:pivot_transitions}.
 
 \begin{table}[H]
 \centering
@@ -34,7 +28,7 @@ Ví tiền mã hóa & Địa chỉ ví công khai & Theo dõi giao dịch trên 
 }
 \end{table}
 
-Việc phân định ranh giới suy luận ngay tại Bảng~\ref{tab:pivot_points} giúp loại bỏ sai lầm phổ biến khi đồng nhất dữ liệu định danh (như email tác giả Git hay tên tài khoản trùng chuỗi) với bằng chứng quy kết chủ thể. Đối với hạ tầng mạng, sự xuất hiện của lớp trung gian phân phối nội dung (CDN) đòi hỏi nhà phân tích phải tách biệt địa chỉ IP biên với máy chủ gốc thông qua dữ liệu chứng chỉ lịch sử.
+Việc phân định ranh giới tại Bảng~\ref{tab:pivot_points} giúp loại bỏ lỗi đồng nhất dữ liệu định danh (email Git, tên tài khoản trùng chuỗi) với bằng chứng quy kết chủ thể, đồng thời buộc tách biệt IP biên CDN với máy chủ gốc qua dữ liệu chứng chỉ lịch sử.
 
 \begin{table}[H]
 \centering
@@ -47,16 +41,14 @@ Việc phân định ranh giới suy luận ngay tại Bảng~\ref{tab:pivot_poi
 Email & \texttt{holehe}, Hunter.io, HaveIBeenPwned & Tên người dùng, dịch vụ đăng ký, sự cố rò rỉ & Không dùng kết quả \texttt{accept-all} làm chứng cứ \\ \hline
 Tên người dùng & \texttt{maigret}, GitHub Dorking, OSINT Industries & Đường dẫn hồ sơ, kho mã nguồn, email commit & Kiểm tra chéo tiểu sử, khóa SSH hoặc ảnh đại diện \\ \hline
 Số điện thoại & Tra cứu định dạng, dịch vụ nhắn tin công khai & Nhà mạng cấp phát, tài khoản liên kết & Chỉ xác nhận khi khớp tối thiểu hai nguồn độc lập \\ \hline
-Địa chỉ IP và tên miền & \texttt{subfinder}, \texttt{amass}, crt.sh, \texttt{shodan} & Tên miền phụ, cổng mở, biểu ngữ, ASN, chứng chỉ & Lọc sống qua \texttt{httpx-toolkit}; loại trừ IP CDN chung \\ \hline
+Địa chỉ IP và tên miền & \texttt{subfinder}, \texttt{amass}, crt.sh, \texttt{shodan} & Tên miền phụ, cổng mở, biểu ngữ, ASN, chứng chỉ & Lọc sống qua \texttt{httpx-\allowbreak toolkit}; loại trừ IP CDN chung \\ \hline
 Hình ảnh và tài liệu & \texttt{exiftool}, TinEye, SunCalc & Tác giả nội bộ, phần mềm tạo tệp, tọa độ & Chỉ chốt tọa độ khi ảnh vệ tinh khớp bóng đổ \\ \hline
 Ví tiền mã hóa & Trình khám phá sổ cái công khai & Cụm địa chỉ nạp rút, nhãn sàn giao dịch & Tách địa chỉ ví cá nhân với ví tổng của sàn \\ \hline
 \end{tabular}
 }
 \end{table}
 
-Ma trận tại Bảng~\ref{tab:pivot_transitions} chuẩn hóa điều kiện kiểm chứng trước mỗi bước nhảy nhằm ngăn hiện tượng khuếch đại sai số qua nhiều tầng truy vấn. Chẳng hạn, đầu ra tên miền phụ từ nhật ký chứng chỉ (crt.sh) bắt buộc phải qua bước lọc trạng thái sống bằng \texttt{httpx-toolkit}, còn kết quả kiểm tra tên người dùng chỉ được nâng thành liên kết xác nhận sau khi đối chiếu chéo đặc trưng phụ trợ.
-
-Chuỗi chuyển đổi thực tế trên Case Study 1 (Hình~\ref{fig:pivot_chain}) minh họa rạch ròi giữa cạnh nét liền (quan sát có bằng chứng như siêu dữ liệu commit Gist trích xuất email và tên người dùng lab, dẫn tới 02 hồ sơ lab xác nhận) với cạnh nét đứt (giả thuyết cần tách riêng như 42 kết quả trùng tên của Sherlock chưa quy về đối tượng và nhánh tài khoản quản trị hạ tầng nằm ngoài phạm vi công khai).
+Ma trận tại Bảng~\ref{tab:pivot_transitions} ngăn khuếch đại sai số qua nhiều tầng truy vấn bằng cách buộc kiểm chứng sống tên miền phụ từ \texttt{crt.sh} qua \texttt{httpx-\allowbreak toolkit} và đối chiếu chéo đặc trưng phụ trợ trước khi xác nhận tài khoản. Hình~\ref{fig:pivot_chain} minh họa chuỗi chuyển đổi thực tế trên Case Study 1, phân tách cạnh nét liền (quan sát có bằng chứng) khỏi cạnh nét đứt (giả thuyết chưa quy kết).
 
 \begin{figure}[H]
 \centering
@@ -90,11 +82,11 @@ Chuỗi chuyển đổi thực tế trên Case Study 1 (Hình~\ref{fig:pivot_cha
 \label{fig:pivot_chain}
 \end{figure}
 
-Quan sát Hình~\ref{fig:pivot_chain} cho thấy chỉ có hai nhánh xuất phát từ siêu dữ liệu commit Gist dẫn tới kết quả kiểm chứng hợp lệ (01 phát hiện khóa giả bằng Gitleaks và 02 tài khoản lab trên GitHub cùng Pastebin). Toàn bộ 42 liên kết còn lại từ Sherlock và tài khoản quản trị hạ tầng DuckDNS được giữ tách biệt bằng khung viền nét đứt vì thiếu điểm neo trung gian công khai. Cách biểu diễn trực quan này giúp ngăn chặn suy diễn bắc cầu khi trình bày đồ thị điều tra.
+Quan sát Hình~\ref{fig:pivot_chain} cho thấy chỉ hai nhánh từ siêu dữ liệu commit Gist dẫn tới kết quả kiểm chứng hợp lệ (01 khóa giả từ Gitleaks và 02 tài khoản lab), còn 42 liên kết Sherlock và nhánh tài khoản quản trị hạ tầng được giữ ở khung nét đứt để tránh suy diễn bắc cầu.
 
 \subsection{Quy tắc kiểm soát sai lệch suy diễn}
 
-Nhằm ngăn ngừa lỗi quy kết chủ quan khi tổng hợp dữ liệu đa nguồn, đề tài áp dụng bốn quy tắc kiểm soát sai lệch suy diễn được hệ thống hóa từ quy tắc đến ví dụ sai lệch và biện pháp kỹ thuật tương ứng tại Bảng~\ref{tab:anti_bias_rules}.
+Nhằm ngăn ngừa lỗi quy kết chủ quan khi tổng hợp đa nguồn, đề tài áp dụng bốn quy tắc kiểm soát sai lệch suy diễn tại Bảng~\ref{tab:anti_bias_rules}.
 
 \begin{table}[H]
 \centering
@@ -112,13 +104,13 @@ Kiểm tra lớp dùng chung trước quy kết & Kết luận hai tên miền c
 }
 \end{table}
 
-Việc chuyển hóa các quy tắc tại Bảng~\ref{tab:anti_bias_rules} thành điều kiện kiểm tra bắt buộc giúp kết quả phân tích liên kết giữ được tính khách quan khoa học. Những ràng buộc này cũng là cơ sở trực tiếp để thiết kế trạng thái thẩm định và cột lưu nguồn đối chứng trong công cụ điều phối ở Mục 4.4.
+Các quy tắc tại Bảng~\ref{tab:anti_bias_rules} là cơ sở trực tiếp để thiết kế trạng thái thẩm định và cột lưu nguồn đối chứng trong công cụ điều phối ở Mục 4.4.
 
 \section{Đánh giá độ tin cậy theo mô hình Admiralty Code}
 
 \subsection{Thang đo nguồn, thông tin và ma trận phân loại}
 
-Dữ liệu thu thập từ các nguồn mở có độ ổn định và mức độ xác thực không đồng đều. Theo chuẩn mực đánh giá tình báo của NATO~\cite{nato2001}, đề tài áp dụng mô hình Admiralty Code gồm hai trục độc lập là thang đánh giá độ tin cậy của nguồn từ A đến F (Bảng~\ref{tab:admiralty_src}) và thang đánh giá độ xác thực của thông tin từ 1 đến 6 (Bảng~\ref{tab:admiralty_info}).
+Theo chuẩn tình báo NATO~\cite{nato2001}, đề tài áp dụng mô hình Admiralty Code gồm hai trục độc lập: độ tin cậy nguồn từ A đến F (Bảng~\ref{tab:admiralty_src}) và độ xác thực thông tin từ 1 đến 6 (Bảng~\ref{tab:admiralty_info}).
 
 \begin{table}[H]
 \centering
@@ -138,7 +130,7 @@ F & Không thể đánh giá & Nguồn mới xuất hiện chưa có dữ liệu
 }
 \end{table}
 
-Trong bảng phân loại nguồn tại Bảng~\ref{tab:admiralty_src}, các nguồn kiểm chứng trực tiếp như \texttt{httpx-toolkit} hay dữ liệu từ hạ tầng tự sở hữu được xếp hạng A, trong khi công cụ dễ sinh phản hồi dương tính giả theo mã HTTP 200 như Sherlock chỉ được xếp mức D. Cách phân tầng này phản ánh đúng rủi ro nhiễu đặc thù của từng giao thức thu thập.
+Tại Bảng~\ref{tab:admiralty_src}, các nguồn kiểm chứng trực tiếp như \texttt{httpx-\allowbreak toolkit} hoặc hạ tầng tự sở hữu đạt hạng A, trong khi công cụ dễ sinh dương tính giả theo mã HTTP 200 như Sherlock chỉ xếp mức D.
 
 \begin{table}[H]
 \centering
@@ -158,7 +150,7 @@ Trong bảng phân loại nguồn tại Bảng~\ref{tab:admiralty_src}, các ngu
 }
 \end{table}
 
-Thang đánh giá thông tin tại Bảng~\ref{tab:admiralty_info} tách biệt uy tín công cụ với chất lượng của từng bản ghi cụ thể. Ngay cả một nguồn tin cậy mức A hoặc B vẫn chỉ đạt mức thông tin 3 hoặc 6 nếu bản ghi đó thiếu phép đo đối chứng độc lập hoặc còn ở trạng thái dữ liệu thô. Để chuyển hóa hai thang đo thành quyết định xử lý nhất quán, Bảng~\ref{tab:admiralty_matrix} định nghĩa ma trận phối hợp $6 \times 6$.
+Thang đánh giá tại Bảng~\ref{tab:admiralty_info} tách biệt uy tín công cụ với chất lượng từng bản ghi: ngay cả nguồn mức A/B vẫn chỉ đạt mức thông tin 3 hoặc 6 nếu thiếu phép đo đối chứng độc lập. Bảng~\ref{tab:admiralty_matrix} quy chuẩn hóa quyết định xử lý theo ma trận phối hợp $6 \times 6$.
 
 \begin{table}[H]
 \centering
@@ -178,107 +170,52 @@ Thang đánh giá thông tin tại Bảng~\ref{tab:admiralty_info} tách biệt 
 }
 \end{table}
 
-Dựa trên ma trận tại Bảng~\ref{tab:admiralty_matrix}, các phát hiện đạt cặp điểm A1, B1 (ưu tiên P0) và A2, B2, C1 (ưu tiên P1) được phép đưa trực tiếp vào báo cáo tổng hợp và kích hoạt cảnh báo ứng phó. Ngược lại, mọi bản ghi thuộc vùng D4, E3 hoặc có mức xác thực 6 bắt buộc phải giữ lại ở hàng đợi thẩm định thủ công để loại trừ cảnh báo giả trước khi kết luận.
+Theo ma trận tại Bảng~\ref{tab:admiralty_matrix}, các cặp điểm A1, B1 (ưu tiên P0) và A2, B2, C1 (ưu tiên P1) được đưa thẳng vào báo cáo, còn các bản ghi thuộc vùng D4, E3 hoặc mức xác thực 6 phải giữ ở hàng đợi thẩm định thủ công để loại trừ cảnh báo giả.
 
 \subsection{Quy trình thẩm định bốn bước và mẫu bản ghi}
 
-Quy trình gán và rà soát điểm Admiralty Code trong hệ thống vận hành theo bốn bước tuần tự:
+Quy trình gán và rà soát điểm Admiralty Code vận hành theo bốn bước tuần tự:
 \begin{enumerate}[leftmargin=1.2cm, itemsep=2pt]
-  \item \textbf{Gán nhãn khởi tạo theo uy tín công cụ:} Bộ chuẩn hóa tự động gán cặp điểm mặc định ngay khi tiếp nhận đầu ra từ mỗi Adapter (ví dụ \texttt{httpx-toolkit} khởi tạo A2, \texttt{crt.sh} khởi tạo B2, còn công cụ có nhiễu cao trên web mở khởi tạo D6).
-  \item \textbf{Kiểm tra tính độc lập nguồn đối chứng:} Hệ thống kiểm tra bất biến chống nâng điểm ảo bằng cách ánh xạ mỗi phát hiện về nguồn dữ liệu nền tảng ban đầu. Nếu \texttt{Subfinder} và \texttt{crt.sh} cùng trích xuất chung một bản ghi nhật ký chứng chỉ TLS, cả hai chỉ được tính là một nguồn gốc logic và không được cộng dồn lên A1 khi thiếu phép xác minh tách kênh như bắt tay TLS qua \texttt{httpx-toolkit}.
-  \item \textbf{Đối chiếu bằng chứng thô qua mã băm SHA-256:} Nhà phân tích truy xuất lại tệp đầu ra nguyên bản lưu trong kho bằng chứng thông qua giá trị băm SHA-256 để xác nhận tính nguyên vẹn và ngữ cảnh thực tế của phát hiện.
-  \item \textbf{Chốt trạng thái thẩm định cuối cùng:} Sau khi kiểm tra chéo hoàn tất, người phân tích cập nhật nhãn trạng thái từ \texttt{unverified} sang \texttt{verified} hoặc \texttt{rejected} kèm lý do kỹ thuật rõ ràng.
+  \item \textit{Gán nhãn khởi tạo theo uy tín công cụ:} Bộ chuẩn hóa gán cặp điểm mặc định ngay khi nhận đầu ra Adapter (ví dụ \texttt{httpx-\allowbreak toolkit} khởi tạo A2, \texttt{crt.sh} khởi tạo B2, nguồn web nhiễu cao khởi tạo D6).
+  \item \textit{Kiểm tra độc lập nguồn đối chứng:} Ánh xạ phát hiện về nguồn nền tảng ban đầu; nếu \texttt{Subfinder} và \texttt{crt.sh} cùng đọc một bản ghi chứng chỉ TLS thì chỉ tính một nguồn gốc logic và không nâng lên A1 khi thiếu xác minh tách kênh qua \texttt{httpx-\allowbreak toolkit}.
+  \item \textit{Đối chiếu bằng chứng thô qua SHA-256:} Truy xuất tệp gốc trong kho bằng chứng theo mã băm SHA-256 để xác nhận ngữ cảnh thực tế.
+  \item \textit{Chốt trạng thái thẩm định:} Cập nhật nhãn từ \texttt{unverified} sang \texttt{verified} hoặc \texttt{rejected} kèm lý do kỹ thuật.
 \end{enumerate}
 
-Mẫu bản ghi thẩm định chuẩn hóa lưu kèm mỗi phát hiện trong hệ thống được định dạng theo cấu trúc JSON sau:
-
-\begin{lstlisting}
-{
-  "claim_id": "CLM-2027-0214",
-  "evidence_id": "EV-CS2-004",
-  "asset_ref": "dev.osint-lab-cs2.tech",
-  "source_rating": "A",
-  "info_rating": "1",
-  "corroboration_independent": true,
-  "rationale": "Khop doc lap giua nhat ky chung chi crt.sh, DNS va HTTP 200 tu httpx-toolkit",
-  "reviewer": "analyst_01",
-  "reviewed_at_utc": "2027-01-12T08:30:00Z",
-  "status": "verified"
-}
-\end{lstlisting}
+Mỗi bản ghi thẩm định chuẩn hóa lưu các trường chính: \texttt{claim\_id}, \texttt{evidence\_id}, \texttt{asset\_ref}, \texttt{source\_rating}, \texttt{info\_rating}, \texttt{corroboration\_\allowbreak independent}, \texttt{rationale}, \texttt{reviewer}, \texttt{reviewed\_at\_utc} và \texttt{status}.
 
 \section{Chuẩn hóa báo cáo và bộ biểu mẫu OSINT}
 
-Để đồng bộ đầu ra giữa các kịch bản thủ công và kết quả xuất từ công cụ điều phối tự động, đề tài chuẩn hóa ba biểu mẫu trong thư mục \texttt{deliverables/bieu-mau/}:
-\begin{enumerate}[leftmargin=1.2cm, itemsep=2pt]
-  \item \textbf{Biểu mẫu báo cáo điều tra và đánh giá OSINT (\texttt{mau-bao-cao-osint.md}):} Tổ chức thành bảy phần gồm thông tin hồ sơ gắn mức phân loại chia sẻ thông tin (TLP: RED/AMBER/GREEN), tóm tắt kết quả, phạm vi quy tắc tác nghiệp (ROE) và công cụ, sơ đồ liên kết kèm bảng phát hiện gắn Admiralty Code, chỉ số định lượng (tỷ lệ trùng lặp, đóng góp riêng, tỷ lệ cảnh báo giả), khuyến nghị khắc phục theo mức ưu tiên P0/P1/P2 và phụ lục danh mục bằng chứng kèm mã băm SHA-256.
-  \item \textbf{Biểu mẫu nhật ký điều tra (\texttt{mau-nhat-trinh-dieu-tra.md}):} Ghi nhận từng lệnh thực thi theo cấu trúc phiên làm việc gồm mốc bắt đầu và kết thúc UTC theo chuẩn ISO 8601, tên công cụ và phiên bản, tham số dòng lệnh đã che khóa API, đầu vào, đầu ra thô, mã thoát và ghi chú bất thường.
-  \item \textbf{Biểu mẫu sơ đồ Pivot (\texttt{mau-so-do-pivot.md}):} Quy định chuẩn ký hiệu nút thực thể đã xác minh (viền liền), nút đang giả thuyết (viền đứt) và cạnh nối có gắn mã \texttt{evidence\_id} nhằm loại trừ suy diễn thiếu căn cứ.
-\end{enumerate}
+Để đồng bộ đầu ra giữa các kịch bản thủ công và công cụ điều phối, đề tài chuẩn hóa ba biểu mẫu trong \texttt{deliverables/bieu-mau/} (chi tiết cấu trúc tại Phụ lục~B): (1)~\texttt{mau-bao-cao-osint.md} gồm bảy phần gắn phân loại TLP, sơ đồ liên kết, bảng Admiralty Code, chỉ số định lượng, khuyến nghị P0/P1/P2 và danh mục bằng chứng SHA-256; (2)~\texttt{mau-nhat-trinh-dieu-tra.md} ghi nhận từng lệnh theo mốc UTC ISO 8601, tham số đã che khóa API, mã thoát và tệp thô; (3)~\texttt{mau-so-do-pivot.md} chuẩn hóa ký hiệu nút xác minh (viền liền), giả thuyết (viền đứt) và cạnh gắn \texttt{evidence\_id}.
 
 \section{Thiết kế công cụ điều phối Orchestrator}
 
 \subsection{Kiến trúc đơn khối và cấu trúc mã nguồn}
 
-Công cụ điều phối Orchestrator tại thư mục \texttt{platform/} được thiết kế theo kiến trúc đơn khối gọn nhẹ (phiên bản khả dụng tối thiểu) sử dụng FastAPI, cơ sở dữ liệu SQLite và giao diện Web dựng từ khuôn mẫu Jinja2 kết hợp Bootstrap và HTMX. Toàn bộ hệ thống chạy trực tiếp dưới dạng một tiến trình ứng dụng trên máy ảo Kali Linux (3584 MB RAM, 2 vCPU, định tuyến qua Whonix Gateway 1280 MB RAM đã thiết lập ở Chương 2) mà không phụ thuộc cụm container Docker Compose đa dịch vụ hay bộ lập lịch chạy nền phức tạp.
-
-Khi cần thực hiện chu kỳ giám sát định kỳ từ $T_1$ sang $T_2$, quản trị viên kích hoạt trực tiếp qua giao diện Web, gọi điểm cuối REST API cục bộ hoặc cấu hình tác vụ định kỳ hệ điều hành (\texttt{cron}) gửi yêu cầu kích hoạt tới ứng dụng. Bảng~\ref{tab:platform_modules} phân tách các phân hệ chức năng và Hình~\ref{fig:platform_arch} mô tả luồng xử lý dữ liệu xuyên suốt từ lúc tiếp nhận yêu cầu đến lúc xuất báo cáo biến động.
+Công cụ điều phối Orchestrator được thiết kế theo kiến trúc đơn khối gọn nhẹ (Mức 2) gồm một tiến trình FastAPI phục vụ đồng thời 8 điểm cuối REST API và giao diện Web (Jinja2, Bootstrap 5, HTMX) kết hợp SQLite, chạy trực tiếp trên máy ảo Kali Linux (3584 MB RAM, 2 vCPU, định tuyến qua Whonix Gateway 1280 MB RAM). Lựa chọn này loại bỏ chi phí vận hành cụm container đa dịch vụ và bộ lập lịch nền; chu kỳ quét $T_1 \rightarrow T_2$ được kích hoạt qua giao diện Web, API cục bộ hoặc tác vụ \texttt{cron} của hệ điều hành. Bảng~\ref{tab:source_mapping} ánh xạ cấu trúc mã nguồn theo phân hệ và Hình~\ref{fig:platform_arch} minh họa luồng xử lý dữ liệu xuyên suốt.
 
 \begin{table}[H]
 \centering
-\caption{Đặc tả các phân hệ kiến trúc đơn khối của công cụ điều phối Orchestrator}
-\label{tab:platform_modules}
+\caption{Ánh xạ cấu trúc thư mục mã nguồn và các phân hệ công cụ điều phối Orchestrator}
+\label{tab:source_mapping}
 {\setstretch{1.15}\small
-\begin{tabular}{|L{2.8cm}|L{3.5cm}|L{4.0cm}|L{3.3cm}|}
+\begin{tabular}{|L{3.6cm}|L{3.7cm}|L{6.3cm}|}
 \hline
-\textbf{Phân hệ} & \textbf{Công nghệ / Thành phần} & \textbf{Vai trò xử lý chính} & \textbf{Tài nguyên / Lưu trữ} \\ \hline
-Giao diện Web & Jinja2, Bootstrap 5, HTMX & Tạo dự án, kích hoạt quét, duyệt tài sản và xem biến động trực tiếp & Phục vụ qua cổng nội bộ \texttt{127.0.0.1:8000} \\ \hline
-Tầng API và An toàn & Python 3.11, FastAPI, Pydantic & Cung cấp 8 điểm cuối REST API, xác thực Scope Guard theo \texttt{target\_type} & Tiến trình đơn khối cùng ứng dụng Web \\ \hline
-Lõi điều phối & \texttt{asyncio.Semaphore(4)} + 10 Adapter & Thực thi bất đồng bộ tối đa 4 tiến trình con qua \texttt{shell=False} & Hoạt động ổn định trong 3584 MB RAM Kali \\ \hline
-Chuẩn hóa và so sánh & Normalizer, Deduplicator, Diff Engine & Chuẩn hóa thực thể, gộp trùng, gán Admiralty Code và so sánh $T_1 \rightarrow T_2$ & Xử lý trực tiếp trong bộ nhớ Python \\ \hline
-Lưu trữ bền vững & SQLite + \texttt{raw\_store/} & Lưu 6 bảng lịch sử, 4 chỉ mục kết hợp và tệp thô kèm mã băm SHA-256 & Tệp đơn \texttt{osint.db} và thư mục đĩa cục bộ \\ \hline
+\textbf{Tệp / Thư mục mã nguồn} & \textbf{Phân hệ tương ứng} & \textbf{Vai trò xử lý chính} \\ \hline
+\texttt{app.py} & Điểm vào ứng dụng đơn khối & Khởi tạo máy chủ FastAPI, gắn kết giao diện Web Jinja2/HTMX và các tuyến REST API \\ \hline
+\texttt{routes\_\allowbreak projects.py} & Quản lý dự án và phạm vi & Tiếp nhận khai báo dự án, danh sách phạm vi cho phép và tham chiếu ROE \\ \hline
+\texttt{routes\_\allowbreak scans.py} & Điều khiển phiên quét & Kích hoạt phiên quét, theo dõi tiến trình, truy vấn tài sản, sai khác và xuất báo cáo \\ \hline
+\texttt{core/\allowbreak scope\_\allowbreak guard.py} & Bộ kiểm soát phạm vi ROE & Kiểm tra hợp lệ theo \texttt{target\_\allowbreak type}, chặn dải IP nội bộ RFC 1918 và lọc ký tự shell \\ \hline
+\texttt{core/\allowbreak runner.py} & Bộ điều phối tác vụ bất đồng bộ & Quản lý hàng đợi \texttt{asyncio.\allowbreak Semaphore(4)}, máy trạng thái, \texttt{timeout} và thử lại \\ \hline
+\texttt{adapters/} & Tầng kết nối công cụ (Adapter) & Chứa lớp trừu tượng và 10 bộ kết nối chuyển đổi tham số, phân tích đầu ra công cụ \\ \hline
+\texttt{normalizer/} & Tầng chuẩn hóa dữ liệu & Quy đồng định dạng thực thể, gộp trùng lặp và đánh giá độ tin cậy Admiralty Code \\ \hline
+\texttt{diff\_\allowbreak engine/} & Bộ so sánh sai khác & Đối chiếu tập tài sản giữa hai chu kỳ $T_1 \rightarrow T_2$ để phát hiện biến động P0/P1/P2 \\ \hline
+\texttt{storage/} & Tầng lưu trữ bền vững & Lưu tệp thô kèm mã băm SHA-256, quản trị lược đồ SQLite 6 bảng và kết xuất báo cáo \\ \hline
 \end{tabular}
 }
 \end{table}
 
-Lựa chọn mô hình đơn khối trên nền tảng FastAPI và SQLite giúp giảm thiểu chi phí vận hành bộ nhớ so với kiến trúc đa máy chủ, phù hợp với tài nguyên 3584 MB RAM của máy ảo Kali Linux đồng thời giữ trọn vẹn các cơ chế bảo vệ phạm vi, lưu vết nguyên bản và so sánh biến động giữa hai chu kỳ quét.
-
-Cấu trúc mã nguồn trong thư mục \texttt{platform/} được tổ chức tinh gọn thành bảy khối chức năng rõ ràng:
-
-\begin{lstlisting}
-platform/
-|-- app.py                        # Diem vao FastAPI duy nhat phuc vu Web UI va API
-|-- routes_projects.py            # Quan ly du an, danh sach pham vi va tham chieu ROE
-|-- routes_scans.py               # Kich hoat quet, tien trinh, tai san, diff, bao cao
-|-- .env.example                  # Mau bien moi truong va khoa API (khong secret that)
-|-- core/
-|   |-- scope_guard.py            # Kiem tra theo target_type, chan SSRF/RFC 1918
-|   |-- orchestrator.py           # asyncio.Semaphore(4), may trang thai va backoff
-|   `-- raw_store.py              # Luu tep tho truoc khi phan tich + bam SHA-256
-|-- adapters/
-|   |-- base.py                   # Lop truu tuong BasePlugin, AdapterInput/Result
-|   |-- subfinder_adapter.py      # Nhom 01: Subfinder
-|   |-- amass_adapter.py          # Nhom 01: Amass (-passive)
-|   |-- theharvester_adapter.py   # Nhom 01: theHarvester
-|   |-- crtsh_adapter.py          # Nhom 01: crt.sh (thay cho Censys)
-|   |-- httpx_adapter.py          # Nhom 01: httpx-toolkit
-|   |-- shodan_adapter.py         # Nhom 02: Shodan API
-|   |-- maigret_adapter.py        # Nhom 03: Maigret
-|   |-- holehe_adapter.py         # Nhom 03: Holehe
-|   |-- gitleaks_adapter.py       # Nhom 06: Gitleaks
-|   `-- exiftool_adapter.py       # Nhom 07: ExifTool
-|-- normalizer/
-|   |-- normalize.py              # Chuan hoa FQDN, ip:port/proto, che bi mat
-|   |-- deduplicator.py           # SQLite UPSERT + bang nguon asset_sources
-|   `-- admiralty.py              # Khoi tao Admiralty Code va chong nang diem ao
-|-- diff_engine/
-|   `-- comparator.py             # So sanh NEW_ASSET, REMOVED_ASSET, STATE_CHANGED
-|-- reports/
-|   `-- exporter.py               # Ket xuat bao cao HTML (Jinja2) va JSON kem SHA-256
-|-- db/
-|   `-- schema.sql                # Luoc do 6 bang SQLite va 4 chi muc ket hop
-`-- templates/                    # Giao dien Web Dashboard Jinja2 + Bootstrap/HTMX
-\end{lstlisting}
+Cấu trúc phân lớp tại Bảng~\ref{tab:source_mapping} tách bạch tầng tiếp nhận Web/API, lớp kiểm soát an toàn và các mô-đun nghiệp vụ, cho phép bổ sung Adapter mới mà không sửa logic chuẩn hóa hay bộ so sánh sai khác.
 
 \begin{figure}[H]
 \centering
@@ -310,11 +247,11 @@ platform/
 \label{fig:platform_arch}
 \end{figure}
 
-Hình~\ref{fig:platform_arch} minh họa nguyên tắc xử lý khép kín theo một chiều từ tiếp nhận đầu vào qua Web Dashboard hoặc API tới lưu trữ nguyên bản, chuẩn hóa và phát hiện biến động. Mọi kết quả sau khi chạy đều được ghi qua khối Raw Store trước khi đi vào bộ phân tích và lưu vào SQLite, bảo đảm không có dữ liệu nào bị biến đổi trước khi tạo mã băm toàn vẹn SHA-256.
+Hình~\ref{fig:platform_arch} minh họa nguyên tắc xử lý khép kín theo một chiều: mọi đầu ra tiến trình con đều ghi qua Raw Store để tính mã băm SHA-256 trước khi chuẩn hóa và lưu vào SQLite.
 
 \subsection{Cơ chế kiểm soát phạm vi và an toàn thực thi}
 
-Vì công cụ điều phối gọi trực tiếp các tiện ích dòng lệnh trên máy ảo Kali Linux định tuyến qua Whonix, một lỗi kiểm tra đầu vào có thể dẫn tới truy vấn ngoài phạm vi ROE, chèn lệnh hệ điều hành hoặc tấn công giả mạo yêu cầu phía máy chủ (SSRF). Đặc biệt, hệ thống phải phân biệt rõ loại thực thể đầu vào thông qua tham số \texttt{target\_type} (\texttt{domain}, \texttt{ip}, \texttt{username}, \texttt{email}, \texttt{repo\_path}, \texttt{file\_path}) để bảo vệ ranh giới tên miền/IP mà không chặn nhầm đầu vào hợp lệ của các adapter phi hạ tầng như \texttt{maigret}, \texttt{holehe}, \texttt{gitleaks} và \texttt{exiftool}. Bảng~\ref{tab:scope_guard} tổng hợp các lớp phòng vệ thực thi.
+Để ngăn truy vấn ngoài ROE, chèn lệnh hệ điều hành hoặc tấn công giả mạo yêu cầu phía máy chủ (SSRF), Scope Guard phân nhánh kiểm tra theo sáu giá trị \texttt{target\_type} (\texttt{domain}, \texttt{ip}, \texttt{username}, \texttt{email}, \texttt{repo\_path}, \texttt{file\_path}), giúp bảo vệ ranh giới hạ tầng mà không chặn nhầm các adapter định danh hay tệp cục bộ (Bảng~\ref{tab:scope_guard}).
 
 \begin{table}[H]
 \centering
@@ -324,90 +261,21 @@ Vì công cụ điều phối gọi trực tiếp các tiện ích dòng lệnh 
 \begin{tabular}{|L{2.7cm}|L{3.3cm}|L{3.8cm}|L{3.7cm}|}
 \hline
 \textbf{Nguy cơ an toàn} & \textbf{Ví dụ đầu vào sai lệch} & \textbf{Cơ chế chặn của hệ thống} & \textbf{Kết quả xử lý} \\ \hline
-Quét lệch ngoài ROE & Đổi thành \texttt{evil-lab.tech} với \texttt{target\_type=domain} & So khớp ranh giới dấu chấm tên miền gốc trong \texttt{allowed\_scope} & Từ chối HTTP 403 trước hàng đợi \\ \hline
-Chặn nhầm đầu vào định danh/tệp & Truyền \texttt{osinlab353} cho \texttt{maigret} hoặc đường dẫn repo cho \texttt{gitleaks} & Phân nhánh kiểm tra theo 6 giá trị \texttt{target\_type} hợp lệ & Cho phép chạy đúng đối tượng trong ROE \\ \hline
+Quét lệch ngoài ROE & Đổi thành \texttt{evil-\allowbreak lab.tech} với \texttt{target\_\allowbreak type=\allowbreak domain} & So khớp ranh giới dấu chấm tên miền gốc trong \texttt{allowed\_\allowbreak scope} & Từ chối HTTP 403 trước hàng đợi \\ \hline
+Chặn nhầm đầu vào định danh/tệp & Truyền \texttt{osinlab353} cho \texttt{maigret} hoặc đường dẫn repo cho \texttt{gitleaks} & Phân nhánh kiểm tra theo 6 giá trị \texttt{target\_\allowbreak type} hợp lệ & Cho phép chạy đúng đối tượng trong ROE \\ \hline
 Tấn công SSRF nội bộ & Nhập \texttt{127.0.0.1} hoặc \texttt{10.0.0.0/8} & Chặn dải RFC 1918, Loopback, Link-Local trừ IP lab cấp phép & Từ chối trước khi tạo tiến trình con \\ \hline
-Chèn lệnh shell & Nhập \texttt{a.com; cat /etc/passwd} & Cấm ký tự điều hướng shell; gọi tiến trình với \texttt{shell=False} & Loại bỏ từ tầng Pydantic và \texttt{scope\_guard} \\ \hline
+Chèn lệnh shell & Nhập \texttt{a.com; cat /etc/\allowbreak passwd} & Cấm ký tự điều hướng shell; gọi tiến trình với \texttt{shell=False} & Loại bỏ từ tầng Pydantic và Scope Guard \\ \hline
 Chiếm dụng RAM/CPU & Tiến trình \texttt{amass} treo lâu trên máy ảo 3584 MB RAM & Đặt \texttt{timeout} cứng 30--180 giây; ngắt SIGTERM/SIGKILL & Lưu kết quả tạm, không treo ứng dụng \\ \hline
-Lộ khóa API hoặc bí mật trần & In \texttt{SHODAN\_API\_KEY} khi lỗi hoặc lưu khóa trần từ \texttt{gitleaks} & Hàm \texttt{redact\_secrets()} thay bằng \texttt{[REDACTED]}; che tiền tố + SHA-256 & Khóa bí mật không ghi nguyên văn vào SQLite \\ \hline
+Lộ khóa API hoặc bí mật trần & In \texttt{SHODAN\_\allowbreak API\_\allowbreak KEY} khi lỗi hoặc lưu khóa trần từ \texttt{gitleaks} & Hàm lọc bí mật thay bằng \texttt{[REDACTED]}; che tiền tố + SHA-256 & Khóa bí mật không ghi nguyên văn vào SQLite \\ \hline
 \end{tabular}
 }
 \end{table}
 
-Đoạn mã tham chiếu trong mô-đun \texttt{core/scope\_guard.py} dưới đây minh họa cơ chế phân nhánh kiểm tra theo \texttt{target\_type}, phòng vệ dải IP nội bộ RFC 1918, chống vượt cấp thư mục và ẩn khóa API khỏi nhật ký thực thi:
-
-\begin{lstlisting}[language=Python]
-import ipaddress
-import os
-import re
-
-SHELL_META_RE = re.compile(r"[;&|`$><\n\r]")
-USERNAME_RE = re.compile(r"^[a-zA-Z0-9._-]{2,64}$")
-EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
-SECRET_MASK_RE = re.compile(
-    r"(key|token|apikey|authorization|bearer)=?[^\s&]+", re.IGNORECASE
-)
-
-
-def validate_target_in_scope(
-    target: str, target_type: str, allowed_scope: list[str]
-) -> bool:
-    clean = target.strip()
-    if not clean or SHELL_META_RE.search(clean):
-        return False
-
-    if target_type == "ip":
-        try:
-            ip_obj = ipaddress.ip_address(clean)
-        except ValueError:
-            return False
-        if (ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_link_local) and clean not in allowed_scope:
-            return False
-        return any(
-            ip_obj in ipaddress.ip_network(entry, strict=False)
-            for entry in allowed_scope
-            if "/" in entry or entry == clean
-        )
-
-    if target_type == "domain":
-        dom_clean = clean.lower().rstrip(".")
-        return any(
-            dom_clean == d.strip().lower().rstrip(".")
-            or dom_clean.endswith("." + d.strip().lower().rstrip("."))
-            for d in allowed_scope
-        )
-
-    if target_type == "username":
-        return bool(USERNAME_RE.match(clean)) and clean in allowed_scope
-
-    if target_type == "email":
-        if not EMAIL_RE.match(clean):
-            return False
-        email_dom = clean.split("@", 1)[1].lower()
-        return clean.lower() in [s.lower() for s in allowed_scope] or any(
-            email_dom == d.strip().lower() for d in allowed_scope
-        )
-
-    if target_type in ("repo_path", "file_path"):
-        real_target = os.path.realpath(clean)
-        return any(
-            real_target == os.path.realpath(base)
-            or real_target.startswith(os.path.realpath(base) + os.sep)
-            for base in allowed_scope
-        )
-
-    return False
-
-
-def redact_secrets(log_text: str) -> str:
-    return SECRET_MASK_RE.sub(r"\1=[REDACTED]", log_text)
-\end{lstlisting}
-
-Nhờ thiết kế tách bạch sáu giá trị \texttt{target\_type}, mô-đun \texttt{core/scope\_guard.py} vừa chặn triệt để tình trạng truy vấn nhầm vào dải IP nội bộ hay tên miền ngoài phạm vi ROE, vừa cho phép người phân tích quét kho mã nguồn cục bộ, siêu dữ liệu tệp PDF hoặc tài khoản lab trên cùng một giao diện điều phối thống nhất.
+Cụ thể, sau khi loại bỏ ký tự điều hướng shell (\texttt{;}, \texttt{\&}, \texttt{|}, \texttt{`}, \texttt{\$}, \texttt{>}, \texttt{<}), Scope Guard từ chối dải IP nội bộ RFC 1918/loopback/link-local và chuẩn hóa tên miền so khớp ranh giới dấu chấm đối với nhóm hạ tầng; kiểm tra biểu thức chính quy (2--64 ký tự) hoặc miền email đối với nhóm định danh; và phân giải đường dẫn thực tế để chống vượt cấp thư mục đối với nhóm tệp cục bộ. Đồng thời, bộ lọc nhật ký tự động thay thế mọi tham số nhạy cảm (\texttt{key}, \texttt{token}, \texttt{apikey}, \texttt{authorization}, \texttt{bearer}) bằng \texttt{[REDACTED]}.
 
 \subsection{Điều phối bất đồng bộ và xử lý ngoại lệ}
 
-Quá trình thực thi một phiên quét tuân theo máy trạng thái hữu hạn xác định gồm \texttt{PENDING}, \texttt{QUEUED}, \texttt{RUNNING}, \texttt{NORMALIZING}, \texttt{COMPLETED}, \texttt{PARTIAL\_\allowbreak SUCCESS} và \texttt{FAILED} nhằm bảo đảm SQLite luôn giữ trạng thái nhất quán ngay cả khi một adapter thành phần gặp lỗi (Hình~\ref{fig:scan_fsm}). Ở cấp độ từng \texttt{tool\_run}, trạng thái được phân loại thành \texttt{completed}, \texttt{partial\_\allowbreak timeout}, \texttt{skipped\_\allowbreak quota} và \texttt{failed}.
+Mỗi phiên quét vận hành theo máy trạng thái hữu hạn gồm \texttt{PENDING}, \texttt{QUEUED}, \texttt{RUNNING}, \texttt{NORMALIZING}, \texttt{COMPLETED}, \texttt{PARTIAL\_\allowbreak SUCCESS} và \texttt{FAILED}, còn từng \texttt{tool\_run} phân loại thành \texttt{completed}, \texttt{partial\_\allowbreak timeout}, \texttt{skipped\_\allowbreak quota} và \texttt{failed} (Hình~\ref{fig:scan_fsm}).
 
 \begin{figure}[H]
 \centering
@@ -438,13 +306,7 @@ Quá trình thực thi một phiên quét tuân theo máy trạng thái hữu h�
 \label{fig:scan_fsm}
 \end{figure}
 
-Hình~\ref{fig:scan_fsm} thể hiện rõ nguyên tắc cô lập lỗi cục bộ: khi một tiến trình con bị ngắt do hết thời gian chờ hoặc thiếu khóa API, phiên quét không rơi vào trạng thái thất bại toàn phần mà chuyển sang \texttt{PARTIAL\_SUCCESS} để giữ nguyên kết quả hợp lệ từ các adapter còn lại.
-
-Để tránh nghẽn mạch mạng Tor trên Whonix Gateway và ngăn chặn bị giới hạn tốc độ từ máy chủ công khai, tầng điều phối \texttt{core/orchestrator.py} áp dụng hai cơ chế kiểm soát lưu lượng bất đồng bộ:
-\begin{enumerate}[leftmargin=1.2cm, itemsep=2pt]
-  \item \textbf{Giới hạn đồng thời bằng \texttt{asyncio.Semaphore(4)}:} Hệ thống chỉ cho phép tối đa bốn tác vụ con chạy song song thông qua hàm \texttt{asyncio.\allowbreak create\_\allowbreak subprocess\_\allowbreak exec(..., shell=False)}, đồng thời cân đối giữa công cụ nặng tài nguyên như Amass hoặc Maigret với các tác vụ nhẹ nhằm phù hợp cấu hình 2 vCPU và 3584 MB RAM của máy ảo Kali Linux.
-  \item \textbf{Chờ lũy tiến kèm nhiễu ngẫu nhiên:} Khi truy vấn REST API gặp mã lỗi HTTP 429, 502 hoặc 504, bộ điều phối áp dụng độ trễ $t_{\text{wait}} = 2^k + \text{jitter}$ (lần lượt 2 giây, 4 giây và 8 giây, tối đa 3 lần thử lại) trước khi hạ cấp an toàn theo Bảng~\ref{tab:error_handling}.
-\end{enumerate}
+Hình~\ref{fig:scan_fsm} bảo đảm nguyên tắc cô lập lỗi cục bộ: khi một adapter quá giờ hoặc hết hạn mức, phiên quét chuyển sang \texttt{PARTIAL\_SUCCESS} để giữ nguyên kết quả hợp lệ từ các adapter còn lại. Để tránh nghẽn mạng Tor trên Whonix và giới hạn tần suất API, \texttt{core/runner.py} giới hạn tối đa 4 tiến trình con song song qua \texttt{asyncio.\allowbreak Semaphore(4)} (với \texttt{shell=False}) và áp dụng chờ lũy tiến $t_{\text{wait}} = 2^k + \text{jitter}$ (tối đa 3 lần cho mã HTTP 429/502/504) trước khi hạ cấp theo Bảng~\ref{tab:error_handling}.
 
 \begin{table}[H]
 \centering
@@ -454,71 +316,50 @@ Hình~\ref{fig:scan_fsm} thể hiện rõ nguyên tắc cô lập lỗi cục b�
 \begin{tabular}{|L{3.8cm}|L{2.8cm}|L{7.0cm}|}
 \hline
 \textbf{Tình huống ngoại lệ} & \textbf{Công cụ} & \textbf{Hành vi xử lý của nền tảng} \\ \hline
-Thiếu khóa API hoặc hết hạn mức & Shodan & Ghi trạng thái \texttt{skipped\_quota}, giữ nguyên dữ liệu từ \texttt{httpx-toolkit} và \texttt{crt.sh} \\ \hline
+Thiếu khóa API hoặc hết hạn mức & Shodan & Ghi trạng thái \texttt{skipped\_\allowbreak quota}, giữ nguyên dữ liệu từ \texttt{httpx-\allowbreak toolkit} và \texttt{crt.sh} \\ \hline
 Mã thoát 1 khi phát hiện bí mật & Gitleaks & Quy ước mã 0 và 1 là thành công; chỉ báo lỗi khi mã thoát lớn hơn 1 \\ \hline
-Vượt giới hạn thời gian chờ & Amass, Maigret & Ngắt tiến trình con bằng SIGTERM/SIGKILL, lưu tệp tạm gắn nhãn \texttt{partial\_timeout} \\ \hline
-Giới hạn tần suất HTTP 429/502 & theHarvester, Holehe, crt.sh & Chờ lũy tiến tối đa 3 lần, ghi log vào \texttt{tool\_runs} và bỏ qua nguồn chặn \\ \hline
-Tệp JSONL bị cắt dở dòng cuối & Subfinder, httpx-toolkit & Đọc theo từng dòng hợp lệ, bỏ dòng lỗi và gắn nhãn \texttt{partial\_timeout} \\ \hline
-Mất kết nối proxy Tor SOCKS5 & Tác vụ qua Whonix & Ghi nhận lỗi vào \texttt{error\_msg}, dừng hàng đợi kế tiếp để bảo vệ OPSEC \\ \hline
+Vượt giới hạn thời gian chờ & Amass, Maigret & Ngắt tiến trình con bằng SIGTERM/SIGKILL, lưu tệp tạm gắn nhãn \texttt{partial\_\allowbreak timeout} \\ \hline
+Giới hạn tần suất HTTP 429/502 & theHarvester, Holehe, crt.sh & Chờ lũy tiến tối đa 3 lần, ghi log vào \texttt{tool\_\allowbreak runs} và bỏ qua nguồn chặn \\ \hline
+Tệp JSONL bị cắt dở dòng cuối & Subfinder, httpx-toolkit & Đọc theo từng dòng hợp lệ, bỏ dòng lỗi và gắn nhãn \texttt{partial\_\allowbreak timeout} \\ \hline
+Mất kết nối proxy Tor SOCKS5 & Tác vụ qua Whonix & Ghi nhận lỗi vào \texttt{error\_\allowbreak msg}, dừng hàng đợi kế tiếp để bảo vệ OPSEC \\ \hline
 \end{tabular}
 }
 \end{table}
 
-Đặc biệt trong Bảng~\ref{tab:error_handling}, việc quy ước riêng mã thoát 1 của Gitleaks là trạng thái hoàn tất hợp lệ giúp bộ điều phối không nhầm lẫn giữa việc phát hiện thành công chuỗi bí mật với sự cố sập tiến trình con.
+Trong Bảng~\ref{tab:error_handling}, quy ước mã thoát 1 của Gitleaks là hoàn tất hợp lệ giúp bộ điều phối phân biệt chính xác giữa phát hiện bí mật với sự cố sập tiến trình con.
 
 \subsection{Giao diện chuẩn và đặc tả 10 Adapter}
 
-Mỗi công cụ thuộc Tầng 3 đã lựa chọn ở Chương 3 được đóng gói thành một lớp kết nối kế thừa lớp trừu tượng \texttt{BasePlugin} trong \texttt{adapters/base.py}, giao tiếp qua cấu trúc dữ liệu vào/ra thống nhất để có thể thay thế hoặc bổ sung công cụ mà không sửa tầng điều phối:
+Mỗi công cụ Tầng 3 ở Chương 3 được đóng gói kế thừa lớp trừu tượng \texttt{BasePlugin} với cấu trúc vào/ra thống nhất (\texttt{AdapterInput}, \texttt{AdapterResult}) theo quy trình tại Hình~\ref{fig:adapter_pipeline}.
 
-\begin{lstlisting}[language=Python]
-from abc import ABC, abstractmethod
-from dataclasses import dataclass, field
-from typing import Any
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.65cm and 0.65cm,
+  pipe/.style={rectangle, draw=black!85, rounded corners=3pt, fill=black!4,
+               text width=3.8cm, align=center, minimum height=0.95cm, font=\scriptsize}
+]
+  \node[pipe] (base) {\textbf{\texttt{BasePlugin}}\\Khởi tạo \texttt{AdapterInput} và kiểm tra \texttt{timeout\_sec}};
+  \node[pipe, right=of base] (cmd) {\textbf{\texttt{build\_command()}}\\Tạo mảng tham số \texttt{argv}, cấm ghép chuỗi shell};
+  \node[pipe, right=of cmd] (sub) {\textbf{\texttt{subprocess(shell=False)}}\\Thực thi tiến trình con cô lập trong giới hạn chờ};
+  \node[pipe, below=0.8cm of sub] (raw) {\textbf{Bộ lưu trữ dữ liệu thô}\\Ghi tệp nguyên bản và tính mã băm SHA-256};
+  \node[pipe, left=of raw] (parse) {\textbf{\texttt{parse\_raw()}}\\Trích xuất bản ghi hợp lệ từ tệp thô};
+  \node[pipe, left=of parse] (norm) {\textbf{Tầng chuẩn hóa (Normalizer)}\\Chuẩn hóa thực thể và trả \texttt{AdapterResult}};
 
+  \draw[-{Stealth}] (base) -- (cmd);
+  \draw[-{Stealth}] (cmd) -- (sub);
+  \draw[-{Stealth}] (sub) -- (raw);
+  \draw[-{Stealth}] (raw) -- (parse);
+  \draw[-{Stealth}] (parse) -- (norm);
+\end{tikzpicture}
+\caption{Quy trình thực thi Adapter kế thừa lớp trừu tượng và chuẩn hóa dữ liệu}
+\label{fig:adapter_pipeline}
+\end{figure}
 
-@dataclass
-class AdapterInput:
-    case_id: int
-    scan_id: int
-    target: str
-    target_type: str  # domain | ip | username | email | repo_path | file_path
-    scope: list[str]
-    options: dict[str, Any] = field(default_factory=dict)
-
-
-@dataclass
-class AdapterResult:
-    tool_name: str
-    version: str
-    status: str  # completed | partial_timeout | skipped_quota | failed
-    started_at_utc: str
-    finished_at_utc: str
-    duration_ms: int
-    exit_code: int
-    raw_path: str
-    sha256: str
-    records: list[dict[str, Any]]
-    error_msg: str | None = None
-
-
-class BasePlugin(ABC):
-    name: str
-    target_type: str
-    timeout_sec: int = 60
-
-    @abstractmethod
-    def build_command(self, req: AdapterInput, out_path: str) -> list[str]:
-        """Tra ve mang tham so argv tuyet doi khong ghep chuoi shell."""
-
-    @abstractmethod
-    def parse_raw(self, raw_path: str, req: AdapterInput) -> list[dict[str, Any]]:
-        """Phan tich tep tho da tinh SHA-256 thanh Normalized Finding."""
-\end{lstlisting}
-
-Trình tự thực thi trong bộ điều phối luôn cưỡng chế nguyên tắc lưu thô trước khi phân tích (\textbf{Raw-First SHA-256}): luồng dữ liệu stdout hoặc tệp xuất từ tiến trình con được ghi nguyên bản xuống đĩa thông qua \texttt{core/raw\_store.py} để tính ngay mã băm SHA-256 trước khi gọi hàm \texttt{parse\_raw()}. Nhờ bất biến này, mọi thay đổi định dạng ở công cụ bên ngoài vẫn bảo toàn được tệp gốc phục vụ đối chiếu lại. Bảng~\ref{tab:adapter_specs} đặc tả thông số vận hành của đủ 10 Adapter tích hợp đồng bộ với Chương 3.
+Trình tự tại Hình~\ref{fig:adapter_pipeline} áp dụng bắt buộc nguyên tắc lưu thô trước khi phân tích (Raw-First SHA-256), ghi nguyên bản đầu ra và tính mã băm trước khi gọi \texttt{parse\_raw()}. Bảng~\ref{tab:adapter_specs} đặc tả thông số vận hành của 10 Adapter tích hợp.
 
 {\setstretch{1.15}\small
-\begin{longtable}{|L{2.0cm}|L{3.1cm}|L{2.0cm}|C{1.1cm}|L{3.0cm}|C{1.3cm}|}
+\begin{longtable}{|L{1.7cm}|L{2.8cm}|L{1.8cm}|C{1.0cm}|L{2.7cm}|C{1.3cm}|}
 \caption{Đặc tả kỹ thuật 10 Adapter tích hợp chính thức trong nền tảng} \label{tab:adapter_specs} \\
 \hline
 \textbf{Adapter} & \textbf{Lệnh / Endpoint lõi} & \textbf{Loại tài sản} & \textbf{Nguồn} & \textbf{Xử lý lỗi đặc biệt} & \textbf{Timeout} \\
@@ -528,90 +369,41 @@ Trình tự thực thi trong bộ điều phối luôn cưỡng chế nguyên t�
 \textbf{Adapter} & \textbf{Lệnh / Endpoint lõi} & \textbf{Loại tài sản} & \textbf{Nguồn} & \textbf{Xử lý lỗi đặc biệt} & \textbf{Timeout} \\
 \hline
 \endhead
-\texttt{subfinder} & \texttt{subfinder -d tgt -all -json} & \texttt{subdomain} & B & Bỏ qua dòng hỏng JSONL cuối & 90s \\ \hline
-\texttt{amass} & \texttt{amass enum -passive -d tgt} & \texttt{subdomain}, \texttt{mx} & B & Lưu tệp tạm khi quá giờ & 180s \\ \hline
-\texttt{the\allowbreak harvester} & \texttt{theHarvester -d tgt -f path} & \texttt{subdomain}, \texttt{ip}, \texttt{email} & C & Thử lại HTTP 429 riêng từng nguồn & 120s \\ \hline
-\texttt{crtsh} & \texttt{GET /?q=\%25.tgt\&\allowbreak output=json} & \texttt{subdomain}, \texttt{tls\_cert} & B & Chờ lũy tiến khi lỗi 502/504 & 30s \\ \hline
-\texttt{httpx} & \texttt{httpx-toolkit -sc -td -rl 5} & \texttt{url}, \texttt{http\_header}, \texttt{tls} & A & Xác thực trực tiếp trạng thái sống & 60s \\ \hline
-\texttt{shodan} & \texttt{GET /shodan/host/\{ip\}} & \texttt{port}, \texttt{banner}, \texttt{asn} & B & \texttt{skipped\_quota} khi thiếu khóa/hết quota & 30s \\ \hline
-\texttt{maigret} & \texttt{maigret user -J simple} & \texttt{username}, \texttt{profile\_url} & B & Chỉ ghi hồ sơ độ khớp HTML cao & 120s \\ \hline
+\texttt{sub\allowbreak finder} & \texttt{subfinder -d tgt -all -json} & \texttt{sub\allowbreak domain} & B & Bỏ qua dòng hỏng JSONL cuối & 90s \\ \hline
+\texttt{amass} & \texttt{amass enum -passive -d tgt} & \texttt{sub\allowbreak domain}, \texttt{mx} & B & Lưu tệp tạm khi quá giờ & 180s \\ \hline
+\texttt{the\allowbreak harvester} & \texttt{theHarvester -d tgt -f path} & \texttt{sub\allowbreak domain}, \texttt{ip}, \texttt{email} & C & Thử lại HTTP 429 riêng từng nguồn & 120s \\ \hline
+\texttt{crtsh} & \texttt{GET /?q=\%25.tgt\&\allowbreak output=json} & \texttt{sub\allowbreak domain}, \texttt{tls\_\allowbreak cert} & B & Chờ lũy tiến khi lỗi 502/504 & 30s \\ \hline
+\texttt{httpx} & \texttt{httpx-\allowbreak toolkit -sc -td -rl 5} & \texttt{url}, \texttt{http\_\allowbreak header}, \texttt{tls} & A & Xác thực trực tiếp trạng thái sống & 60s \\ \hline
+\texttt{shodan} & \texttt{GET /shodan/\allowbreak host/\{ip\}} & \texttt{port}, \texttt{banner}, \texttt{asn} & B & \texttt{skipped\_\allowbreak quota} khi thiếu khóa/hết quota & 30s \\ \hline
+\texttt{mai\allowbreak gret} & \texttt{maigret user -J simple} & \texttt{user\allowbreak name}, \texttt{profile\_\allowbreak url} & B & Chỉ ghi hồ sơ độ khớp HTML cao & 120s \\ \hline
 \texttt{holehe} & \texttt{holehe email --only-used -C} & \texttt{registered\_\allowbreak service} & B & Ghi log mã \texttt{[x]} khi giới hạn tốc độ & 60s \\ \hline
-\texttt{gitleaks} & \texttt{gitleaks detect --redact} & \texttt{secret} (đã che) & A & Quy ước mã thoát 0 và 1 hợp lệ & 60s \\ \hline
-\texttt{exiftool} & \texttt{exiftool -a -u -g1 -json} & \texttt{metadata}, \texttt{author}, \texttt{gps} & A & Giới hạn kích thước tệp đầu vào & 30s \\ \hline
+\texttt{git\allowbreak leaks} & \texttt{gitleaks detect --redact} & \texttt{secret} (đã che) & A & Quy ước mã thoát 0 và 1 hợp lệ & 60s \\ \hline
+\texttt{exif\allowbreak tool} & \texttt{exiftool -a -u -g1 -json} & \texttt{meta\allowbreak data}, \texttt{author}, \texttt{gps} & A & Giới hạn kích thước tệp đầu vào & 30s \\ \hline
 \end{longtable}
 }
 
-Như trình bày tại Bảng~\ref{tab:adapter_specs}, việc thay thế truy vấn Censys bằng bộ kết nối \texttt{crtsh} giúp 10 Adapter khớp trực tiếp với chuỗi công cụ thu thập tên miền thụ động trong Case Study 2 và loại bỏ rào cản hạn mức 250 truy vấn/tháng. Các ngưỡng \texttt{timeout} từ 30 đến 180 giây được thiết lập dựa trên độ trễ thực tế của mạng Tor qua Whonix Gateway.
+Như trình bày tại Bảng~\ref{tab:adapter_specs}, bộ kết nối \texttt{crtsh} thay thế Censys để khớp trực tiếp với Case Study 2 và loại bỏ giới hạn 250 truy vấn/tháng, còn ngưỡng \texttt{timeout} 30--180 giây được hiệu chỉnh theo độ trễ mạng Tor qua Whonix.
 
 \subsection{Chuẩn hóa, gộp trùng lặp và xếp hạng tin cậy}
 
-Tầng chuẩn hóa (\texttt{normalizer/normalize.py}) quy đồng đầu ra không đồng nhất của 10 Adapter về cấu trúc bản ghi thống nhất gồm \texttt{asset\_type}, \texttt{value}, \texttt{source\_tool}, \texttt{raw\_\allowbreak artifact\_\allowbreak hash} và \texttt{admiralty\_\allowbreak score} thông qua bốn bước tất định:
-\begin{enumerate}[leftmargin=1.2cm, itemsep=2pt]
-  \item Chuyển toàn bộ tên miền và địa chỉ email về chữ thường, đồng thời cắt bỏ dấu chấm dư ở cuối tên miền đầy đủ (FQDN).
-  \item Chuẩn hóa địa chỉ IPv4 kèm số cổng và giao thức thành khóa định danh thống nhất \texttt{ip:port/proto}.
-  \item Đối chiếu lại phạm vi Scope Guard đối với các thực thể hạ tầng mới phát sinh (như bản ghi CNAME hoặc địa chỉ IP bên ngoài từ theHarvester hay Amass) để loại trừ máy chủ CDN bên thứ ba trước khi ghi xuống cơ sở dữ liệu.
-  \item Thay thế chuỗi bí mật phát hiện bởi Gitleaks bằng tiền tố 4 ký tự đầu kèm 12 ký tự đầu của mã băm SHA-256 để bảo đảm khả năng đối chiếu trùng lặp mà không lưu mật khẩu trần trong SQLite.
-\end{enumerate}
+Tầng chuẩn hóa quy đồng đầu ra của 10 Adapter về bản ghi thống nhất (\texttt{asset\_type}, \texttt{value}, \texttt{source\_tool}, \texttt{raw\_\allowbreak artifact\_\allowbreak hash}, \texttt{admiralty\_\allowbreak score}) qua bốn quy tắc tất định: (1)~chuyển tên miền và email về chữ thường, cắt dấu chấm cuối FQDN; (2)~chuẩn hóa IPv4 kèm cổng/giao thức thành khóa \texttt{ip:port/proto}; (3)~đối chiếu lại Scope Guard đối với CNAME hoặc IP phát sinh để loại trừ máy chủ CDN bên thứ ba; và (4)~thay thế chuỗi bí mật từ Gitleaks bằng 4 ký tự đầu kèm 12 ký tự đầu mã băm SHA-256 nhằm chống lưu mật khẩu trần trong SQLite.
 
-Sau bước chuẩn hóa, mô-đun \texttt{normalizer/deduplicator.py} thực thi câu lệnh \texttt{INSERT INTO assets ... ON CONFLICT(scan\_id, asset\_type, value) DO UPDATE} trong SQLite để gộp các thực thể trùng lặp giữa nhiều công cụ (như Subfinder, Amass và crt.sh) về một bản ghi duy nhất trong bảng \texttt{assets}, đồng thời chèn đầy đủ dấu vết từng nguồn phát hiện vào bảng \texttt{asset\_sources}. Mô-đun \texttt{normalizer/admiralty.py} sau đó kiểm tra tính độc lập của nguồn gốc dữ liệu nhằm tính chính xác độ phủ tổng hợp, ma trận trùng lặp và đóng góp riêng cho từng phiên quét.
+Sau bước chuẩn hóa, Bộ khử trùng lặp thực thi \texttt{INSERT INTO assets ... ON CONFLICT(scan\_id, asset\_type, value) DO UPDATE} để gộp tài sản trùng về một dòng trong \texttt{assets} và ghi nhận từng nguồn phát hiện vào \texttt{asset\_sources}. Bộ đánh giá Admiralty Code kiểm tra tính độc lập của nguồn gốc dữ liệu trước khi tính độ phủ tổng hợp và ma trận trùng lặp.
 
 \subsection{Bộ so sánh biến động và kết xuất báo cáo}
 
-Tầng so sánh biến động (\texttt{diff\_engine/comparator.py}) thực hiện bài toán đối chiếu giữa phiên quét tham chiếu $S_{t-1}$ và phiên quét hiện tại $S_t$ thuộc cùng một dự án (\texttt{project\_id}). Gọi $A(S)$ là tập hợp các thực thể chuẩn hóa thu được trong phiên $S$, thuật toán tách ba tập biến động:
+Bộ so sánh sai khác đối chiếu phiên tham chiếu $S_{t-1}$ và phiên hiện tại $S_t$ trong cùng \texttt{project\_id}; gọi $A(S)$ là tập thực thể chuẩn hóa ở phiên $S$, thuật toán tách ba tập biến động:
 \begin{enumerate}[leftmargin=1.2cm, itemsep=2pt]
-  \item \textbf{Nhóm tài sản mới (\texttt{NEW\_ASSET}):} $\Delta^+ = A(S_t) \setminus A(S_{t-1})$, phát cảnh báo khi xuất hiện tên miền phụ mới, cổng dịch vụ mở công khai bất thường (\texttt{8080/tcp}) hoặc chuỗi bí mật rò rỉ mới.
-  \item \textbf{Nhóm tài sản biến mất (\texttt{REMOVED\_ASSET}):} $\Delta^- = A(S_{t-1}) \setminus A(S_t)$, ghi nhận trạng thái đóng cổng hoặc thu hồi bản ghi phục vụ nghiệm thu hoàn tất khắc phục.
-  \item \textbf{Nhóm biến đổi thuộc tính (\texttt{STATE\_CHANGED}):} Tập các thực thể thuộc giao $A(S_t) \cap A(S_{t-1})$ nhưng thay đổi trạng thái hoạt động như \texttt{is\_live} chuyển từ \texttt{False} sang \texttt{True} hoặc thay đổi cấu hình \texttt{HTTP header}.
+  \item \textit{Tài sản mới (\texttt{NEW\_ASSET}):} $\Delta^+ = A(S_t) \setminus A(S_{t-1})$, cảnh báo tên miền phụ mới, cổng mở bất thường (\texttt{8080/tcp}) hoặc bí mật rò rỉ.
+  \item \textit{Tài sản biến mất (\texttt{REMOVED\_ASSET}):} $\Delta^- = A(S_{t-1}) \setminus A(S_t)$, ghi nhận đóng cổng hoặc thu hồi bản ghi phục vụ nghiệm thu.
+  \item \textit{Biến đổi thuộc tính (\texttt{STATE\_CHANGED}):} Thực thể thuộc $A(S_t) \cap A(S_{t-1})$ nhưng thay đổi \texttt{is\_live} hoặc \texttt{HTTP header}.
 \end{enumerate}
 
-Mỗi biến động được gán mức độ ưu tiên (P0 Khẩn cấp, P1 Cao, P2 Thông tin) để hiển thị trực tiếp trên Web Dashboard, trả về qua điểm cuối JSON API và kết xuất sang báo cáo HTML/JSON nhờ mô-đun \texttt{reports/exporter.py}. Ở phiên bản đơn khối Mức 2, các tác vụ quét định kỳ kích hoạt thủ công trên giao diện Web hoặc qua lệnh lịch hệ điều hành (\texttt{cron}) gọi tới API cục bộ, loại bỏ thành phần Webhook ký HMAC và dịch vụ lập lịch nền độc lập. Hàm lõi \texttt{compare\_scans()} và hàm gán mức ưu tiên trong \texttt{diff\_engine/comparator.py}:
+Bộ so sánh gán mức P0 cho tài sản mới loại \texttt{secret}, cổng \texttt{8080/tcp} hoặc tên miền \texttt{admin.}; P1 cho các \texttt{NEW\_ASSET} còn lại và sự kiện \texttt{STATE\_CHANGED} đổi trạng thái \texttt{is\_live}; và P2 cho \texttt{REMOVED\_ASSET}, đồng thời kết xuất báo cáo HTML/JSON. Ở phiên bản Mức 2, quét định kỳ kích hoạt trực tiếp qua Web hoặc \texttt{cron}, loại bỏ Webhook HMAC và bộ lập lịch nền độc lập.
 
-\begin{lstlisting}[language=Python]
-def classify_severity(change_type: str, asset: tuple[str, str]) -> str:
-    asset_type, value = asset
-    if change_type == "NEW_ASSET" and (
-        asset_type == "secret" or ":8080/" in value or value.startswith("admin.")
-    ):
-        return "P0"
-    if change_type in ("NEW_ASSET", "STATE_CHANGED"):
-        return "P1"
-    return "P2"
+\subsection{Lược đồ SQLite, điểm cuối API và giao diện điều phối}
 
-
-def compare_scans(
-    prev_assets: dict[tuple[str, str], dict],
-    curr_assets: dict[tuple[str, str], dict],
-) -> list[dict]:
-    events = []
-    for key, curr in curr_assets.items():
-        if key not in prev_assets:
-            events.append({
-                "change_type": "NEW_ASSET",
-                "severity": classify_severity("NEW_ASSET", key),
-                "asset": key,
-                "curr": curr,
-            })
-        elif prev_assets[key].get("is_live") != curr.get("is_live"):
-            events.append({
-                "change_type": "STATE_CHANGED",
-                "severity": classify_severity("STATE_CHANGED", key),
-                "asset": key,
-                "curr": curr,
-            })
-    for key, prev in prev_assets.items():
-        if key not in curr_assets:
-            events.append({
-                "change_type": "REMOVED_ASSET",
-                "severity": classify_severity("REMOVED_ASSET", key),
-                "asset": key,
-                "prev": prev,
-            })
-    return events
-\end{lstlisting}
-
-\subsection{Lược đồ SQLite, chỉ mục và điểm cuối API}
-
-Cơ sở dữ liệu SQLite lưu trong tệp cục bộ với lược đồ \texttt{db/schema.sql} gồm 6 bảng chính bảo đảm ghi nhận lịch sử từng phiên quét không ghi đè và truy vết đa nguồn theo quan hệ nhiều-nhiều (Hình~\ref{fig:db_er} và Bảng~\ref{tab:db_schema}).
+Cơ sở dữ liệu SQLite lưu trong tệp cục bộ gồm sáu bảng chính bảo đảm không ghi đè lịch sử phiên quét và truy vết đa nguồn theo quan hệ nhiều-nhiều (Hình~\ref{fig:db_er}); chi tiết câu lệnh DDL, bốn chỉ mục kết hợp (\texttt{idx\_assets\_scan\_type\_val}, \texttt{idx\_assets\_review\_score}, \texttt{idx\_asset\_sources\_tool}, \texttt{idx\_scans\_project\_started}) và mẫu JSON chuẩn hóa được trình bày đầy đủ tại Phụ lục~C.
 
 \begin{figure}[H]
 \centering
@@ -638,35 +430,7 @@ Cơ sở dữ liệu SQLite lưu trong tệp cục bộ với lược đồ \tex
 \label{fig:db_er}
 \end{figure}
 
-Mô hình dữ liệu tại Hình~\ref{fig:db_er} tách bạch rõ bảng \texttt{assets} (thực thể đã gộp trùng lặp theo từng phiên quét) với bảng liên kết \texttt{asset\_sources} (lưu từng nguồn công cụ đã phát hiện). Nhờ vậy, hệ thống vừa chống trùng lặp trên giao diện người dùng, vừa tính được chính xác tỷ lệ trùng lặp và đóng góp riêng của từng công cụ.
-
-\begin{table}[H]
-\centering
-\caption{Thiết kế sáu bảng cơ sở dữ liệu SQLite cho công cụ điều phối}
-\label{tab:db_schema}
-{\setstretch{1.15}\small
-\begin{tabular}{|L{2.4cm}|L{3.1cm}|L{4.5cm}|L{3.6cm}|}
-\hline
-\textbf{Tên bảng} & \textbf{Khóa chính / Ngoại} & \textbf{Các trường dữ liệu chính} & \textbf{Vai trò lưu trữ} \\ \hline
-\texttt{projects} & PK \texttt{id} & \texttt{name}, \texttt{target\_scope}, \texttt{roe\_ref}, \texttt{created\_at} & Lưu hồ sơ chiến dịch và danh sách phạm vi \\ \hline
-\texttt{scans} & PK \texttt{id}, FK \texttt{project\_id} & \texttt{status}, \texttt{tools\_selected}, \texttt{started\_at}, \texttt{finished\_at} & Quản lý từng phiên quét theo chu kỳ \\ \hline
-\texttt{tool\_runs} & PK \texttt{id}, FK \texttt{scan\_id} & \texttt{tool\_name}, \texttt{version}, \texttt{exit\_code}, \texttt{duration\_ms}, \texttt{status} & Theo dõi hiệu năng và trạng thái từng adapter \\ \hline
-\texttt{raw\_results} & PK \texttt{id}, FK \texttt{tool\_run\_id} & \texttt{raw\_path}, \texttt{sha256}, \texttt{file\_size}, \texttt{captured\_at} & Lưu chỉ mục tệp thô và mã băm SHA-256 \\ \hline
-\texttt{assets} & PK \texttt{id}, FK \texttt{scan\_id} & \texttt{asset\_type}, \texttt{value}, \texttt{is\_live}, \texttt{admiralty\_score}, \texttt{review\_status} & Lưu thực thể gộp trùng kèm trạng thái xác minh \\ \hline
-\texttt{asset\_sources} & PK \texttt{id}, FK \texttt{asset\_id}, \texttt{tool\_run\_id} & \texttt{discovered\_at}, \texttt{raw\_snippet} & Giữ dấu vết nguồn để tính độ trùng lặp \\ \hline
-\end{tabular}
-}
-\end{table}
-
-Để giữ thời gian so sánh biến động giữa hai phiên quét dưới 1 giây trên tệp SQLite cục bộ, thiết kế bổ sung bốn chỉ mục kết hợp trong \texttt{db/schema.sql}:
-\begin{enumerate}[leftmargin=1.2cm, itemsep=2pt]
-  \item \texttt{idx\_assets\_\allowbreak scan\_\allowbreak type\_val} trên \texttt{(scan\_id, asset\_type, value)} để tối ưu đồng thời lệnh \texttt{UPSERT} khi gộp trùng và phép đối chiếu tập hợp của Diff Engine.
-  \item \texttt{idx\_\allowbreak assets\_\allowbreak review\_\allowbreak score} trên bộ ba cột \texttt{(scan\_id,\allowbreak{} review\_\allowbreak status,\allowbreak{} admiralty\_\allowbreak score)} để lọc nhanh các mục chờ thẩm định trên giao diện Web.
-  \item \texttt{idx\_asset\_\allowbreak sources\_tool} trên \texttt{(tool\_run\_id, asset\_id)} để tính tức thời đóng góp riêng của từng công cụ trên điểm cuối \texttt{/api/scans/\{id\}/\allowbreak comparison}.
-  \item \texttt{idx\_scans\_\allowbreak project\_started} trên \texttt{(project\_id, started\_at DESC)} để định vị nhanh cặp phiên quét $(S_{t-1}, S_t)$ gần nhất cho bộ so sánh biến động.
-\end{enumerate}
-
-Luồng tương tác tuần tự từ thao tác khởi tạo phiên quét trên giao diện Web hoặc CLI đến lúc xuất báo cáo biến động được minh họa tại Hình~\ref{fig:orch_seq} và đặc tả qua tám điểm cuối REST API cùng tuyến giao diện Web tương ứng tại Bảng~\ref{tab:api_specs}.
+Mô hình dữ liệu tại Hình~\ref{fig:db_er} tách bạch \texttt{assets} (tài sản gộp trùng theo phiên) với \texttt{asset\_sources} (lưu từng nguồn công cụ) để vừa chống trùng lặp hiển thị vừa tính chính xác đóng góp riêng. Luồng tương tác từ khởi tạo phiên quét đến xuất báo cáo biến động được minh họa tại Hình~\ref{fig:orch_seq} và đặc tả tám điểm cuối REST API tại Bảng~\ref{tab:api_specs}.
 
 \begin{figure}[H]
 \centering
@@ -695,7 +459,7 @@ Luồng tương tác tuần tự từ thao tác khởi tạo phiên quét trên 
 \label{fig:orch_seq}
 \end{figure}
 
-Biểu đồ tuần tự tại Hình~\ref{fig:orch_seq} nhấn mạnh thứ tự ràng buộc bất biến của kiến trúc: xác thực phạm vi \texttt{target\_type} và ROE phải hoàn tất trước khi tạo tiến trình con, tiếp đến là lưu tệp thô kèm mã băm SHA-256 rồi mới chuẩn hóa vào bảng \texttt{assets} và kích hoạt đối chiếu biến động.
+Biểu đồ tuần tự tại Hình~\ref{fig:orch_seq} nhấn mạnh thứ tự bắt buộc: xác thực \texttt{target\_type} và ROE phải hoàn tất trước khi tạo tiến trình con, tiếp đến là lưu tệp thô kèm mã băm SHA-256 rồi mới chuẩn hóa vào \texttt{assets} và đối chiếu biến động.
 
 \begin{table}[H]
 \centering
@@ -705,54 +469,17 @@ Biểu đồ tuần tự tại Hình~\ref{fig:orch_seq} nhấn mạnh thứ tự
 \begin{tabular}{|C{1.7cm}|L{4.5cm}|L{7.4cm}|}
 \hline
 \textbf{Phương thức} & \textbf{Đường dẫn API / Web} & \textbf{Chức năng xử lý} \\ \hline
-\texttt{POST} & \texttt{/api/projects} (\texttt{/projects}) & Khởi tạo dự án mới và lưu danh sách phạm vi mục tiêu (FR-01) \\ \hline
-\texttt{POST} & \texttt{/api/projects/\{id\}/scans} & Kích hoạt phiên quét mới với loại mục tiêu và danh sách công cụ (FR-02) \\ \hline
-\texttt{GET} & \texttt{/api/scans/\{id\}} (\texttt{/scans/\{id\}}) & Truy vấn trạng thái tiến trình và nhật ký chạy từng \texttt{tool\_run} (FR-03) \\ \hline
-\texttt{GET} & \texttt{/api/scans/\{id\}/assets} & Lấy danh sách tài sản chuẩn hóa, gộp trùng và Admiralty Code (FR-04/05) \\ \hline
-\texttt{PATCH} & \texttt{/api/assets/\{id\}/review} & Cập nhật nhận định nhà phân tích và chốt điểm tin cậy cuối \\ \hline
-\texttt{GET} & \texttt{/api/scans/\{id\}/\allowbreak comparison} & Trả về bảng đối chiếu độ phủ, thời gian và độ trùng lặp (FR-06) \\ \hline
-\texttt{GET} & \texttt{/api/scans/\{id\}/diff} (\texttt{/scans/\{id\}/diff}) & So sánh biến động \texttt{NEW\_ASSET}, \texttt{REMOVED\_ASSET}, \texttt{STATE\_CHANGED} (FR-08) \\ \hline
-\texttt{GET} & \texttt{/api/scans/\{id\}/report} & Kết xuất báo cáo tổng hợp định dạng HTML hoặc JSON kèm SHA-256 (FR-07) \\ \hline
+\texttt{POST} & \texttt{/api/\allowbreak projects} (\texttt{/projects}) & Khởi tạo dự án mới và lưu danh sách phạm vi mục tiêu (FR-01) \\ \hline
+\texttt{POST} & \texttt{/api/\allowbreak projects/\allowbreak \{id\}/scans} & Kích hoạt phiên quét mới với loại mục tiêu và danh sách công cụ (FR-02) \\ \hline
+\texttt{GET} & \texttt{/api/\allowbreak scans/\{id\}} (\texttt{/scans/\{id\}}) & Truy vấn trạng thái tiến trình và nhật ký chạy từng \texttt{tool\_\allowbreak run} (FR-03) \\ \hline
+\texttt{GET} & \texttt{/api/\allowbreak scans/\{id\}/\allowbreak assets} & Lấy danh sách tài sản chuẩn hóa, gộp trùng và Admiralty Code (FR-04/05) \\ \hline
+\texttt{PATCH} & \texttt{/api/\allowbreak assets/\{id\}/\allowbreak review} & Cập nhật nhận định nhà phân tích và chốt điểm tin cậy cuối \\ \hline
+\texttt{GET} & \texttt{/api/\allowbreak scans/\{id\}/\allowbreak comparison} & Trả về bảng đối chiếu độ phủ, thời gian và độ trùng lặp (FR-06) \\ \hline
+\texttt{GET} & \texttt{/api/\allowbreak scans/\{id\}/diff} (\texttt{/scans/\{id\}/diff}) & So sánh biến động \texttt{NEW\_\allowbreak ASSET}, \texttt{REMOVED\_\allowbreak ASSET}, \texttt{STATE\_\allowbreak CHANGED} (FR-08) \\ \hline
+\texttt{GET} & \texttt{/api/\allowbreak scans/\{id\}/\allowbreak report} & Kết xuất báo cáo tổng hợp định dạng HTML hoặc JSON kèm SHA-256 (FR-07) \\ \hline
 \end{tabular}
 }
 \end{table}
-
-Ví dụ cấu trúc dữ liệu gửi lên \texttt{POST /api/projects/2/scans} và phản hồi \texttt{GET /api/scans/15/diff} khi kiểm chứng biến động chu kỳ $T_1$ sang $T_2$:
-
-\begin{lstlisting}
-// Request: POST /api/projects/2/scans
-{
-  "target": "osint-lab-cs2.tech",
-  "target_type": "domain",
-  "tools": ["subfinder", "amass", "crtsh", "httpx", "shodan"],
-  "baseline_scan_id": 14,
-  "options": {"httpx_rate_limit": 5, "amass_passive": true}
-}
-
-// Response: GET /api/scans/15/diff (So sanh T2 voi baseline T1=14)
-{
-  "scan_id": 15,
-  "baseline_scan_id": 14,
-  "summary": {"new_assets": 1, "removed_assets": 0, "state_changed": 1},
-  "changes": [
-    {
-      "change_type": "NEW_ASSET",
-      "severity": "P0",
-      "asset_type": "port",
-      "value": "203.0.113.10:8080/tcp",
-      "admiralty_score": "B2",
-      "raw_artifact_hash": "8b7d9e3c1a2f...c401"
-    },
-    {
-      "change_type": "STATE_CHANGED",
-      "severity": "P1",
-      "asset_type": "subdomain",
-      "value": "staging.osint-lab-cs2.tech",
-      "delta": {"is_live": "false -> true"}
-    }
-  ]
-}
-\end{lstlisting}
 
 Bảng~\ref{tab:orch_perf} tổng hợp các chỉ tiêu hiệu năng thiết kế của công cụ điều phối Orchestrator trên máy ảo Kali Linux:
 
@@ -766,8 +493,8 @@ Bảng~\ref{tab:orch_perf} tổng hợp các chỉ tiêu hiệu năng thiết k�
 \textbf{Tham số thiết kế} & \textbf{Giá trị mục tiêu} & \textbf{Ghi chú kỹ thuật} \\ \hline
 Số tiến trình con chạy song song & 4 luồng & Phù hợp máy ảo Kali 3584 MB RAM và tránh nghẽn mạng Tor \\ \hline
 Thời gian chuẩn hóa và băm 500 bản ghi & $<$ 2 giây & Xử lý cục bộ bằng Python trước khi ghi SQLite \\ \hline
-Thời gian so sánh biến động hai chu kỳ & $<$ 1 giây & Đối chiếu qua chỉ mục \texttt{idx\_assets\_scan\_type\_val} \\ \hline
-Tỷ lệ bản ghi gắn SHA-256 và nguồn & 100\% & Bắt buộc có \texttt{raw\_results} hợp lệ trước khi chèn tài sản \\ \hline
+Thời gian so sánh biến động hai chu kỳ & $<$ 1 giây & Đối chiếu qua chỉ mục \texttt{idx\_\allowbreak assets\_\allowbreak scan\_\allowbreak type\_val} \\ \hline
+Tỷ lệ bản ghi gắn SHA-256 và nguồn & 100\% & Bắt buộc có \texttt{raw\_\allowbreak results} hợp lệ trước khi chèn tài sản \\ \hline
 \end{tabular}
 }
 \end{table}
@@ -797,3 +524,5 @@ Giao diện đối chiếu tại Hình~\ref{fig:plat_comp} tự động tính to
 \osintfig{../../data/bao-cao/05-platform-diff-report.png}{Kết quả so sánh biến động giữa hai chu kỳ quét và báo cáo HTML}{Chụp màn hình phát hiện biến động mới ở chu kỳ T2 kèm trang báo cáo HTML xuất từ API /report.}{fig:plat_diff}
 
 Cuối cùng, Hình~\ref{fig:plat_diff} trình bày kết quả đối chiếu sai khác giữa phiên quét hiện tại và phiên tham chiếu trước đó, làm nổi bật các phát hiện mới mức ưu tiên P0 và P1 kèm liên kết tải báo cáo HTML hoặc JSON hoàn chỉnh.
+
+Những phương pháp phân tích liên kết, mô hình đánh giá độ tin cậy và kiến trúc công cụ điều phối Orchestrator thiết kế trong chương này là cơ sở kỹ thuật trực tiếp để triển khai thực nghiệm trên thực tế. Chương 5 tiếp theo sẽ trình bày kết quả triển khai ba nghiên cứu tình huống chuyên biệt cùng quá trình kiểm chứng hiệu năng và bộ 12 kịch bản kiểm thử chấp nhận của công cụ điều phối.

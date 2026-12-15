@@ -37,6 +37,12 @@
 \usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc, fit, backgrounds}
 \usepackage{listings}
 \usepackage{titlesec}
+\usepackage{titletoc}
+\titlecontents{chapter}[0pt]
+  {\addvspace{4pt}\bfseries}
+  {Chương \thecontentslabel.\quad}
+  {}
+  {\titlerule*[0.5pc]{.}\contentspage}
 \usepackage{fancyhdr}
 \usepackage{etoolbox}
 \makeatletter
