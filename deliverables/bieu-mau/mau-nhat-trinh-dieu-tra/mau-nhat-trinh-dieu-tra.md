@@ -1,6 +1,10 @@
-# Biểu mẫu Nhật trình Điều tra OSINT
+# Biểu mẫu nhật trình điều tra OSINT
 
-## 1. Thông tin Phiên Điều tra
+## 1. Thông tin phiên điều tra
+
+Thông tin định danh phiên điều tra và môi trường thực thi được ghi nhận tại Bảng 1.
+
+**Bảng 1:** Thông tin định danh phiên điều tra OSINT.
 
 | Trường thông tin | Nội dung |
 | :--- | :--- |
@@ -14,7 +18,11 @@
 | Thời điểm kết thúc (`UTC`) | `[YYYY-MM-DDTHH:MM:SSZ]` |
 | Tệp bảng băm toàn vẹn | `[evidence.sha256]` |
 
-## 2. Dòng Thời gian Thao tác
+## 2. Dòng thời gian thao tác
+
+Toàn bộ câu lệnh thực thi, tệp đầu ra và mã băm kiểm chứng theo thứ tự thời gian được ghi nhận tại Bảng 2.
+
+**Bảng 2:** Nhật trình dòng thời gian thao tác và kiểm chứng toàn vẹn.
 
 | STT | Thời điểm (`UTC`) | Giai đoạn | Công cụ | Lệnh hoặc truy vấn thực thi | Tệp đầu ra | `Hash SHA-256` | Kết quả |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -23,13 +31,21 @@
 | `03` | `[YYYY-MM-DDTHH:MM:SSZ]` | `[Xác minh]` | `[Công cụ 2]` | `[Lệnh thực thi]` | `[raw/..., logs/...]` | `[8 ký tự đầu hoặc đủ 64]` | `[Kết quả]` |
 | `04` | `[YYYY-MM-DDTHH:MM:SSZ]` | `[Đóng gói]` | `[sha256sum]` | `[Lệnh tạo hash]` | `[evidence.sha256]` | `[8 ký tự đầu hoặc đủ 64]` | `[Hoàn tất]` |
 
-## 3. Kết quả Âm, Giới hạn Kỹ thuật và Ngoại lệ
+## 3. Kết quả âm, giới hạn kỹ thuật và ngoại lệ
+
+Các truy vấn không có kết quả, lỗi giới hạn tốc độ hoặc sự cố kỹ thuật được ghi nhận tại Bảng 3.
+
+**Bảng 3:** Ghi nhận kết quả âm và ngoại lệ kỹ thuật trong phiên.
 
 | Thời điểm (`UTC`) | Công cụ hoặc nguồn | Hiện tượng | Hướng xử lý |
 | :--- | :--- | :--- | :--- |
 | `[YYYY-MM-DDTHH:MM:SSZ]` | `[Tên nguồn]` | `[Lỗi 429 / timeout / 0 kết quả]` | `[Tạm dừng / đổi nguồn / ghi nhận]` |
 
-## 4. Xác nhận Bàn giao Cuối Phiên
+## 4. Xác nhận bàn giao cuối phiên
+
+Các hạng mục kiểm tra toàn vẹn và khôi phục môi trường trước khi kết thúc phiên được xác nhận tại Bảng 4.
+
+**Bảng 4:** Bảng kiểm xác nhận bàn giao cuối phiên điều tra.
 
 | Hạng mục kiểm tra | Trạng thái | Người xác nhận | Thời điểm (`UTC`) |
 | :--- | :--- | :--- | :--- |

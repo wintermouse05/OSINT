@@ -1,6 +1,8 @@
-# Biểu mẫu Sơ đồ Liên kết Pivot
+# Biểu mẫu sơ đồ liên kết pivot
 
-## 1. Sơ đồ Liên kết Thực thể
+## 1. Sơ đồ liên kết thực thể
+
+Mạng lưới liên kết giữa các thực thể thu thập được và giả thuyết điều tra được minh họa trên Hình 1.
 
 ```mermaid
 flowchart TD
@@ -11,9 +13,15 @@ flowchart TD
     Actor1 -.->|"[Giả thuyết / Mã bằng chứng]"| Actor2["[Hồ sơ chưa xác minh]"]
 ```
 
-Quy ước hiển thị: đường nét liền biểu diễn **Quan sát xác thực trực tiếp**; đường nét đứt biểu diễn **Giả thuyết cần kiểm chứng**.
+**Hình 1:** Sơ đồ liên kết thực thể pivot và trạng thái xác minh.
 
-## 2. Bảng Tham chiếu Cạnh Liên kết
+Quy ước hiển thị: đường nét liền biểu diễn **quan sát xác thực trực tiếp**; đường nét đứt biểu diễn **giả thuyết cần kiểm chứng**.
+
+## 2. Bảng tham chiếu cạnh liên kết
+
+Chi tiết từng cạnh liên kết, mức tin cậy `Admiralty Code` và điều kiện kiểm chứng được liệt kê tại Bảng 1.
+
+**Bảng 1:** Danh mục cạnh liên kết thực thể và điều kiện xác nhận.
 
 | Mã cạnh | Thực thể nguồn | Thực thể đích | Công cụ và bằng chứng | `Admiralty Code` | Phân loại | Điều kiện xác nhận hoặc bác bỏ |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -21,7 +29,11 @@ Quy ước hiển thị: đường nét liền biểu diễn **Quan sát xác th
 | `E-02` | `[Thực thể nguồn]` | `[Bằng chứng]` | `[Công cụ, EV-02]` | `[A1]` | `[Quan sát]` | `[Điều kiện đối chiếu]` |
 | `E-03` | `[Thực thể nguồn]` | `[Thực thể nghi ngờ]` | `[Công cụ, EV-03]` | `[A2 / B3]` | `[Giả thuyết]` | `[Điều kiện loại trừ]` |
 
-## 3. Bảng Kiểm kê Nút Thực thể
+## 3. Bảng kiểm kê nút thực thể
+
+Danh sách các nút thực thể và trạng thái xác minh tương ứng được tổng hợp tại Bảng 2.
+
+**Bảng 2:** Bảng kiểm kê nút thực thể và tham chiếu phát hiện.
 
 | Mã nút | Loại thực thể | Giá trị | Trạng thái xác minh | Tham chiếu phát hiện |
 | :--- | :--- | :--- | :--- | :--- |

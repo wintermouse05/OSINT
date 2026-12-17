@@ -1,0 +1,168 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[fontsize=13pt]{fontsize}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.88]
+
+\usepackage{amsmath,amssymb}
+\usepackage[top=2.0cm, bottom=2.0cm, left=2.2cm, right=2.0cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\raggedbottom
+
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{pdflscape}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\setlist{nosep, parsep=0pt, topsep=2pt, partopsep=0pt, itemsep=1pt}
+\emergencystretch=1.8em
+
+\usepackage{xcolor}
+\usepackage{caption}
+\captionsetup{
+  font={small,stretch=1.15},
+  labelfont=bf,
+  justification=centering
+}
+\captionsetup[table]{position=top, skip=6pt}
+
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{14pt}{18pt}\selectfont}
+  {\thesection.}
+  {0.6em}
+  {}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\thepage}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\newcommand{\hint}[1]{\textcolor{black!50}{\footnotesize\itshape #1}}
+\newcommand{\blankrow}[1]{\rule[-0.38\dimexpr#1\relax]{0pt}{#1}}
+
+\begin{document}
+
+\begin{center}
+  {\lineskiplimit=-5pt
+   \fontsize{15pt}{20pt}\selectfont\bfseries BIỂU MẪU NHẬT TRÌNH ĐIỀU TRA OSINT\par}
+\end{center}
+\vspace{4pt}
+
+\needspace{2\baselineskip}
+\section{Thông tin phiên điều tra}
+
+Thông tin định danh phiên điều tra và môi trường thực thi được ghi nhận tại Bảng~\ref{tab:log_info}.
+
+{\setstretch{1.15}
+\begin{longtable}{|L{5.5cm}|L{10.2cm}|}
+\caption{Thông tin định danh phiên điều tra OSINT.} \label{tab:log_info} \\
+\hline
+\centering\textbf{Trường thông tin} & \centering\arraybackslash\textbf{Nội dung điền} \\
+\hline
+\endfirsthead
+\hline
+\centering\textbf{Trường thông tin} & \centering\arraybackslash\textbf{Nội dung điền} \\
+\hline
+\endhead
+Mã vụ việc & \blankrow{0.8cm}\hint{OSINT-CASE-\hspace{1.8cm}} \\ \hline
+Mã phiên & \blankrow{0.8cm}\hint{SESSION-\hspace{1.8cm}} \\ \hline
+Người thực hiện & \blankrow{0.8cm} \\ \hline
+Người rà soát & \blankrow{0.8cm} \\ \hline
+Môi trường thực thi & \blankrow{0.9cm} \\ \hline
+Hồ sơ liên kết & \hint{(Điền đường dẫn tương đối tới báo cáo OSINT chứa mã EV-XX, F-XX và sơ đồ pivot)} \blankrow{0.8cm} \\ \hline
+Tham chiếu \texttt{ROE} & \hint{(Ví dụ: ../../pham-vi-roe/roe-va-pham-vi.md)} \blankrow{0.8cm} \\ \hline
+Thời điểm bắt đầu (\texttt{UTC}) & \blankrow{0.8cm}\hint{YYYY-MM-DDTHH:MM:SSZ} \\ \hline
+Thời điểm kết thúc (\texttt{UTC}) & \blankrow{0.8cm}\hint{YYYY-MM-DDTHH:MM:SSZ} \\ \hline
+Tệp bảng băm toàn vẹn & \blankrow{0.8cm}\hint{evidence.sha256} \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+\section{Kết quả âm, giới hạn kỹ thuật và ngoại lệ}
+
+Các truy vấn không có kết quả, lỗi giới hạn tốc độ hoặc sự cố kỹ thuật được ghi nhận tại Bảng~\ref{tab:log_negative}.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{|C{3.1cm}|L{3.3cm}|L{4.5cm}|L{4.4cm}|}
+\caption{Ghi nhận kết quả âm và ngoại lệ kỹ thuật trong phiên.} \label{tab:log_negative} \\
+\hline
+\textbf{Thời điểm (UTC)} & \centering\textbf{Công cụ hoặc nguồn} & \centering\textbf{Hiện tượng} \hint{(429 / timeout / 0 kết quả)} & \centering\arraybackslash\textbf{Hướng xử lý} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Thời điểm (UTC)} & \centering\textbf{Công cụ hoặc nguồn} & \centering\textbf{Hiện tượng} \hint{(429 / timeout / 0 kết quả)} & \centering\arraybackslash\textbf{Hướng xử lý} \\
+\hline
+\endhead
+\blankrow{1.0cm} & & & \\ \hline
+\blankrow{1.0cm} & & & \\ \hline
+\blankrow{1.0cm} & & & \\ \hline
+\blankrow{1.0cm} & & & \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+\section{Xác nhận bàn giao cuối phiên}
+
+Các hạng mục kiểm tra toàn vẹn và khôi phục môi trường trước khi kết thúc phiên được xác nhận tại Bảng~\ref{tab:log_handover}.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{|L{8.0cm}|C{1.9cm}|L{2.8cm}|C{2.6cm}|}
+\caption{Bảng kiểm xác nhận bàn giao cuối phiên điều tra.} \label{tab:log_handover} \\
+\hline
+\centering\textbf{Hạng mục kiểm tra} & \textbf{Trạng thái} & \centering\textbf{Người xác nhận} & \textbf{Thời điểm (UTC)} \\
+\hline
+\endfirsthead
+\hline
+\centering\textbf{Hạng mục kiểm tra} & \textbf{Trạng thái} & \centering\textbf{Người xác nhận} & \textbf{Thời điểm (UTC)} \\
+\hline
+\endhead
+\blankrow{0.85cm}Khớp toàn bộ \texttt{hash SHA-256} trong \texttt{evidence.sha256} với tệp trong \texttt{raw/}, \texttt{logs/}, \texttt{screenshots/} & $\square$ & & \\
+\hline
+\blankrow{0.85cm}Đã xóa khóa \texttt{API} tạm thời khỏi phiên và che thông tin cá nhân trên ảnh chụp & $\square$ & & \\
+\hline
+\blankrow{0.85cm}Đã khôi phục môi trường thực thi về trạng thái sạch ban đầu & $\square$ & & \\
+\hline
+\end{longtable}}
+
+\section{Dòng thời gian thao tác}
+
+Toàn bộ câu lệnh thực thi, tệp đầu ra và mã băm kiểm chứng theo thứ tự thời gian được ghi nhận tại Bảng~\ref{tab:log_timeline}.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{|C{2.1cm}|L{1.5cm}|L{2.4cm}|L{2.6cm}|L{2.5cm}|C{2.0cm}|L{2.2cm}|}
+\caption{Nhật trình dòng thời gian thao tác và kiểm chứng toàn vẹn.} \label{tab:log_timeline} \\
+\hline
+\textbf{STT / UTC} & \centering\textbf{Giai đoạn} & \centering\textbf{Công cụ} & \centering\textbf{Lệnh thực thi} & \centering\textbf{Tệp đầu ra} & \textbf{SHA-256} & \centering\arraybackslash\textbf{Kết quả} \\
+\hline
+\endfirsthead
+\hline
+\textbf{STT / UTC} & \centering\textbf{Giai đoạn} & \centering\textbf{Công cụ} & \centering\textbf{Lệnh thực thi} & \centering\textbf{Tệp đầu ra} & \textbf{SHA-256} & \centering\arraybackslash\textbf{Kết quả} \\
+\hline
+\endhead
+\texttt{01}\blankrow{1.15cm} & & & & & & \\ \hline
+\texttt{02}\blankrow{1.15cm} & & & & & & \\ \hline
+\texttt{03}\blankrow{1.15cm} & & & & & & \\ \hline
+\texttt{04}\blankrow{1.15cm} & & & & & & \\ \hline
+\texttt{05}\blankrow{1.15cm} & & & & & & \\ \hline
+\texttt{06}\blankrow{1.15cm} & & & & & & \\ \hline
+\texttt{07}\blankrow{1.15cm} & & & & & & \\ \hline
+\texttt{08}\blankrow{1.15cm} & & & & & & \\ \hline
+\end{longtable}}
+
+\end{document}

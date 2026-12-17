@@ -1,0 +1,376 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[fontsize=13pt]{fontsize}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.88]
+
+\usepackage{amsmath,amssymb}
+\usepackage[top=2.0cm, bottom=2.0cm, left=2.2cm, right=2.0cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\raggedbottom
+
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\setlist{nosep, parsep=0pt, topsep=2pt, partopsep=0pt, itemsep=1pt}
+\emergencystretch=1.8em
+
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{caption}
+\captionsetup{
+  font={small,stretch=1.15},
+  labelfont=bf,
+  justification=centering
+}
+\captionsetup[table]{position=top, skip=6pt}
+\captionsetup[figure]{position=bottom, skip=6pt}
+
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{14pt}{18pt}\selectfont}
+  {\thesection.}
+  {0.6em}
+  {}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{13pt}{17pt}\selectfont}
+  {\thesubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\thepage}
+
+% Can giua theo chieu doc (m) cho ca o bang; thiet lap do cao dong giu nguyen can giua
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\newcommand{\hint}[1]{\textcolor{black!50}{\footnotesize\itshape #1}}
+\newcommand{\blankrow}[1]{\rule[-0.38\dimexpr#1\relax]{0pt}{#1}}
+\newcommand{\thdr}[1]{\multicolumn{1}{|C{\linewidth}|}{\textbf{#1}}}
+
+\begin{document}
+
+\begin{center}
+  {\lineskiplimit=-5pt
+   \fontsize{15pt}{20pt}\selectfont\bfseries BIỂU MẪU BÁO CÁO ĐIỀU TRA VÀ ĐÁNH GIÁ OSINT\par}
+\end{center}
+\vspace{4pt}
+
+\needspace{2\baselineskip}
+\section{Thông tin hồ sơ}
+
+Thông tin định danh hồ sơ và phạm vi phân loại được ghi nhận tại Bảng~\ref{tab:rpt_info}.
+
+{\setstretch{1.15}
+\begin{longtable}{|L{5.2cm}|L{10.5cm}|}
+\caption{Thông tin định danh và phân loại hồ sơ báo cáo OSINT.} \label{tab:rpt_info} \\
+\hline
+\centering\textbf{Trường thông tin} & \centering\arraybackslash\textbf{Nội dung điền} \\
+\hline
+\endfirsthead
+\hline
+\centering\textbf{Trường thông tin} & \centering\arraybackslash\textbf{Nội dung điền} \\
+\hline
+\endhead
+Mã báo cáo & \blankrow{0.85cm}\hint{OSINT-RPT-YYYY-\hspace{1.8cm}} \\
+\hline
+Đơn vị mục tiêu & \blankrow{0.85cm} \\
+\hline
+Phiên bản & \blankrow{0.85cm}\hint{v\hspace{1.2cm}} \\
+\hline
+Người lập & \blankrow{0.85cm} \\
+\hline
+Người rà soát & \blankrow{0.85cm} \\
+\hline
+Mốc chốt dữ liệu (\texttt{UTC}) & \blankrow{0.85cm}\hint{YYYY-MM-DDTHH:MM:SSZ} \\
+\hline
+Phân loại chia sẻ (\texttt{TLP}) & \blankrow{0.85cm}\mbox{$\square$~\texttt{TLP:CLEAR}} \quad \mbox{$\square$~\texttt{TLP:GREEN}} \quad \mbox{$\square$~\texttt{TLP:AMBER}} \quad \mbox{$\square$~\texttt{TLP:RED}} \\
+\hline
+Hồ sơ liên kết & \hint{(Điền đường dẫn tương đối tới nhật trình, sơ đồ pivot và báo cáo điều tra)} \blankrow{0.85cm} \\ \hline
+Tham chiếu \texttt{ROE} & \hint{(Ví dụ: ../../pham-vi-roe/roe-va-pham-vi.md)} \blankrow{0.85cm} \\
+\hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+\section{Tóm tắt kết quả}
+
+Phần tóm tắt nêu kết quả tổng hợp và mức độ rủi ro chung tại Bảng~\ref{tab:rpt_summary}.
+
+\begin{itemize}[leftmargin=0.7cm, itemsep=5pt]
+  \item \textbf{Bối cảnh và mục tiêu:} \dotfill \\[0.65cm] \mbox{}\dotfill
+  \item \textbf{Kết quả chính:} \dotfill \\[0.65cm] \mbox{}\dotfill
+  \item \textbf{Tác động trọng yếu:} \dotfill \\[0.65cm] \mbox{}\dotfill
+  \item \textbf{Hành động ưu tiên:} \dotfill \\[0.65cm] \mbox{}\dotfill
+\end{itemize}
+
+{\setstretch{1.15}
+\begin{longtable}{|C{6.0cm}|C{2.8cm}|C{3.2cm}|C{2.8cm}|}
+\caption{Tổng hợp mức độ rủi ro và số lượng phát hiện theo cấp độ.} \label{tab:rpt_summary} \\
+\hline
+\textbf{Mức độ rủi ro tổng thể} & \textbf{Phát hiện mức cao} & \textbf{Phát hiện mức trung bình} & \textbf{Phát hiện mức thấp} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Mức độ rủi ro tổng thể} & \textbf{Phát hiện mức cao} & \textbf{Phát hiện mức trung bình} & \textbf{Phát hiện mức thấp} \\
+\hline
+\endhead
+\blankrow{0.9cm}\mbox{$\square$~Cao} \quad \mbox{$\square$~Trung bình} \quad \mbox{$\square$~Thấp} & & & \\
+\hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+\section{Phạm vi, phương pháp và công cụ thu thập}
+
+\subsection{Câu hỏi điều tra và phạm vi}
+
+Phạm vi tài sản, câu hỏi điều tra và điều kiện môi trường được tổng hợp tại Bảng~\ref{tab:rpt_scope}.
+
+{\setstretch{1.15}
+\begin{longtable}{|L{5.2cm}|L{10.5cm}|}
+\caption{Câu hỏi điều tra và giới hạn phạm vi thực hiện.} \label{tab:rpt_scope} \\
+\hline
+\centering\textbf{Hạng mục} & \centering\arraybackslash\textbf{Nội dung điền} \\
+\hline
+\endfirsthead
+\hline
+\centering\textbf{Hạng mục} & \centering\arraybackslash\textbf{Nội dung điền} \\
+\hline
+\endhead
+Câu hỏi điều tra & \blankrow{1.05cm} \\
+\hline
+Tài sản trong phạm vi & \blankrow{1.15cm} \\
+\hline
+Hành vi ngoài phạm vi & \blankrow{1.05cm} \\
+\hline
+Môi trường thực thi & \blankrow{0.95cm} \\
+\hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+\subsection{Danh mục công cụ sử dụng}
+
+Các công cụ đã sử dụng, giới hạn kỹ thuật và tệp đầu ra tương ứng được liệt kê tại Bảng~\ref{tab:rpt_tools}.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{|L{2.7cm}|C{1.9cm}|L{3.4cm}|L{3.7cm}|L{3.2cm}|}
+\caption{Danh mục công cụ thu thập, xác minh và tệp đầu ra.} \label{tab:rpt_tools} \\
+\hline
+\centering\textbf{Công cụ} & \textbf{Phiên bản} & \centering\textbf{Mục đích} \hint{(Thu thập / Xác minh / Pivot)} & \centering\textbf{Giới hạn kỹ thuật} & \centering\arraybackslash\textbf{Tệp đầu ra} \\
+\hline
+\endfirsthead
+\hline
+\centering\textbf{Công cụ} & \textbf{Phiên bản} & \centering\textbf{Mục đích} \hint{(Thu thập / Xác minh / Pivot)} & \centering\textbf{Giới hạn kỹ thuật} & \centering\arraybackslash\textbf{Tệp đầu ra} \\
+\hline
+\endhead
+\blankrow{0.9cm} & & & & \\ \hline
+\blankrow{0.9cm} & & & & \\ \hline
+\blankrow{0.9cm} & & & & \\ \hline
+\blankrow{0.9cm} & & & & \\ \hline
+\blankrow{0.9cm} & & & & \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+\section{Chi tiết phát hiện, sơ đồ liên kết và tác động}
+
+\subsection{Sơ đồ liên kết thực thể}
+
+Mối quan hệ giữa thực thể gốc và các thực thể liên quan được vẽ trực tiếp vào khung trên Hình~\ref{fig:rpt_pivot}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \draw[step=0.5cm, black!12, very thin] (0,0) grid (16.0, 6.0);
+  \draw[black!70, dashed, line width=0.8pt] (0,0) rectangle (16.0, 6.0);
+  \node[anchor=north west, inner sep=6pt, align=left, font=\footnotesize\color{black!65}] at (0, 6.0) {
+    \textbf{Quy ước vẽ tay:} \quad
+    \tikz[baseline=-0.5ex]{\draw[->, >=stealth, thick] (0,0) -- (0.8,0);} Quan sát xác thực trực tiếp \qquad
+    \tikz[baseline=-0.5ex]{\draw[->, >=stealth, dashed, thick] (0,0) -- (0.8,0);} Giả thuyết cần kiểm chứng
+  };
+\end{tikzpicture}
+\caption{Khung vẽ sơ đồ liên kết thực thể và trạng thái kiểm chứng bằng chứng.}
+\label{fig:rpt_pivot}
+\end{figure}
+
+\needspace{2\baselineskip}
+\subsection{Bảng phát hiện chi tiết}
+
+Chi tiết từng phát hiện kèm mức độ rủi ro và \texttt{Admiralty Code} được trình bày tại Bảng~\ref{tab:rpt_findings}.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|C{1.3cm}|L{3.7cm}|L{3.1cm}|C{1.6cm}|C{2.0cm}|L{3.3cm}|}
+\caption{Chi tiết các phát hiện, bằng chứng đối chiếu và giới hạn suy luận.} \label{tab:rpt_findings} \\
+\hline
+\textbf{Mã} & \centering\textbf{Quan sát thực tế} & \centering\textbf{Bằng chứng đối chiếu} & \textbf{Mức rủi ro} & \textbf{Admiralty Code} & \centering\arraybackslash\textbf{Giới hạn suy luận} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Mã} & \centering\textbf{Quan sát thực tế} & \centering\textbf{Bằng chứng đối chiếu} & \textbf{Mức rủi ro} & \textbf{Admiralty Code} & \centering\arraybackslash\textbf{Giới hạn suy luận} \\
+\hline
+\endhead
+\texttt{F-01}\blankrow{1.2cm} & & & & & \\ \hline
+\texttt{F-02}\blankrow{1.2cm} & & & & & \\ \hline
+\texttt{F-03}\blankrow{1.2cm} & & & & & \\ \hline
+\texttt{F-04}\blankrow{1.2cm} & & & & & \\ \hline
+\texttt{F-05}\blankrow{1.2cm} & & & & & \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+\subsection{Đánh giá tác động nghiệp vụ}
+
+Tác động tiềm ẩn đối với tổ chức mục tiêu được phân tích tại Bảng~\ref{tab:rpt_impact}.
+
+{\setstretch{1.15}
+\begin{longtable}{|L{5.2cm}|L{10.5cm}|}
+\caption{Đánh giá tác động nghiệp vụ theo bốn khía cạnh.} \label{tab:rpt_impact} \\
+\hline
+\centering\textbf{Khía cạnh} & \centering\arraybackslash\textbf{Đánh giá tác động} \\
+\hline
+\endfirsthead
+\hline
+\centering\textbf{Khía cạnh} & \centering\arraybackslash\textbf{Đánh giá tác động} \\
+\hline
+\endhead
+Tính bí mật & \blankrow{0.95cm} \\ \hline
+Tính toàn vẹn và sẵn sàng & \blankrow{0.95cm} \\ \hline
+Tài chính & \blankrow{0.95cm} \\ \hline
+Uy tín thương hiệu & \blankrow{0.95cm} \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+\section{Chỉ số định lượng và hạn chế}
+
+\subsection{Bảng chỉ số đo lường}
+
+Các chỉ số định lượng thu thập và xác minh được ghi nhận tại Bảng~\ref{tab:rpt_metrics}.
+
+{\setstretch{1.15}
+\begin{longtable}{|L{4.4cm}|L{7.1cm}|C{3.8cm}|}
+\caption{Chỉ số định lượng đánh giá hiệu quả điều tra.} \label{tab:rpt_metrics} \\
+\hline
+\centering\textbf{Chỉ số} & \centering\textbf{Tử số / Mẫu số} & \textbf{Kết quả} \\
+\hline
+\endfirsthead
+\hline
+\centering\textbf{Chỉ số} & \centering\textbf{Tử số / Mẫu số} & \textbf{Kết quả} \\
+\hline
+\endhead
+Độ phủ thu thập & \blankrow{0.85cm} & \hint{\hspace{1.4cm}\%} \\ \hline
+Tỷ lệ cảnh báo giả & \blankrow{0.85cm} & \hint{\hspace{1.4cm}\%} \\ \hline
+Thời gian phát hiện & \blankrow{0.85cm}\hint{$t_1 - t_{0\_\text{nguồn}}$:} & \hint{\hspace{1.2cm}phút} \\ \hline
+\end{longtable}}
+
+\subsection{Hạn chế và kết quả âm}
+
+Ghi nhận lỗi API, độ trễ crawler hoặc truy vấn không có kết quả:
+
+\vspace{3pt}
+\noindent\dotfill \\[0.55cm]
+\noindent\dotfill \\[0.55cm]
+\noindent\dotfill
+
+\needspace{2\baselineskip}
+\section{Khuyến nghị khắc phục và kết luận}
+
+Các biện pháp xử lý, đơn vị phụ trách và thời hạn \texttt{SLA} được tổng hợp tại Bảng~\ref{tab:rpt_remediation}.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{|C{1.4cm}|L{5.8cm}|L{3.1cm}|C{2.2cm}|C{2.2cm}|}
+\caption{Kế hoạch khuyến nghị khắc phục và thời hạn \texttt{SLA}.} \label{tab:rpt_remediation} \\
+\hline
+\textbf{Mã} & \centering\textbf{Hành động khắc phục} & \centering\textbf{Bộ phận phụ trách} & \textbf{Mức ưu tiên} & \textbf{Thời hạn SLA} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Mã} & \centering\textbf{Hành động khắc phục} & \centering\textbf{Bộ phận phụ trách} & \textbf{Mức ưu tiên} & \textbf{Thời hạn SLA} \\
+\hline
+\endhead
+\texttt{F-01}\blankrow{1.05cm} & & & & \\ \hline
+\texttt{F-02}\blankrow{1.05cm} & & & & \\ \hline
+\texttt{F-03}\blankrow{1.05cm} & & & & \\ \hline
+\texttt{F-04}\blankrow{1.05cm} & & & & \\ \hline
+\end{longtable}}
+
+\noindent\textbf{Kết luận và lịch rà soát tiếp theo:} \dotfill \\[0.65cm]
+\noindent\dotfill \\[0.65cm]
+\noindent\dotfill
+
+\needspace{2\baselineskip}
+\section{Phụ lục bằng chứng}
+
+\subsection{Danh mục bằng chứng}
+
+Toàn bộ tệp bằng chứng thô và ảnh chụp đối chiếu được kê khai tại Bảng~\ref{tab:rpt_evidence}.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{4pt}
+\begin{longtable}{|C{1.4cm}|L{4.4cm}|C{2.6cm}|L{3.6cm}|L{3.0cm}|}
+\caption{Danh mục tệp bằng chứng và mã băm toàn vẹn \texttt{SHA-256}.} \label{tab:rpt_evidence} \\
+\hline
+\textbf{Mã} & \centering\textbf{Đường dẫn tệp} & \textbf{Thời điểm (UTC)} & \centering\textbf{Hash SHA-256} & \centering\arraybackslash\textbf{Mô tả ngắn} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Mã} & \centering\textbf{Đường dẫn tệp} & \textbf{Thời điểm (UTC)} & \centering\textbf{Hash SHA-256} & \centering\arraybackslash\textbf{Mô tả ngắn} \\
+\hline
+\endhead
+\texttt{EV-01}\blankrow{0.95cm} & & & & \\ \hline
+\texttt{EV-02}\blankrow{0.95cm} & & & & \\ \hline
+\texttt{EV-03}\blankrow{0.95cm} & & & & \\ \hline
+\texttt{EV-04}\blankrow{0.95cm} & & & & \\ \hline
+\texttt{EV-05}\blankrow{0.95cm} & & & & \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+\subsection{Bảng kiểm trước phát hành}
+
+Các điều kiện kiểm tra trước khi phát hành báo cáo được đối chiếu tại Bảng~\ref{tab:rpt_checklist}.
+
+{\setstretch{1.15}
+\begin{longtable}{|C{1.3cm}|L{11.5cm}|C{2.5cm}|}
+\caption{Bảng kiểm hoàn thiện hồ sơ trước phát hành.} \label{tab:rpt_checklist} \\
+\hline
+\textbf{STT} & \centering\textbf{Hạng mục kiểm tra} & \textbf{Trạng thái} \\
+\hline
+\endfirsthead
+\hline
+\textbf{STT} & \centering\textbf{Hạng mục kiểm tra} & \textbf{Trạng thái} \\
+\hline
+\endhead
+\texttt{01}\blankrow{0.75cm} & Đã che thông tin cá nhân, khóa bí mật và thông tin thanh toán trên ảnh và bảng & $\square$ \\
+\hline
+\texttt{02}\blankrow{0.75cm} & Toàn bộ dấu thời gian thống nhất theo múi giờ \texttt{UTC} & $\square$ \\
+\hline
+\texttt{03}\blankrow{0.75cm} & Mỗi phát hiện đều gắn mã bằng chứng, \texttt{Admiralty Code} và giới hạn suy luận & $\square$ \\
+\hline
+\texttt{04}\blankrow{0.75cm} & Danh sách \texttt{hash SHA-256} khớp với gói lưu trữ \texttt{evidence.sha256} & $\square$ \\
+\hline
+\end{longtable}}
+
+\vspace{10pt}
+\noindent
+\begin{tabular}{C{7.8cm}C{7.8cm}}
+\textbf{Người lập báo cáo} & \textbf{Người rà soát} \\
+\hint{(Ký và ghi rõ họ tên)} & \hint{(Ký và ghi rõ họ tên)} \\[1.5cm]
+\dotfill & \dotfill \\
+\end{tabular}
+
+\end{document}
