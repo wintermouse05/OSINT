@@ -4,9 +4,11 @@ Tài liệu xác định danh sách `10` công cụ thuộc Tầng `3` được 
 
 ## 1. Danh sách 10 Công cụ Tích hợp Chính thức
 
-Mỗi công cụ được bọc trong một lớp `Adapter` kế thừa `BasePlugin`, thực thi có giới hạn thời gian (`timeout`), lưu dữ liệu thô kèm `hash SHA-256` trước khi chuẩn hóa về mô hình thực thể thống nhất.
+Mỗi công cụ được bọc trong một lớp `Adapter` kế thừa `BasePlugin`, thực thi có giới hạn thời gian, lưu dữ liệu thô kèm `hash SHA-256` trước khi chuẩn hóa về mô hình thực thể thống nhất như trình bày tại Bảng 1.
 
-| Thứ tự | Công cụ | Vai trò trong `platform/` | Định dạng đầu vào | Định dạng thô thu về | Giới hạn thời gian (`timeout`) |
+**Bảng 1:** Danh sách `10` công cụ tích hợp chính thức vào `platform/` và thông số vận hành.
+
+| Thứ tự | Công cụ | Vai trò trong `platform/` | Định dạng đầu vào | Định dạng thô thu về | Giới hạn thời gian |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `01` | `Subfinder` | Thu thập `subdomain` thụ động chính | `domain` | JSONL | `90s` |
 | `02` | `Amass` | Bổ trợ `subdomain` sâu chế độ `-passive` | `domain` | TXT / JSON | `180s` |
@@ -28,23 +30,25 @@ flowchart TD
     ADP --> RAW["Lưu Raw Output + tính hash SHA-256"]
     RAW --> NORM["Chuẩn hóa về thực thể Asset / Finding"]
     NORM --> DEDUP["Gộp trùng lặp giữ nguyên Provenance"]
-    DEDUP --> ADM["Chấm điểm tin cậy Admiralty Code"]
+    DEDUP --> ADM["Chấm điểm tin cậy theo thang Admiralty"]
     ADM --> DB["Lưu PostgreSQL và hiển thị Dashboard"]
 ```
 
-**Hình 1:** Luồng điều phối từ nạp mục tiêu đến chuẩn hóa dữ liệu và chấm điểm `Admiralty Code`.
+**Hình 1:** Luồng điều phối từ nạp mục tiêu đến chuẩn hóa dữ liệu và chấm điểm tin cậy theo thang Admiralty.
 
-Cấu trúc bản ghi chuẩn hóa (`Normalized Finding`) sau khi đi qua lớp `Adapter` bảo đảm mọi công cụ dù khác nhau về định dạng xuất vẫn quy về cùng một lược đồ:
+Cấu trúc bản ghi chuẩn hóa sau khi đi qua lớp `Adapter` bảo đảm mọi công cụ dù khác nhau về định dạng xuất vẫn quy về cùng một lược đồ:
 
 - `asset_type`: Phân loại thực thể (`subdomain`, `ip`, `port`, `email`, `username`, `secret`, `metadata`).
 - `value`: Giá trị đã chuẩn hóa chữ thường và loại bỏ khoảng trắng thừa.
 - `source_tool`: Tên công cụ phát hiện (`subfinder`, `amass`, `shodan`, ...).
-- `raw_artifact_hash`: Mã băm `SHA-256` trỏ về tệp thô nguyên bản phục vụ kiểm chứng `Chain of Custody`.
+- `raw_artifact_hash`: Mã băm `SHA-256` trỏ về tệp thô nguyên bản phục vụ kiểm chứng chuỗi lưu giữ bằng chứng.
 - `admiralty_score`: Điểm tin cậy nguồn và độ xác thực thông tin (`A1` đến `F6`).
 
 ## 3. Cơ chế Dự phòng và Xử lý Ngoại lệ
 
-Để hệ thống vận hành ổn định khi triển khai thực tế, mỗi nhóm công cụ áp dụng chiến lược dự phòng theo nguyên tắc không dừng toàn bộ chiến dịch khi một công cụ đơn lẻ gặp lỗi:
+Để hệ thống vận hành ổn định khi triển khai thực tế, mỗi nhóm công cụ áp dụng chiến lược dự phòng theo Bảng 2 nhằm không dừng toàn bộ chiến dịch khi một công cụ đơn lẻ gặp lỗi.
+
+**Bảng 2:** Chiến lược dự phòng và xử lý ngoại lệ cho các công cụ tích hợp.
 
 | Tình huống lỗi | Công cụ bị ảnh hưởng | Cơ chế xử lý của nền tảng |
 | :--- | :--- | :--- |

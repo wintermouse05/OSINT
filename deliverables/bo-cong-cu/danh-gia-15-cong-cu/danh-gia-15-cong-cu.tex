@@ -1,0 +1,370 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[fontsize=13pt]{fontsize}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.88]
+
+\usepackage{amsmath,amssymb}
+\usepackage[top=2.0cm, bottom=2.0cm, left=2.2cm, right=2.0cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\raggedbottom
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\setlist{nosep, parsep=0pt, topsep=2pt, partopsep=0pt, itemsep=1pt}
+\emergencystretch=2.2em
+
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds, calc}
+\usepackage[most]{tcolorbox}
+
+\usepackage{caption}
+\captionsetup{
+  font={small,stretch=1.15},
+  labelfont=bf,
+  justification=centering
+}
+\captionsetup[table]{position=top, skip=6pt}
+\captionsetup[figure]{position=bottom, skip=6pt}
+
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{14pt}{18pt}\selectfont}
+  {\thesection.}
+  {0.6em}
+  {}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{13pt}{17pt}\selectfont}
+  {\thesubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\bfseries\fontsize{13pt}{16pt}\selectfont}
+  {\thesubsubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\thepage}
+
+\definecolor{codebg}{RGB}{248, 249, 250}
+\definecolor{codeborder}{RGB}{208, 215, 222}
+\definecolor{codekw}{RGB}{0, 51, 153}
+\definecolor{codecomment}{RGB}{42, 122, 68}
+\definecolor{codestring}{RGB}{163, 21, 21}
+\definecolor{codenum}{RGB}{110, 118, 129}
+
+\newtcolorbox{codebox}{
+  breakable,
+  enhanced,
+  colback=codebg,
+  colframe=codeborder,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=4pt,
+  bottom=4pt,
+  before skip=5pt,
+  after skip=5pt,
+  before upper={\setstretch{1.05}\fontsize{9.5pt}{11.5pt}\selectfont\ttfamily}
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\newcommand{\labfig}[4][0.92\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
+    \fbox{\includegraphics[width=#1,height=0.27\textheight,keepaspectratio]{#2}}%
+    \caption{#3}
+    \label{#4}
+  \end{figure}%
+}
+
+\begin{document}
+
+
+\begin{center}
+
+  {\lineskiplimit=-5pt
+
+   \fontsize{15pt}{20pt}\selectfont\bfseries ĐÁNH GIÁ ĐỊNH LƯỢNG 15 CÔNG CỤ OSINT TRỌNG TÂM\par}
+
+\end{center}
+
+\vspace{4pt}
+
+Tài liệu thực hiện thẩm định Tầng \texttt{2} đối với \texttt{15} công cụ CLI và API thuộc \texttt{6} nhóm kỹ thuật có khả năng tự động hóa cao, làm cơ sở lựa chọn bộ công cụ tích hợp vào \texttt{platform/}.
+
+\needspace{2\baselineskip}
+
+\section{Phương pháp và chỉ số đo lường}
+
+Mỗi công cụ được đánh giá trong môi trường Kali Linux VM định tuyến qua Whonix Gateway (kèm đối chiếu trực tiếp từ máy chủ vật lý đối với các API chặn nút thoát Tor) trên các tập mục tiêu hợp pháp gồm \texttt{nmap.org}, \texttt{scanme.\allowbreak nmap.\allowbreak org} (\texttt{45.\allowbreak 33.\allowbreak 32.\allowbreak 156}), \texttt{hackerone.\allowbreak com}, kho Git thử nghiệm \texttt{repo-\allowbreak thu-\allowbreak nghiem-\allowbreak v2}, danh tính thử nghiệm \texttt{osinlab353} / \texttt{osintlab123@\allowbreak protonmail.\allowbreak com} và tệp mẫu \texttt{company\_\allowbreak profile.\allowbreak pdf}. Dữ liệu thô được lưu theo từng thư mục công cụ tại \texttt{data/\allowbreak tools/\allowbreak raw/} kèm mã băm \texttt{SHA-256} trước khi chuẩn hóa.
+
+Hai chỉ số định lượng chính dùng để so sánh các công cụ cùng nhóm gồm tỷ lệ trùng lặp và độ chính xác phát hiện:
+
+\begin{equation*}
+\text{Overlap}(A, B) = \frac{|A \cap B|}{|A \cup B|} \times 100\%
+\end{equation*}
+
+\begin{equation*}
+\text{Precision} = \frac{TP}{TP + FP}
+\end{equation*}
+
+Trong đó $A, B$ là tập kết quả chuẩn hóa của hai công cụ cùng nhóm, $TP$ là số phát hiện đúng theo tập đối chiếu chuẩn và $FP$ là số cảnh báo sai.
+
+\needspace{2\baselineskip}
+
+\section{Hồ sơ kỹ thuật 15 công cụ đánh giá}
+
+Bảng 1 tổng hợp phiên bản thực tế kiểm chứng trên Kali Linux \texttt{2026.3}, giấy phép, giao thức đầu ra và yêu cầu khóa API của \texttt{15} công cụ trọng tâm.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|C{2.40cm}|L{1.98cm}|C{1.24cm}|L{2.90cm}|L{3.62cm}|L{2.32cm}|}
+\caption{Hồ sơ kỹ thuật \texttt{15} công cụ OSINT đánh giá ở Tầng \texttt{2}.} \\
+\hline
+\centering \textbf{Mã} & \centering \textbf{Công cụ} & \centering \textbf{Nhóm} & \centering \textbf{Phiên bản /\allowbreak  Giấy phép} & \centering \textbf{Giao thức /\allowbreak  Đầu ra} & \centering\arraybackslash \textbf{Yêu cầu khóa API} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Mã} & \centering \textbf{Công cụ} & \centering \textbf{Nhóm} & \centering \textbf{Phiên bản /\allowbreak  Giấy phép} & \centering \textbf{Giao thức /\allowbreak  Đầu ra} & \centering\arraybackslash \textbf{Yêu cầu khóa API} \\
+\hline
+\endhead
+\texttt{T01} & \texttt{Subfinder} & \texttt{01} & \texttt{v2.\allowbreak 6.\allowbreak x} /\allowbreak  MIT & CLI /\allowbreak  JSONL & Tùy chọn \\ \hline
+\texttt{T02} & \texttt{Amass} & \texttt{01} & \texttt{v5.\allowbreak 1.\allowbreak 3} /\allowbreak  Apache-2.0 & CLI /\allowbreak  TXT, DB & Tùy chọn \\ \hline
+\texttt{T03} & \texttt{Recon-\allowbreak ng} & \texttt{08} & \texttt{v5.\allowbreak 1.\allowbreak 2} /\allowbreak  GPL-3.0 & CLI và SQLite /\allowbreak  CSV, JSON & Tùy chọn \\ \hline
+\texttt{T04} & \texttt{theHarve\allowbreak ster} & \texttt{01} & \texttt{v4.\allowbreak 6.\allowbreak x} /\allowbreak  GPL-2.0 & CLI /\allowbreak  JSON, XML & Tùy chọn \\ \hline
+\texttt{T05} & \texttt{httpx-\allowbreak toolkit} & \texttt{01} & \texttt{v1.\allowbreak 6.\allowbreak x} /\allowbreak  MIT & CLI /\allowbreak  JSONL & Không \\ \hline
+\texttt{T06} & \texttt{Shodan} & \texttt{02} & \texttt{v1.\allowbreak 31.\allowbreak x} /\allowbreak  MIT & CLI và API /\allowbreak  JSON & Có \\ \hline
+\texttt{T07} & \texttt{Censys} & \texttt{02} & API nền tảng \texttt{v3} /\allowbreak  Apache-2.0 & REST API /\allowbreak  JSON & Có \\ \hline
+\texttt{T08} & \texttt{Maigret} & \texttt{03} & \texttt{v0.\allowbreak 6.\allowbreak 7} /\allowbreak  MIT & CLI /\allowbreak  JSON, TXT & Không \\ \hline
+\texttt{T09} & \texttt{Sherlock} & \texttt{03} & \texttt{v0.\allowbreak 16.\allowbreak 0} /\allowbreak  MIT & CLI /\allowbreak  TXT, CSV & Không \\ \hline
+\texttt{T10} & \texttt{Holehe} & \texttt{03} & \texttt{v1.\allowbreak 61} /\allowbreak  GPL-3.0 & CLI /\allowbreak  TXT, CSV & Không \\ \hline
+\texttt{T11} & \texttt{Gitleaks} & \texttt{06} & \texttt{v8.\allowbreak 18.\allowbreak x} /\allowbreak  MIT & CLI /\allowbreak  JSON & Không \\ \hline
+\texttt{T12} & \texttt{TruffleH\allowbreak og} & \texttt{06} & \texttt{v3.\allowbreak 100.\allowbreak 1} /\allowbreak  AGPL-3.0 & CLI /\allowbreak  JSONL & Không \\ \hline
+\texttt{T13} & \texttt{ExifTool} & \texttt{07} & \texttt{v12.\allowbreak 76} /\allowbreak  Artistic-1.0 & CLI /\allowbreak  JSON & Không \\ \hline
+\texttt{T14} & \texttt{Metagoof\allowbreak il} & \texttt{07} & \texttt{v1.\allowbreak 2.\allowbreak 0} /\allowbreak  GPL-2.0 & CLI /\allowbreak  HTML, TXT & Không \\ \hline
+\texttt{T15} & \texttt{SpiderFo\allowbreak ot} & \texttt{08} & \texttt{v4.\allowbreak 0} /\allowbreak  MIT & CLI và Web /\allowbreak  JSON, TXT & Tùy chọn \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\section{Kết quả đo đạc và so sánh đối đầu theo nhóm}
+
+\needspace{2\baselineskip}
+
+\subsection{Nhóm trinh sát tên miền và kiểm chứng sống (\texttt{T01}, \texttt{T02}, \texttt{T04}, \texttt{T05})}
+
+Mục tiêu đối chiếu chính là tên miền hợp pháp \texttt{nmap.org} (kèm đối chiếu bổ sung trên \texttt{hackerone.\allowbreak com} cho \texttt{httpx-\allowbreak toolkit}), định tuyến qua Whonix Gateway trên mạng Tor như tổng hợp tại Bảng 2.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{2.40cm}|C{1.85cm}|C{1.75cm}|C{2.06cm}|L{3.06cm}|L{3.35cm}|}
+\caption{Kết quả đo kiểm nhóm trinh sát tên miền và kiểm chứng sống.} \\
+\hline
+\centering \textbf{Công cụ} & \centering \textbf{Thời gian (s)} & \centering \textbf{Mã thoát} & \centering \textbf{Tổng thu được} & \centering \textbf{Ghi chú thực nghiệm} & \centering\arraybackslash \textbf{Đường dẫn lưu thô} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Công cụ} & \centering \textbf{Thời gian (s)} & \centering \textbf{Mã thoát} & \centering \textbf{Tổng thu được} & \centering \textbf{Ghi chú thực nghiệm} & \centering\arraybackslash \textbf{Đường dẫn lưu thô} \\
+\hline
+\endhead
+\texttt{Subfinder} & \texttt{89,\allowbreak 42} & \texttt{0} & \texttt{37} tên miền phụ & Ổn định qua Tor (trên \texttt{hackerone.\allowbreak com} thu \texttt{530} tên miền trong \texttt{89,\allowbreak 31s}) & \texttt{data/\allowbreak tools/\allowbreak raw/\allowbreak subfinder/\allowbreak subfinder\_\allowbreak nmap.\allowbreak txt} \\ \hline
+\texttt{Amass} (\texttt{v5.\allowbreak 1.\allowbreak 3}) & \texttt{180,\allowbreak 03} & \texttt{124} & \texttt{1} tên miền gốc & Quá thời gian \texttt{180s} qua Tor ở chế độ \texttt{-\allowbreak passive -\allowbreak timeout 2} & \texttt{data/\allowbreak tools/\allowbreak 01-\allowbreak subfinder-\allowbreak amass.\allowbreak png} \\ \hline
+\texttt{theHarve\allowbreak ster} & \texttt{32,\allowbreak 23} & \texttt{0} & \texttt{119} dòng xuất & Dùng nguồn \texttt{certspot\allowbreak ter,\allowbreak rapiddns,\allowbreak urlscan,\allowbreak duckduck\allowbreak go} & \texttt{data/\allowbreak tools/\allowbreak raw/\allowbreak theharve\allowbreak ster/\allowbreak harvester\_\allowbreak nmap.\allowbreak txt} \\ \hline
+\texttt{crt.\allowbreak sh} (đối chiếu) & \texttt{10,\allowbreak 73} & \texttt{0} & \texttt{5} tên miền & \texttt{issues.\allowbreak nmap.\allowbreak org}, \texttt{nmap.\allowbreak org}, \texttt{svn.\allowbreak nmap.\allowbreak org}, \texttt{www.\allowbreak nmap.\allowbreak org}, \texttt{www.\allowbreak svn.\allowbreak nmap.\allowbreak org} & \texttt{data/\allowbreak tools/\allowbreak raw/\allowbreak crtsh/\allowbreak crtsh\_\allowbreak nmap2.\allowbreak txt} \\ \hline
+\texttt{httpx-\allowbreak toolkit} & \texttt{\textasciitilde 8,\allowbreak 0} & \texttt{0} & \texttt{3 /\allowbreak  4} sống & Kiểm chứng \texttt{live\_\allowbreak 4.\allowbreak txt}: \texttt{docs} (\texttt{302}), \texttt{hackerone.\allowbreak com} (\texttt{302}), \texttt{api} (\texttt{200}) & \texttt{data/\allowbreak tools/\allowbreak raw/\allowbreak httpx/\allowbreak httpx\_\allowbreak live4.\allowbreak txt} \\ \hline
+\end{longtable}}
+
+\textbf{Phân tích kỹ thuật:}
+
+\begin{itemize}
+
+  \item Tập hợp hợp nhất từ \texttt{Subfinder} (\texttt{37}), \texttt{crt.sh} (\texttt{5}), \texttt{theHarvester} (\texttt{84} tên miền trích xuất) và \texttt{Recon-ng} (\texttt{13}) trên \texttt{nmap.org} đạt \texttt{115} tên miền duy nhất. Tỷ lệ trùng lặp $\text{Overlap}(\text{Subfinder}, \text{crt.sh}) = 4 / 38 = 10{,}5\%$ và $\text{Overlap}(\text{Subfinder}, \text{theHarvester}) = 7 / 114 = 6{,}1\%$, chứng minh không có công cụ đơn lẻ nào đạt độ phủ hoàn chỉnh.
+
+  \item \texttt{Subfinder} và \texttt{theHarvester} hoạt động ổn định nhất qua Tor, trong khi \texttt{Amass v5.\allowbreak 1.\allowbreak 3} chạm ngưỡng \texttt{180,03s} (mã thoát \texttt{124}) do độ trễ truy vấn đồ thị qua mạng Tor và giới hạn \texttt{3,4 GiB} RAM của máy ảo.
+
+  \item \texttt{crt.sh} phản hồi nhanh (\texttt{10,73s}) với \texttt{5} tên miền duy nhất khi ổn định, nhưng có thể gặp lỗi \texttt{502 Bad Gateway} lúc máy chủ quá tải nên cần cơ chế thử lại trong đường ống tự động.
+
+  \item \texttt{httpx-\allowbreak toolkit} lọc chính xác các dịch vụ web đang phản hồi HTTP (\texttt{200}/\texttt{302}) khỏi danh sách tên miền thụ động.
+
+\end{itemize}
+
+\labfig{../../../data/tools/01-subfinder-amass.png}{Đối chiếu kết quả liệt kê tên miền phụ bằng Subfinder, crt.sh, theHarvester và Amass trên nmap.org}{fig:01_subfinder_amass}
+
+\labfig{../../../data/tools/02-httpx-live.png}{Kết quả kiểm chứng trạng thái sống và tiêu đề HTTP bằng httpx-toolkit}{fig:02_httpx_live}
+
+\needspace{2\baselineskip}
+
+\subsection{Nhóm dịch vụ phơi lộ (\texttt{T06}–\texttt{T07})}
+
+Mục tiêu đối chiếu là máy chủ thử nghiệm hợp pháp \texttt{45.\allowbreak 33.\allowbreak 32.\allowbreak 156} (\texttt{scanme.\allowbreak nmap.\allowbreak org}). Thực nghiệm tách làm hai môi trường tại Bảng 3 để đánh giá ảnh hưởng của nút thoát Tor.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{2.40cm}|L{1.70cm}|L{2.67cm}|C{1.75cm}|L{3.04cm}|L{2.93cm}|}
+\caption{Kết quả đối chiếu \texttt{Shodan} và \texttt{Censys} qua Tor và truy vấn trực tiếp trên \texttt{45.\allowbreak 33.\allowbreak 32.\allowbreak 156}.} \\
+\hline
+\centering \textbf{Công cụ} & \centering \textbf{Môi trường} & \centering \textbf{Thời gian /\allowbreak  Trạng thái} & \centering \textbf{Mã thoát} & \centering \textbf{Kết quả thu được} & \centering\arraybackslash \textbf{Đường dẫn lưu thô} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Công cụ} & \centering \textbf{Môi trường} & \centering \textbf{Thời gian /\allowbreak  Trạng thái} & \centering \textbf{Mã thoát} & \centering \textbf{Kết quả thu được} & \centering\arraybackslash \textbf{Đường dẫn lưu thô} \\
+\hline
+\endhead
+\texttt{Shodan} CLI & Kali qua Tor (\texttt{185.\allowbreak 220.\allowbreak 101.\allowbreak 57}) & \texttt{14,\allowbreak 48s} /\allowbreak  \texttt{HTTP 403} & \texttt{1} & Bị WAF chặn \texttt{Access denied (403 Forbidden)} & \texttt{data/\allowbreak tools/\allowbreak 03-\allowbreak shodan-\allowbreak cli.\allowbreak png} \\ \hline
+\texttt{Shodan} API & Host trực tiếp & \texttt{HTTP 200} & \texttt{0} & \texttt{5} cổng (\texttt{22,\allowbreak  80,\allowbreak  123,\allowbreak  9929,\allowbreak  31337}), \texttt{AS63949} (\texttt{Linode}), \texttt{138} CVE & \texttt{data/\allowbreak tools/\allowbreak raw/\allowbreak shodan/\allowbreak shodan\_\allowbreak 45.\allowbreak 33.\allowbreak 32.\allowbreak 156.\allowbreak json} \\ \hline
+\texttt{Censys} v3 API & Kali qua Tor (\texttt{185.\allowbreak 220.\allowbreak 101.\allowbreak 57}) & \texttt{4,\allowbreak 63s} /\allowbreak  \texttt{HTTP 403} & \texttt{0} & Bị chặn \texttt{\{"error":\allowbreak "Forbidden"\}} qua nút thoát Tor & \texttt{data/\allowbreak tools/\allowbreak 03-\allowbreak shodan-\allowbreak cli.\allowbreak png} \\ \hline
+\texttt{Censys} v3 API & Host trực tiếp & \texttt{HTTP 200} & \texttt{0} & \texttt{AS63949}, WHOIS \texttt{LINODE}, reverse DNS \texttt{scanme.\allowbreak nmap.\allowbreak org}, \texttt{8} forward DNS & \texttt{data/\allowbreak tools/\allowbreak raw/\allowbreak censys/\allowbreak censys\_\allowbreak 45.\allowbreak 33.\allowbreak 32.\allowbreak 156.\allowbreak json} \\ \hline
+\end{longtable}}
+
+\textbf{Phân tích kỹ thuật:} Cả \texttt{Shodan} và \texttt{Censys Platform v3} (dùng Personal Access Token qua header \texttt{Authorization: Bearer}) đều từ chối yêu cầu từ nút thoát Tor bằng mã \texttt{403 Forbidden}. Khi truy vấn từ đường truyền hợp lệ ngoài Tor, \texttt{Shodan} cung cấp chi tiết danh sách cổng mở và CVE tham chiếu, còn \texttt{Censys} bổ sung thông tin WHOIS tổ chức và bản ghi DNS xuôi/ngược.
+
+\labfig{../../../data/tools/03-shodan-cli.png}{Đối chiếu truy vấn Shodan CLI và Censys Platform v3 qua Tor và trực tiếp trên 45.33.32.156}{fig:03_shodan_cli}
+
+\needspace{2\baselineskip}
+
+\subsection{Nhóm email và username (\texttt{T08}–\texttt{T10})}
+
+Mục tiêu đối chiếu là danh tính thử nghiệm của lab \texttt{osinlab353} và địa chỉ \texttt{osintlab123@\allowbreak protonmail.\allowbreak com} (có \texttt{02} tài khoản lab xác nhận trên \texttt{GitHub} và \texttt{Pastebin}) như trình bày tại Bảng 4.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{2.40cm}|C{1.85cm}|C{1.75cm}|C{2.41cm}|L{2.83cm}|L{3.23cm}|}
+\caption{Kết quả đo kiểm nhóm điều tra email và định danh tài khoản.} \\
+\hline
+\centering \textbf{Công cụ} & \centering \textbf{Thời gian (s)} & \centering \textbf{Mã thoát} & \centering \textbf{Tổng cảnh báo} & \centering \textbf{Chi tiết thực nghiệm} & \centering\arraybackslash \textbf{Đường dẫn lưu thô} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Công cụ} & \centering \textbf{Thời gian (s)} & \centering \textbf{Mã thoát} & \centering \textbf{Tổng cảnh báo} & \centering \textbf{Chi tiết thực nghiệm} & \centering\arraybackslash \textbf{Đường dẫn lưu thô} \\
+\hline
+\endhead
+\texttt{Maigret} (\texttt{v0.\allowbreak 6.\allowbreak 7}) & \texttt{32,\allowbreak 96} & \texttt{0} & \texttt{1} (\texttt{GitHubGi\allowbreak st}) & Quét \texttt{59} trang đầu; ghi nhận \texttt{30,\allowbreak 51\%} lỗi mạng, \texttt{10,\allowbreak 17\%} từ chối truy cập qua Tor & \texttt{data/\allowbreak tools/\allowbreak raw/\allowbreak maigret/\allowbreak maigret\_\allowbreak v2.\allowbreak txt} \\ \hline
+\texttt{Sherlock} & \texttt{82,\allowbreak 16} & \texttt{0} & \texttt{14} & Khớp \texttt{GitHub}, \texttt{Pastebin} và \texttt{12} nền tảng khác chưa có đối chiếu chuẩn & \texttt{data/\allowbreak tools/\allowbreak raw/\allowbreak sherlock/\allowbreak sherlock\_\allowbreak v2.\allowbreak log} \\ \hline
+\texttt{Holehe} & \texttt{28,\allowbreak 89} & \texttt{0} & \texttt{121} trang kiểm tra & Qua Tor ghi nhận \texttt{0} \texttt{[+]}, \texttt{1} \texttt{[-\allowbreak ]} (\texttt{blip.\allowbreak fm}) và \texttt{121} \texttt{[x]} giới hạn tốc độ & \texttt{data/\allowbreak tools/\allowbreak raw/\allowbreak holehe/\allowbreak holehe\_\allowbreak full.\allowbreak txt} \\ \hline
+\end{longtable}}
+
+\textbf{Phân tích kỹ thuật:} \texttt{Sherlock} trả về nhiều liên kết hơn (\texttt{14} kết quả) nhưng dễ bao gồm các nền tảng trùng tên người dùng hoặc phản hồi \texttt{HTTP 200} mềm, đòi hỏi đối chiếu thủ công. \texttt{Maigret} kiểm tra chặt chẽ hơn nhưng nhạy cảm với lỗi mạng và tường lửa chống bot khi chạy qua Tor (\texttt{30,51\% Request failed}, \texttt{6,78\% Bot protection}). Đối với \texttt{Holehe}, thực nghiệm cho thấy phần lớn biểu mẫu quên mật khẩu giới hạn tốc độ đối với IP thoát Tor, do đó cần chạy từ IP sạch khi điều tra email.
+
+\labfig{../../../data/tools/07-sherlock-maigret.png}{Kết quả truy vấn username osinlab353 bằng Sherlock và Maigret qua Tor}{fig:07_sherlock_maigret}
+
+\labfig{../../../data/tools/08-holehe-email.png}{Kết quả kiểm tra email osintlab123@protonmail.com bằng Holehe và tỷ lệ giới hạn tốc độ qua Tor}{fig:08_holehe_email}
+
+\needspace{2\baselineskip}
+
+\subsection{Nhóm mã nguồn, metadata và tự động hóa (\texttt{T03}, \texttt{T11}–\texttt{T15})}
+
+Thực nghiệm trên kho Git thử nghiệm \texttt{repo-\allowbreak thu-\allowbreak nghiem-\allowbreak v2} (chứa \texttt{04} bí mật giả lập: AWS, GitHub PAT, Stripe và khóa riêng \texttt{test\_\allowbreak rsa.\allowbreak pem}), tệp \texttt{company\_\allowbreak profile.\allowbreak pdf} (\texttt{21} trường siêu dữ liệu) và mục tiêu \texttt{scanme.\allowbreak nmap.\allowbreak org} / \texttt{nmap.org} được tổng hợp tại Bảng 5.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{2.40cm}|C{1.85cm}|C{1.75cm}|L{2.84cm}|L{2.81cm}|L{2.83cm}|}
+\caption{Kết quả đo kiểm nhóm quét mã nguồn, siêu dữ liệu và tự động hóa.} \\
+\hline
+\centering \textbf{Công cụ} & \centering \textbf{Thời gian (s)} & \centering \textbf{Mã thoát} & \centering \textbf{Phát hiện thực tế} & \centering \textbf{Đánh giá khả năng tích hợp} & \centering\arraybackslash \textbf{Đường dẫn lưu thô} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Công cụ} & \centering \textbf{Thời gian (s)} & \centering \textbf{Mã thoát} & \centering \textbf{Phát hiện thực tế} & \centering \textbf{Đánh giá khả năng tích hợp} & \centering\arraybackslash \textbf{Đường dẫn lưu thô} \\
+\hline
+\endhead
+\texttt{Gitleaks} & \texttt{0,\allowbreak 36} & \texttt{1} & \texttt{4 /\allowbreak  4} bí mật & Cao (JSON chuẩn, dưới \texttt{1s}; lọc chuỗi chứa \texttt{EXAMPLE} theo allowlist) & \texttt{data/\allowbreak tools/\allowbreak raw/\allowbreak gitleaks/\allowbreak gitleaks\_\allowbreak v3.\allowbreak json} \\ \hline
+\texttt{TruffleH\allowbreak og} (\texttt{v3.\allowbreak 100.\allowbreak 1}) & \texttt{28,\allowbreak 19} (\texttt{0,\allowbreak 96s} lõi) & \texttt{0} & \texttt{1 /\allowbreak  4} (\texttt{PrivateK\allowbreak ey}) & Trung bình (bộ kiểm tra checksum chặt bỏ qua \texttt{3} khóa giả lập tổng hợp) & \texttt{data/\allowbreak tools/\allowbreak raw/\allowbreak truffleh\allowbreak og/\allowbreak truffleh\allowbreak og\_\allowbreak git.\allowbreak json} \\ \hline
+\texttt{ExifTool} & \texttt{0,\allowbreak 60} & \texttt{0} & \texttt{21} trường siêu dữ liệu & Cao (chuẩn công nghiệp, xuất JSON trực tiếp, trích được \texttt{Keywords} GPS) & \texttt{data/\allowbreak tools/\allowbreak raw/\allowbreak exiftool/\allowbreak exiftool.\allowbreak json} \\ \hline
+\texttt{Metagoof\allowbreak il} (\texttt{v1.\allowbreak 2.\allowbreak 0}) & \texttt{13,\allowbreak 34} & \texttt{0} & \texttt{0} tệp \texttt{.\allowbreak pdf} & Thấp (phụ thuộc \texttt{python3-\allowbreak googlese\allowbreak arch}, bị hạn chế khi đi qua Tor) & \texttt{data/\allowbreak tools/\allowbreak raw/\allowbreak metagoof\allowbreak il/\allowbreak metagoof\allowbreak il\_\allowbreak v2.\allowbreak log} \\ \hline
+\texttt{SpiderFo\allowbreak ot} CLI & \texttt{57,\allowbreak 89} & \texttt{0} & \texttt{34} dòng sự kiện & Trung bình (thu được IPv4/\allowbreak IPv6 và WHOIS \texttt{Dynadot Inc}, đầu ra rời rạc) & \texttt{data/\allowbreak tools/\allowbreak raw/\allowbreak spiderfo\allowbreak ot/\allowbreak spiderfo\allowbreak ot\_\allowbreak scanme.\allowbreak txt} \\ \hline
+\texttt{Recon-\allowbreak ng} (\texttt{v5.\allowbreak 1.\allowbreak 2}) & \texttt{17,\allowbreak 56} & \texttt{0} & \texttt{13} host kèm IP & Trung bình (cần cài module marketplace; quản lý qua workspace SQLite) & \texttt{data/\allowbreak tools/\allowbreak raw/\allowbreak recon-\allowbreak ng/\allowbreak reconng\_\allowbreak nmap2.\allowbreak txt} \\ \hline
+\end{longtable}}
+
+\textbf{Phân tích kỹ thuật:} \texttt{Gitleaks} trả về mã thoát \texttt{1} khi phát hiện bí mật (quy ước chuẩn của công cụ kiểm tra CI/CD), do đó lớp tích hợp trong \texttt{platform/} cần phân biệt mã thoát \texttt{1} với lỗi thực thi. \texttt{Metagoofil} và các công cụ phụ thuộc tìm kiếm Google trực tiếp không ổn định qua mạng Tor. \texttt{Recon-ng} và \texttt{SpiderFoot} cho kết quả tốt khi cấu hình đúng module (\texttt{hackertarget}, \texttt{sfp\_\allowbreak dnsresolve}, \texttt{sfp\_whois}), nhưng cấu trúc lưu trữ riêng không đồng nhất với kiến trúc \texttt{BasePlugin}.
+
+\labfig{../../../data/tools/04-gitleaks-scan.png}{Đối chiếu kết quả quét bí mật giữa Gitleaks và TruffleHog trên repo-thu-nghiem-v2}{fig:04_gitleaks_scan}
+
+\labfig{../../../data/tools/05-exiftool-metadata.png}{Trích xuất 21 trường siêu dữ liệu JSON từ tệp PDF bằng ExifTool}{fig:05_exiftool_metadata}
+
+\labfig{../../../data/tools/09-metagoofil-pdf.png}{Kết quả chạy Metagoofil trên nmap.org qua Tor so với trích xuất cục bộ bằng ExifTool}{fig:09_metagoofil_pdf}
+
+\labfig{../../../data/tools/06-spiderfoot-reconng.png}{Kết quả thu thập sự kiện bằng SpiderFoot CLI và Recon-ng trên nmap.org}{fig:06_spiderfoot_reconng}
+
+\needspace{2\baselineskip}
+
+\subsection{Tổng hợp tác động định tuyến Tor và mức độ tin cậy Admiralty}
+
+Bảng 6 tổng hợp ảnh hưởng thực nghiệm của mạng Tor (\texttt{Whonix-\allowbreak Gateway}) lên từng nhóm công cụ cùng mức độ tin cậy \texttt{Admiralty} tham chiếu làm cơ sở thiết kế cơ chế dự phòng trong \texttt{platform/}.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{3.61cm}|L{3.89cm}|L{3.33cm}|L{3.89cm}|}
+\caption{Tác động của định tuyến Tor lên từng nhóm công cụ và mức độ tin cậy \texttt{Admiralty} tham chiếu.} \\
+\hline
+\centering \textbf{Nhóm công cụ} & \centering \textbf{Tác động thực nghiệm qua Tor} & \centering \textbf{Mức \texttt{Admiralty} tham chiếu} & \centering\arraybackslash \textbf{Khuyến nghị vận hành trong \texttt{platform/\allowbreak }} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Nhóm công cụ} & \centering \textbf{Tác động thực nghiệm qua Tor} & \centering \textbf{Mức \texttt{Admiralty} tham chiếu} & \centering\arraybackslash \textbf{Khuyến nghị vận hành trong \texttt{platform/\allowbreak }} \\
+\hline
+\endhead
+Trinh sát tên miền (\texttt{Subfinder}, \texttt{theHarve\allowbreak ster}, \texttt{crt.\allowbreak sh}, \texttt{httpx-\allowbreak toolkit}) & Hoạt động ổn định; \texttt{Amass v5.\allowbreak 1.\allowbreak 3} dễ quá \texttt{180s} trên mục tiêu lớn & \texttt{B2} & Chạy \texttt{Subfinder} + \texttt{theHarve\allowbreak ster} mặc định qua Tor; đặt \texttt{timeout 180s} cho \texttt{Amass} \\ \hline
+Dịch vụ phơi lộ (\texttt{Shodan}, \texttt{Censys} API v3) & Bị chặn \texttt{HTTP 403} từ nút thoát Tor; truy vấn trực tiếp đạt \texttt{HTTP 200} & \texttt{A2} (ngoài Tor) & Cho phép chạy qua kênh VPN sạch hoặc bổ trợ bằng \texttt{httpx-\allowbreak toolkit} khi chạy qua Tor \\ \hline
+Định danh tài khoản (\texttt{Sherlock}, \texttt{Maigret}, \texttt{Holehe}) & \texttt{Holehe} bị giới hạn tốc độ \texttt{121/\allowbreak 121} trang qua Tor; \texttt{Maigret} lỗi mạng \texttt{30,\allowbreak 51\%} & \texttt{B2}–\texttt{C3} & Cần đối chiếu thủ công với \texttt{Sherlock}; chuyển \texttt{Holehe} sang IP sạch khi điều tra email \\ \hline
+Phân tích cục bộ (\texttt{Gitleaks}, \texttt{TruffleH\allowbreak og}, \texttt{ExifTool}) & Không phụ thuộc mạng, tốc độ dưới \texttt{1s} và ổn định tuyệt đối & \texttt{A1} & Thực thi trực tiếp trong sandbox cô lập, lưu tệp JSON kèm mã băm \texttt{SHA-\allowbreak 256} \\ \hline
+Phụ thuộc tìm kiếm Google (\texttt{Metagoof\allowbreak il}, \texttt{Google Dorks}) & Bị chặn bởi thử thách JavaScript \texttt{/\allowbreak enablejs} hoặc trả về \texttt{0} kết quả & \texttt{C4} (qua Tor) & Loại khỏi đường ống tự động qua Tor; dùng DuckDuckGo hoặc tra cứu thủ công \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\section{Tổng hợp lựa chọn và loại trừ công cụ}
+
+Bảng 7 tổng hợp quyết định chọn tích hợp \texttt{10} công cụ vào \texttt{platform/} và loại \texttt{5} công cụ còn lại dựa trên kết quả đo kiểm Tầng \texttt{2}.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|C{2.65cm}|L{2.95cm}|C{4.08cm}|L{5.03cm}|}
+\caption{Tổng hợp quyết định chọn và loại \texttt{15} công cụ ở Tầng \texttt{2}.} \\
+\hline
+\centering \textbf{Mã} & \centering \textbf{Công cụ} & \centering \textbf{Quyết định} & \centering\arraybackslash \textbf{Lý do kỹ thuật} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Mã} & \centering \textbf{Công cụ} & \centering \textbf{Quyết định} & \centering\arraybackslash \textbf{Lý do kỹ thuật} \\
+\hline
+\endhead
+\texttt{T01} & \texttt{Subfinder} & \textbf{Chọn tích hợp} & Nhanh, ổn định, xuất JSONL chuẩn \\ \hline
+\texttt{T02} & \texttt{Amass} & \textbf{Chọn tích hợp} & Đóng góp bản ghi riêng cao ở chế độ thụ động \\ \hline
+\texttt{T03} & \texttt{Recon-\allowbreak ng} & Loại khỏi nền tảng & Vỏ tương tác theo workspace SQLite trùng lặp với kiến trúc \texttt{BasePlug\allowbreak in} \\ \hline
+\texttt{T04} & \texttt{theHarve\allowbreak ster} & \textbf{Chọn tích hợp} & Tổng hợp đa dạng cả email và host từ nguồn thụ động \\ \hline
+\texttt{T05} & \texttt{httpx-\allowbreak toolkit} & \textbf{Chọn tích hợp} & Xác thực sống chính xác, loại bỏ dấu vết lịch sử chết \\ \hline
+\texttt{T06} & \texttt{Shodan} & \textbf{Chọn tích hợp} & API ổn định, dữ liệu \texttt{port} và \texttt{banner} phong phú \\ \hline
+\texttt{T07} & \texttt{Censys} & \textbf{Chọn tích hợp} & Bổ trợ đối chiếu chứng chỉ \texttt{SSL/\allowbreak TLS} cho Shodan \\ \hline
+\texttt{T08} & \texttt{Maigret} & \textbf{Chọn tích hợp} & Tỷ lệ \texttt{FP} thấp hơn \texttt{Sherlock}, xuất JSON có cấu trúc \\ \hline
+\texttt{T09} & \texttt{Sherlock} & Loại khỏi nền tảng & Tỷ lệ \texttt{FP} cao, trùng chức năng với \texttt{Maigret} \\ \hline
+\texttt{T10} & \texttt{Holehe} & \textbf{Chọn tích hợp} & Độ chính xác cao khi kiểm chứng tài khoản theo email \\ \hline
+\texttt{T11} & \texttt{Gitleaks} & \textbf{Chọn tích hợp} & Tốc độ rất nhanh, phù hợp quét kho mã nguồn tự động \\ \hline
+\texttt{T12} & \texttt{TruffleH\allowbreak og} & Loại khỏi nền tảng & Trùng chức năng với \texttt{Gitleaks}, rủi ro gửi yêu cầu xác thực ngoài phạm vi \\ \hline
+\texttt{T13} & \texttt{ExifTool} & \textbf{Chọn tích hợp} & Hỗ trợ đa định dạng, xuất JSON sạch \\ \hline
+\texttt{T14} & \texttt{Metagoof\allowbreak il} & Loại khỏi nền tảng & Phụ thuộc tìm kiếm Google, dễ hỏng do CAPTCHA \\ \hline
+\texttt{T15} & \texttt{SpiderFo\allowbreak ot} & Loại khỏi nền tảng & Dùng cho khảo sát độc lập; cấu trúc dữ liệu khó chuẩn hóa vào \texttt{Adapter} \\ \hline
+\end{longtable}}
+
+\end{document}

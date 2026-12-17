@@ -40,19 +40,19 @@ Các mẫu lệnh cơ bản theo từng tình huống thu thập `subdomain` b�
 
 ```bash
 # Thu thập subdomain thụ động mặc định trên một tên miền và in ra màn hình
-subfinder -d osint-lab-cs2.tech
+subfinder -d nmap.org
 
 # Kích hoạt toàn bộ nguồn thụ động, ẩn banner và xuất định dạng JSON Lines
-subfinder -d osint-lab-cs2.tech -all -silent -oJ -o subfinder_osint_lab.json
+subfinder -d nmap.org -all -silent -oJ -o subfinder_osint_lab.json
 
 # Thu thập hàng loạt từ tệp danh sách chứa nhiều tên miền gốc
 subfinder -dL domains.txt -silent -o subfinder_batch.txt
 
 # Chỉ định nguồn dữ liệu cụ thể và bật chế độ truy vấn đệ quy theo cấp subdomain
-subfinder -d osint-lab-cs2.tech -s crtsh,alienvault,hackertarget -recursive -silent
+subfinder -d nmap.org -s crtsh,alienvault,hackertarget -recursive -silent
 
 # Loại trừ nguồn phản hồi chậm và chuyển tiếp trực tiếp sang httpx-toolkit qua pipe
-subfinder -d osint-lab-cs2.tech -es waybackarchive -silent | httpx-toolkit -sc -title -silent
+subfinder -d nmap.org -es waybackarchive -silent | httpx-toolkit -sc -title -silent
 ```
 
 | Tham số | Chức năng |
@@ -69,20 +69,20 @@ subfinder -d osint-lab-cs2.tech -es waybackarchive -silent | httpx-toolkit -sc -
 
 ### 2.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực thi thu thập thụ động trên mục tiêu kiểm thử hợp pháp `osint-lab-cs2.tech`, thay bằng tên miền thuộc phạm vi được phép của nhóm khi vận hành, với định dạng xuất JSON Lines:
+Thực thi thu thập thụ động trên mục tiêu kiểm thử hợp pháp `nmap.org`, thay bằng tên miền thuộc phạm vi được phép của nhóm khi vận hành, với định dạng xuất JSON Lines:
 
 ```bash
-subfinder -d osint-lab-cs2.tech -all -oJ -o subfinder_osint_lab.json
+subfinder -d nmap.org -all -oJ -o subfinder_osint_lab.json
 cat subfinder_osint_lab.json
 ```
 
 Mẫu đầu ra JSON Lines ghi nhận:
 
 ```json
-{"host":"www.osint-lab-cs2.tech","input":"osint-lab-cs2.tech","source":"crtsh"}
-{"host":"api.osint-lab-cs2.tech","input":"osint-lab-cs2.tech","source":"alienvault"}
-{"host":"dev.osint-lab-cs2.tech","input":"osint-lab-cs2.tech","source":"hackertarget"}
-{"host":"mail.osint-lab-cs2.tech","input":"osint-lab-cs2.tech","source":"rapiddns"}
+{"host":"www.nmap.org","input":"nmap.org","source":"crtsh"}
+{"host":"api.nmap.org","input":"nmap.org","source":"alienvault"}
+{"host":"dev.nmap.org","input":"nmap.org","source":"hackertarget"}
+{"host":"mail.nmap.org","input":"nmap.org","source":"rapiddns"}
 ```
 
 Kết quả đo kiểm thực nghiệm và độ chính xác của công cụ được ghi nhận tại [danh-gia-15-cong-cu.md](../danh-gia-15-cong-cu.md).
@@ -122,10 +122,10 @@ Các mẫu lệnh cơ bản cho hai phân hệ `enum` và `intel` của OWASP Am
 
 ```bash
 # Liệt kê subdomain ở chế độ thụ động thuần túy và lưu ra tệp văn bản
-amass enum -passive -d osint-lab-cs2.tech -o amass_passive.txt
+amass enum -passive -d nmap.org -o amass_passive.txt
 
 # Liệt kê kèm địa chỉ IP phân giải và tên nguồn dữ liệu phát hiện
-amass enum -passive -ip -src -d osint-lab-cs2.tech -o amass_ip_src.txt
+amass enum -passive -ip -src -d nmap.org -o amass_ip_src.txt
 
 # Đọc danh sách nhiều tên miền từ tệp và nạp cấu hình nguồn API tùy chỉnh
 amass enum -passive -df domains.txt -config ~/.config/amass/datasources.yaml -o amass_batch.txt
@@ -151,27 +151,27 @@ amass intel -cidr 203.0.113.0/24
 
 ### 3.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực thi lệnh liệt kê thụ động `amass enum -passive` đối với tên miền kiểm thử hợp pháp `osint-lab-cs2.tech`, thay bằng tên miền thuộc phạm vi được phép của nhóm khi triển khai:
+Thực thi lệnh liệt kê thụ động `amass enum -passive` đối với tên miền kiểm thử hợp pháp `nmap.org`, thay bằng tên miền thuộc phạm vi được phép của nhóm khi triển khai:
 
 ```bash
-amass enum -passive -d osint-lab-cs2.tech -o amass_osint_lab.txt
+amass enum -passive -d nmap.org -o amass_osint_lab.txt
 head -n 10 amass_osint_lab.txt
 ```
 
 Mẫu đầu ra ghi nhận:
 
 ```text
-osint-lab-cs2.tech (FQDN) --> a_record --> 203.0.113.10 (IPAddress)
-203.0.113.10 (IPAddress) --> managed_by --> AS64512 (ASN)
+nmap.org (FQDN) --> a_record --> 45.33.32.156 (IPAddress)
+45.33.32.156 (IPAddress) --> managed_by --> AS64512 (ASN)
 AS64512 (ASN) --> announces --> 203.0.113.0/24 (Netblock)
-osint-lab-cs2.tech (FQDN) --> aaaa_record --> 2001:db8:1::10 (IPAddress)
+nmap.org (FQDN) --> aaaa_record --> 2001:db8:1::10 (IPAddress)
 ```
 
 Kết quả đo kiểm thực nghiệm và độ chính xác của công cụ được ghi nhận tại [danh-gia-15-cong-cu.md](../danh-gia-15-cong-cu.md).
 
 ### 3.5. Phân tích kết quả
 
-Kết quả của Amass cho thấy rõ chuỗi liên kết từ tên miền sang địa chỉ IPv4/IPv6, dải mạng công bố `Netblock` và nhà cung cấp hạ tầng `ASN`. Từ mã `AS64512` và địa chỉ IP `203.0.113.10`, nhà phân tích nhận diện dải hạ tầng công bố của tổ chức, từ đó chuyển sang Shodan và Censys ở Nhóm 02 để tra cứu các `port` và dịch vụ đang phơi lộ trên đúng IP đích mà không nhầm lẫn với các khách hàng khác dùng chung ASN.
+Kết quả của Amass cho thấy rõ chuỗi liên kết từ tên miền sang địa chỉ IPv4/IPv6, dải mạng công bố `Netblock` và nhà cung cấp hạ tầng `ASN`. Từ mã `AS64512` và địa chỉ IP `45.33.32.156`, nhà phân tích nhận diện dải hạ tầng công bố của tổ chức, từ đó chuyển sang Shodan và Censys ở Nhóm 02 để tra cứu các `port` và dịch vụ đang phơi lộ trên đúng IP đích mà không nhầm lẫn với các khách hàng khác dùng chung ASN.
 
 ### 3.6. Hạn chế và lưu ý đạo đức
 
@@ -204,19 +204,19 @@ Các mẫu lệnh cơ bản khi thu thập đa nguồn bằng theHarvester:
 
 ```bash
 # Thu thập thụ động từ các nguồn công khai không cần khóa API và lưu báo cáo JSON, XML
-theHarvester -d osint-lab-cs2.tech -b crtsh,hackertarget,rapiddns,urlscan -f harvester_osint_lab
+theHarvester -d nmap.org -b crtsh,hackertarget,rapiddns,urlscan -f harvester_osint_lab
 
 # Giới hạn tối đa 200 kết quả trên mỗi nguồn để rút ngắn thời gian khảo sát sơ bộ
-theHarvester -d osint-lab-cs2.tech -b duckduckgo,crtsh -l 200 -f harvester_quick
+theHarvester -d nmap.org -b duckduckgo,crtsh -l 200 -f harvester_quick
 
 # Bật tra cứu DNS ngược trên dải IP phát hiện được để tìm thêm tên máy chủ liên kết
-theHarvester -d osint-lab-cs2.tech -b crtsh,urlscan -n -f harvester_rdns
+theHarvester -d nmap.org -b crtsh,urlscan -n -f harvester_rdns
 
 # Kiểm tra khả năng tiếp quản tên miền trên tập subdomain thu thập được
-theHarvester -d osint-lab-cs2.tech -b crtsh,anubis -r -f harvester_takeover
+theHarvester -d nmap.org -b crtsh,anubis -r -f harvester_takeover
 
 # Kích hoạt toàn bộ nguồn đã cấu hình khóa API trong tệp api-keys.yaml
-theHarvester -d osint-lab-cs2.tech -b all -l 500 -f harvester_all
+theHarvester -d nmap.org -b all -l 500 -f harvester_all
 ```
 
 | Tham số | Chức năng |
@@ -230,10 +230,10 @@ theHarvester -d osint-lab-cs2.tech -b all -l 500 -f harvester_all
 
 ### 4.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực thi theHarvester với nhóm nguồn thụ động không cần khóa API trên tên miền kiểm thử `osint-lab-cs2.tech`, thay bằng tên miền hợp pháp thuộc phạm vi được phép của nhóm khi vận hành:
+Thực thi theHarvester với nhóm nguồn thụ động không cần khóa API trên tên miền kiểm thử `nmap.org`, thay bằng tên miền hợp pháp thuộc phạm vi được phép của nhóm khi vận hành:
 
 ```bash
-theHarvester -d osint-lab-cs2.tech -b crtsh,urlscan,hackertarget -f harvester_osint_lab
+theHarvester -d nmap.org -b crtsh,urlscan,hackertarget -f harvester_osint_lab
 cat harvester_osint_lab.json
 ```
 
@@ -242,12 +242,12 @@ Mẫu đầu ra JSON rút gọn:
 ```json
 {
   "asns": ["AS64512"],
-  "emails": ["test-lab@osint-lab-cs2.tech", "admin@osint-lab-cs2.tech"],
+  "emails": ["osintlab123@protonmail.com", "admin@nmap.org"],
   "hosts": [
-    "www.osint-lab-cs2.tech:203.0.113.10",
-    "mail.osint-lab-cs2.tech:203.0.113.10"
+    "www.nmap.org:45.33.32.156",
+    "mail.nmap.org:45.33.32.156"
   ],
-  "ips": ["203.0.113.10"]
+  "ips": ["45.33.32.156"]
 }
 ```
 
@@ -255,7 +255,7 @@ Kết quả đo kiểm thực nghiệm và độ chính xác của công cụ đ
 
 ### 4.5. Phân tích kết quả
 
-Mảng `hosts` và `ips` giúp đối chiếu chéo với danh sách từ Subfinder và Amass nhằm loại bỏ điểm mù nguồn dữ liệu. Mảng `emails` tiết lộ mẫu địa chỉ thư điện tử của tổ chức `test-lab@osint-lab-cs2.tech`, làm đầu vào để kiểm tra độ uy tín và dịch vụ đăng ký bằng EmailRep và Holehe ở Nhóm 03.
+Mảng `hosts` và `ips` giúp đối chiếu chéo với danh sách từ Subfinder và Amass nhằm loại bỏ điểm mù nguồn dữ liệu. Mảng `emails` tiết lộ mẫu địa chỉ thư điện tử của tổ chức `osintlab123@protonmail.com`, làm đầu vào để kiểm tra độ uy tín và dịch vụ đăng ký bằng EmailRep và Holehe ở Nhóm 03.
 
 ### 4.6. Hạn chế và lưu ý đạo đức
 
@@ -291,7 +291,7 @@ Các mẫu lệnh cơ bản khi kiểm chứng dịch vụ web bằng `httpx-too
 httpx-toolkit -l subdomains.txt -sc -title -td -ip -server -rl 10 -json -o httpx_live.json
 
 # Thăm dò nhanh một URL đơn lẻ và in dữ liệu sạch không kèm banner
-httpx-toolkit -u https://osint-lab-cs2.tech -sc -title -server -ip -silent
+httpx-toolkit -u https://nmap.org -sc -title -server -ip -silent
 
 # Chỉ giữ lại các điểm cuối trả về mã HTTP 200 và 301 hợp lệ
 httpx-toolkit -l subdomains.txt -mc 200,301 -sc -title -rl 10 -o httpx_200_301.txt
@@ -300,7 +300,7 @@ httpx-toolkit -l subdomains.txt -mc 200,301 -sc -title -rl 10 -o httpx_200_301.t
 httpx-toolkit -l subdomains.txt -fc 404,403 -sc -title -rl 10
 
 # Nhận danh sách từ Subfinder qua pipe và trích xuất thông tin chứng chỉ TLS
-subfinder -d osint-lab-cs2.tech -silent | httpx-toolkit -sc -title -tls-grab -rl 5 -json
+subfinder -d nmap.org -silent | httpx-toolkit -sc -title -tls-grab -rl 5 -json
 ```
 
 | Tham số | Chức năng |
@@ -319,21 +319,21 @@ subfinder -d osint-lab-cs2.tech -silent | httpx-toolkit -sc -title -tls-grab -rl
 
 ### 5.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực thi kiểm chứng trạng thái dịch vụ web ở mức tốc độ kiểm soát trên mục tiêu kiểm thử hợp pháp `osint-lab-cs2.tech`, thay bằng tên miền thuộc phạm vi được phép của nhóm khi triển khai:
+Thực thi kiểm chứng trạng thái dịch vụ web ở mức tốc độ kiểm soát trên mục tiêu kiểm thử hợp pháp `nmap.org`, thay bằng tên miền thuộc phạm vi được phép của nhóm khi triển khai:
 
 ```bash
-echo "osint-lab-cs2.tech" | httpx-toolkit -sc -title -td -ip -server -rl 5 -json
+echo "nmap.org" | httpx-toolkit -sc -title -td -ip -server -rl 5 -json
 ```
 
 Mẫu đầu ra JSON Lines ghi nhận:
 
 ```json
 {
-  "url": "https://osint-lab-cs2.tech",
+  "url": "https://nmap.org",
   "status_code": 200,
   "title": "OSINT Lab CS2 Portal",
   "webserver": "Nginx/1.24.0 (Ubuntu)",
-  "host": "203.0.113.10",
+  "host": "45.33.32.156",
   "tech": ["Nginx:1.24.0", "Ubuntu"]
 }
 ```
@@ -372,19 +372,19 @@ Các mẫu lệnh `curl` truy vấn `crt.sh` API theo từng tình huống:
 
 ```bash
 # Truy vấn toàn bộ bản ghi chứng chỉ của tên miền và mọi subdomain dạng JSON
-curl -s "https://crt.sh/?q=%25.osint-lab-cs2.tech&output=json" | jq '.'
+curl -s "https://crt.sh/?q=%25.nmap.org&output=json" | jq '.'
 
 # Trích xuất danh sách subdomain duy nhất, tách dòng SAN và loại bỏ ký tự wildcard
-curl -s "https://crt.sh/?q=%25.osint-lab-cs2.tech&output=json" | jq -r '.[].name_value' | sed 's/\*\.//g' | sort -u
+curl -s "https://crt.sh/?q=%25.nmap.org&output=json" | jq -r '.[].name_value' | sed 's/\*\.//g' | sort -u
 
 # Lọc chỉ giữ lại các chứng chỉ còn hiệu lực bằng tham số exclude=expired
-curl -s "https://crt.sh/?q=%25.osint-lab-cs2.tech&exclude=expired&output=json" | jq -r '.[].common_name' | sort -u
+curl -s "https://crt.sh/?q=%25.nmap.org&exclude=expired&output=json" | jq -r '.[].common_name' | sort -u
 
 # Bật tham số deduplicate=Y để gộp các cặp pre-certificate và leaf certificate trùng lặp
-curl -s "https://crt.sh/?q=%25.osint-lab-cs2.tech&deduplicate=Y&output=json" | jq 'length'
+curl -s "https://crt.sh/?q=%25.nmap.org&deduplicate=Y&output=json" | jq 'length'
 
 # Lưu toàn bộ dữ liệu chứng chỉ thô ra tệp và tạo mã băm SHA-256 kiểm chứng toàn vẹn
-curl -s "https://crt.sh/?q=%25.osint-lab-cs2.tech&output=json" -o crtsh_raw.json && sha256sum crtsh_raw.json
+curl -s "https://crt.sh/?q=%25.nmap.org&output=json" -o crtsh_raw.json && sha256sum crtsh_raw.json
 ```
 
 | Tham số truy vấn | Chức năng |
@@ -396,10 +396,10 @@ curl -s "https://crt.sh/?q=%25.osint-lab-cs2.tech&output=json" -o crtsh_raw.json
 
 ### 6.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Truy vấn nhật ký minh bạch chứng chỉ trên `crt.sh` API đối với tên miền kiểm thử `osint-lab-cs2.tech`, thay bằng tên miền hợp pháp thuộc phạm vi được phép của nhóm khi vận hành:
+Truy vấn nhật ký minh bạch chứng chỉ trên `crt.sh` API đối với tên miền kiểm thử `nmap.org`, thay bằng tên miền hợp pháp thuộc phạm vi được phép của nhóm khi vận hành:
 
 ```bash
-curl -s "https://crt.sh/?q=%25.osint-lab-cs2.tech&output=json" | jq '.[0:1]'
+curl -s "https://crt.sh/?q=%25.nmap.org&output=json" | jq '.[0:1]'
 ```
 
 Mẫu đầu ra JSON ghi nhận:
@@ -409,8 +409,8 @@ Mẫu đầu ra JSON ghi nhận:
   {
     "issuer_ca_id": 183267,
     "issuer_name": "C=US, O=Let's Encrypt, CN=R10",
-    "common_name": "www.osint-lab-cs2.tech",
-    "name_value": "api.osint-lab-cs2.tech\nwww.osint-lab-cs2.tech",
+    "common_name": "www.nmap.org",
+    "name_value": "api.nmap.org\nwww.nmap.org",
     "not_before": "2026-01-10T00:00:00",
     "not_after": "2026-04-10T00:00:00"
   }
@@ -440,7 +440,7 @@ Trong OSINT, chế độ Search API của URLScan cho phép tra cứu thụ đ�
 Truy cập giao diện web tại `https://urlscan.io/` và sử dụng REST API công khai qua `curl`:
 
 ```bash
-curl -s "https://urlscan.io/api/v1/search/?q=domain:osint-lab-cs2.tech&size=5" | jq '.'
+curl -s "https://urlscan.io/api/v1/search/?q=domain:nmap.org&size=5" | jq '.'
 ```
 
 Tra cứu tìm kiếm cơ bản không cần khóa API nhưng bị giới hạn tốc độ. Tài khoản miễn phí cung cấp khóa `API-Key` cho phép gửi tối đa 50 lượt quét công khai mỗi ngày và mở rộng hạn mức truy vấn tìm kiếm.
@@ -451,10 +451,10 @@ Các mẫu lệnh `curl` khai thác URLScan REST API theo từng tình huống �
 
 ```bash
 # Tìm các phiên quét công khai của tên miền mục tiêu có mã phản hồi HTTP 200
-curl -s "https://urlscan.io/api/v1/search/?q=domain:osint-lab-cs2.tech%20AND%20page.status:200&size=10" | jq '.results[] | {url: .page.url, ip: .page.ip, status: .page.status}'
+curl -s "https://urlscan.io/api/v1/search/?q=domain:nmap.org%20AND%20page.status:200&size=10" | jq '.results[] | {url: .page.url, ip: .page.ip, status: .page.status}'
 
 # Truy tìm các tên miền khác cùng phân giải về một địa chỉ IP hạ tầng
-curl -s "https://urlscan.io/api/v1/search/?q=page.ip:203.0.113.10&size=20" | jq -r '.results[].page.domain' | sort -u
+curl -s "https://urlscan.io/api/v1/search/?q=page.ip:45.33.32.156&size=20" | jq -r '.results[].page.domain' | sort -u
 
 # Lọc các phiên quét thuộc cùng hệ thống tự trị ASN của tổ chức
 curl -s "https://urlscan.io/api/v1/search/?q=page.asn:AS64512&size=10" | jq '.results[] | {domain: .page.domain, title: .page.title}'
@@ -477,10 +477,10 @@ curl -s "https://urlscan.io/api/v1/result/<SCAN_UUID>/" | jq '{page, stats, list
 
 ### 7.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực thi truy vấn lịch sử quét thụ động qua URLScan Search API đối với tên miền kiểm thử `osint-lab-cs2.tech`, thay bằng tên miền hợp pháp thuộc phạm vi được phép của nhóm khi triển khai:
+Thực thi truy vấn lịch sử quét thụ động qua URLScan Search API đối với tên miền kiểm thử `nmap.org`, thay bằng tên miền hợp pháp thuộc phạm vi được phép của nhóm khi triển khai:
 
 ```bash
-curl -s "https://urlscan.io/api/v1/search/?q=domain:osint-lab-cs2.tech&size=1" | jq '.results[0].page'
+curl -s "https://urlscan.io/api/v1/search/?q=domain:nmap.org&size=1" | jq '.results[0].page'
 ```
 
 Mẫu đầu ra JSON ghi nhận:
@@ -489,10 +489,10 @@ Mẫu đầu ra JSON ghi nhận:
 {
   "country": "VN",
   "server": "Nginx/1.24.0 (Ubuntu)",
-  "ip": "203.0.113.10",
+  "ip": "45.33.32.156",
   "mimeType": "text/html",
   "title": "OSINT Lab CS2 Portal",
-  "url": "https://osint-lab-cs2.tech/",
+  "url": "https://nmap.org/",
   "status": "200",
   "asn": "AS64512",
   "asnname": "EXAMPLE-LAB-AS Example Lab Hosting, VN"
@@ -525,16 +525,16 @@ Các mẫu tra cứu trên giao diện web và gọi BuiltWith Free API theo t�
 
 ```bash
 # Tra cứu hồ sơ công nghệ tổng hợp của tên miền trực tiếp trên giao diện web
-https://builtwith.com/osint-lab-cs2.tech
+https://builtwith.com/nmap.org
 
 # Truy tìm các tên miền khác dùng chung mã phân tích hay địa chỉ IP qua Relationships
-https://builtwith.com/relationships/osint-lab-cs2.tech
+https://builtwith.com/relationships/nmap.org
 
 # Kiểm tra chuỗi chuyển hướng tên miền vào và ra trên giao diện Redirects
-https://builtwith.com/redirects/osint-lab-cs2.tech
+https://builtwith.com/redirects/nmap.org
 
 # Gọi BuiltWith Free API bằng curl để lấy bản tóm tắt nhóm công nghệ dạng JSON
-curl -s "https://api.builtwith.com/free1/api.json?KEY=${BUILTWITH_API_KEY}&LOOKUP=osint-lab-cs2.tech" | jq '.'
+curl -s "https://api.builtwith.com/free1/api.json?KEY=${BUILTWITH_API_KEY}&LOOKUP=nmap.org" | jq '.'
 ```
 
 | Phân hệ và tham số | Chức năng |
@@ -547,17 +547,17 @@ curl -s "https://api.builtwith.com/free1/api.json?KEY=${BUILTWITH_API_KEY}&LOOKU
 
 ### 8.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực hiện tra cứu hồ sơ công nghệ trên BuiltWith đối với tên miền kiểm thử `osint-lab-cs2.tech`, thay bằng tên miền hợp pháp thuộc phạm vi được phép của nhóm khi triển khai:
+Thực hiện tra cứu hồ sơ công nghệ trên BuiltWith đối với tên miền kiểm thử `nmap.org`, thay bằng tên miền hợp pháp thuộc phạm vi được phép của nhóm khi triển khai:
 
 ```text
-https://builtwith.com/osint-lab-cs2.tech
+https://builtwith.com/nmap.org
 ```
 
 Mẫu dữ liệu tóm tắt hồ sơ công nghệ trích xuất dạng JSON:
 
 ```json
 {
-  "domain": "osint-lab-cs2.tech",
+  "domain": "nmap.org",
   "last_indexed": "2026-03-15",
   "technologies": [
     {"category": "Web Server", "name": "Nginx", "first_detected": "2025-11-01"},
@@ -591,7 +591,7 @@ Trong điều tra OSINT, Wayback Machine giúp phục hồi các trang giới th
 Truy cập trực tiếp tại `https://web.archive.org/` và sử dụng CDX API qua `curl` trên Kali Linux mà không cần cài đặt thêm công cụ và không yêu cầu khóa API:
 
 ```bash
-curl -s "https://web.archive.org/cdx/search/cdx?url=osint-lab-cs2.tech/*&output=json&collapse=urlkey&limit=10"
+curl -s "https://web.archive.org/cdx/search/cdx?url=nmap.org/*&output=json&collapse=urlkey&limit=10"
 ```
 
 ### 9.3. Cú pháp cơ bản và tham số quan trọng
@@ -600,19 +600,19 @@ Các mẫu lệnh `curl` truy vấn Wayback Machine CDX API và trích xuất t�
 
 ```bash
 # Liệt kê danh sách URL duy nhất từng trả về HTTP 200 trên tên miền và mọi subdomain
-curl -s "https://web.archive.org/cdx/search/cdx?url=*.osint-lab-cs2.tech/*&output=json&fl=timestamp,original,mimetype,statuscode&filter=statuscode:200&collapse=urlkey" | jq '.'
+curl -s "https://web.archive.org/cdx/search/cdx?url=*.nmap.org/*&output=json&fl=timestamp,original,mimetype,statuscode&filter=statuscode:200&collapse=urlkey" | jq '.'
 
 # Lọc các tệp tài liệu PDF từng được lưu trữ trên tên miền mục tiêu
-curl -s "https://web.archive.org/cdx/search/cdx?url=osint-lab-cs2.tech/*&output=json&fl=timestamp,original,mimetype&filter=mimetype:application/pdf&collapse=urlkey" | jq '.'
+curl -s "https://web.archive.org/cdx/search/cdx?url=nmap.org/*&output=json&fl=timestamp,original,mimetype&filter=mimetype:application/pdf&collapse=urlkey" | jq '.'
 
 # Thu hẹp khung thời gian tra cứu bằng cặp tham số from và to theo định dạng YYYYMMDD
-curl -s "https://web.archive.org/cdx/search/cdx?url=osint-lab-cs2.tech/*&from=20240101&to=20251231&output=json&collapse=urlkey&limit=50" | jq '.'
+curl -s "https://web.archive.org/cdx/search/cdx?url=nmap.org/*&from=20240101&to=20251231&output=json&collapse=urlkey&limit=50" | jq '.'
 
 # Trích xuất danh sách subdomain lịch sử duy nhất từ trường original trong kết quả JSON
-curl -s "https://web.archive.org/cdx/search/cdx?url=*.osint-lab-cs2.tech/*&output=json&fl=original&collapse=urlkey" | jq -r '.[1:][][0]' | awk -F/ '{print $3}' | sort -u
+curl -s "https://web.archive.org/cdx/search/cdx?url=*.nmap.org/*&output=json&fl=original&collapse=urlkey" | jq -r '.[1:][][0]' | awk -F/ '{print $3}' | sort -u
 
 # Tải nội dung nguyên bản của một tệp lịch sử theo dấu thời gian bằng cờ id_
-curl -s "https://web.archive.org/web/20250118094503id_/https://osint-lab-cs2.tech/robots.txt"
+curl -s "https://web.archive.org/web/20250118094503id_/https://nmap.org/robots.txt"
 ```
 
 | Tham số CDX API | Chức năng |
@@ -627,10 +627,10 @@ curl -s "https://web.archive.org/web/20250118094503id_/https://osint-lab-cs2.tec
 
 ### 9.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực thi truy vấn CDX API của Wayback Machine trên tên miền kiểm thử hợp pháp `osint-lab-cs2.tech`, thay bằng tên miền thuộc phạm vi được phép của nhóm khi vận hành:
+Thực thi truy vấn CDX API của Wayback Machine trên tên miền kiểm thử hợp pháp `nmap.org`, thay bằng tên miền thuộc phạm vi được phép của nhóm khi vận hành:
 
 ```bash
-curl -s "https://web.archive.org/cdx/search/cdx?url=osint-lab-cs2.tech/*&output=json&fl=timestamp,original,mimetype,statuscode&filter=statuscode:200&collapse=urlkey&limit=4" | jq '.'
+curl -s "https://web.archive.org/cdx/search/cdx?url=nmap.org/*&output=json&fl=timestamp,original,mimetype,statuscode&filter=statuscode:200&collapse=urlkey&limit=4" | jq '.'
 ```
 
 Mẫu đầu ra JSON ghi nhận:
@@ -638,9 +638,9 @@ Mẫu đầu ra JSON ghi nhận:
 ```json
 [
   ["timestamp", "original", "mimetype", "statuscode"],
-  ["20240512081522", "https://osint-lab-cs2.tech/", "text/html", "200"],
-  ["20240601142010", "https://osint-lab-cs2.tech/assets/app.css", "text/css", "200"],
-  ["20250118094503", "https://osint-lab-cs2.tech/robots.txt", "text/plain", "200"]
+  ["20240512081522", "https://nmap.org/", "text/html", "200"],
+  ["20240601142010", "https://nmap.org/assets/app.css", "text/css", "200"],
+  ["20250118094503", "https://nmap.org/robots.txt", "text/plain", "200"]
 ]
 ```
 

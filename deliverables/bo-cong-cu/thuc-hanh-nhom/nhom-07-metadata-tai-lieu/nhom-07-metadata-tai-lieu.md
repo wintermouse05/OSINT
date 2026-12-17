@@ -210,16 +210,16 @@ Các mẫu lệnh cơ bản theo từng tình huống khi tìm kiếm và tải 
 
 ```bash
 # Tìm kiếm danh sách liên kết tài liệu PDF trên tên miền mục tiêu và xuất báo cáo HTML
-metagoofil -d osint-lab-cs2.tech -t pdf -l 20 -f bao_cao_link.html
+metagoofil -d nmap.org -t pdf -l 20 -f bao_cao_link.html
 
 # Tìm kiếm nhiều định dạng văn phòng và tải tối đa 10 tệp về thư mục riêng
-metagoofil -d osint-lab-cs2.tech -t pdf,docx,xlsx -l 20 -n 10 -o ./ket_qua_metagoofil -w
+metagoofil -d nmap.org -t pdf,docx,xlsx -l 20 -n 10 -o ./ket_qua_metagoofil -w
 
 # Chèn độ trễ 5 giây giữa các truy vấn nhằm giảm nguy cơ bị công cụ tìm kiếm chặn IP
-metagoofil -d osint-lab-cs2.tech -t pdf,pptx -l 30 -n 15 -e 5 -o ./tai_lieu_tai_ve -w
+metagoofil -d nmap.org -t pdf,pptx -l 30 -n 15 -e 5 -o ./tai_lieu_tai_ve -w
 
 # Thu thập bảng tính Excel và lưu báo cáo liên kết tổng hợp phục vụ rà soát
-metagoofil -d osint-lab-cs2.tech -t xls,xlsx -l 25 -n 10 -e 4 -o ./bang_tinh -w -f bang_tinh.html
+metagoofil -d nmap.org -t xls,xlsx -l 25 -n 10 -e 4 -o ./bang_tinh -w -f bang_tinh.html
 ```
 
 | Tham số | Chức năng chính |
@@ -235,18 +235,18 @@ metagoofil -d osint-lab-cs2.tech -t xls,xlsx -l 25 -n 10 -e 4 -o ./bang_tinh -w 
 
 ### 4.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Đoạn lệnh sau minh họa quy trình tìm kiếm và tải tài liệu công khai trên tên miền phòng lab `osint-lab-cs2.tech`; khi vận hành đánh giá, người thực hiện thay bằng tên miền hợp pháp thuộc phạm vi kiểm thử của nhóm và phân tích tiếp thư mục tải về bằng ExifTool.
+Đoạn lệnh sau minh họa quy trình tìm kiếm và tải tài liệu công khai trên tên miền phòng lab `nmap.org`; khi vận hành đánh giá, người thực hiện thay bằng tên miền hợp pháp thuộc phạm vi kiểm thử của nhóm và phân tích tiếp thư mục tải về bằng ExifTool.
 
 ```bash
-metagoofil -d osint-lab-cs2.tech -t pdf,docx -l 15 -n 5 -e 5 -o ./lab_docs -w
+metagoofil -d nmap.org -t pdf,docx -l 15 -n 5 -e 5 -o ./lab_docs -w
 ```
 
 ```text
-[*] Searching for pdf files on osint-lab-cs2.tech (limit: 15)
+[*] Searching for pdf files on nmap.org (limit: 15)
 [+] Found 3 URL(s):
-    https://osint-lab-cs2.tech/docs/company_profile.pdf
-    https://osint-lab-cs2.tech/docs/baocao_q3_2025.pdf
-    https://osint-lab-cs2.tech/docs/huong_dan_su_dung.pdf
+    https://nmap.org/docs/company_profile.pdf
+    https://nmap.org/docs/baocao_q3_2025.pdf
+    https://nmap.org/docs/huong_dan_su_dung.pdf
 [*] Downloading 3 file(s) to ./lab_docs ...
 [+] Saved: ./lab_docs/company_profile.pdf (245 KB)
 [+] Saved: ./lab_docs/baocao_q3_2025.pdf (412 KB)

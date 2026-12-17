@@ -1,0 +1,232 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[fontsize=13pt]{fontsize}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.88]
+
+\usepackage{amsmath,amssymb}
+\usepackage[top=2.0cm, bottom=2.0cm, left=2.2cm, right=2.0cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\raggedbottom
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\setlist{nosep, parsep=0pt, topsep=2pt, partopsep=0pt, itemsep=1pt}
+\emergencystretch=2.2em
+
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds, calc}
+\usepackage[most]{tcolorbox}
+
+\usepackage{caption}
+\captionsetup{
+  font={small,stretch=1.15},
+  labelfont=bf,
+  justification=centering
+}
+\captionsetup[table]{position=top, skip=6pt}
+\captionsetup[figure]{position=bottom, skip=6pt}
+
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{14pt}{18pt}\selectfont}
+  {\thesection.}
+  {0.6em}
+  {}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{13pt}{17pt}\selectfont}
+  {\thesubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\bfseries\fontsize{13pt}{16pt}\selectfont}
+  {\thesubsubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\thepage}
+
+\definecolor{codebg}{RGB}{248, 249, 250}
+\definecolor{codeborder}{RGB}{208, 215, 222}
+\definecolor{codekw}{RGB}{0, 51, 153}
+\definecolor{codecomment}{RGB}{42, 122, 68}
+\definecolor{codestring}{RGB}{163, 21, 21}
+\definecolor{codenum}{RGB}{110, 118, 129}
+
+\newtcolorbox{codebox}{
+  breakable,
+  enhanced,
+  colback=codebg,
+  colframe=codeborder,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=4pt,
+  bottom=4pt,
+  before skip=5pt,
+  after skip=5pt,
+  before upper={\setstretch{1.05}\fontsize{9.5pt}{11.5pt}\selectfont\ttfamily}
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\newcommand{\labfig}[4][0.92\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
+    \fbox{\includegraphics[width=#1,height=0.27\textheight,keepaspectratio]{#2}}%
+    \caption{#3}
+    \label{#4}
+  \end{figure}%
+}
+
+\begin{document}
+
+
+\begin{center}
+
+  {\lineskiplimit=-5pt
+
+   \fontsize{15pt}{20pt}\selectfont\bfseries KIẾN TRÚC LỰA CHỌN VÀ TÍCH HỢP CÔNG CỤ NỀN TẢNG\par}
+
+\end{center}
+
+\vspace{4pt}
+
+Tài liệu xác định danh sách \texttt{10} công cụ thuộc Tầng \texttt{3} được tích hợp trực tiếp vào hệ thống tự động hóa \texttt{platform/} (hạng mục \texttt{D07}), dựa trên kết quả thẩm định tại \texttt{danh-\allowbreak gia-\allowbreak 15-\allowbreak cong-\allowbreak cu.\allowbreak md}.
+
+\needspace{2\baselineskip}
+
+\section{Danh sách 10 công cụ tích hợp chính thức}
+
+Mỗi công cụ được bọc trong một lớp \texttt{Adapter} kế thừa \texttt{BasePlugin}, thực thi có giới hạn thời gian, lưu dữ liệu thô kèm \texttt{hash SHA-\allowbreak 256} trước khi chuẩn hóa về mô hình thực thể thống nhất như trình bày tại Bảng 1.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|C{2.40cm}|L{2.01cm}|L{2.27cm}|L{3.17cm}|L{2.44cm}|L{2.20cm}|}
+\caption{Danh sách \texttt{10} công cụ tích hợp chính thức vào \texttt{platform/} và thông số vận hành.} \\
+\hline
+\centering \textbf{Thứ tự} & \centering \textbf{Công cụ} & \centering \textbf{Vai trò trong \texttt{platform/\allowbreak }} & \centering \textbf{Định dạng đầu vào} & \centering \textbf{Định dạng thô thu về} & \centering\arraybackslash \textbf{Giới hạn thời gian} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Thứ tự} & \centering \textbf{Công cụ} & \centering \textbf{Vai trò trong \texttt{platform/\allowbreak }} & \centering \textbf{Định dạng đầu vào} & \centering \textbf{Định dạng thô thu về} & \centering\arraybackslash \textbf{Giới hạn thời gian} \\
+\hline
+\endhead
+\texttt{01} & \texttt{Subfinder} & Thu thập \texttt{subdomain} thụ động chính & \texttt{domain} & JSONL & \texttt{90s} \\ \hline
+\texttt{02} & \texttt{Amass} & Bổ trợ \texttt{subdomain} sâu chế độ \texttt{-\allowbreak passive} & \texttt{domain} & TXT /\allowbreak  JSON & \texttt{180s} \\ \hline
+\texttt{03} & \texttt{theHarve\allowbreak ster} & Thu thập \texttt{email}, host và \texttt{subdomain} & \texttt{domain} & JSON & \texttt{120s} \\ \hline
+\texttt{04} & \texttt{httpx-\allowbreak toolkit} & Kiểm chứng \texttt{DNS/\allowbreak HTTP live} và \texttt{HTTP header} & Danh sách host & JSONL & \texttt{60s} \\ \hline
+\texttt{05} & \texttt{Shodan} & Truy vấn \texttt{port}, \texttt{banner} và ASN & \texttt{ip}, \texttt{domain} & JSON & \texttt{30s} \\ \hline
+\texttt{06} & \texttt{Censys} & Đối chiếu chứng chỉ \texttt{SSL/\allowbreak TLS} và dịch vụ & \texttt{ip}, \texttt{domain} & JSON & \texttt{30s} \\ \hline
+\texttt{07} & \texttt{Maigret} & Tìm kiếm hồ sơ theo \texttt{username} & \texttt{username} & JSON & \texttt{120s} \\ \hline
+\texttt{08} & \texttt{Holehe} & Kiểm tra dịch vụ liên kết theo \texttt{email} & \texttt{email} & JSON & \texttt{60s} \\ \hline
+\texttt{09} & \texttt{Gitleaks} & Quét bí mật trong lịch sử kho mã nguồn Git & Đường dẫn cục bộ, URL repo & JSON & \texttt{60s} \\ \hline
+\texttt{10} & \texttt{ExifTool} & Trích xuất \texttt{metadata} ảnh và tài liệu & Đường dẫn tệp & JSON & \texttt{30s} \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\section{Luồng thực thi và chuẩn hóa dữ liệu trong nền tảng}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=black!75, fill=white, rounded corners=2pt, text width=11.6cm, align=center, inner sep=5pt, font=\fontsize{10.5pt}{13.5pt}\selectfont},
+  arr/.style={-{Stealth[length=2mm]}, semithick, black!80}
+]
+  \node[box, fill=black!3] (n1) at (0, 0) {\textbf{1. Tiếp nhận mục tiêu:} Kiểm tra phạm vi \texttt{ROE} và định dạng đầu vào};
+  \node[box] (n2) at (0, -1.5) {\textbf{2. Thực thi Adapter:} Gọi tiến trình con CLI hoặc REST API và lưu thô kèm \texttt{SHA-256}};
+  \node[box] (n3) at (0, -3.0) {\textbf{3. Chuẩn hóa và gộp trùng:} Quy về thực thể thống nhất giữ nguyên nguồn gốc};
+  \node[box, fill=black!5] (n4) at (0, -4.5) {\textbf{4. Chấm điểm và lưu trữ:} Gán mức tin cậy \texttt{Admiralty}, lưu PostgreSQL};
+  \draw[arr] (n1.south) -- (n2.north);
+  \draw[arr] (n2.south) -- (n3.north);
+  \draw[arr] (n3.south) -- (n4.north);
+\end{tikzpicture}
+\caption{Luồng điều phối từ nạp mục tiêu đến chuẩn hóa dữ liệu và chấm điểm tin cậy theo thang Admiralty.}
+\label{fig:qd_flow}
+\end{figure}
+
+Cấu trúc bản ghi chuẩn hóa sau khi đi qua lớp \texttt{Adapter} bảo đảm mọi công cụ dù khác nhau về định dạng xuất vẫn quy về cùng một lược đồ:
+
+\begin{itemize}
+
+  \item \texttt{asset\_type}: Phân loại thực thể (\texttt{subdomain}, \texttt{ip}, \texttt{port}, \texttt{email}, \texttt{username}, \texttt{secret}, \texttt{metadata}).
+
+  \item \texttt{value}: Giá trị đã chuẩn hóa chữ thường và loại bỏ khoảng trắng thừa.
+
+  \item \texttt{source\_\allowbreak tool}: Tên công cụ phát hiện (\texttt{subfinder}, \texttt{amass}, \texttt{shodan}, ...).
+
+  \item \texttt{raw\_\allowbreak artifact\_\allowbreak hash}: Mã băm \texttt{SHA-256} trỏ về tệp thô nguyên bản phục vụ kiểm chứng chuỗi lưu giữ bằng chứng.
+
+  \item \texttt{admiralty\_\allowbreak score}: Điểm tin cậy nguồn và độ xác thực thông tin (\texttt{A1} đến \texttt{F6}).
+
+\end{itemize}
+
+\needspace{2\baselineskip}
+
+\section{Cơ chế Dự phòng và Xử lý Ngoại lệ}
+
+Để hệ thống vận hành ổn định khi triển khai thực tế, mỗi nhóm công cụ áp dụng chiến lược dự phòng theo Bảng 2 nhằm không dừng toàn bộ chiến dịch khi một công cụ đơn lẻ gặp lỗi.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{5.47cm}|L{3.91cm}|L{5.47cm}|}
+\caption{Chiến lược dự phòng và xử lý ngoại lệ cho các công cụ tích hợp.} \\
+\hline
+\centering \textbf{Tình huống lỗi} & \centering \textbf{Công cụ bị ảnh hưởng} & \centering\arraybackslash \textbf{Cơ chế xử lý của nền tảng} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Tình huống lỗi} & \centering \textbf{Công cụ bị ảnh hưởng} & \centering\arraybackslash \textbf{Cơ chế xử lý của nền tảng} \\
+\hline
+\endhead
+Hết hạn mức API khi thiếu khóa hợp lệ & \texttt{Shodan}, \texttt{Censys} & Tự động đánh dấu trạng thái \texttt{skipped\_\allowbreak quota}, chuyển sang dùng dữ liệu từ \texttt{httpx-\allowbreak toolkit} và \texttt{crt.\allowbreak sh} \\ \hline
+Mã thoát \texttt{1} khi phát hiện dữ liệu & \texttt{Gitleaks} & Quy ước mã \texttt{0} (sạch) và mã \texttt{1} (có phát hiện) đều hợp lệ; chỉ báo lỗi khi mã thoát lớn hơn \texttt{1} \\ \hline
+Vượt quá \texttt{timeout} khi quét tên miền lớn & \texttt{Amass}, \texttt{Maigret} & Ngắt tiến trình con, lưu phần kết quả đã ghi ra tệp tạm và giữ nguyên kết quả từ \texttt{Subfinder} \\ \hline
+Bị giới hạn tần suất (\texttt{HTTP 429}) & \texttt{theHarve\allowbreak ster}, \texttt{Holehe} & Ghi log cảnh báo vào \texttt{tool\_\allowbreak runs}, áp dụng cơ chế chờ lũy tiến và bỏ qua nguồn bị chặn \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\section{Lý do không tích hợp 5 công cụ còn lại ở Tầng 3}
+
+\begin{itemize}
+
+  \item \texttt{Recon-ng}: Vỏ tương tác quản lý theo workspace SQLite trùng lặp với bộ điều phối \texttt{BasePlugin}, trong khi mô-đun thu thập tên miền kém ổn định hơn \texttt{Subfinder} và \texttt{theHarvester}.
+
+  \item \texttt{Sherlock}: Phát sinh \texttt{FP} cao hơn nhiều so với \texttt{Maigret} trên các trang trả về mã \texttt{HTTP 200} giả, làm giảm độ tin cậy tự động hóa.
+
+  \item \texttt{TruffleHog}: Phù hợp chạy kiểm chứng thủ công; khi bật cờ xác thực trực tuyến có nguy cơ gửi yêu cầu tới dịch vụ bên thứ ba ngoài phạm vi.
+
+  \item \texttt{Metagoofil}: Phụ thuộc vào kết quả tìm kiếm Google nên không ổn định khi chạy qua kết nối Tor của phòng lab.
+
+  \item \texttt{SpiderFoot}: Phù hợp để nhà phân tích chạy khảo sát độc lập bằng giao diện Web, nhưng cấu trúc đầu ra dạng sự kiện lồng nhau không tối ưu bằng việc gọi từng công cụ chuyên biệt qua \texttt{BasePlugin}.
+
+\end{itemize}
+
+\end{document}

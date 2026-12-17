@@ -41,13 +41,13 @@ spiderfoot -l 127.0.0.1:5001
 spiderfoot -M && spiderfoot -T
 
 # Chạy phiên quét thụ động trên tên miền mục tiêu và xuất kết quả JSON
-spiderfoot -s osint-lab-cs2.tech -u passive -o json -q > sf_osint_lab.json
+spiderfoot -s nmap.org -u passive -o json -q > sf_osint_lab.json
 
 # Quét chọn lọc ba module DNS, CT log, WHOIS và xuất kết quả định dạng CSV
-spiderfoot -s osint-lab-cs2.tech -m sfp_dnsresolve,sfp_crt,sfp_whois -o csv -q > sf_targeted.csv
+spiderfoot -s nmap.org -m sfp_dnsresolve,sfp_crt,sfp_whois -o csv -q > sf_targeted.csv
 
 # Thu thập riêng các event type tên miền Internet và địa chỉ IP từ mục tiêu
-spiderfoot -s osint-lab-cs2.tech -t INTERNET_NAME,IP_ADDRESS -o json -q > sf_events.json
+spiderfoot -s nmap.org -t INTERNET_NAME,IP_ADDRESS -o json -q > sf_events.json
 ```
 
 | Tham số | Chức năng chính |
@@ -64,10 +64,10 @@ spiderfoot -s osint-lab-cs2.tech -t INTERNET_NAME,IP_ADDRESS -o json -q > sf_eve
 
 ### 2.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Đoạn lệnh dưới đây minh họa cấu trúc bản ghi sự kiện JSON khi chạy ba module thụ động gồm `sfp_whois`, `sfp_crt` và `sfp_dnsresolve` trên tên miền phòng lab `osint-lab-cs2.tech`; khi tiến hành kiểm thử, người vận hành thay thế bằng tên miền mục tiêu hợp pháp thuộc phạm vi đánh giá của nhóm.
+Đoạn lệnh dưới đây minh họa cấu trúc bản ghi sự kiện JSON khi chạy ba module thụ động gồm `sfp_whois`, `sfp_crt` và `sfp_dnsresolve` trên tên miền phòng lab `nmap.org`; khi tiến hành kiểm thử, người vận hành thay thế bằng tên miền mục tiêu hợp pháp thuộc phạm vi đánh giá của nhóm.
 
 ```bash
-spiderfoot -s osint-lab-cs2.tech -m sfp_whois,sfp_crt,sfp_dnsresolve -o json -q
+spiderfoot -s nmap.org -m sfp_whois,sfp_crt,sfp_dnsresolve -o json -q
 ```
 
 ```json
@@ -75,20 +75,20 @@ spiderfoot -s osint-lab-cs2.tech -m sfp_whois,sfp_crt,sfp_dnsresolve -o json -q
   {
     "module": "sfp_crt",
     "type": "INTERNET_NAME",
-    "data": "portal.osint-lab-cs2.tech",
-    "source": "osint-lab-cs2.tech"
+    "data": "portal.nmap.org",
+    "source": "nmap.org"
   },
   {
     "module": "sfp_dnsresolve",
     "type": "IP_ADDRESS",
     "data": "203.0.113.45",
-    "source": "portal.osint-lab-cs2.tech"
+    "source": "portal.nmap.org"
   },
   {
     "module": "sfp_whois",
     "type": "DOMAIN_REGISTRAR",
     "data": "Example Lab Registrar LLC",
-    "source": "osint-lab-cs2.tech"
+    "source": "nmap.org"
   }
 ]
 ```
@@ -97,7 +97,7 @@ Số liệu thực nghiệm về thời gian quét cùng số lượng sự ki�
 
 ### 2.5. Phân tích kết quả
 
-Chuỗi sự kiện cho thấy cơ chế liên kết tự động giữa các lớp dữ liệu: `sfp_crt` khai thác `CT log` phát hiện `subdomain` `portal.osint-lab-cs2.tech`, sau đó `sfp_dnsresolve` tự động phân giải `subdomain` này sang địa chỉ IP `203.0.113.45`. Từ địa chỉ IP và `subdomain` mới, nhà phân tích có thể chuyển tiếp sang kiểm tra dịch vụ web thụ động, đối chiếu `SSL/TLS certificate` và lọc trùng trên đồ thị tổng hợp để xác định tài sản thuộc phạm vi đánh giá.
+Chuỗi sự kiện cho thấy cơ chế liên kết tự động giữa các lớp dữ liệu: `sfp_crt` khai thác `CT log` phát hiện `subdomain` `portal.nmap.org`, sau đó `sfp_dnsresolve` tự động phân giải `subdomain` này sang địa chỉ IP `203.0.113.45`. Từ địa chỉ IP và `subdomain` mới, nhà phân tích có thể chuyển tiếp sang kiểm tra dịch vụ web thụ động, đối chiếu `SSL/TLS certificate` và lọc trùng trên đồ thị tổng hợp để xác định tài sản thuộc phạm vi đánh giá.
 
 ### 2.6. Hạn chế và lưu ý đạo đức
 
@@ -195,7 +195,7 @@ recon-ng -w lab_osint_cs2 --no-check
 recon-ng -w lab_osint_cs2 -r thu_thap_domain.rc --no-check
 
 # Tạo tệp kịch bản tài nguyên tối giản để cài đặt và chạy module chứng chỉ số
-printf "marketplace install recon/domains-hosts/certificate_transparency\nmodules load recon/domains-hosts/certificate_transparency\noptions set SOURCE osint-lab-cs2.tech\nrun\nexit\n" > thu_thap_domain.rc
+printf "marketplace install recon/domains-hosts/certificate_transparency\nmodules load recon/domains-hosts/certificate_transparency\noptions set SOURCE nmap.org\nrun\nexit\n" > thu_thap_domain.rc
 ```
 
 Quy trình lệnh tương tác chuẩn bên trong vỏ `recon-ng` để nạp module, thêm mục tiêu và xuất báo cáo:
@@ -208,7 +208,7 @@ marketplace install recon/hosts-hosts/resolve
 marketplace install reporting/json
 db insert domains
 modules load recon/domains-hosts/certificate_transparency
-options set SOURCE osint-lab-cs2.tech
+options set SOURCE nmap.org
 run
 ```
 
@@ -226,16 +226,16 @@ run
 
 ### 4.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Ví dụ sau minh họa phiên truy vấn chứng chỉ số và liệt kê bảng `hosts` trong `workspace` `lab_osint_cs2` đối với tên miền phòng lab `osint-lab-cs2.tech`; khi thực hành kiểm thử, người vận hành thay thế bằng tên miền mục tiêu hợp pháp thuộc phạm vi đánh giá của nhóm và xuất kết quả trực tiếp từ bảng SQLite qua module `reporting/json`.
+Ví dụ sau minh họa phiên truy vấn chứng chỉ số và liệt kê bảng `hosts` trong `workspace` `lab_osint_cs2` đối với tên miền phòng lab `nmap.org`; khi thực hành kiểm thử, người vận hành thay thế bằng tên miền mục tiêu hợp pháp thuộc phạm vi đánh giá của nhóm và xuất kết quả trực tiếp từ bảng SQLite qua module `reporting/json`.
 
 ```text
-[recon-ng][lab_osint_cs2][certificate_transparency] > options set SOURCE osint-lab-cs2.tech
-SOURCE => osint-lab-cs2.tech
+[recon-ng][lab_osint_cs2][certificate_transparency] > options set SOURCE nmap.org
+SOURCE => nmap.org
 [recon-ng][lab_osint_cs2][certificate_transparency] > run
-[*] osint-lab-cs2.tech
-[*] [host] api.osint-lab-cs2.tech
-[*] [host] portal.osint-lab-cs2.tech
-[*] [host] staging.osint-lab-cs2.tech
+[*] nmap.org
+[*] [host] api.nmap.org
+[*] [host] portal.nmap.org
+[*] [host] staging.nmap.org
 -------
 SUMMARY
 -------
@@ -245,9 +245,9 @@ SUMMARY
 +----------------------------------------------------------------------+
 | rowid | host                       | ip_address   | module           |
 +----------------------------------------------------------------------+
-| 1     | api.osint-lab-cs2.tech     | 203.0.113.44 | certificate_t... |
-| 2     | portal.osint-lab-cs2.tech  | 203.0.113.45 | certificate_t... |
-| 3     | staging.osint-lab-cs2.tech | 203.0.113.46 | certificate_t... |
+| 1     | api.nmap.org     | 203.0.113.44 | certificate_t... |
+| 2     | portal.nmap.org  | 203.0.113.45 | certificate_t... |
+| 3     | staging.nmap.org | 203.0.113.46 | certificate_t... |
 +----------------------------------------------------------------------+
 ```
 
@@ -255,7 +255,7 @@ Số liệu đo kiểm thời gian chạy, tỷ lệ phát hiện và lý do ph�
 
 ### 4.5. Phân tích kết quả
 
-Việc lưu kết quả vào bảng `hosts` chuẩn hóa giúp loại bỏ trùng lặp ngay trong quá trình thu thập và cho phép nạp thẳng toàn bộ danh sách `host` sang các module kế tiếp như `recon/hosts-hosts/resolve`, `reporting/html` và `reporting/json`. Phát hiện `staging.osint-lab-cs2.tech` là dấu hiệu đáng lưu ý trong đánh giá bề mặt tấn công vì môi trường thử nghiệm thường có cấu hình bảo mật lỏng lẻo hơn máy chủ chính thức, cần được ghi nhận để chuyển sang nhóm đánh giá dịch vụ web thụ động.
+Việc lưu kết quả vào bảng `hosts` chuẩn hóa giúp loại bỏ trùng lặp ngay trong quá trình thu thập và cho phép nạp thẳng toàn bộ danh sách `host` sang các module kế tiếp như `recon/hosts-hosts/resolve`, `reporting/html` và `reporting/json`. Phát hiện `staging.nmap.org` là dấu hiệu đáng lưu ý trong đánh giá bề mặt tấn công vì môi trường thử nghiệm thường có cấu hình bảo mật lỏng lẻo hơn máy chủ chính thức, cần được ghi nhận để chuyển sang nhóm đánh giá dịch vụ web thụ động.
 
 ### 4.6. Hạn chế và lưu ý đạo đức
 
@@ -295,7 +295,7 @@ OSINT Framework áp dụng bốn quy trình tra cứu chuẩn theo loại đầu
 
 ### 5.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Kịch bản dưới đây minh họa luồng rẽ nhánh lập danh mục kiểm tra từ đầu vào tên miền đơn lẻ `osint-lab-cs2.tech`; khi triển khai thu thập, người phân tích thay bằng tên miền mục tiêu hợp pháp thuộc phạm vi kiểm thử của nhóm và ghi nhận các nguồn còn hoạt động vào nhật ký đánh giá.
+Kịch bản dưới đây minh họa luồng rẽ nhánh lập danh mục kiểm tra từ đầu vào tên miền đơn lẻ `nmap.org`; khi triển khai thu thập, người phân tích thay bằng tên miền mục tiêu hợp pháp thuộc phạm vi kiểm thử của nhóm và ghi nhận các nguồn còn hoạt động vào nhật ký đánh giá.
 
 ```text
 Root: OSINT Framework

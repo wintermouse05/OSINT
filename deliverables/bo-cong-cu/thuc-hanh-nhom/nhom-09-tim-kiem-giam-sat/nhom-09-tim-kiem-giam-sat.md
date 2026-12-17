@@ -23,20 +23,20 @@ Google Dorks không yêu cầu cài đặt phần mềm, hoạt động trực t
 
 ### 2.3. Cú pháp cơ bản và tham số quan trọng
 
-Các mẫu truy vấn cơ bản theo từng tình huống kiểm tra mức độ rò rỉ tài nguyên trên tên miền mục tiêu `osint-lab-cs2.tech`:
+Các mẫu truy vấn cơ bản theo từng tình huống kiểm tra mức độ rò rỉ tài nguyên trên tên miền mục tiêu `nmap.org`:
 
 ```text
 # Tìm kiếm các tệp tài liệu PDF và văn phòng đã lập chỉ mục trên tên miền mục tiêu
-site:osint-lab-cs2.tech (filetype:pdf OR filetype:docx OR filetype:xlsx)
+site:nmap.org (filetype:pdf OR filetype:docx OR filetype:xlsx)
 
 # Liệt kê các subdomain công khai khác ngoài máy chủ web chính www
-site:osint-lab-cs2.tech -site:www.osint-lab-cs2.tech
+site:nmap.org -site:www.nmap.org
 
 # Rà soát trang đăng nhập và đường dẫn quản trị không bị chặn lập chỉ mục
-site:osint-lab-cs2.tech (inurl:admin OR inurl:login)
+site:nmap.org (inurl:admin OR inurl:login)
 
 # Kiểm tra thư mục máy chủ web đang bật tính năng liệt kê tệp công khai
-site:osint-lab-cs2.tech intitle:"index of"
+site:nmap.org intitle:"index of"
 ```
 
 | Toán tử truy vấn | Chức năng chính |
@@ -50,28 +50,28 @@ site:osint-lab-cs2.tech intitle:"index of"
 
 ### 2.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Hai truy vấn dưới đây minh họa cách kiểm tra `subdomain` ngoài `www` và tệp PDF đã lập chỉ mục trên tên miền phòng lab `osint-lab-cs2.tech`; khi rà soát định kỳ, người thực hiện thay thế bằng tên miền mục tiêu hợp pháp thuộc phạm vi kiểm thử của nhóm, ghi nhận đúng URL trả về từ trình duyệt và chụp ảnh bằng chứng có hiển thị thời gian.
+Hai truy vấn dưới đây minh họa cách kiểm tra `subdomain` ngoài `www` và tệp PDF đã lập chỉ mục trên tên miền phòng lab `nmap.org`; khi rà soát định kỳ, người thực hiện thay thế bằng tên miền mục tiêu hợp pháp thuộc phạm vi kiểm thử của nhóm, ghi nhận đúng URL trả về từ trình duyệt và chụp ảnh bằng chứng có hiển thị thời gian.
 
 ```text
-Query 1: site:osint-lab-cs2.tech -www
-Query 2: site:osint-lab-cs2.tech filetype:pdf
+Query 1: site:nmap.org -www
+Query 2: site:nmap.org filetype:pdf
 ```
 
 ```text
-[Google Dorks Manual Audit Log - osint-lab-cs2.tech]
-Query 1: site:osint-lab-cs2.tech -www
-  -> Result 1: https://portal.osint-lab-cs2.tech/login (Title: Cong thong tin noi bo)
-  -> Result 2: https://docs.osint-lab-cs2.tech/public/ (Title: Tai lieu cong khai)
+[Google Dorks Manual Audit Log - nmap.org]
+Query 1: site:nmap.org -www
+  -> Result 1: https://portal.nmap.org/login (Title: Cong thong tin noi bo)
+  -> Result 2: https://docs.nmap.org/public/ (Title: Tai lieu cong khai)
 
-Query 2: site:osint-lab-cs2.tech filetype:pdf
-  -> Result 1: https://osint-lab-cs2.tech/docs/company_profile.pdf (Indexed: 2025-10-05)
+Query 2: site:nmap.org filetype:pdf
+  -> Result 1: https://nmap.org/docs/company_profile.pdf (Indexed: 2025-10-05)
 ```
 
 Hệ thống toán tử nâng cao, bộ mẫu truy vấn rà soát định kỳ và quy trình xử lý chỉ mục của Google Dorks được mở rộng tại [dorking-va-tu-dong-hoa.md](../dorking-va-tu-dong-hoa.md).
 
 ### 2.5. Phân tích kết quả
 
-Truy vấn loại trừ `-www` giúp phát hiện nhanh `subdomain` `portal.osint-lab-cs2.tech` chứa trang đăng nhập nội bộ và `docs.osint-lab-cs2.tech` lưu trữ tài liệu. Kết quả từ toán tử `filetype:pdf` cung cấp danh sách tệp PDF công khai để chuyển tiếp sang Nhóm `07` với `ExifTool` và `pdfinfo` trích xuất `metadata`. Nếu phát hiện tiêu đề `Index of /`, quản trị viên cần tắt tính năng `Directory Listing` trên máy chủ web và bổ sung quy tắc kiểm soát truy cập phù hợp.
+Truy vấn loại trừ `-www` giúp phát hiện nhanh `subdomain` `portal.nmap.org` chứa trang đăng nhập nội bộ và `docs.nmap.org` lưu trữ tài liệu. Kết quả từ toán tử `filetype:pdf` cung cấp danh sách tệp PDF công khai để chuyển tiếp sang Nhóm `07` với `ExifTool` và `pdfinfo` trích xuất `metadata`. Nếu phát hiện tiêu đề `Index of /`, quản trị viên cần tắt tính năng `Directory Listing` trên máy chủ web và bổ sung quy tắc kiểm soát truy cập phù hợp.
 
 ### 2.6. Hạn chế và lưu ý đạo đức
 
@@ -100,16 +100,16 @@ Ahmia hỗ trợ tìm kiếm cụm từ khóa chính xác, kết hợp toán t�
 
 ```text
 # Tra cứu khớp chính xác tên miền tổ chức trên chỉ mục dịch vụ ẩn Tor
-"osint-lab-cs2.tech"
+"nmap.org"
 
 # Tìm tên miền mục tiêu đồng thời loại bỏ kết quả từ trang gương sao chép
-"osint-lab-cs2.tech" -mirror
+"nmap.org" -mirror
 
 # Kết hợp tên dự án với từ khóa cấu hình nhạy cảm trên chỉ mục Elasticsearch
-"osint-lab-cs2" (backup OR config)
+"nmap" (backup OR config)
 
 # Tìm kiếm đồng thời tên miền đầy đủ và tên viết tắt tổ chức để phát hiện giả mạo
-"osint-lab-cs2.tech" OR "osint-lab-cs2"
+"nmap.org" OR "nmap"
 ```
 
 | Thành phần lọc | Chức năng chính |
@@ -122,24 +122,24 @@ Ahmia hỗ trợ tìm kiếm cụm từ khóa chính xác, kết hợp toán t�
 
 ### 3.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Ví dụ sau minh họa truy vấn giám sát thương hiệu trên cổng Ahmia trong môi trường cô lập `Whonix` đối với từ khóa `"osint-lab-cs2.tech"`; khi vận hành đánh giá, người thực hiện thay bằng tên miền cùng từ khóa định danh hợp pháp thuộc phạm vi kiểm thử của nhóm và lưu lại ảnh chụp màn hình kèm nhật ký tra cứu.
+Ví dụ sau minh họa truy vấn giám sát thương hiệu trên cổng Ahmia trong môi trường cô lập `Whonix` đối với từ khóa `"nmap.org"`; khi vận hành đánh giá, người thực hiện thay bằng tên miền cùng từ khóa định danh hợp pháp thuộc phạm vi kiểm thử của nhóm và lưu lại ảnh chụp màn hình kèm nhật ký tra cứu.
 
 ```text
 [Ahmia Search Log - Whonix Workstation]
-Query: "osint-lab-cs2.tech"
+Query: "nmap.org"
 Time Filter: Last Month
 Results Found: 1
 
 Result #1:
   Title: OSINT Lab CS2 - Test Onion Mirror Documentation
   Onion URL: labtestexamplev3address56charsaaaaaaaaaaaaaaaaaaaaaaaaaa.onion/status
-  Snippet: "Authorized lab hidden service mirror for osint-lab-cs2.tech monitoring test..."
+  Snippet: "Authorized lab hidden service mirror for nmap.org monitoring test..."
   Last Seen: 2025-11-18
 ```
 
 ### 3.5. Phân tích kết quả
 
-Trường `Last Seen` cho biết dịch vụ `.onion` vẫn còn phản hồi trong khung thời gian gần đây, giúp phân biệt giữa dịch vụ đang hoạt động và liên kết cũ đã ngừng vận hành. Trường `Snippet` cho phép đánh giá sơ bộ ngữ cảnh đề cập tới `osint-lab-cs2.tech` nhằm phân biệt trang thử nghiệm chính thức với dấu hiệu giả mạo thương hiệu mà chưa cần mở trực tiếp trang đích. Nếu cần kiểm toán kỹ thuật sâu hơn đối với dịch vụ `.onion` thuộc sở hữu hợp pháp của phòng thí nghiệm, địa chỉ `.onion` này sẽ được chuyển tiếp sang công cụ OnionScan.
+Trường `Last Seen` cho biết dịch vụ `.onion` vẫn còn phản hồi trong khung thời gian gần đây, giúp phân biệt giữa dịch vụ đang hoạt động và liên kết cũ đã ngừng vận hành. Trường `Snippet` cho phép đánh giá sơ bộ ngữ cảnh đề cập tới `nmap.org` nhằm phân biệt trang thử nghiệm chính thức với dấu hiệu giả mạo thương hiệu mà chưa cần mở trực tiếp trang đích. Nếu cần kiểm toán kỹ thuật sâu hơn đối với dịch vụ `.onion` thuộc sở hữu hợp pháp của phòng thí nghiệm, địa chỉ `.onion` này sẽ được chuyển tiếp sang công cụ OnionScan.
 
 ### 3.6. Hạn chế và lưu ý đạo đức
 
@@ -213,7 +213,7 @@ jq '{hiddenService, foundApacheModStatus, linkedSites}' onionscan_lab.json
   "serverVersion": "Apache/2.4.57 (Debian)",
   "foundApacheModStatus": true,
   "linkedSites": [
-    "https://osint-lab-cs2.tech/assets/logo.png"
+    "https://nmap.org/assets/logo.png"
   ],
   "exifImages": [
     {
@@ -228,7 +228,7 @@ jq '{hiddenService, foundApacheModStatus, linkedSites}' onionscan_lab.json
 
 ### 4.5. Phân tích kết quả
 
-Báo cáo phát hiện ba rủi ro cấu hình quan trọng trên dịch vụ thử nghiệm: thứ nhất, `foundApacheModStatus: true` cho thấy trang `/server-status` của Apache đang mở công khai, có thể lộ thông tin cấu hình máy chủ; thứ hai, `linkedSites` chứa tài nguyên tải từ tên miền Clearnet `osint-lab-cs2.tech`, tạo mối liên kết trực tiếp giữa dịch vụ ẩn và máy chủ bề mặt; thứ ba, trường `exifImages` phát hiện ảnh `/images/anh_mau.jpg` vẫn còn `metadata`. Kết quả này hướng dẫn quản trị viên tắt `mod_status`, gỡ bỏ liên kết chéo và dùng MAT2 thuộc Nhóm `07` làm sạch ảnh.
+Báo cáo phát hiện ba rủi ro cấu hình quan trọng trên dịch vụ thử nghiệm: thứ nhất, `foundApacheModStatus: true` cho thấy trang `/server-status` của Apache đang mở công khai, có thể lộ thông tin cấu hình máy chủ; thứ hai, `linkedSites` chứa tài nguyên tải từ tên miền Clearnet `nmap.org`, tạo mối liên kết trực tiếp giữa dịch vụ ẩn và máy chủ bề mặt; thứ ba, trường `exifImages` phát hiện ảnh `/images/anh_mau.jpg` vẫn còn `metadata`. Kết quả này hướng dẫn quản trị viên tắt `mod_status`, gỡ bỏ liên kết chéo và dùng MAT2 thuộc Nhóm `07` làm sạch ảnh.
 
 ### 4.6. Hạn chế và lưu ý đạo đức
 
@@ -257,16 +257,16 @@ Các mẫu truy vấn cơ bản theo từng tình huống khi tra cứu trên gi
 
 ```text
 # Tra cứu tên miền mục tiêu qua intelx.py trong hai nhóm nguồn pastes và web.public
-python3 intelx.py -search "osint-lab-cs2.tech" -limit 10 -buckets "pastes,web.public"
+python3 intelx.py -search "nmap.org" -limit 10 -buckets "pastes,web.public"
 
 # Giám sát dải IPv4 CIDR hợp pháp trên kho lưu trữ rò rỉ công khai và paste site
 python3 intelx.py -search "203.0.113.0/24" -limit 20 -buckets "leaks.public,pastes"
 
 # Tra cứu subdomain bằng ký tự đại diện trên thanh tìm kiếm Web UI kết hợp Date From và Media Type
-*.osint-lab-cs2.tech
+*.nmap.org
 
 # Kiểm tra địa chỉ email vận hành trên Web UI nhằm rà soát lịch sử xuất hiện trong leaks.public
-admin@osint-lab-cs2.tech
+admin@nmap.org
 ```
 
 | Tham số và Bộ lọc | Chức năng chính |
@@ -279,17 +279,17 @@ admin@osint-lab-cs2.tech
 
 ### 5.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Ví dụ sau minh họa cấu trúc phản hồi JSON khi truy vấn giám sát tên miền phòng lab `osint-lab-cs2.tech` trong hai nhóm nguồn `pastes` và `web.public`; khi triển khai giám sát vận hành, người thực hiện thay bằng tên miền, dải IP cùng địa chỉ email hợp pháp thuộc phạm vi kiểm thử của nhóm và che mờ mọi thông tin nhạy cảm trước khi đưa vào báo cáo.
+Ví dụ sau minh họa cấu trúc phản hồi JSON khi truy vấn giám sát tên miền phòng lab `nmap.org` trong hai nhóm nguồn `pastes` và `web.public`; khi triển khai giám sát vận hành, người thực hiện thay bằng tên miền, dải IP cùng địa chỉ email hợp pháp thuộc phạm vi kiểm thử của nhóm và che mờ mọi thông tin nhạy cảm trước khi đưa vào báo cáo.
 
 ```json
 {
-  "query": "osint-lab-cs2.tech",
+  "query": "nmap.org",
   "buckets": ["pastes", "web.public"],
   "total_records": 2,
   "records": [
     {
       "systemid": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
-      "name": "osint-lab-cs2.tech_snapshot_2025-09.html",
+      "name": "nmap.org_snapshot_2025-09.html",
       "bucket": "web.public",
       "date": "2025-09-12T08:30:00Z",
       "size": 18420,
@@ -309,7 +309,7 @@ Ví dụ sau minh họa cấu trúc phản hồi JSON khi truy vấn giám sát 
 
 ### 5.5. Phân tích kết quả
 
-Bản ghi trong nhóm `web.public` cung cấp bản lưu lịch sử HTML giúp đối chiếu sự thay đổi giao diện và cấu hình theo thời gian của `osint-lab-cs2.tech`. Bản ghi trong nhóm `pastes` cảnh báo việc tên miền xuất hiện trên trang chia sẻ văn bản công khai vào ngày 19/10/2025; nhà phân tích cần kiểm tra ngữ cảnh bản ghi này để xác định xem có chứa khóa API, cấu hình nội bộ hay chỉ là ghi chú kỹ thuật vô hại, từ đó phân loại mức độ ưu tiên cảnh báo cho đội ngũ ứng cứu sự cố.
+Bản ghi trong nhóm `web.public` cung cấp bản lưu lịch sử HTML giúp đối chiếu sự thay đổi giao diện và cấu hình theo thời gian của `nmap.org`. Bản ghi trong nhóm `pastes` cảnh báo việc tên miền xuất hiện trên trang chia sẻ văn bản công khai vào ngày 19/10/2025; nhà phân tích cần kiểm tra ngữ cảnh bản ghi này để xác định xem có chứa khóa API, cấu hình nội bộ hay chỉ là ghi chú kỹ thuật vô hại, từ đó phân loại mức độ ưu tiên cảnh báo cho đội ngũ ứng cứu sự cố.
 
 ### 5.6. Hạn chế và lưu ý đạo đức
 

@@ -38,16 +38,16 @@ Các tình huống vận hành phổ biến của Instaloader trên dòng lệnh
 
 ```bash
 # 1. Trích xuất metadata JSON và tọa độ địa điểm từ hồ sơ công khai, bỏ qua ảnh và video
-instaloader --no-pictures --no-videos --no-compress-json --geotags osint_lab_test
+instaloader --no-pictures --no-videos --no-compress-json --geotags osinlab353
 
 # 2. Thu thập 20 bài đăng gần nhất kèm toàn bộ bình luận bằng phiên cookie từ trình duyệt Firefox
-instaloader --load-cookies firefox --count=20 --comments --no-compress-json osint_lab_test
+instaloader --load-cookies firefox --count=20 --comments --no-compress-json osinlab353
 
 # 3. Lưu phiên đăng nhập bằng tài khoản nghiên cứu để đọc tin nổi bật và tin đang hiển thị
-instaloader --login=research_account --highlights --stories osint_lab_test
+instaloader --login=research_account --highlights --stories osinlab353
 
 # 4. Cập nhật tăng dần, tự động dừng khi gặp bài đăng đã có trong thư mục cục bộ
-instaloader --fast-update --no-compress-json osint_lab_test
+instaloader --fast-update --no-compress-json osinlab353
 
 # 5. Thu thập 30 bài đăng công khai gắn hashtag thử nghiệm và bỏ qua tệp video dung lượng lớn
 instaloader --no-videos --no-compress-json --count=30 "#osintlab"
@@ -68,19 +68,19 @@ Bảng giải thích các tham số chính:
 
 ### 2.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực hiện trích xuất metadata công khai trên tài khoản thử nghiệm do nhóm nghiên cứu tự tạo mang tên `osint_lab_test`. Khi thực hành trên hệ thống thật, người dùng thay thế `osint_lab_test` bằng tài khoản thử nghiệm hợp pháp thuộc phạm vi kiểm thử của nhóm để thu nhận tệp JSON đầu ra:
+Thực hiện trích xuất metadata công khai trên tài khoản thử nghiệm do nhóm nghiên cứu tự tạo mang tên `osinlab353`. Khi thực hành trên hệ thống thật, người dùng thay thế `osinlab353` bằng tài khoản thử nghiệm hợp pháp thuộc phạm vi kiểm thử của nhóm để thu nhận tệp JSON đầu ra:
 
 ```bash
-instaloader --no-pictures --no-videos --no-compress-json --geotags --count=5 osint_lab_test
+instaloader --no-pictures --no-videos --no-compress-json --geotags --count=5 osinlab353
 ```
 
 Đầu ra nhật ký dòng lệnh và trích đoạn tệp JSON metadata thu được:
 
 ```text
-Stored ID 64819203412 for profile osint_lab_test.
+Stored ID 64819203412 for profile osinlab353.
 [1/5] 2026-03-14_08-15-22_UTC.txt
 [2/5] 2026-03-10_14-42-09_UTC.txt
-Saved metadata to ./osint_lab_test/2026-03-14_08-15-22_UTC.json
+Saved metadata to ./osinlab353/2026-03-14_08-15-22_UTC.json
 ```
 
 ```json
@@ -91,7 +91,7 @@ Saved metadata to ./osint_lab_test/2026-03-14_08-15-22_UTC.json
     "taken_at_timestamp": 1773476122,
     "owner": {
       "id": "64819203412",
-      "username": "osint_lab_test"
+      "username": "osinlab353"
     },
     "location": {
       "id": "213490128",
@@ -122,7 +122,7 @@ Tệp JSON đầu ra cung cấp ba lớp thông tin phục vụ trực tiếp ch
 ### 2.6. Hạn chế và lưu ý đạo đức
 
 - Hạn chế kỹ thuật: Instagram áp dụng cơ chế `rate-limit` chặt chẽ và kiểm tra bất thường hành vi; việc gửi yêu cầu liên tục không có độ trễ sẽ dẫn đến lỗi `401 Unauthorized`, `429 Too Many Requests` và khóa tạm thời tài khoản nghiên cứu. Ngoài ra, Instagram xóa bỏ toàn bộ EXIF gốc khi người dùng tải ảnh lên máy chủ, do đó metadata JSON chỉ phản ánh dữ liệu do nền tảng cấp.
-- Lưu ý đạo đức và pháp lý: Việc thu thập tự động chịu sự điều chỉnh của điều khoản dịch vụ ToS của Meta. Nhóm nghiên cứu tuân thủ quy tắc giao chiến ROE, chỉ chạy công cụ trên tài khoản thử nghiệm `osint_lab_test` có quyền kiểm soát rõ ràng và ẩn danh hóa mọi dữ liệu cá nhân phát sinh từ tài khoản bên thứ ba theo quy định tại Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.
+- Lưu ý đạo đức và pháp lý: Việc thu thập tự động chịu sự điều chỉnh của điều khoản dịch vụ ToS của Meta. Nhóm nghiên cứu tuân thủ quy tắc giao chiến ROE, chỉ chạy công cụ trên tài khoản thử nghiệm `osinlab353` có quyền kiểm soát rõ ràng và ẩn danh hóa mọi dữ liệu cá nhân phát sinh từ tài khoản bên thứ ba theo quy định tại Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.
 
 ## 3. Social Searcher
 
@@ -142,19 +142,19 @@ Các tình huống truy vấn phổ biến qua Social Searcher REST API v2 trên
 
 ```bash
 # 1. Tìm kiếm cụm từ khóa chính xác trên Web, X và Reddit với giới hạn 20 bản ghi tiếng Việt
-curl -s "https://api.social-searcher.com/v2/search?q=%22osint-lab-cs2.tech%22&network=web,twitter,reddit&lang=vi&limit=20&key=${SOCIAL_SEARCHER_API_KEY}" | jq .
+curl -s "https://api.social-searcher.com/v2/search?q=%22nmap.org%22&network=web,twitter,reddit&lang=vi&limit=20&key=${SOCIAL_SEARCHER_API_KEY}" | jq .
 
 # 2. Giám sát hashtag thử nghiệm kết hợp lọc định dạng ảnh và video trên Instagram và YouTube
 curl -s "https://api.social-searcher.com/v2/search?q=%23osintlab&network=instagram,youtube&type=photo,video&limit=25&key=${SOCIAL_SEARCHER_API_KEY}" | jq '.posts[] | {network, posted, url}'
 
 # 3. Loại trừ từ khóa nhiễu bằng dấu trừ và trích xuất thông tin sắc thái bài viết
-curl -s "https://api.social-searcher.com/v2/search?q=osint_lab_test+-spam&network=reddit,web&limit=15&key=${SOCIAL_SEARCHER_API_KEY}" | jq '.posts[] | {network, sentiment, text}'
+curl -s "https://api.social-searcher.com/v2/search?q=osinlab353+-spam&network=reddit,web&limit=15&key=${SOCIAL_SEARCHER_API_KEY}" | jq '.posts[] | {network, sentiment, text}'
 
 # 4. Thống kê phân bố số lượng bài đăng theo từng mạng xã hội từ phản hồi JSON API v2
-curl -s "https://api.social-searcher.com/v2/search?q=osint_lab_test&network=web,twitter,reddit,youtube&limit=50&key=${SOCIAL_SEARCHER_API_KEY}" | jq '[.posts[].network] | group_by(.) | map({network: .[0], count: length})'
+curl -s "https://api.social-searcher.com/v2/search?q=osinlab353&network=web,twitter,reddit,youtube&limit=50&key=${SOCIAL_SEARCHER_API_KEY}" | jq '[.posts[].network] | group_by(.) | map({network: .[0], count: length})'
 
 # 5. Lưu toàn bộ phản hồi gốc ra tệp JSON và tạo mã băm SHA-256 phục vụ lưu trữ bằng chứng
-curl -s "https://api.social-searcher.com/v2/search?q=%22osint-lab-cs2.tech%22&limit=50&key=${SOCIAL_SEARCHER_API_KEY}" -o social_searcher_raw.json && sha256sum social_searcher_raw.json
+curl -s "https://api.social-searcher.com/v2/search?q=%22nmap.org%22&limit=50&key=${SOCIAL_SEARCHER_API_KEY}" -o social_searcher_raw.json && sha256sum social_searcher_raw.json
 ```
 
 Bảng giải thích các tham số và toán tử chính:
@@ -170,10 +170,10 @@ Bảng giải thích các tham số và toán tử chính:
 
 ### 3.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực hiện truy vấn đa nền tảng cho từ khóa gắn với tên miền phòng lab `osint-lab-cs2.tech`. Khi triển khai kiểm thử trên môi trường thật, người dùng thay thế từ khóa bằng tên miền thử nghiệm hợp pháp thuộc phạm vi kiểm thử của nhóm cùng khóa API hợp lệ để thu nhận dữ liệu phản hồi từ API:
+Thực hiện truy vấn đa nền tảng cho từ khóa gắn với tên miền phòng lab `nmap.org`. Khi triển khai kiểm thử trên môi trường thật, người dùng thay thế từ khóa bằng tên miền thử nghiệm hợp pháp thuộc phạm vi kiểm thử của nhóm cùng khóa API hợp lệ để thu nhận dữ liệu phản hồi từ API:
 
 ```bash
-curl -s "https://api.social-searcher.com/v2/search?q=%22osint-lab-cs2.tech%22&network=reddit,youtube,web&limit=5&key=${SOCIAL_SEARCHER_API_KEY}" | jq '.posts[] | {network, posted, user: .user.name, sentiment, url}'
+curl -s "https://api.social-searcher.com/v2/search?q=%22nmap.org%22&network=reddit,youtube,web&limit=5&key=${SOCIAL_SEARCHER_API_KEY}" | jq '.posts[] | {network, posted, user: .user.name, sentiment, url}'
 ```
 
 Đầu ra JSON rút gọn:
@@ -182,16 +182,16 @@ curl -s "https://api.social-searcher.com/v2/search?q=%22osint-lab-cs2.tech%22&ne
 {
   "network": "reddit",
   "posted": "2026-03-18 09:20:11 +0000",
-  "user": "osint_lab_test",
+  "user": "osinlab353",
   "sentiment": "neutral",
   "url": "https://www.reddit.com/r/osintlab/comments/abc123/gioi_thieu_osint_lab_cs2/"
 }
 {
   "network": "web",
   "posted": "2026-03-19 14:05:44 +0000",
-  "user": "osint-lab-cs2.tech",
+  "user": "nmap.org",
   "sentiment": "positive",
-  "url": "https://osint-lab-cs2.tech/bai-viet-thu-nghiem"
+  "url": "https://nmap.org/bai-viet-thu-nghiem"
 }
 ```
 
@@ -222,9 +222,9 @@ OSINT Industries là dịch vụ đám mây truy cập qua trình duyệt web t�
 ### 4.3. Cú pháp cơ bản và tham số quan trọng
 
 Quy trình thao tác và mẫu truy vấn theo bốn tình huống điển hình:
-1. Ánh xạ tài khoản từ địa chỉ email thử nghiệm trên giao diện Web: chọn loại bộ chọn `Email`, nhập địa chỉ `researcher@osint-lab-cs2.tech`, khởi chạy truy vấn thời gian thực và kiểm tra thẻ `Timeline` để đối chiếu năm khởi tạo tài khoản giữa các nền tảng.
+1. Ánh xạ tài khoản từ địa chỉ email thử nghiệm trên giao diện Web: chọn loại bộ chọn `Email`, nhập địa chỉ `researcher@nmap.org`, khởi chạy truy vấn thời gian thực và kiểm tra thẻ `Timeline` để đối chiếu năm khởi tạo tài khoản giữa các nền tảng.
 2. Truy tìm hồ sơ liên kết từ số điện thoại chuẩn quốc tế E.164: chọn loại bộ chọn `Phone`, nhập số điện thoại thử nghiệm đúng định dạng quốc tế như `+84901234567`, lọc các mô-đun có trạng thái `found` và xuất báo cáo JSON để lưu vết.
-3. Đối chiếu chéo từ tên người dùng trên giao diện đồ thị: chọn loại bộ chọn `Username`, nhập định danh `osint_lab_test` và mở chế độ `Graph` để phát hiện các tài khoản dùng chung ảnh đại diện và tiểu sử.
+3. Đối chiếu chéo từ tên người dùng trên giao diện đồ thị: chọn loại bộ chọn `Username`, nhập định danh `osinlab353` và mở chế độ `Graph` để phát hiện các tài khoản dùng chung ảnh đại diện và tiểu sử.
 4. Gửi truy vấn tự động qua API v2 bằng phương thức `POST` định dạng JSON kèm thời gian chờ 60 giây:
 
 ```bash
@@ -232,7 +232,7 @@ Quy trình thao tác và mẫu truy vấn theo bốn tình huống điển hình
 curl -s -X POST "https://api.osint.industries/v2/request" \
   -H "api-key: ${OSINT_INDUSTRIES_API_KEY}" \
   -H "Content-Type: application/json" \
-  -d '{"type":"email","query":"researcher@osint-lab-cs2.tech","timeout":60}' | jq .
+  -d '{"type":"email","query":"researcher@nmap.org","timeout":60}' | jq .
 ```
 
 Bảng giải thích các trường cấu hình và bộ lọc kết quả chính:
@@ -248,10 +248,10 @@ Bảng giải thích các trường cấu hình và bộ lọc kết quả chín
 
 ### 4.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực hiện truy vấn đối với hộp thư thử nghiệm thuộc tên miền phòng lab `researcher@osint-lab-cs2.tech` đã đăng ký thử nghiệm trên một số nền tảng công khai. Khi tiến hành đánh giá thật, người dùng thay thế địa chỉ trên bằng hộp thư thử nghiệm hợp pháp thuộc phạm vi kiểm thử của nhóm cùng khóa API cá nhân:
+Thực hiện truy vấn đối với hộp thư thử nghiệm thuộc tên miền phòng lab `researcher@nmap.org` đã đăng ký thử nghiệm trên một số nền tảng công khai. Khi tiến hành đánh giá thật, người dùng thay thế địa chỉ trên bằng hộp thư thử nghiệm hợp pháp thuộc phạm vi kiểm thử của nhóm cùng khóa API cá nhân:
 
 ```bash
-curl -s -X GET "https://api.osint.industries/v2/request?type=email&query=researcher%40osint-lab-cs2.tech" \
+curl -s -X GET "https://api.osint.industries/v2/request?type=email&query=researcher%40nmap.org" \
   -H "api-key: ${OSINT_INDUSTRIES_API_KEY}" | jq '.[] | {module, status, username: .spec_format[0].username.value, name: .spec_format[0].name.value}'
 ```
 
@@ -308,16 +308,16 @@ Các mẫu truy vấn kết hợp toán tử phổ biến trên thanh tìm kiế
 
 ```text
 # 1. Tìm bài đăng gốc của tài khoản thử nghiệm nhắc tới tên miền mục tiêu trong quý I năm 2026
-from:osint_lab_test "osint-lab-cs2.tech" since:2026-01-01 until:2026-04-01 -filter:retweets
+from:osinlab353 "nmap.org" since:2026-01-01 until:2026-04-01 -filter:retweets
 
 # 2. Kiểm tra tương tác trả lời hai chiều giữa hai tài khoản công khai
-(from:osint_lab_test to:osint_lab_partner) OR (from:osint_lab_partner to:osint_lab_test)
+(from:osinlab353 to:osint_lab_partner) OR (from:osint_lab_partner to:osinlab353)
 
 # 3. Lọc bài đăng gốc kèm hình ảnh trong bán kính 15 km quanh tọa độ thực nghiệm
-from:osint_lab_test geocode:10.8506,106.7719,15km filter:images -filter:retweets
+from:osinlab353 geocode:10.8506,106.7719,15km filter:images -filter:retweets
 
 # 4. Tìm bài đăng tiếng Việt chứa liên kết ngoài và đạt tối thiểu 5 lượt thích
-"osint-lab-cs2.tech" filter:links lang:vi min_faves:5 -filter:replies
+"nmap.org" filter:links lang:vi min_faves:5 -filter:replies
 ```
 
 Bảng giải thích các toán tử truy vấn quan trọng:
@@ -334,24 +334,24 @@ Bảng giải thích các toán tử truy vấn quan trọng:
 
 ### 5.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực hiện truy vấn kiểm tra các bài đăng gốc có đính kèm hình ảnh của tài khoản thử nghiệm `osint_lab_test` trong quý I năm 2026 tại khu vực Thủ Đức. Khi triển khai thực nghiệm, người dùng thay `osint_lab_test` bằng tài khoản thử nghiệm hợp pháp và khu vực tọa độ thuộc phạm vi kiểm thử của nhóm để ghi nhận kết quả hiển thị kèm ảnh chụp màn hình:
+Thực hiện truy vấn kiểm tra các bài đăng gốc có đính kèm hình ảnh của tài khoản thử nghiệm `osinlab353` trong quý I năm 2026 tại khu vực Thủ Đức. Khi triển khai thực nghiệm, người dùng thay `osinlab353` bằng tài khoản thử nghiệm hợp pháp và khu vực tọa độ thuộc phạm vi kiểm thử của nhóm để ghi nhận kết quả hiển thị kèm ảnh chụp màn hình:
 
 ```text
-from:osint_lab_test geocode:10.8506,106.7719,15km since:2026-01-01 until:2026-03-31 filter:images -filter:retweets
+from:osinlab353 geocode:10.8506,106.7719,15km since:2026-01-01 until:2026-03-31 filter:images -filter:retweets
 ```
 
 Kết quả hiển thị chuẩn hóa trên thẻ `Latest`:
 
 ```text
-[1] @osint_lab_test | 2026-03-14 08:20 UTC
+[1] @osinlab353 | 2026-03-14 08:20 UTC
     Noi dung: "Hoan tat thu nghiem thu thap anh mau tai khu vuc khu cong nghe cao #osintlab"
     Dinh kem: 1 anh (pic.x.com/LabTestImg01) | Tuong tac: 3 likes, 1 reply
-    Lien ket: https://x.com/osint_lab_test/status/1900451234567890123
+    Lien ket: https://x.com/osinlab353/status/1900451234567890123
 
-[2] @osint_lab_test | 2026-02-21 02:11 UTC
-    Noi dung: "Kiem tra ket noi trang thu nghiem osint-lab-cs2.tech"
+[2] @osinlab353 | 2026-02-21 02:11 UTC
+    Noi dung: "Kiem tra ket noi trang thu nghiem nmap.org"
     Dinh kem: 1 anh (pic.x.com/LabTestImg02) | Tuong tac: 2 likes, 0 replies
-    Lien ket: https://x.com/osint_lab_test/status/1892765432109876543
+    Lien ket: https://x.com/osinlab353/status/1892765432109876543
 ```
 
 ### 5.5. Phân tích kết quả

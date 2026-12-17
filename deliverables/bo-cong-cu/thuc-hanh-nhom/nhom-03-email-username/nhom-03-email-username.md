@@ -36,19 +36,19 @@ Các mẫu lệnh cơ bản khi điều tra `username` bằng Maigret theo từn
 
 ```bash
 # Tìm kiếm username trên 200 trang phổ biến nhất và xuất tệp JSON đơn giản
-maigret osint_lab_test --top-sites 200 --timeout 10 -J simple --folderoutput ./maigret_out
+maigret osinlab353 --top-sites 200 --timeout 10 -J simple --folderoutput ./maigret_out
 
 # Tắt chế độ truy vấn đệ quy sang username phụ để giữ chặt phạm vi kiểm thử
-maigret osint_lab_test --top-sites 100 --timeout 10 --no-recursion
+maigret osinlab353 --top-sites 100 --timeout 10 --no-recursion
 
 # Thu hẹp kiểm tra trên nhóm trang lập trình theo thẻ phân loại và xuất định dạng NDJSON
-maigret osint_lab_test --tags coding --timeout 10 -J ndjson --folderoutput ./maigret_coding
+maigret osinlab353 --tags coding --timeout 10 -J ndjson --folderoutput ./maigret_coding
 
 # Tạo đồng thời báo cáo HTML trực quan và bảng CSV phục vụ đối chiếu thủ công
-maigret osint_lab_test --top-sites 150 --html --csv --folderoutput ./maigret_reports
+maigret osinlab353 --top-sites 150 --html --csv --folderoutput ./maigret_reports
 
 # Quét toàn bộ cơ sở dữ liệu hơn 2.500 nền tảng với ngưỡng chờ 8 giây mỗi kết nối
-maigret osint_lab_test -a --timeout 8 --no-recursion --folderoutput ./maigret_full
+maigret osinlab353 -a --timeout 8 --no-recursion --folderoutput ./maigret_full
 ```
 
 | Tham số | Chức năng |
@@ -63,20 +63,20 @@ maigret osint_lab_test -a --timeout 8 --no-recursion --folderoutput ./maigret_fu
 
 ### 2.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực thi truy vấn tìm kiếm hồ sơ trên tài khoản thử nghiệm `osint_lab_test` do nhóm quản lý, thay bằng tài khoản hợp pháp thuộc phạm vi được phép của nhóm khi triển khai:
+Thực thi truy vấn tìm kiếm hồ sơ trên tài khoản thử nghiệm `osinlab353` do nhóm quản lý, thay bằng tài khoản hợp pháp thuộc phạm vi được phép của nhóm khi triển khai:
 
 ```bash
-maigret osint_lab_test --top-sites 50 --timeout 10 --no-recursion -J simple
+maigret osinlab353 --top-sites 50 --timeout 10 --no-recursion -J simple
 ```
 
 Mẫu đầu ra nhật ký rút gọn ghi nhận:
 
 ```text
-[*] Checking username osint_lab_test on:
-[+] GitHub: https://github.com/osint_lab_test
-[+] GitLab: https://gitlab.com/osint_lab_test
-[+] Keybase: https://keybase.io/osint_lab_test
-[*] Search by username osint_lab_test returned 3 accounts.
+[*] Checking username osinlab353 on:
+[+] GitHub: https://github.com/osinlab353
+[+] GitLab: https://gitlab.com/osinlab353
+[+] Keybase: https://keybase.io/osinlab353
+[*] Search by username osinlab353 returned 3 accounts.
 ```
 
 Kết quả đo kiểm thực nghiệm và độ chính xác của công cụ được ghi nhận tại [danh-gia-15-cong-cu.md](../danh-gia-15-cong-cu.md).
@@ -116,19 +116,19 @@ Các mẫu lệnh cơ bản khi sàng lọc `username` bằng Sherlock:
 
 ```bash
 # Kiểm tra một username, chỉ in nền tảng tìm thấy và xuất ra tệp CSV cùng tệp văn bản
-sherlock osint_lab_test --print-found --timeout 10 --csv --output sherlock_osint_lab.txt
+sherlock osinlab353 --print-found --timeout 10 --csv --output sherlock_osint_lab.txt
 
 # Giới hạn kiểm tra trên danh sách nền tảng cụ thể để giảm nhiễu và thời gian chạy
-sherlock osint_lab_test --site GitHub --site GitLab --site Reddit --print-found
+sherlock osinlab353 --site GitHub --site GitLab --site Reddit --print-found
 
 # Kiểm tra đồng thời nhiều username và lưu kết quả riêng từng tệp vào một thư mục
-sherlock osint_lab_test lab_admin_test --print-found --folderoutput ./sherlock_batch
+sherlock osinlab353 lab_admin_test --print-found --folderoutput ./sherlock_batch
 
 # Định tuyến yêu cầu qua mạng Tor khi triển khai trong môi trường phòng thí nghiệm cô lập
-sherlock osint_lab_test --tor --timeout 15 --print-found
+sherlock osinlab353 --tor --timeout 15 --print-found
 
 # Hiển thị cả các trang tìm thấy lẫn không tìm thấy để đối chiếu kết quả âm tính
-sherlock osint_lab_test --site GitHub --site Keybase --print-all --timeout 10
+sherlock osinlab353 --site GitHub --site Keybase --print-all --timeout 10
 ```
 
 | Tham số | Chức năng |
@@ -144,18 +144,18 @@ sherlock osint_lab_test --site GitHub --site Keybase --print-all --timeout 10
 
 ### 3.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực thi sàng lọc nhanh trên tài khoản thử nghiệm `osint_lab_test`, thay bằng tài khoản hợp pháp thuộc phạm vi được phép của nhóm khi vận hành:
+Thực thi sàng lọc nhanh trên tài khoản thử nghiệm `osinlab353`, thay bằng tài khoản hợp pháp thuộc phạm vi được phép của nhóm khi vận hành:
 
 ```bash
-sherlock osint_lab_test --print-found --timeout 10 --site GitHub --site GitLab --site Reddit
+sherlock osinlab353 --print-found --timeout 10 --site GitHub --site GitLab --site Reddit
 ```
 
 Mẫu đầu ra ghi nhận:
 
 ```text
-[*] Checking username osint_lab_test on:
-[+] GitHub: https://github.com/osint_lab_test
-[+] GitLab: https://gitlab.com/osint_lab_test
+[*] Checking username osinlab353 on:
+[+] GitHub: https://github.com/osinlab353
+[+] GitLab: https://gitlab.com/osinlab353
 [*] Search completed with 2 results
 ```
 
@@ -196,16 +196,16 @@ Các mẫu lệnh cơ bản khi kiểm tra dấu chân dịch vụ của địa 
 
 ```bash
 # Kiểm tra email mục tiêu, chỉ hiển thị dịch vụ đã đăng ký và xuất tệp CSV
-holehe test-lab@osint-lab-cs2.tech --only-used --no-clear -C
+holehe osintlab123@protonmail.com --only-used --no-clear -C
 
 # Tắt mã màu ANSI để lưu đầu ra văn bản sạch vào tệp nhật ký
-holehe test-lab@osint-lab-cs2.tech --only-used --no-color --no-clear > holehe_log.txt
+holehe osintlab123@protonmail.com --only-used --no-color --no-clear > holehe_log.txt
 
 # Tăng ngưỡng thời gian chờ HTTP lên 15 giây khi kết nối qua đường truyền có độ trễ cao
-holehe test-lab@osint-lab-cs2.tech --only-used -T 15 --no-clear
+holehe osintlab123@protonmail.com --only-used -T 15 --no-clear
 
 # In đầy đủ trạng thái đã dùng, chưa dùng và bị giới hạn tần suất để đánh giá độ phủ
-holehe test-lab@osint-lab-cs2.tech --no-color --no-clear
+holehe osintlab123@protonmail.com --no-color --no-clear
 
 # Kiểm tra tuần tự danh sách nhiều địa chỉ email đọc từ tệp văn bản
 while read -r mail; do holehe "$mail" --only-used --no-color --no-clear -C; done < emails.txt
@@ -222,17 +222,17 @@ while read -r mail; do holehe "$mail" --only-used --no-color --no-clear -C; done
 
 ### 4.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực thi kiểm tra trên hộp thư phòng thí nghiệm `test-lab@osint-lab-cs2.tech` do nhóm kiểm soát, thay bằng địa chỉ email hợp pháp thuộc phạm vi được phép của nhóm khi triển khai:
+Thực thi kiểm tra trên hộp thư phòng thí nghiệm `osintlab123@protonmail.com` do nhóm kiểm soát, thay bằng địa chỉ email hợp pháp thuộc phạm vi được phép của nhóm khi triển khai:
 
 ```bash
-holehe test-lab@osint-lab-cs2.tech --only-used --no-color --no-clear
+holehe osintlab123@protonmail.com --only-used --no-color --no-clear
 ```
 
 Mẫu đầu ra ghi nhận:
 
 ```text
 ***************************
-test-lab@osint-lab-cs2.tech
+osintlab123@protonmail.com
 ***************************
 [+] github.com
 [+] gravatar.com
@@ -265,7 +265,7 @@ Hunter.io là nền tảng OSINT doanh nghiệp chuyên lập chỉ mục địa
 Truy cập trực tiếp giao diện web tại `https://hunter.io/` và sử dụng REST API bằng `curl` trên Kali Linux. Tài khoản miễn phí cung cấp khóa API với hạn mức 25 lượt tìm kiếm tên miền Domain Search và 50 lượt xác minh địa chỉ email Email Verifier mỗi tháng.
 
 ```bash
-curl -s "https://api.hunter.io/v2/domain-search?domain=osint-lab-cs2.tech&api_key=${HUNTER_API_KEY}" | jq '.'
+curl -s "https://api.hunter.io/v2/domain-search?domain=nmap.org&api_key=${HUNTER_API_KEY}" | jq '.'
 ```
 
 ### 5.3. Cú pháp cơ bản và tham số quan trọng
@@ -274,16 +274,16 @@ Các mẫu tra cứu trên REST API và giao diện web Hunter.io theo từng b�
 
 ```bash
 # Đếm số lượng địa chỉ email đã lập chỉ mục theo tên miền trước khi dùng hạn mức tìm kiếm
-curl -s "https://api.hunter.io/v2/email-count?domain=osint-lab-cs2.tech&api_key=${HUNTER_API_KEY}" | jq '.data'
+curl -s "https://api.hunter.io/v2/email-count?domain=nmap.org&api_key=${HUNTER_API_KEY}" | jq '.data'
 
 # Liệt kê danh sách email công khai và quy ước đặt tên chuẩn qua điểm cuối Domain Search
-curl -s "https://api.hunter.io/v2/domain-search?domain=osint-lab-cs2.tech&limit=10&api_key=${HUNTER_API_KEY}" | jq '.data | {pattern, emails: [.emails[].value]}'
+curl -s "https://api.hunter.io/v2/domain-search?domain=nmap.org&limit=10&api_key=${HUNTER_API_KEY}" | jq '.data | {pattern, emails: [.emails[].value]}'
 
 # Suy đoán địa chỉ email theo họ tên nhân sự và tên miền tổ chức qua Email Finder
-curl -s "https://api.hunter.io/v2/email-finder?domain=osint-lab-cs2.tech&first_name=Test&last_name=Lab&api_key=${HUNTER_API_KEY}" | jq '.data | {email, score}'
+curl -s "https://api.hunter.io/v2/email-finder?domain=nmap.org&first_name=Test&last_name=Lab&api_key=${HUNTER_API_KEY}" | jq '.data | {email, score}'
 
 # Xác minh khả năng nhận thư của một địa chỉ email qua kiểm tra MX và SMTP
-curl -s "https://api.hunter.io/v2/email-verifier?email=test-lab@osint-lab-cs2.tech&api_key=${HUNTER_API_KEY}" | jq '.data | {email, status, score, mx_records, smtp_check}'
+curl -s "https://api.hunter.io/v2/email-verifier?email=osintlab123@protonmail.com&api_key=${HUNTER_API_KEY}" | jq '.data | {email, status, score, mx_records, smtp_check}'
 ```
 
 | Điểm cuối và tham số | Chức năng |
@@ -298,17 +298,17 @@ curl -s "https://api.hunter.io/v2/email-verifier?email=test-lab@osint-lab-cs2.te
 
 ### 5.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực thi gọi điểm cuối `email-verifier` đối với hộp thư kiểm thử `test-lab@osint-lab-cs2.tech`, thay bằng địa chỉ email hợp pháp thuộc phạm vi được phép của nhóm khi triển khai:
+Thực thi gọi điểm cuối `email-verifier` đối với hộp thư kiểm thử `osintlab123@protonmail.com`, thay bằng địa chỉ email hợp pháp thuộc phạm vi được phép của nhóm khi triển khai:
 
 ```bash
-curl -s "https://api.hunter.io/v2/email-verifier?email=test-lab@osint-lab-cs2.tech&api_key=${HUNTER_API_KEY}" | jq '.data | {email, status, score, mx_records, smtp_check}'
+curl -s "https://api.hunter.io/v2/email-verifier?email=osintlab123@protonmail.com&api_key=${HUNTER_API_KEY}" | jq '.data | {email, status, score, mx_records, smtp_check}'
 ```
 
 Mẫu đầu ra JSON ghi nhận:
 
 ```json
 {
-  "email": "test-lab@osint-lab-cs2.tech",
+  "email": "osintlab123@protonmail.com",
   "status": "valid",
   "score": 94,
   "mx_records": true,
@@ -340,7 +340,7 @@ Truy cập trực tiếp tại `https://emailrep.io/` và gọi REST API trên K
 
 ```bash
 curl -s -H "User-Agent: OSINT-Lab-Study" -H "Key: ${EMAILREP_API_KEY}" \
-  "https://emailrep.io/test-lab@osint-lab-cs2.tech" | jq '.'
+  "https://emailrep.io/osintlab123@protonmail.com" | jq '.'
 ```
 
 ### 6.3. Cú pháp cơ bản và tham số quan trọng
@@ -349,16 +349,16 @@ Các mẫu tra cứu web và gọi EmailRep REST API bằng `curl` theo từng t
 
 ```bash
 # Tra cứu nhanh hồ sơ uy tín của địa chỉ email trực tiếp trên giao diện web
-https://emailrep.io/test-lab@osint-lab-cs2.tech
+https://emailrep.io/osintlab123@protonmail.com
 
 # Truy vấn REST API kèm User-Agent định danh và khóa API để tăng hạn mức hàng ngày
-curl -s -H "User-Agent: OSINT-Lab-Study" -H "Key: ${EMAILREP_API_KEY}" "https://emailrep.io/test-lab@osint-lab-cs2.tech" | jq '.'
+curl -s -H "User-Agent: OSINT-Lab-Study" -H "Key: ${EMAILREP_API_KEY}" "https://emailrep.io/osintlab123@protonmail.com" | jq '.'
 
 # Bật tham số summary=true để nhận thêm đoạn giải thích lý do đánh giá rủi ro
-curl -s -H "User-Agent: OSINT-Lab-Study" -H "Key: ${EMAILREP_API_KEY}" "https://emailrep.io/test-lab@osint-lab-cs2.tech?summary=true" | jq '{reputation, suspicious, summary}'
+curl -s -H "User-Agent: OSINT-Lab-Study" -H "Key: ${EMAILREP_API_KEY}" "https://emailrep.io/osintlab123@protonmail.com?summary=true" | jq '{reputation, suspicious, summary}'
 
 # Trích xuất các chỉ báo rò rỉ dữ liệu, thư tạm thời và tài khoản mạng xã hội bằng jq
-curl -s -H "User-Agent: OSINT-Lab-Study" "https://emailrep.io/test-lab@osint-lab-cs2.tech" | jq '{email, reputation, suspicious, references, details: {data_breach: .details.data_breach, disposable: .details.disposable, profiles: .details.profiles}}'
+curl -s -H "User-Agent: OSINT-Lab-Study" "https://emailrep.io/osintlab123@protonmail.com" | jq '{email, reputation, suspicious, references, details: {data_breach: .details.data_breach, disposable: .details.disposable, profiles: .details.profiles}}'
 ```
 
 | Trường và tham số | Ý nghĩa |
@@ -373,17 +373,17 @@ curl -s -H "User-Agent: OSINT-Lab-Study" "https://emailrep.io/test-lab@osint-lab
 
 ### 6.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực thi truy vấn uy tín đối với hộp thư kiểm thử hợp pháp `test-lab@osint-lab-cs2.tech`, thay bằng địa chỉ email thuộc phạm vi được phép của nhóm khi vận hành:
+Thực thi truy vấn uy tín đối với hộp thư kiểm thử hợp pháp `osintlab123@protonmail.com`, thay bằng địa chỉ email thuộc phạm vi được phép của nhóm khi vận hành:
 
 ```bash
-curl -s -H "User-Agent: OSINT-Lab-Study" "https://emailrep.io/test-lab@osint-lab-cs2.tech" | jq '.'
+curl -s -H "User-Agent: OSINT-Lab-Study" "https://emailrep.io/osintlab123@protonmail.com" | jq '.'
 ```
 
 Mẫu đầu ra JSON ghi nhận:
 
 ```json
 {
-  "email": "test-lab@osint-lab-cs2.tech",
+  "email": "osintlab123@protonmail.com",
   "reputation": "low",
   "suspicious": false,
   "references": 2,

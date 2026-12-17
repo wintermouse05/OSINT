@@ -98,8 +98,8 @@ WRN leaks found: 1
     "RuleID": "aws-access-token",
     "Entropy": 3.8412,
     "Commit": "a1b2c3d4e5f678901234567890abcdef12345678",
-    "Author": "osint_lab_test",
-    "Email": "researcher@osint-lab-cs2.tech",
+    "Author": "osinlab353",
+    "Email": "researcher@nmap.org",
     "Date": "2026-03-15T10:12:00Z"
   }
 ]
@@ -187,7 +187,7 @@ trufflehog git file://./repo-thu-nghiem --no-verification --json | jq '{Detector
   "Verified": false,
   "File": "config/.env.example",
   "Commit": "a1b2c3d4e5f678901234567890abcdef12345678",
-  "Email": "researcher@osint-lab-cs2.tech"
+  "Email": "researcher@nmap.org"
 }
 ```
 
@@ -223,7 +223,7 @@ Các mẫu truy vấn trực tiếp trên thanh tìm kiếm GitHub theo bốn t�
 
 ```text
 # 1. Tìm tên miền thử nghiệm xuất hiện trong tệp cấu hình YAML và loại trừ kho sao chép
-"osint-lab-cs2.tech" path:*.yml NOT is:fork
+"nmap.org" path:*.yml NOT is:fork
 
 # 2. Rà soát tệp môi trường chứa từ khóa cấu hình trong phạm vi một tổ chức mục tiêu
 org:osint-lab-test (path:.env OR path:*.env.example) content:"API_"
@@ -232,7 +232,7 @@ org:osint-lab-test (path:.env OR path:*.env.example) content:"API_"
 org:osint-lab-test /Bearer\s+[A-Za-z0-9._-]+/ path:config/ NOT is:fork
 
 # 4. Lọc tệp cấu hình triển khai và mã nguồn Python chứa tên miền nội bộ
-"osint-lab-cs2.tech" (path:docker-compose.yml OR language:Python) NOT is:fork
+"nmap.org" (path:docker-compose.yml OR language:Python) NOT is:fork
 ```
 
 Bảng giải thích các toán tử tìm kiếm quan trọng:
@@ -248,10 +248,10 @@ Bảng giải thích các toán tử tìm kiếm quan trọng:
 
 ### 4.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực hiện truy vấn trên mục tiêu thử nghiệm hợp pháp `osint-lab-cs2.tech` để kiểm tra sự xuất hiện trong các tệp cấu hình YAML công khai. Khi triển khai kiểm thử, người dùng thay `"osint-lab-cs2.tech"` bằng tên miền và tên tổ chức thuộc kho mã nguồn công khai hợp pháp nằm trong phạm vi kiểm thử của nhóm:
+Thực hiện truy vấn trên mục tiêu thử nghiệm hợp pháp `nmap.org` để kiểm tra sự xuất hiện trong các tệp cấu hình YAML công khai. Khi triển khai kiểm thử, người dùng thay `"nmap.org"` bằng tên miền và tên tổ chức thuộc kho mã nguồn công khai hợp pháp nằm trong phạm vi kiểm thử của nhóm:
 
 ```text
-"osint-lab-cs2.tech" path:*.yml NOT is:fork
+"nmap.org" path:*.yml NOT is:fork
 ```
 
 Kết quả hiển thị chuẩn hóa từ mục `Code`:
@@ -260,15 +260,15 @@ Kết quả hiển thị chuẩn hóa từ mục `Code`:
 Repository: osint-lab-test/lab-infra-demo
 File: deploy/docker-compose.yml (Line 12-15)
   12:   environment:
-  13:     - APP_DOMAIN=osint-lab-cs2.tech
-  14:     - API_BASE_URL=https://api.osint-lab-cs2.tech/v1
+  13:     - APP_DOMAIN=nmap.org
+  14:     - API_BASE_URL=https://api.nmap.org/v1
   15:     - LOG_LEVEL=debug
 ```
 
 ### 4.5. Phân tích kết quả
 
 GitHub Dorking thường phát hiện những tài sản hạ tầng không xuất hiện trong các truy vấn DNS thông thường:
-- Dòng cấu hình `API_BASE_URL=https://api.osint-lab-cs2.tech/v1` hé lộ thêm `subdomain` `api.osint-lab-cs2.tech` và đường dẫn điểm cuối API, tạo đầu vào trực tiếp để đối chiếu lại với nhóm trinh sát hạ tầng.
+- Dòng cấu hình `API_BASE_URL=https://api.nmap.org/v1` hé lộ thêm `subdomain` `api.nmap.org` và đường dẫn điểm cuối API, tạo đầu vào trực tiếp để đối chiếu lại với nhóm trinh sát hạ tầng.
 - Tham số `LOG_LEVEL=debug` cho thấy dấu hiệu cấu hình môi trường phát triển đã bị đẩy lên kho công khai.
 - Tên tài khoản sở hữu kho `osint-lab-test` giúp mở rộng rà soát sang các kho lưu trữ công khai khác của cùng lập trình viên.
 
@@ -295,13 +295,13 @@ Các mẫu truy vấn URL trên Grep.app tương ứng với bốn tình huống
 
 ```text
 # 1. Tìm kiếm chuỗi tên miền thử nghiệm trong các tệp định dạng JSON
-https://grep.app/search?q=osint-lab-cs2.tech&filter[lang][0]=JSON
+https://grep.app/search?q=nmap.org&filter[lang][0]=JSON
 
 # 2. Tìm điểm cuối API staging bằng biểu thức chính quy có phân biệt chữ hoa và thường
-https://grep.app/search?q=staging-api%5C.osint-lab-cs2%5C.tech&regexp=true&case=true
+https://grep.app/search?q=staging-api%5C.nmap%5C.tech&regexp=true&case=true
 
 # 3. Khớp nguyên từ tên miền mục tiêu trong các tệp cấu hình thuộc thư mục deploy
-https://grep.app/search?q=osint-lab-cs2.tech&words=true&filter[path][0]=deploy/
+https://grep.app/search?q=nmap.org&words=true&filter[path][0]=deploy/
 
 # 4. Rà soát biến môi trường API_BASE_URL trong mã nguồn Python thuộc một kho chỉ định
 https://grep.app/search?q=API_BASE_URL&filter[lang][0]=Python&filter[repo][0]=osint-lab-test/lab-web-client
@@ -321,22 +321,22 @@ Bảng giải thích các tham số truy vấn URL của Grep.app:
 
 ### 5.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực hiện truy vấn chuỗi tên miền thử nghiệm `osint-lab-cs2.tech` kết hợp lọc theo ngôn ngữ `JSON` trên Grep.app. Khi thực hành đánh giá, người dùng thay `osint-lab-cs2.tech` bằng tên miền thử nghiệm thuộc phạm vi kiểm thử hợp pháp của nhóm để kiểm chứng danh sách tệp xuất hiện trên chỉ mục công khai:
+Thực hiện truy vấn chuỗi tên miền thử nghiệm `nmap.org` kết hợp lọc theo ngôn ngữ `JSON` trên Grep.app. Khi thực hành đánh giá, người dùng thay `nmap.org` bằng tên miền thử nghiệm thuộc phạm vi kiểm thử hợp pháp của nhóm để kiểm chứng danh sách tệp xuất hiện trên chỉ mục công khai:
 
 ```text
-URL truy van: https://grep.app/search?q=osint-lab-cs2.tech&filter[lang][0]=JSON
+URL truy van: https://grep.app/search?q=nmap.org&filter[lang][0]=JSON
 Ket qua tra ve (2 tep khop trong 0.08 giay):
   [1] osint-lab-test/lab-web-client — package.json
-      "homepage": "https://osint-lab-cs2.tech"
+      "homepage": "https://nmap.org"
   [2] osint-lab-test/lab-web-client — config/endpoints.json
-      "staging_api": "https://staging-api.osint-lab-cs2.tech"
+      "staging_api": "https://staging-api.nmap.org"
 ```
 
 ### 5.5. Phân tích kết quả
 
 Grep.app phù hợp cho giai đoạn rà soát nhanh trước khi đi sâu vào GitHub Dorking:
 - Tốc độ phản hồi dưới 1 giây giúp thử nghiệm nhanh nhiều biến thể từ khóa gồm tên dự án, tên miền phụ và mã định danh thư viện nội bộ mà không gặp rào cản đăng nhập.
-- Việc phát hiện tệp `config/endpoints.json` chứa địa chỉ `staging-api.osint-lab-cs2.tech` bổ sung thêm mục tiêu kiểm tra cấu hình SSL/TLS và `HTTP header` ở nhóm trinh sát hạ tầng.
+- Việc phát hiện tệp `config/endpoints.json` chứa địa chỉ `staging-api.nmap.org` bổ sung thêm mục tiêu kiểm tra cấu hình SSL/TLS và `HTTP header` ở nhóm trinh sát hạ tầng.
 
 ### 5.6. Hạn chế và lưu ý đạo đức
 
@@ -353,7 +353,7 @@ HaveIBeenPwned, thường gọi là HIBP, là nền tảng tra cứu lịch sử
 
 Truy cập trực tiếp qua trình duyệt web tại `https://haveibeenpwned.com/` để tra cứu thủ công miễn phí từng địa chỉ email.
 - Để tự động hóa tra cứu qua REST API v3 trên Kali Linux, cần đăng ký khóa `hibp-api-key` trả phí theo gói thuê bao hàng tháng và nạp vào biến môi trường `HIBP_API_KEY`.
-- Dịch vụ `Domain Search` phục vụ tra cứu toàn bộ tài khoản bị lộ thuộc một tên miền như `osint-lab-cs2.tech` yêu cầu chủ sở hữu xác minh quyền kiểm soát tên miền thông qua `DNS record` loại TXT và tệp xác thực trên máy chủ web.
+- Dịch vụ `Domain Search` phục vụ tra cứu toàn bộ tài khoản bị lộ thuộc một tên miền như `nmap.org` yêu cầu chủ sở hữu xác minh quyền kiểm soát tên miền thông qua `DNS record` loại TXT và tệp xác thực trên máy chủ web.
 
 ### 6.3. Cú pháp cơ bản và tham số quan trọng
 
@@ -362,19 +362,19 @@ Các tình huống truy vấn phổ biến qua HaveIBeenPwned API v3 và dịch 
 ```bash
 # 1. Tra cứu đầy đủ thông tin các vụ rò rỉ liên quan đến một địa chỉ email thử nghiệm
 curl -s -H "hibp-api-key: ${HIBP_API_KEY}" -H "user-agent: OSINT-Lab-Study" \
-  "https://haveibeenpwned.com/api/v3/breachedaccount/researcher%40osint-lab-cs2.tech?truncateResponse=false" | jq .
+  "https://haveibeenpwned.com/api/v3/breachedaccount/researcher%40nmap.org?truncateResponse=false" | jq .
 
 # 2. Kiểm tra nhanh danh sách tên các vụ rò rỉ ở chế độ rút gọn để tiết kiệm băng thông
 curl -s -H "hibp-api-key: ${HIBP_API_KEY}" -H "user-agent: OSINT-Lab-Study" \
-  "https://haveibeenpwned.com/api/v3/breachedaccount/researcher%40osint-lab-cs2.tech?truncateResponse=true" | jq .
+  "https://haveibeenpwned.com/api/v3/breachedaccount/researcher%40nmap.org?truncateResponse=true" | jq .
 
 # 3. Lọc sự cố rò rỉ của tài khoản theo một tên miền dịch vụ cụ thể
 curl -s -H "hibp-api-key: ${HIBP_API_KEY}" -H "user-agent: OSINT-Lab-Study" \
-  "https://haveibeenpwned.com/api/v3/breachedaccount/researcher%40osint-lab-cs2.tech?domain=adobe.com&truncateResponse=false" | jq .
+  "https://haveibeenpwned.com/api/v3/breachedaccount/researcher%40nmap.org?domain=adobe.com&truncateResponse=false" | jq .
 
 # 4. Kiểm tra địa chỉ email có xuất hiện trong các bản dán văn bản công khai
 curl -s -H "hibp-api-key: ${HIBP_API_KEY}" -H "user-agent: OSINT-Lab-Study" \
-  "https://haveibeenpwned.com/api/v3/pasteaccount/researcher%40osint-lab-cs2.tech" | jq .
+  "https://haveibeenpwned.com/api/v3/pasteaccount/researcher%40nmap.org" | jq .
 
 # 5. Kiểm tra mật khẩu thử nghiệm theo mô hình k-anonymity bằng 5 ký tự đầu mã băm SHA-1
 SHA1_FULL=$(printf '%s' 'LabTestPass2026!' | sha1sum | awk '{print toupper($1)}')
@@ -393,11 +393,11 @@ Bảng giải thích các tham số và tiêu đề HTTP quan trọng:
 
 ### 6.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực hiện truy vấn kiểm tra trên địa chỉ email thử nghiệm `researcher@osint-lab-cs2.tech` nhằm minh họa cấu trúc phản hồi tiêu chuẩn của HIBP API v3. Khi vận hành thực nghiệm, người dùng thay `researcher%40osint-lab-cs2.tech` bằng hộp thư thử nghiệm hợp pháp thuộc phạm vi kiểm thử của nhóm kèm khóa API hợp lệ để thu nhận kết quả tra cứu thật:
+Thực hiện truy vấn kiểm tra trên địa chỉ email thử nghiệm `researcher@nmap.org` nhằm minh họa cấu trúc phản hồi tiêu chuẩn của HIBP API v3. Khi vận hành thực nghiệm, người dùng thay `researcher%40nmap.org` bằng hộp thư thử nghiệm hợp pháp thuộc phạm vi kiểm thử của nhóm kèm khóa API hợp lệ để thu nhận kết quả tra cứu thật:
 
 ```bash
 curl -s -H "hibp-api-key: ${HIBP_API_KEY}" -H "user-agent: OSINT-Lab-CS2" \
-  "https://haveibeenpwned.com/api/v3/breachedaccount/researcher%40osint-lab-cs2.tech?truncateResponse=false" | jq '.[] | {Name, BreachDate, DataClasses, IsVerified}'
+  "https://haveibeenpwned.com/api/v3/breachedaccount/researcher%40nmap.org?truncateResponse=false" | jq '.[] | {Name, BreachDate, DataClasses, IsVerified}'
 ```
 
 Đầu ra JSON rút gọn:
@@ -420,7 +420,7 @@ curl -s -H "hibp-api-key: ${HIBP_API_KEY}" -H "user-agent: OSINT-Lab-CS2" \
 Thông tin từ HaveIBeenPwned hỗ trợ đánh giá rủi ro tài khoản theo hướng phòng thủ mà không cần tiếp cận dữ liệu rò rỉ thô:
 - Trường `BreachDate` cho biết thời điểm xảy ra sự cố, giúp đánh giá xem người dùng đã từng đổi mật khẩu sau mốc thời gian này hay chưa.
 - Trường `DataClasses` chỉ rõ loại trường dữ liệu bị lộ như email, mật khẩu băm, tên người dùng và số điện thoại. Nếu xuất hiện đồng thời `Passwords` cùng `Usernames`, rủi ro tấn công nhồi thông tin đăng nhập lên các dịch vụ khác ở Nhóm 04 sẽ tăng cao.
-- Trường `IsVerified` giúp phân loại độ tin cậy của sự cố trước khi đưa vào báo cáo đánh giá rủi ro cho quản trị viên tên miền `osint-lab-cs2.tech`.
+- Trường `IsVerified` giúp phân loại độ tin cậy của sự cố trước khi đưa vào báo cáo đánh giá rủi ro cho quản trị viên tên miền `nmap.org`.
 
 ### 6.6. Hạn chế và lưu ý đạo đức
 

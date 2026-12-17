@@ -1,0 +1,364 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[fontsize=13pt]{fontsize}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.88]
+
+\usepackage{amsmath,amssymb}
+\usepackage[top=2.0cm, bottom=2.0cm, left=2.2cm, right=2.0cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\raggedbottom
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\setlist{nosep, parsep=0pt, topsep=2pt, partopsep=0pt, itemsep=1pt}
+\emergencystretch=2.2em
+
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds, calc}
+\usepackage[most]{tcolorbox}
+
+\usepackage{caption}
+\captionsetup{
+  font={small,stretch=1.15},
+  labelfont=bf,
+  justification=centering
+}
+\captionsetup[table]{position=top, skip=6pt}
+\captionsetup[figure]{position=bottom, skip=6pt}
+
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{14pt}{18pt}\selectfont}
+  {\thesection.}
+  {0.6em}
+  {}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{13pt}{17pt}\selectfont}
+  {\thesubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\bfseries\fontsize{13pt}{16pt}\selectfont}
+  {\thesubsubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\thepage}
+
+\definecolor{codebg}{RGB}{248, 249, 250}
+\definecolor{codeborder}{RGB}{208, 215, 222}
+\definecolor{codekw}{RGB}{0, 51, 153}
+\definecolor{codecomment}{RGB}{42, 122, 68}
+\definecolor{codestring}{RGB}{163, 21, 21}
+\definecolor{codenum}{RGB}{110, 118, 129}
+
+\newtcolorbox{codebox}{
+  breakable,
+  enhanced,
+  colback=codebg,
+  colframe=codeborder,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=4pt,
+  bottom=4pt,
+  before skip=5pt,
+  after skip=5pt,
+  before upper={\setstretch{1.05}\fontsize{9.5pt}{11.5pt}\selectfont\ttfamily}
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\newcommand{\labfig}[4][0.92\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
+    \fbox{\includegraphics[width=#1,height=0.27\textheight,keepaspectratio]{#2}}%
+    \caption{#3}
+    \label{#4}
+  \end{figure}%
+}
+
+\begin{document}
+
+
+\begin{center}
+
+  {\lineskiplimit=-5pt
+
+   \fontsize{15pt}{20pt}\selectfont\bfseries TỔNG QUAN BỘ CÔNG CỤ OSINT VÀ BẢNG TRA CỨU NHANH\par}
+
+\end{center}
+
+\vspace{4pt}
+
+Tài liệu triển khai Chương \texttt{3.1} của dự án tốt nghiệp, trình bày mô hình phân tầng \texttt{44} công cụ thuộc \texttt{9} nhóm chức năng, ma trận phối hợp liên nhóm theo từng loại đầu mối, bảng tra cứu nhanh cho toàn bộ \texttt{44} công cụ theo hai hình thức tương tác (\texttt{CLI/API} và \texttt{Web/\allowbreak Dork/\allowbreak GUI}) cùng bảng ràng buộc môi trường vận hành.
+
+\needspace{2\baselineskip}
+
+\section{Mô hình phân tầng bộ công cụ}
+
+Bộ công cụ được phân thành ba tầng lọc: khảo sát \texttt{44} công cụ theo \texttt{9} nhóm chức năng, đo kiểm \texttt{15} công cụ CLI và API trên mục tiêu thử nghiệm, và tích hợp \texttt{10} công cụ ổn định vào \texttt{platform/}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=black!75, fill=white, rounded corners=2pt, text width=4.3cm, align=center, inner sep=6pt, font=\fontsize{10.5pt}{13.5pt}\selectfont},
+  arr/.style={-{Stealth[length=2.2mm]}, semithick, black!80}
+]
+  \node[box, fill=black!3] (t1) at (-5.2, 0) {\textbf{Tầng 1: Danh mục}\\44 công cụ (9 nhóm)};
+  \node[box] (t2) at (0, 0) {\textbf{Tầng 2: Đánh giá}\\15 công cụ CLI và API};
+  \node[box, fill=black!5] (t3) at (5.2, 0) {\textbf{Tầng 3: Tích hợp}\\10 công cụ vào \texttt{platform/}};
+  \draw[arr] (t1.east) -- (t2.west);
+  \draw[arr] (t2.east) -- (t3.west);
+\end{tikzpicture}
+\caption{Mô hình phân tầng sàng lọc 44 công cụ OSINT vào nền tảng tự động hóa.}
+\label{fig:tq_tiers}
+\end{figure}
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{2.84cm}|C{1.95cm}|L{4.97cm}|L{4.97cm}|}
+\caption{Tổng hợp số lượng công cụ và mục tiêu của ba tầng phân loại.} \\
+\hline
+\centering \textbf{Tầng} & \centering \textbf{Số lượng} & \centering \textbf{Mục đích} & \centering\arraybackslash \textbf{Tài liệu tương ứng} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Tầng} & \centering \textbf{Số lượng} & \centering \textbf{Mục đích} & \centering\arraybackslash \textbf{Tài liệu tương ứng} \\
+\hline
+\endhead
+Tầng 1: Danh mục & \texttt{44} công cụ (\texttt{9} nhóm) & Bao quát cơ chế, cú pháp và giới hạn từng công cụ & \texttt{tong-\allowbreak quan-\allowbreak bo-\allowbreak cong-\allowbreak cu.\allowbreak md}, \texttt{thuc-\allowbreak hanh-\allowbreak nhom/\allowbreak nhom-\allowbreak 01.\allowbreak .\allowbreak 09} \\ \hline
+Tầng 2: Đánh giá & \texttt{15} công cụ & Đo kiểm thời gian chạy, độ phủ và cảnh báo sai & \texttt{danh-\allowbreak gia-\allowbreak 15-\allowbreak cong-\allowbreak cu.\allowbreak md} \\ \hline
+Tầng 3: Tích hợp & \texttt{10} công cụ & Lựa chọn CLI và API ổn định đưa vào \texttt{platform/\allowbreak } & \texttt{quyet-\allowbreak dinh-\allowbreak tich-\allowbreak hop-\allowbreak nen-\allowbreak tang.\allowbreak md} \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\section{Phân loại 44 công cụ theo 9 nhóm chức năng}
+
+Bảng 2 phân loại \texttt{44} công cụ theo \texttt{9} nhóm chức năng tác nghiệp; mỗi công cụ được xếp vào một nhóm chính theo chức năng trọng tâm để bảo đảm không trùng lặp khi thống kê.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|C{2.65cm}|L{2.65cm}|L{4.01cm}|C{1.29cm}|L{4.01cm}|}
+\caption{Phân loại \texttt{44} công cụ OSINT theo \texttt{9} nhóm chức năng tác nghiệp.} \\
+\hline
+\centering \textbf{Nhóm} & \centering \textbf{Mục đích tác nghiệp} & \centering \textbf{Danh sách công cụ} & \centering \textbf{Số lượng} & \centering\arraybackslash \textbf{Tài liệu chi tiết} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Nhóm} & \centering \textbf{Mục đích tác nghiệp} & \centering \textbf{Danh sách công cụ} & \centering \textbf{Số lượng} & \centering\arraybackslash \textbf{Tài liệu chi tiết} \\
+\hline
+\endhead
+\texttt{01} & Trinh sát tên miền và hạ tầng & \texttt{Subfinder}, \texttt{Amass}, \texttt{theHarve\allowbreak ster}, \texttt{httpx-\allowbreak toolkit}, \texttt{crt.\allowbreak sh}, \texttt{URLScan}, \texttt{BuiltWith}, \texttt{Wayback Machine} & \texttt{8} & nhom-01-ten-mien-ha-tang.md \\ \hline
+\texttt{02} & Quét \texttt{port} và dịch vụ phơi lộ & \texttt{Shodan}, \texttt{Censys}, \texttt{FOFA}, \texttt{GreyNoise}, \texttt{LeakIX} & \texttt{5} & nhom-02-dich-vu-phoi-lo.md \\ \hline
+\texttt{03} & Trinh sát email và username & \texttt{Maigret}, \texttt{Sherlock}, \texttt{Holehe}, \texttt{Hunter.\allowbreak io}, \texttt{EmailRep} & \texttt{5} & nhom-03-email-username.md \\ \hline
+\texttt{04} & Phân tích mạng xã hội & \texttt{Instaloa\allowbreak der}, \texttt{Social Searcher}, \texttt{OSINT Industri\allowbreak es}, \texttt{X Advanced Search} & \texttt{4} & nhom-04-mang-xa-hoi.md \\ \hline
+\texttt{05} & Phân tích hình ảnh và địa lý & \texttt{Google Lens}, \texttt{Yandex Images}, \texttt{TinEye}, \texttt{GeoSpy AI}, \texttt{SunCalc} & \texttt{5} & nhom-05-hinh-anh-dia-ly.md \\ \hline
+\texttt{06} & Tìm kiếm mã nguồn và rò rỉ & \texttt{Gitleaks}, \texttt{TruffleH\allowbreak og}, \texttt{GitHub Dorking}, \texttt{Grep.\allowbreak app}, \texttt{HaveIBee\allowbreak nPwned} & \texttt{5} & nhom-06-ma-nguon-ro-ri.md \\ \hline
+\texttt{07} & Phân tích \texttt{metadata} tài liệu & \texttt{ExifTool}, \texttt{MAT2}, \texttt{Metagoof\allowbreak il}, \texttt{pdfinfo} & \texttt{4} & nhom-07-metadata-tai-lieu.md \\ \hline
+\texttt{08} & Trực quan hóa và tự động hóa & \texttt{SpiderFo\allowbreak ot}, \texttt{Maltego CE}, \texttt{Recon-\allowbreak ng}, \texttt{OSINT Framework} & \texttt{4} & nhom-08-truc-quan-hoa-lien-ket.md \\ \hline
+\texttt{09} & Tìm kiếm nâng cao và Dark Web & \texttt{Google Dorks}, \texttt{Ahmia}, \texttt{OnionScan}, \texttt{Intellig\allowbreak ence X} & \texttt{4} & nhom-09-tim-kiem-giam-sat.md \\ \hline
+\end{longtable}}
+
+Ghi chú phối hợp nghiệp vụ: trong bước phân tích hình ảnh (Nhóm \texttt{05}), công cụ \texttt{ExifTool} (xếp tại Nhóm \texttt{07}) được sử dụng kết hợp để trích xuất thông số EXIF trước khi tìm kiếm ảnh đảo ngược.
+
+\needspace{2\baselineskip}
+
+\section{Ma trận phối hợp liên nhóm theo loại đầu mối}
+
+Trong quá trình điều tra, nhà phân tích không chạy rời rạc từng công cụ mà xâu chuỗi đầu ra của nhóm trước làm đầu mối chuyển tiếp cho nhóm kế tiếp, tạo cầu nối dữ liệu giữa nhánh hạ tầng và nhánh định danh.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  grp/.style={draw=black!70, fill=white, rounded corners=2pt, text width=3.4cm, align=center, inner sep=5pt, font=\fontsize{9.5pt}{12.5pt}\selectfont},
+  seed/.style={draw=black!80, fill=black!5, rounded corners=2pt, text width=3.4cm, align=center, inner sep=5pt, font=\fontsize{9.5pt}{12.5pt}\selectfont},
+  arr/.style={-{Stealth[length=2mm]}, semithick, black!75}
+]
+  \node[seed] (d) at (-4.2, 0) {\textbf{Đầu mối Tên miền / IP}};
+  \node[seed] (e) at (4.2, 0) {\textbf{Đầu mối Email / Username}};
+
+  \node[grp] (g1) at (-4.2, -1.8) {\textbf{Nhóm 01:} Tên miền và Hạ tầng};
+  \node[grp] (g3) at (4.2, -1.8) {\textbf{Nhóm 03:} Email và Username};
+
+  \node[grp] (g2) at (-5.6, -3.7) {\textbf{Nhóm 02:} Dịch vụ phơi lộ};
+  \node[grp] (g6) at (-1.8, -3.7) {\textbf{Nhóm 06:} Mã nguồn rò rỉ};
+  \node[grp] (g7) at (1.9, -3.7) {\textbf{Nhóm 07:} Siêu dữ liệu};
+  \node[grp] (g4) at (5.6, -3.7) {\textbf{Nhóm 04:} Mạng xã hội};
+
+  \node[grp] (g5) at (5.6, -5.5) {\textbf{Nhóm 05:} Ảnh và Địa lý};
+  \node[grp, fill=black!3] (g8) at (-1.8, -5.5) {\textbf{Nhóm 08:} Đồ thị liên kết};
+  \node[grp, fill=black!5] (g9) at (-1.8, -7.2) {\textbf{Nhóm 09:} Giám sát mở rộng};
+
+  \draw[arr] (d.south) -- (g1.north);
+  \draw[arr] (e.south) -- (g3.north);
+  \draw[arr] (g1.south) -- ++(0,-0.4) -| (g2.north);
+  \draw[arr] (g1.south) -- ++(0,-0.4) -| (g6.north);
+  \draw[arr] (g1.south) -- ++(0,-0.4) -| (g7.north);
+  \draw[arr] (g3.south) -- (g4.north);
+  \draw[arr] (g4.south) -- (g5.north);
+  \draw[arr] (g2.south) |- (g8.west);
+  \draw[arr] (g6.south) -- (g8.north);
+  \draw[arr] (g5.west) -- (g8.east);
+  \draw[arr] (g8.south) -- (g9.north);
+\end{tikzpicture}
+\caption{Luồng phối hợp dữ liệu giữa 9 nhóm công cụ OSINT trong hệ thống.}
+\label{fig:tq_matrix}
+\end{figure}
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{3.91cm}|L{5.47cm}|L{5.47cm}|}
+\caption{Ma trận phối hợp liên nhóm theo từng loại đầu mối ban đầu.} \\
+\hline
+\centering \textbf{Loại đầu mối ban đầu} & \centering \textbf{Chuỗi nhóm phối hợp} & \centering\arraybackslash \textbf{Kết quả mục tiêu thu về} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Loại đầu mối ban đầu} & \centering \textbf{Chuỗi nhóm phối hợp} & \centering\arraybackslash \textbf{Kết quả mục tiêu thu về} \\
+\hline
+\endhead
+Tên miền tổ chức & Nhóm \texttt{01} $\rightarrow$ Nhóm \texttt{02} $\rightarrow$ Nhóm \texttt{06} $\rightarrow$ Nhóm \texttt{07} & Bản đồ \texttt{subdomain} sống, \texttt{port} mở, kho mã nguồn rò rỉ và \texttt{metadata} tài liệu \\ \hline
+Địa chỉ IP máy chủ & Nhóm \texttt{02} $\rightarrow$ Nhóm \texttt{01} $\rightarrow$ Nhóm \texttt{08} & Danh sách dịch vụ, \texttt{SSL/\allowbreak TLS certific\allowbreak ate}, tên miền trỏ chung và đồ thị ASN \\ \hline
+Email và username & Nhóm \texttt{03} $\rightarrow$ Nhóm \texttt{04} $\rightarrow$ Nhóm \texttt{06} & Hồ sơ nền tảng đã đăng ký, dòng thời gian bài đăng và lịch sử rò rỉ \\ \hline
+Hình ảnh và tài liệu & Nhóm \texttt{07} $\rightarrow$ Nhóm \texttt{05} $\rightarrow$ Nhóm \texttt{03} & Thông tin tác giả, phần mềm tạo tệp, tọa độ đối chiếu và tài khoản liên quan \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\section{Bảng tra cứu nhanh toàn bộ 44 công cụ}
+
+Toàn bộ \texttt{44} công cụ được tách thành hai bảng tra cứu theo giao thức vận hành thực tế gồm nhóm \texttt{CLI/API} thực thi từ terminal (\texttt{22} công cụ) và nhóm \texttt{Web/\allowbreak Dork/\allowbreak GUI} thao tác qua trình duyệt và giao diện đồ họa (\texttt{22} công cụ).
+
+\needspace{2\baselineskip}
+
+\subsection{Bảng tra cứu lệnh CLI và API (\texttt{22} công cụ)}
+
+Bảng 4 tổng hợp lệnh thực thi chuẩn và định dạng xuất của \texttt{22} công cụ giao diện dòng lệnh và API.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{3.11cm}|L{2.90cm}|L{5.81cm}|C{2.90cm}|}
+\caption{Tra cứu nhanh lệnh thực thi chuẩn cho \texttt{22} công cụ CLI và API.} \\
+\hline
+\centering \textbf{Công cụ} & \centering \textbf{Đầu vào} & \centering \textbf{Lệnh thực thi chuẩn} & \centering\arraybackslash \textbf{Định dạng xuất} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Công cụ} & \centering \textbf{Đầu vào} & \centering \textbf{Lệnh thực thi chuẩn} & \centering\arraybackslash \textbf{Định dạng xuất} \\
+\hline
+\endhead
+\texttt{Subfinder} & Tên miền & \texttt{subfinder -\allowbreak d nmap.\allowbreak org -\allowbreak silent -\allowbreak json -\allowbreak o subfinder.\allowbreak json} & JSONL \\ \hline
+\texttt{Amass} & Tên miền & \texttt{amass enum -\allowbreak passive -\allowbreak d nmap.\allowbreak org -\allowbreak timeout 2} & TXT \\ \hline
+\texttt{theHarve\allowbreak ster} & Tên miền & \texttt{theHarve\allowbreak ster -\allowbreak d nmap.\allowbreak org -\allowbreak b certspot\allowbreak ter,\allowbreak rapiddns,\allowbreak urlscan,\allowbreak duckduck\allowbreak go} & JSON, XML \\ \hline
+\texttt{httpx-\allowbreak toolkit} & Danh sách host & \texttt{httpx-\allowbreak toolkit -\allowbreak l hosts.\allowbreak txt -\allowbreak silent -\allowbreak status-\allowbreak code -\allowbreak title -\allowbreak json} & JSONL \\ \hline
+\texttt{crt.\allowbreak sh} & Tên miền & \texttt{curl -\allowbreak s "https:/\allowbreak /\allowbreak crt.\allowbreak sh/\allowbreak ?q=\%25.\allowbreak nmap.\allowbreak org\&output=json"} & JSON \\ \hline
+\texttt{URLScan} & URL, tên miền & \texttt{curl -\allowbreak s "https:/\allowbreak /\allowbreak urlscan.\allowbreak io/\allowbreak api/\allowbreak v1/\allowbreak search/\allowbreak ?q=domain:nmap.\allowbreak org"} & JSON \\ \hline
+\texttt{Wayback Machine} & Tên miền & \texttt{curl -\allowbreak s "https:/\allowbreak /\allowbreak web.\allowbreak archive.\allowbreak org/\allowbreak cdx/\allowbreak search/\allowbreak cdx?url=*.\allowbreak nmap.\allowbreak org\&output=json"} & JSON \\ \hline
+\texttt{Shodan} & Địa chỉ IP & \texttt{shodan host 45.\allowbreak 33.\allowbreak 32.\allowbreak 156} & JSON, TXT \\ \hline
+\texttt{Censys} & Địa chỉ IP & \texttt{curl -\allowbreak H "Authoriz\allowbreak ation: Bearer <TOKEN>" https:/\allowbreak /\allowbreak api.\allowbreak platform.\allowbreak censys.\allowbreak io/\allowbreak v3/\allowbreak global/\allowbreak asset/\allowbreak host/\allowbreak 45.\allowbreak 33.\allowbreak 32.\allowbreak 156} & JSON \\ \hline
+\texttt{Maigret} & Username & \texttt{maigret osinlab3\allowbreak 53 -\allowbreak -\allowbreak top-\allowbreak sites 50 -\allowbreak -\allowbreak timeout 10} & JSON \\ \hline
+\texttt{Sherlock} & Username & \texttt{sherlock osinlab3\allowbreak 53 -\allowbreak -\allowbreak timeout 10 -\allowbreak -\allowbreak output sherlock.\allowbreak txt} & TXT, CSV \\ \hline
+\texttt{Holehe} & Email & \texttt{holehe osintlab\allowbreak 123@protonma\allowbreak il.\allowbreak com -\allowbreak -\allowbreak no-\allowbreak color} & TXT, CSV \\ \hline
+\texttt{Instaloa\allowbreak der} & Username & \texttt{instaloa\allowbreak der -\allowbreak -\allowbreak no-\allowbreak videos -\allowbreak -\allowbreak no-\allowbreak compress-\allowbreak json -\allowbreak -\allowbreak count 20 osinlab3\allowbreak 53} & JSON \\ \hline
+\texttt{Gitleaks} & Kho Git & \texttt{gitleaks detect -\allowbreak -\allowbreak source .\allowbreak /\allowbreak repo-\allowbreak thu-\allowbreak nghiem-\allowbreak v2 -\allowbreak f json -\allowbreak r out.\allowbreak json} & JSON \\ \hline
+\texttt{TruffleH\allowbreak og} & Kho Git & \texttt{truffleh\allowbreak og git file:/\allowbreak /\allowbreak .\allowbreak /\allowbreak repo-\allowbreak thu-\allowbreak nghiem-\allowbreak v2 -\allowbreak -\allowbreak no-\allowbreak verifica\allowbreak tion -\allowbreak -\allowbreak json > truffle.\allowbreak jsonl} & JSONL \\ \hline
+\texttt{ExifTool} & Tệp tin & \texttt{exiftool -\allowbreak j -\allowbreak a -\allowbreak u company\_\allowbreak profile.\allowbreak pdf > metadata.\allowbreak json} & JSON \\ \hline
+\texttt{MAT2} & Tệp tin & \texttt{mat2 -\allowbreak -\allowbreak show company\_\allowbreak profile.\allowbreak pdf} & TXT \\ \hline
+\texttt{Metagoof\allowbreak il} & Tên miền & \texttt{metagoof\allowbreak il -\allowbreak d nmap.\allowbreak org -\allowbreak t pdf -\allowbreak l 10 -\allowbreak n 2 -\allowbreak o .\allowbreak /\allowbreak docs} & HTML, TXT \\ \hline
+\texttt{pdfinfo} & Tệp PDF & \texttt{pdfinfo company\_\allowbreak profile.\allowbreak pdf} & TXT \\ \hline
+\texttt{SpiderFo\allowbreak ot} & Tên miền & \texttt{spiderfo\allowbreak ot -\allowbreak s scanme.\allowbreak nmap.\allowbreak org -\allowbreak m sfp\_\allowbreak dnsresol\allowbreak ve,\allowbreak sfp\_\allowbreak whois,\allowbreak sfp\_\allowbreak crt -\allowbreak q} & JSON, TXT \\ \hline
+\texttt{Recon-\allowbreak ng} & Tên miền & \texttt{recon-\allowbreak ng -\allowbreak r recon\_\allowbreak bench.\allowbreak rc} & SQLite, CSV \\ \hline
+\texttt{OnionScan} & Địa chỉ \texttt{.\allowbreak onion} & \texttt{onionscan -\allowbreak -\allowbreak jsonRepo\allowbreak rt <service>.\allowbreak onion > onionscan.\allowbreak json} & JSON \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\subsection{Bảng tra cứu truy vấn Web, Dork và giao diện (\texttt{22} công cụ)}
+
+Bảng 5 tổng hợp thao tác và truy vấn mẫu cho \texttt{22} công cụ nền web và giao diện đồ họa.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{2.84cm}|L{2.51cm}|L{4.68cm}|L{4.68cm}|}
+\caption{Tra cứu nhanh truy vấn mẫu cho \texttt{22} công cụ Web, Dork và GUI.} \\
+\hline
+\centering \textbf{Công cụ} & \centering \textbf{Đầu vào} & \centering \textbf{Truy vấn mẫu và thao tác chuẩn} & \centering\arraybackslash \textbf{Dữ liệu thu về} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Công cụ} & \centering \textbf{Đầu vào} & \centering \textbf{Truy vấn mẫu và thao tác chuẩn} & \centering\arraybackslash \textbf{Dữ liệu thu về} \\
+\hline
+\endhead
+\texttt{BuiltWith} & Tên miền & Tra cứu \texttt{https:/\allowbreak /\allowbreak builtwith.\allowbreak com/\allowbreak nmap.\allowbreak org} & Ngăn xếp công nghệ, máy chủ web \\ \hline
+\texttt{FOFA} & Tên miền, IP & Truy vấn \texttt{ip="45.\allowbreak 33.\allowbreak 32.\allowbreak 156" \&\& port="80"} & Dịch vụ phơi lộ, \texttt{HTTP header} \\ \hline
+\texttt{GreyNoise} & Địa chỉ IP & Truy vấn \texttt{https:/\allowbreak /\allowbreak viz.\allowbreak greynoise.\allowbreak io/\allowbreak ip/\allowbreak 45.\allowbreak 33.\allowbreak 32.\allowbreak 156} & Nhãn nhiễu quét Internet nền \\ \hline
+\texttt{LeakIX} & Tên miền, IP & Truy vấn \texttt{ip:45.\allowbreak 33.\allowbreak 32.\allowbreak 156} trên cổng Web & Dịch vụ cấu hình sai, tệp lộ \\ \hline
+\texttt{Hunter.\allowbreak io} & Tên miền & Tìm kiếm \texttt{nmap.\allowbreak org} ở mục tìm kiếm theo tên miền & Mẫu đặt tên email doanh nghiệp \\ \hline
+\texttt{EmailRep} & Email & Tra cứu \texttt{https:/\allowbreak /\allowbreak emailrep.\allowbreak io/\allowbreak osintlab\allowbreak 123@protonma\allowbreak il.\allowbreak com} & Điểm uy tín và hồ sơ liên kết \\ \hline
+\texttt{Social Searcher} & Từ khóa & Nhập từ khóa tại thanh tìm kiếm, chọn mạng nguồn & Bài đăng công khai và sắc thái \\ \hline
+\texttt{OSINT Industri\allowbreak es} & Email, SĐT & Nhập định danh vào thanh tìm kiếm Web Portal & Danh sách tài khoản liên kết MXH \\ \hline
+\texttt{X Advanced Search} & Từ khóa, user & Truy vấn \texttt{from:osinlab3\allowbreak 53 since:2026-\allowbreak 01-\allowbreak 01} & Bài đăng theo mốc thời gian \\ \hline
+\texttt{Google Lens} & Tệp ảnh & Tải ảnh cắt vùng mục tiêu lên giao diện Web & Thực thể tương đồng và nguồn gốc \\ \hline
+\texttt{Yandex Images} & Tệp ảnh & Tải ảnh lên mục tìm kiếm bằng hình ảnh & Kiến trúc, địa điểm và ảnh tương tự \\ \hline
+\texttt{TinEye} & Tệp ảnh, URL & Tải ảnh lên trang chủ để đối chiếu chỉ mục & Thời điểm xuất hiện và bản gốc ảnh \\ \hline
+\texttt{GeoSpy AI} & Tệp ảnh & Tải ảnh ngoại cảnh đã che thông tin nhạy cảm & Tọa độ ước lượng và độ tin cậy \\ \hline
+\texttt{SunCalc} & Tọa độ, ngày & Nhập tọa độ địa lý và ngày giờ chụp trên bản đồ & Góc phương vị và độ cao bóng nắng \\ \hline
+\texttt{GitHub Dorking} & Từ khóa, org & Truy vấn \texttt{org:nmap filename:.\allowbreak env} & Tệp cấu hình và khóa bí mật lộ \\ \hline
+\texttt{Grep.\allowbreak app} & Biểu thức mã & Tìm chuỗi mẫu trên khung tìm kiếm biểu thức chính quy & Kho mã nguồn công khai chứa mẫu \\ \hline
+\texttt{HaveIBee\allowbreak nPwned} & Email & Kiểm tra địa chỉ email trên trang chủ dịch vụ & Danh sách sự cố rò rỉ đã ghi nhận \\ \hline
+\texttt{Maltego CE} & Thực thể gốc & Chọn thực thể \texttt{Domain}, chạy bộ biến đổi chuẩn & Đồ thị quan hệ nút và cạnh \\ \hline
+\texttt{OSINT Framework} & Chủ đề tìm & Mở cây thư mục phân loại theo loại đầu mối & Danh sách công cụ chuyên biệt theo nhánh \\ \hline
+\texttt{Google Dorks} & Tên miền & Truy vấn \texttt{site:nmap.\allowbreak org (ext:pdf OR inurl:download)} & Tệp tài liệu và đường dẫn lập chỉ mục \\ \hline
+\texttt{Ahmia} & Từ khóa & Tìm từ khóa an toàn trên \texttt{https:/\allowbreak /\allowbreak ahmia.\allowbreak fi} & Địa chỉ \texttt{.\allowbreak onion} đã lọc vi phạm \\ \hline
+\texttt{Intellig\allowbreak ence X} & Tên miền, email & Nhập đầu mối tra cứu kho lưu trữ đa nguồn & Tài liệu rò rỉ lịch sử và chỉ mục Dark Web \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\section{Tình trạng vận hành, mức tương tác và ràng buộc môi trường}
+
+Bảng 6 phân bổ đầy đủ \texttt{44/44} công cụ theo môi trường thực thi, mức độ tương tác với mục tiêu và ràng buộc chi phí tại phòng lab.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{3.68cm}|L{3.68cm}|L{3.68cm}|L{3.68cm}|}
+\caption{Phân bổ \texttt{44/44} công cụ theo môi trường vận hành, mức tương tác và chi phí.} \\
+\hline
+\centering \textbf{Nhóm môi trường} & \centering \textbf{Danh sách công cụ} & \centering \textbf{Mức tương tác} & \centering\arraybackslash \textbf{Chi phí và lưu ý vận hành} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Nhóm môi trường} & \centering \textbf{Danh sách công cụ} & \centering \textbf{Mức tương tác} & \centering\arraybackslash \textbf{Chi phí và lưu ý vận hành} \\
+\hline
+\endhead
+Dịch vụ tra cứu Web mở & \texttt{crt.\allowbreak sh}, \texttt{Wayback Machine}, \texttt{Google Lens}, \texttt{Yandex Images}, \texttt{TinEye}, \texttt{GeoSpy AI}, \texttt{SunCalc}, \texttt{GitHub Dorking}, \texttt{Grep.\allowbreak app}, \texttt{Maltego CE}, \texttt{OSINT Framework} & Thụ động & Miễn phí bản tiêu chuẩn; \texttt{Maltego CE} giới hạn \texttt{12} thực thể mỗi lượt Transform \\ \hline
+Giới hạn hạn mức API và gói phí & \texttt{URLScan}, \texttt{BuiltWith}, \texttt{Shodan}, \texttt{Censys}, \texttt{FOFA}, \texttt{GreyNoise}, \texttt{LeakIX}, \texttt{Hunter.\allowbreak io}, \texttt{EmailRep}, \texttt{Social Searcher}, \texttt{OSINT Industri\allowbreak es}, \texttt{HaveIBee\allowbreak nPwned}, \texttt{SpiderFo\allowbreak ot}, \texttt{Intellig\allowbreak ence X} & Thụ động & Phân tầng \texttt{Freemium} và trả phí; nạp khóa API qua biến môi trường và cài cơ chế dự phòng \\ \hline
+Phụ thuộc phiên đăng nhập và CAPTCHA & \texttt{Instaloa\allowbreak der}, \texttt{X Advanced Search}, \texttt{Metagoof\allowbreak il}, \texttt{Google Dorks} & Thụ động qua tìm kiếm công khai & Miễn phí; chạy trong \texttt{Firefox Container} cô lập và giãn nhịp truy vấn tránh chặn Tor \\ \hline
+Môi trường mạng ẩn danh Tor & \texttt{Ahmia}, \texttt{OnionScan} & Thụ động (\texttt{OnionScan} truy vấn dịch vụ ẩn) & Miễn phí; truy cập \texttt{.\allowbreak onion} bên trong \texttt{Whonix} kèm \texttt{snapshot} sạch \\ \hline
+\end{longtable}}
+
+\end{document}

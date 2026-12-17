@@ -1,0 +1,616 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[fontsize=13pt]{fontsize}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.88]
+
+\usepackage{amsmath,amssymb}
+\usepackage[top=2.0cm, bottom=2.0cm, left=2.2cm, right=2.0cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\raggedbottom
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\setlist{nosep, parsep=0pt, topsep=2pt, partopsep=0pt, itemsep=1pt}
+\emergencystretch=2.2em
+
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds, calc}
+\usepackage[most]{tcolorbox}
+
+\usepackage{caption}
+\captionsetup{
+  font={small,stretch=1.15},
+  labelfont=bf,
+  justification=centering
+}
+\captionsetup[table]{position=top, skip=6pt}
+\captionsetup[figure]{position=bottom, skip=6pt}
+
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{14pt}{18pt}\selectfont}
+  {\thesection.}
+  {0.6em}
+  {}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{13pt}{17pt}\selectfont}
+  {\thesubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\bfseries\fontsize{13pt}{16pt}\selectfont}
+  {\thesubsubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\thepage}
+
+\definecolor{codebg}{RGB}{248, 249, 250}
+\definecolor{codeborder}{RGB}{208, 215, 222}
+\definecolor{codekw}{RGB}{0, 51, 153}
+\definecolor{codecomment}{RGB}{42, 122, 68}
+\definecolor{codestring}{RGB}{163, 21, 21}
+\definecolor{codenum}{RGB}{110, 118, 129}
+
+\newtcolorbox{codebox}{
+  breakable,
+  enhanced,
+  colback=codebg,
+  colframe=codeborder,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=3pt,
+  bottom=3pt,
+  before skip=4pt,
+  after skip=4pt,
+  before upper={\setstretch{1.05}\fontsize{9.5pt}{11.5pt}\selectfont\ttfamily}
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+\newcommand{\labfig}[4][0.92\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
+    \fbox{\includegraphics[width=#1,height=0.27\textheight,keepaspectratio]{#2}}%
+    \caption{#3}
+    \label{#4}
+  \end{figure}%
+}
+
+\begin{document}
+
+
+\begin{center}
+
+  {\lineskiplimit=-5pt
+
+   \fontsize{15pt}{20pt}\selectfont\bfseries NHÓM 07: PHÂN TÍCH METADATA VÀ TÀI LIỆU\par}
+
+\end{center}
+
+\vspace{4pt}
+
+Nhóm công cụ này tập trung trích xuất, kiểm tra và làm sạch siêu dữ liệu nhúng trong tệp tin công khai như PDF, tài liệu văn phòng và hình ảnh. Trong quy trình đánh giá an toàn thông tin theo phương pháp OSINT thụ động, nhóm công cụ này giúp nhận diện thông tin kỹ thuật rò rỉ từ tệp tin do tổ chức tự phát hành như tên tài khoản tạo tệp, phần mềm biên soạn, phiên bản hệ điều hành, tọa độ ảnh mẫu cùng múi giờ xuất bản, đồng thời hỗ trợ đội ngũ phòng thủ rà soát và gỡ bỏ \texttt{metadata} nhạy cảm trước khi công bố tài liệu ra ngoài.
+
+\needspace{2\baselineskip}
+
+\section{Bảng so sánh tổng quan}
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{2.65cm}|L{4.87cm}|C{1.24cm}|L{1.90cm}|L{3.94cm}|}
+\caption{Bảng tổng hợp thông tin.} \\
+\hline
+\centering \textbf{Công cụ} & \centering \textbf{Loại nguồn dữ liệu} & \centering \textbf{Giao diện} & \centering \textbf{Nhu cầu khóa API} & \centering\arraybackslash \textbf{Trường hợp sử dụng tiêu biểu} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Công cụ} & \centering \textbf{Loại nguồn dữ liệu} & \centering \textbf{Giao diện} & \centering \textbf{Nhu cầu khóa API} & \centering\arraybackslash \textbf{Trường hợp sử dụng tiêu biểu} \\
+\hline
+\endhead
+ExifTool & Ảnh, PDF, Office, âm thanh, video & CLI & Không & Đọc, lọc và xuất \texttt{metadata} từ tệp đơn lẻ lẫn thư mục lớn \\ \hline
+MAT2 & Ảnh, PDF, Office, tệp nén, đa phương tiện & CLI và GUI & Không & Kiểm tra và làm sạch \texttt{metadata} phục vụ phòng thủ rò rỉ dữ liệu \\ \hline
+Metagoofil & Tài liệu công khai theo tên miền mục tiêu & CLI & Không & Tự động tìm kiếm, tải về và tổng hợp \texttt{metadata} tài liệu theo tên miền \\ \hline
+pdfinfo & Tệp tin định dạng PDF & CLI & Không & Trích xuất nhanh cấu trúc trang, tác giả, trình tạo và thời gian tạo PDF \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\clearpage
+\section{ExifTool}
+
+\needspace{2\baselineskip}
+
+\subsection{Giới thiệu và cơ chế hoạt động}
+
+ExifTool là bộ công cụ mã nguồn mở viết bằng Perl do Phil Harvey phát triển, chuyên đọc, ghi và chỉnh sửa \texttt{metadata} trên hàng trăm định dạng tệp tin khác nhau. Về cơ chế hoạt động, ExifTool phân tích trực tiếp cấu trúc nhị phân của tệp tin theo từng chuẩn tiêu đề như EXIF, IPTC, XMP, ICC Profile, GPS, PDF Info Dictionary và thuộc tính OLE/OOXML. Công cụ hoạt động ngoại tuyến trên tệp cục bộ, không gửi truy vấn ra mạng bên ngoài, bảo đảm tính thụ động và bảo toàn nguyên vẹn dữ liệu mẫu khi chỉ thực hiện thao tác đọc.
+
+\needspace{2\baselineskip}
+
+\subsection{Cài đặt và điều kiện vận hành}
+
+ExifTool được tích hợp sẵn trong kho lưu trữ chuẩn của Kali Linux và chạy trực tiếp trên nền tảng Perl mà không yêu cầu khóa API, hạn mức truy vấn hay kết nối Internet.
+
+\begin{codebox}
+\begin{verbatim}
+sudo apt update
+sudo apt install -y libimage-exiftool-perl
+exiftool -ver
+\end{verbatim}
+\end{codebox}
+
+Điều kiện vận hành khuyến nghị là lưu trữ tệp mục tiêu trong thư mục cô lập, tính sẵn \texttt{hash SHA-\allowbreak 256} trước khi phân tích để phục vụ kiểm chứng tính toàn vẹn bằng chứng.
+
+\needspace{2\baselineskip}
+
+\subsection{Cú pháp cơ bản và tham số quan trọng}
+
+Các mẫu lệnh cơ bản theo từng tình huống áp dụng khi trích xuất, lọc trường và làm sạch \texttt{metadata} bằng ExifTool:
+
+\begin{codebox}
+\begin{verbatim}
+# Trích xuất toàn bộ metadata kèm tên nhóm chuẩn và lưu ra tệp JSON
+exiftool -a -u -g1 -s -json anh_mau.jpg > exif_anh_mau.json
+
+# Quét đệ quy thư mục tài liệu PDF, trích xuất thông tin tác giả và xuất sang CSV
+exiftool -r -ext pdf -Author -Creator -Producer -CreateDate -csv ./tai_lieu_mau/ >
+  metadata_pdf.csv
+
+# Lọc riêng thông số thiết bị, thời gian chụp và tọa độ GPS từ thư mục ảnh JPEG
+exiftool -r -ext jpg -Make -Model -DateTimeOriginal -GPSLatitude -GPSLongitude
+  ./thu_muc_anh/
+
+# Kiểm tra nhanh toàn bộ thẻ metadata ngắn gọn của tệp tài liệu văn phòng Word
+exiftool -a -s company_profile.docx
+
+# Xóa các trường metadata có thể chỉnh sửa trên ảnh mẫu trước khi phát hành công khai
+exiftool -all= anh_mau.jpg
+\end{verbatim}
+\end{codebox}
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{2.65cm}|L{12.31cm}|}
+\caption{Bảng tổng hợp thông tin.} \\
+\hline
+\centering \textbf{Tham số} & \centering\arraybackslash \textbf{Chức năng chính} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Tham số} & \centering\arraybackslash \textbf{Chức năng chính} \\
+\hline
+\endhead
+\texttt{-\allowbreak a} & Cho phép hiển thị cả các thẻ trùng tên nhằm tránh bỏ sót trường dữ liệu \\ \hline
+\texttt{-\allowbreak u} & Hiển thị các thẻ chưa được định nghĩa trong từ điển tiêu chuẩn \\ \hline
+\texttt{-\allowbreak g1} & Nhóm kết quả theo từng chuẩn kỹ thuật như EXIF, XMP, File, Composite \\ \hline
+\texttt{-\allowbreak s} & In tên thẻ ngắn gọn theo chuẩn máy đọc, thuận tiện cho xử lý tự động bằng script \\ \hline
+\texttt{-\allowbreak json} & Xuất kết quả ở định dạng JSON chuẩn \\ \hline
+\texttt{-\allowbreak r} & Quét đệ quy toàn bộ thư mục con \\ \hline
+\texttt{-\allowbreak ext} & Giới hạn phần mở rộng tệp cần xử lý khi quét hàng loạt \\ \hline
+\texttt{-\allowbreak csv} & Xuất bảng tổng hợp định dạng CSV cho nhiều tệp cùng lúc \\ \hline
+\texttt{-\allowbreak all=} & Xóa các trường \texttt{metadata} có thể chỉnh sửa khi cần làm sạch tệp tin \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\subsection{Ví dụ câu lệnh và đầu ra minh họa}
+
+Ví dụ dưới đây minh họa thao tác tính \texttt{hash SHA-\allowbreak 256} và trích xuất \texttt{metadata} từ ảnh mẫu \texttt{anh\_\allowbreak mau.\allowbreak jpg}; khi triển khai đánh giá chính thức, người thực hiện thay thế bằng tệp tài liệu cùng hình ảnh hợp pháp thuộc phạm vi kiểm thử của nhóm.
+
+\begin{codebox}
+\begin{verbatim}
+sha256sum anh_mau.jpg
+exiftool -a -g1 -s -json anh_mau.jpg
+\end{verbatim}
+\end{codebox}
+
+\begin{codebox}
+\begin{verbatim}
+[
+  {
+    "SourceFile": "anh_mau.jpg",
+    "File": {
+      "FileName": "anh_mau.jpg",
+      "FileSize": "184 kB",
+      "FileType": "JPEG",
+      "MIMEType": "image/jpeg"
+    },
+    "IFD0": {
+      "Make": "Canon",
+      "Model": "Canon EOS M50",
+      "Software": "Adobe Photoshop 24.0 (Windows)"
+    },
+    "ExifIFD": {
+      "DateTimeOriginal": "2025:11:14 09:42:18",
+      "OffsetTimeOriginal": "+07:00"
+    },
+    "GPS": {
+      "GPSLatitudeRef": "North",
+      "GPSLatitude": "21 deg 1' 42.10\" N",
+      "GPSLongitudeRef": "East",
+      "GPSLongitude": "105 deg 51' 15.20\" E"
+    }
+  }
+]
+\end{verbatim}
+\end{codebox}
+
+Số liệu đo kiểm thời gian thực thi, mã thoát và mức độ phát hiện trường \texttt{metadata} của ExifTool trên mục tiêu thử nghiệm được tổng hợp tại danh-gia-15-cong-cu.md.
+
+\needspace{2\baselineskip}
+
+\subsection{Phân tích kết quả}
+
+Trường \texttt{Software} cho thấy ảnh được xử lý trên hệ điều hành Windows bằng bộ công cụ Adobe Photoshop 24.0, cung cấp manh mối về phần mềm văn phòng nội bộ. Trường \texttt{DateTimeOriginal} kết hợp \texttt{OffsetTimeOriginal} xác định mốc thời gian chụp theo múi giờ \texttt{+07:00}. Các trường thuộc nhóm \texttt{GPS} cho phép đối chiếu trực tiếp sang công cụ bản đồ mở để xác định vị trí địa lý nơi tạo ảnh, từ đó chuyển tiếp sang bước phân tích GEOINT và tổng hợp vào hồ sơ phát hiện rò rỉ.
+
+\needspace{2\baselineskip}
+
+\subsection{Hạn chế và lưu ý đạo đức}
+
+ExifTool có thể gặp sai số khi \texttt{metadata} bị chỉnh sửa chủ ý bởi tác giả và khi nền tảng mạng xã hội tự động nén, xóa sạch dữ liệu nhúng trước lúc tải xuống, dẫn tới kết quả trống và phát sinh nhận định thiếu chính xác. Khi thao tác, người thực hiện cần tuân thủ phạm vi ROE đã phê duyệt, chỉ thu thập tệp công khai thuộc tài sản mục tiêu, không khai thác dữ liệu cá nhân ngoài phạm vi đánh giá theo Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân, đồng thời giữ bản sao gốc chỉ đọc để tránh ghi đè bằng chứng.
+
+\needspace{2\baselineskip}
+
+\clearpage
+\section{MAT2}
+
+\needspace{2\baselineskip}
+
+\subsection{Giới thiệu và cơ chế hoạt động}
+
+MAT2, viết tắt của Metadata Anonymisation Toolkit 2, là công cụ mã nguồn mở phát triển bằng Python, hướng tới kiểm tra và loại bỏ \texttt{metadata} khỏi nhiều định dạng tệp tin phổ biến như JPEG, PNG, PDF, DOCX, XLSX, MP3, MP4 và kho lưu trữ ZIP. Cơ chế của MAT2 dựa trên các bộ phân tích chuyên biệt như \texttt{mutagen}, \texttt{pycairo}, \texttt{poppler} và \texttt{exiftool} làm thư viện nền để đọc danh sách trường ẩn, sau đó tái tạo tệp tin sạch mới mang hậu tố \texttt{.cleaned} thay vì ghi đè trực tiếp lên tệp gốc. Trong quy trình OSINT và phòng thủ, MAT2 đóng vai trò kép: kiểm toán nhanh dữ liệu thừa và đề xuất biện pháp khắc phục trực tiếp cho đội ngũ quản trị nội dung.
+
+\needspace{2\baselineskip}
+
+\subsection{Cài đặt và điều kiện vận hành}
+
+MAT2 có sẵn trên kho gói chuẩn của Kali Linux, hoạt động ngoại tuyến và không cần khóa API.
+
+\begin{codebox}
+\begin{verbatim}
+sudo apt update
+sudo apt install -y mat2
+mat2 --version
+\end{verbatim}
+\end{codebox}
+
+Cần bảo đảm hệ thống cài đủ các gói phụ thuộc xử lý PDF và đồ họa gồm \texttt{gir1.\allowbreak 2-\allowbreak poppler-\allowbreak 0.\allowbreak 18}, \texttt{python3-\allowbreak cairo} và \texttt{libimage-\allowbreak exiftool-\allowbreak perl} để hỗ trợ đầy đủ định dạng tài liệu văn phòng.
+
+\needspace{2\baselineskip}
+
+\subsection{Cú pháp cơ bản và tham số quan trọng}
+
+Các mẫu lệnh cơ bản phục vụ kiểm tra trạng thái phụ thuộc, soi trường ẩn và làm sạch \texttt{metadata} bằng MAT2:
+
+\begin{codebox}
+\begin{verbatim}
+# Kiểm tra tình trạng sẵn sàng của thư viện phụ thuộc theo từng định dạng tệp
+mat2 --check-dependencies
+
+# Hiển thị danh sách metadata có thể gây rò rỉ mà không sửa tệp gốc
+mat2 --show company_profile.pdf
+
+# Làm sạch metadata theo chế độ mặc định và tạo bản sao mới mang hậu tố .cleaned
+mat2 company_profile.pdf
+
+# Làm sạch ở mức nhẹ nhằm giữ nguyên lớp văn bản và định dạng PDF gốc
+mat2 --lightweight company_profile.pdf
+
+# Làm sạch trực tiếp lên tệp ảnh gốc kèm nhật ký từng bước xử lý
+mat2 -V --inplace anh_cong_bo.jpg
+\end{verbatim}
+\end{codebox}
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{4.60cm}|L{10.36cm}|}
+\caption{Bảng tổng hợp thông tin.} \\
+\hline
+\centering \textbf{Tham số} & \centering\arraybackslash \textbf{Chức năng chính} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Tham số} & \centering\arraybackslash \textbf{Chức năng chính} \\
+\hline
+\endhead
+\texttt{-\allowbreak s}, \texttt{-\allowbreak -\allowbreak show} & Hiển thị danh sách \texttt{metadata} có hại tìm thấy mà không tạo tệp mới \\ \hline
+\texttt{-\allowbreak L}, \texttt{-\allowbreak -\allowbreak lightweight} & Làm sạch \texttt{metadata} mức nhẹ, giữ tối đa khả năng đọc và định dạng gốc \\ \hline
+\texttt{-\allowbreak -\allowbreak inplace} & Ghi đè trực tiếp lên tệp ban đầu sau khi xóa \texttt{metadata} \\ \hline
+\texttt{-\allowbreak V}, \texttt{-\allowbreak -\allowbreak verbose} & Hiển thị đầy đủ từng bước xử lý để ghi nhận vào \texttt{log} kiểm thử \\ \hline
+\texttt{-\allowbreak -\allowbreak check-\allowbreak dependencies} & Kiểm tra tình trạng sẵn sàng của các thư viện phụ thuộc theo từng định dạng \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\subsection{Ví dụ câu lệnh và đầu ra minh họa}
+
+Quy trình dưới đây minh họa bước kiểm tra và làm sạch \texttt{metadata} trên tệp mẫu \texttt{company\_\allowbreak profile.\allowbreak pdf}; khi áp dụng đánh giá, người thực hiện thay thế bằng tài liệu công khai hợp pháp thuộc phạm vi kiểm thử của nhóm.
+
+\begin{codebox}
+\begin{verbatim}
+mat2 --show company_profile.pdf
+mat2 company_profile.pdf
+mat2 --show company_profile.cleaned.pdf
+\end{verbatim}
+\end{codebox}
+
+\begin{codebox}
+\begin{verbatim}
+[+] Metadata for company_profile.pdf:
+  Author: nguyen.van.a
+  Creator: Microsoft Word 2019
+  Producer: Microsoft Print to PDF
+  CreationDate: D:20251002141500+07'00'
+  ModDate: D:20251002142012+07'00'
+
+[+] No metadata found in company_profile.cleaned.pdf.
+\end{verbatim}
+\end{codebox}
+
+\needspace{2\baselineskip}
+
+\subsection{Phân tích kết quả}
+
+Trường \texttt{Author: nguyen.\allowbreak van.\allowbreak a} tiết lộ quy ước đặt tên tài khoản nội bộ dạng \texttt{ho.\allowbreak ten\_\allowbreak dem.\allowbreak ten}, đây là dữ liệu quan trọng để đối chiếu sang bước kiểm tra cấu trúc email doanh nghiệp ở các nhóm thu thập định danh. Trường \texttt{Creator} và \texttt{Producer} cho thấy môi trường biên soạn sử dụng Microsoft Word 2019 trên Windows. Sau khi chạy MAT2, tệp \texttt{company\_\allowbreak profile.\allowbreak cleaned.\allowbreak pdf} xác nhận đã loại bỏ toàn bộ siêu dữ liệu nhạy cảm, giúp chứng minh khả năng khắc phục cụ thể trong báo cáo khuyến nghị.
+
+\needspace{2\baselineskip}
+
+\subsection{Hạn chế và lưu ý đạo đức}
+
+Ở chế độ mặc định với tệp PDF, MAT2 chuyển đổi trang tài liệu sang dạng ảnh nhúng trong PDF mới nên làm tăng dung lượng tệp và mất khả năng bôi đen văn bản; khi cần giữ định dạng văn bản gốc, người vận hành phải cân nhắc chế độ \texttt{-\allowbreak -\allowbreak lightweight} và kiểm tra lại bằng ExifTool để tránh \texttt{False Positive} về trạng thái sạch. Mọi tệp chứa thông tin nhân sự cần được lưu trữ hạn chế truy cập, xử lý đúng quy định tại Nghị định 13/2023/NĐ-CP và hủy bỏ sau khi kết thúc dự án theo thỏa thuận ROE.
+
+\needspace{2\baselineskip}
+
+\clearpage
+\section{Metagoofil}
+
+\needspace{2\baselineskip}
+
+\subsection{Giới thiệu và cơ chế hoạt động}
+
+Metagoofil là công cụ thu thập \texttt{metadata} tự động viết bằng Python, được thiết kế để tìm kiếm tài liệu công khai gắn với một tên miền mục tiêu thông qua truy vấn công cụ tìm kiếm, tải tệp về máy cục bộ rồi gọi bộ trích xuất siêu dữ liệu để tổng hợp danh sách người dùng, phần mềm, đường dẫn thư mục và địa chỉ email. Cơ chế vận hành của Metagoofil kết hợp kỹ thuật truy vấn lọc theo tên miền bằng \texttt{site:} cùng loại tệp bằng \texttt{filetype:pdf,doc,docx,xls,xlsx,ppt,pptx}, giúp tự động hóa giai đoạn thu thập tệp mẫu hàng loạt thay vì tìm kiếm thủ công từng liên kết.
+
+\needspace{2\baselineskip}
+
+\subsection{Cài đặt và điều kiện vận hành}
+
+Metagoofil có thể cài đặt từ kho gói Kali Linux và mã nguồn GitHub tương thích Python 3 do cộng đồng bảo mật duy trì. Công cụ không yêu cầu khóa API trả phí, song phụ thuộc chặt chẽ vào cơ chế \texttt{rate-limit} của công cụ tìm kiếm khi gửi nhiều truy vấn liên tiếp.
+
+\begin{codebox}
+\begin{verbatim}
+sudo apt update
+sudo apt install -y metagoofil
+metagoofil -h
+\end{verbatim}
+\end{codebox}
+
+Nên chuẩn bị sẵn thư mục đầu ra riêng cho từng phiên đánh giá và thiết lập khoảng trễ hợp lý giữa các truy vấn nhằm tránh bị máy chủ tìm kiếm tạm khóa địa chỉ IP.
+
+\needspace{2\baselineskip}
+
+\subsection{Cú pháp cơ bản và tham số quan trọng}
+
+Các mẫu lệnh cơ bản theo từng tình huống khi tìm kiếm và tải tài liệu công khai bằng Metagoofil:
+
+\begin{codebox}
+\begin{verbatim}
+# Tìm kiếm danh sách liên kết tài liệu PDF trên tên miền mục tiêu và xuất báo cáo HTML
+metagoofil -d nmap.org -t pdf -l 20 -f bao_cao_link.html
+
+# Tìm kiếm nhiều định dạng văn phòng và tải tối đa 10 tệp về thư mục riêng
+metagoofil -d nmap.org -t pdf,docx,xlsx -l 20 -n 10 -o ./ket_qua_metagoofil -w
+
+# Chèn độ trễ 5 giây giữa các truy vấn nhằm giảm nguy cơ bị công cụ tìm kiếm chặn IP
+metagoofil -d nmap.org -t pdf,pptx -l 30 -n 15 -e 5 -o ./tai_lieu_tai_ve -w
+
+# Thu thập bảng tính Excel và lưu báo cáo liên kết tổng hợp phục vụ rà soát
+metagoofil -d nmap.org -t xls,xlsx -l 25 -n 10 -e 4 -o ./bang_tinh -w -f
+  bang_tinh.html
+\end{verbatim}
+\end{codebox}
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{2.65cm}|L{12.31cm}|}
+\caption{Bảng tổng hợp thông tin.} \\
+\hline
+\centering \textbf{Tham số} & \centering\arraybackslash \textbf{Chức năng chính} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Tham số} & \centering\arraybackslash \textbf{Chức năng chính} \\
+\hline
+\endhead
+\texttt{-\allowbreak d} & Tên miền mục tiêu cần tìm kiếm tài liệu công khai \\ \hline
+\texttt{-\allowbreak t} & Danh sách phần mở rộng tệp cần thu thập, phân cách bằng dấu phẩy \\ \hline
+\texttt{-\allowbreak l} & Số lượng kết quả tìm kiếm tối đa lấy về cho mỗi loại tệp \\ \hline
+\texttt{-\allowbreak n} & Số lượng tệp tối đa được tải xuống máy cục bộ \\ \hline
+\texttt{-\allowbreak o} & Thư mục lưu trữ tệp tải về và báo cáo tổng hợp \\ \hline
+\texttt{-\allowbreak w} & Tự động tải tệp về thư mục chỉ định thay vì chỉ liệt kê đường dẫn URL \\ \hline
+\texttt{-\allowbreak e} & Thiết lập thời gian chờ tính bằng giây giữa các truy vấn để giảm nguy cơ dính \texttt{rate-\allowbreak limit} \\ \hline
+\texttt{-\allowbreak f} & Tên tệp lưu báo cáo danh sách liên kết và kết quả tổng hợp \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\subsection{Ví dụ câu lệnh và đầu ra minh họa}
+
+Đoạn lệnh sau minh họa quy trình tìm kiếm và tải tài liệu công khai trên tên miền phòng lab \texttt{nmap.org}; khi vận hành đánh giá, người thực hiện thay bằng tên miền hợp pháp thuộc phạm vi kiểm thử của nhóm và phân tích tiếp thư mục tải về bằng ExifTool.
+
+\begin{codebox}
+\begin{verbatim}
+metagoofil -d nmap.org -t pdf,docx -l 15 -n 5 -e 5 -o ./lab_docs -w
+\end{verbatim}
+\end{codebox}
+
+\begin{codebox}
+\begin{verbatim}
+[*] Searching for pdf files on nmap.org (limit: 15)
+[+] Found 3 URL(s):
+    https://nmap.org/docs/company_profile.pdf
+    https://nmap.org/docs/baocao_q3_2025.pdf
+    https://nmap.org/docs/huong_dan_su_dung.pdf
+[*] Downloading 3 file(s) to ./lab_docs ...
+[+] Saved: ./lab_docs/company_profile.pdf (245 KB)
+[+] Saved: ./lab_docs/baocao_q3_2025.pdf (412 KB)
+[+] Saved: ./lab_docs/huong_dan_su_dung.pdf (189 KB)
+[*] Summary: 3 downloaded, 0 failed.
+\end{verbatim}
+\end{codebox}
+
+Kết quả đo kiểm thời gian chạy, trạng thái giới hạn truy vấn và đánh giá khả năng tích hợp của Metagoofil được trình bày tại danh-gia-15-cong-cu.md.
+
+\needspace{2\baselineskip}
+
+\subsection{Phân tích kết quả}
+
+Danh sách URL thu được cho thấy cấu trúc thư mục công khai \texttt{/docs/} chứa nhiều tài liệu nội bộ và tài liệu giới thiệu. Khi kết hợp thư mục \texttt{./lab\_docs} với ExifTool ở bước tiếp theo, nhà phân tích có thể trích xuất đồng loạt danh sách tác giả, phiên bản bộ ứng dụng văn phòng cùng mẫu đường dẫn lưu trữ cục bộ như \texttt{C:\textbackslash Users\textbackslash .\allowbreak .\allowbreak .\allowbreak \textbackslash Documents\textbackslash }. Các thông tin này liên kết trực tiếp sang pha xây dựng bản đồ tổ chức, rà soát bề mặt tấn công kỹ thuật xã hội và kiểm tra xem thư mục \texttt{/docs/} có bật chế độ liệt kê danh sách tệp không mong muốn trên máy chủ web hay không.
+
+\needspace{2\baselineskip}
+
+\subsection{Hạn chế và lưu ý đạo đức}
+
+Metagoofil thường xuyên bị công cụ tìm kiếm chặn tự động bằng CAPTCHA và HTTP \texttt{status code} \texttt{429} khi gửi nhiều truy vấn trong thời gian ngắn, dẫn tới kết quả thiếu hụt. Ngoài ra, tệp tải về từ tên miền mục tiêu có thể chứa macro chưa xác minh, vì vậy cần đặt trong máy ảo cô lập và chỉ đọc \texttt{metadata} mà không mở trực tiếp bằng phần mềm văn phòng trên máy thật. Người thực hiện cần tuân thủ ToS của công cụ tìm kiếm, chỉ quét đúng tên miền nằm trong ROE và loại bỏ các tài liệu chứa dữ liệu cá nhân ngoài phạm vi đánh giá theo Nghị định 13/2023/NĐ-CP.
+
+\needspace{2\baselineskip}
+
+\clearpage
+\section{pdfinfo}
+
+\needspace{2\baselineskip}
+
+\subsection{Giới thiệu và cơ chế hoạt động}
+
+pdfinfo là tiện ích dòng lệnh gọn nhẹ thuộc bộ thư viện mã nguồn mở Poppler, chuyên đọc nhanh thông tin mô tả trong khối Document Information Dictionary và XMP \texttt{metadata} của tệp PDF. Cơ chế hoạt động của pdfinfo là phân tích cấu trúc trailer và đối tượng \texttt{/Info} của tệp PDF mà không cần dựng hình toàn bộ nội dung trang, nhờ đó đạt tốc độ xử lý rất cao khi cần rà soát hàng trăm tệp PDF cùng lúc. Công cụ giúp xác định nhanh tác giả, phần mềm tạo tệp, công cụ chuyển đổi PDF, chuẩn PDF, trạng thái mã hóa, kích thước trang và dấu vết thời gian chỉnh sửa.
+
+\needspace{2\baselineskip}
+
+\subsection{Cài đặt và điều kiện vận hành}
+
+pdfinfo nằm trong gói \texttt{poppler-\allowbreak utils} có sẵn trên Kali Linux và hầu hết bản phân phối Linux, vận hành ngoại tuyến, không đòi hỏi khóa API và tiêu tốn tài nguyên hệ thống rất thấp.
+
+\begin{codebox}
+\begin{verbatim}
+sudo apt update
+sudo apt install -y poppler-utils
+pdfinfo -v
+\end{verbatim}
+\end{codebox}
+
+\needspace{2\baselineskip}
+
+\subsection{Cú pháp cơ bản và tham số quan trọng}
+
+Các mẫu lệnh cơ bản phục vụ đọc thông tin chuẩn, thời gian ISO-8601, cấu trúc tài liệu và tệp PDF hợp pháp có mật khẩu:
+
+\begin{codebox}
+\begin{verbatim}
+# Đọc nhanh bảng thông tin tài liệu chuẩn của một tệp PDF
+pdfinfo company_profile.pdf
+
+# Chuẩn hóa mốc thời gian sang định dạng ISO-8601 và xuất kèm khối XML XMP nhúng
+pdfinfo -meta -isodates company_profile.pdf
+
+# Hiển thị chuỗi thời gian gốc chưa chuyển đổi múi giờ và cây cấu trúc logic tài liệu
+pdfinfo -rawdates -struct company_profile.pdf
+
+# Kiểm tra kích thước vùng khung trang từ trang 1 đến trang 5 của tài liệu PDF
+pdfinfo -f 1 -l 5 -box company_profile.pdf
+
+# Trích xuất metadata của tệp PDF hợp pháp được bảo vệ bằng mật khẩu mở tệp
+pdfinfo -upw "<MAT_KHAU_HOP_PHAP>" -isodates tai_lieu_bao_ve.pdf
+\end{verbatim}
+\end{codebox}
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{2.65cm}|L{12.31cm}|}
+\caption{Bảng tổng hợp thông tin.} \\
+\hline
+\centering \textbf{Tham số} & \centering\arraybackslash \textbf{Chức năng chính} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Tham số} & \centering\arraybackslash \textbf{Chức năng chính} \\
+\hline
+\endhead
+\texttt{-\allowbreak meta} & In nguyên văn khối dữ liệu XML và XMP nhúng bên trong tệp PDF \\ \hline
+\texttt{-\allowbreak isodates} & Chuẩn hóa mốc thời gian sang định dạng ISO-8601 để dễ sắp xếp và đối chiếu \\ \hline
+\texttt{-\allowbreak rawdates} & Hiển thị chuỗi ngày tháng gốc chưa qua chuyển đổi múi giờ \\ \hline
+\texttt{-\allowbreak struct} & Hiển thị cây cấu trúc logic của tài liệu PDF nếu có gắn thẻ cấu trúc \\ \hline
+\texttt{-\allowbreak f}, \texttt{-\allowbreak l} & Chỉ định số thứ tự trang đầu và trang cuối cần kiểm tra thông số trang \\ \hline
+\texttt{-\allowbreak box} & In kích thước các khung vùng trang gồm MediaBox, CropBox, BleedBox, TrimBox và ArtBox \\ \hline
+\texttt{-\allowbreak upw} & Cung cấp mật khẩu người dùng trong trường hợp tệp PDF hợp pháp có đặt mật khẩu mở \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\subsection{Ví dụ câu lệnh và đầu ra minh họa}
+
+Ví dụ sau minh họa định dạng trường thông tin trích xuất từ tệp mẫu \texttt{company\_\allowbreak profile.\allowbreak pdf} theo chuẩn thời gian ISO-8601; khi kiểm tra trên dữ liệu chính thức, người thực hiện thay bằng tệp tài liệu PDF hợp pháp thuộc phạm vi đánh giá của nhóm.
+
+\begin{codebox}
+\begin{verbatim}
+pdfinfo -isodates company_profile.pdf
+\end{verbatim}
+\end{codebox}
+
+\begin{codebox}
+\begin{verbatim}
+Title:           Ho so nang luc OSINT Lab CS2
+Author:          nguyen.van.a
+Creator:         Writer
+Producer:        LibreOffice 7.6
+CreationDate:    2025-10-02T14:15:00+07
+ModDate:         2025-10-02T14:20:12+07
+Tagged:          yes
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           12
+Encrypted:       no
+Page size:       595.28 x 841.89 pts (A4)
+File size:       250880 bytes
+Optimized:       no
+PDF version:     1.6
+\end{verbatim}
+\end{codebox}
+
+\needspace{2\baselineskip}
+
+\subsection{Phân tích kết quả}
+
+Trường \texttt{Creator: Writer} và \texttt{Producer: LibreOffice 7.\allowbreak 6} cho thấy tài liệu được biên soạn bằng bộ ứng dụng văn phòng mã nguồn mở LibreOffice phiên bản 7.6, giúp nhận diện ngăn xếp phần mềm trạm làm việc khác biệt so với môi trường Microsoft Office. Trường \texttt{JavaScript: no} và \texttt{Form: none} giúp kiểm tra sơ bộ xem tệp PDF có nhúng kịch bản tương tác hay biểu mẫu gửi dữ liệu ra ngoài hay không. Thông tin \texttt{Author} cùng \texttt{CreationDate} có thể được đưa sang bước đối chiếu dòng thời gian hoạt động và xác minh chéo với kết quả từ ExifTool.
+
+\needspace{2\baselineskip}
+
+\subsection{Hạn chế và lưu ý đạo đức}
+
+pdfinfo chỉ xử lý riêng định dạng PDF và không trích xuất sâu được các luồng dữ liệu nhúng bên trong tệp ảnh con đính kèm trong trang PDF như ExifTool. Với các tệp PDF bị hỏng cấu trúc trailer và tệp được tạo qua máy in ảo đã xóa khối \texttt{/Info}, kết quả có thể trống dù nội dung trang vẫn chứa thông tin định danh. Trong quá trình thực hành, cần giới hạn thu thập đúng tài liệu công khai trong phạm vi ROE, không giải mã trái phép các tệp PDF được bảo vệ mật khẩu thuộc quyền sở hữu của tổ chức và bảo đảm nguyên tắc tối thiểu hóa dữ liệu cá nhân theo Nghị định 13/2023/NĐ-CP.
+
+\end{document}

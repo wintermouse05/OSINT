@@ -1,0 +1,327 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[fontsize=13pt]{fontsize}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.88]
+
+\usepackage{amsmath,amssymb}
+\usepackage[top=2.0cm, bottom=2.0cm, left=2.2cm, right=2.0cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\raggedbottom
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\setlist{nosep, parsep=0pt, topsep=2pt, partopsep=0pt, itemsep=1pt}
+\emergencystretch=2.2em
+
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds, calc}
+\usepackage[most]{tcolorbox}
+
+\usepackage{caption}
+\captionsetup{
+  font={small,stretch=1.15},
+  labelfont=bf,
+  justification=centering
+}
+\captionsetup[table]{position=top, skip=6pt}
+\captionsetup[figure]{position=bottom, skip=6pt}
+
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{14pt}{18pt}\selectfont}
+  {\thesection.}
+  {0.6em}
+  {}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{13pt}{17pt}\selectfont}
+  {\thesubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\bfseries\fontsize{13pt}{16pt}\selectfont}
+  {\thesubsubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\thepage}
+
+\definecolor{codebg}{RGB}{248, 249, 250}
+\definecolor{codeborder}{RGB}{208, 215, 222}
+\definecolor{codekw}{RGB}{0, 51, 153}
+\definecolor{codecomment}{RGB}{42, 122, 68}
+\definecolor{codestring}{RGB}{163, 21, 21}
+\definecolor{codenum}{RGB}{110, 118, 129}
+
+\newtcolorbox{codebox}{
+  breakable,
+  enhanced,
+  colback=codebg,
+  colframe=codeborder,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=4pt,
+  bottom=4pt,
+  before skip=5pt,
+  after skip=5pt,
+  before upper={\setstretch{1.05}\fontsize{9.5pt}{11.5pt}\selectfont\ttfamily}
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\newcommand{\labfig}[4][0.92\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
+    \fbox{\includegraphics[width=#1,height=0.27\textheight,keepaspectratio]{#2}}%
+    \caption{#3}
+    \label{#4}
+  \end{figure}%
+}
+
+\begin{document}
+
+
+\begin{center}
+
+  {\lineskiplimit=-5pt
+
+   \fontsize{15pt}{20pt}\selectfont\bfseries KỸ THUẬT GOOGLE DORKING NÂNG CAO VÀ TỰ ĐỘNG HÓA OSINT\par}
+
+\end{center}
+
+\vspace{4pt}
+
+Tài liệu triển khai nội dung Chương \texttt{3.3} và Chương \texttt{3.4} của đề cương, gồm hệ thống toán tử tìm kiếm nâng cao phục vụ phát hiện rò rỉ thông tin trên chỉ mục công khai, quy trình cấu hình \texttt{SpiderFoot}, xây dựng Local Transform cho \texttt{Maltego CE} và kết nối giao diện lập trình ứng dụng (\texttt{API}) của \texttt{Shodan}, \texttt{VirusTotal}, \texttt{HaveIBeenPwned} (\texttt{HIBP}).
+
+\needspace{2\baselineskip}
+
+\section{Kỹ thuật Google Dorking nâng cao}
+
+\needspace{2\baselineskip}
+
+\subsection{Bảng toán tử tìm kiếm cơ bản}
+
+Google Dorking kết hợp các toán tử lọc chỉ mục nêu tại Bảng 1 để thu hẹp kết quả tới đúng tệp cấu hình, trang quản trị và dữ liệu nhạy cảm vô tình được máy tìm kiếm thu thập.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{3.30cm}|L{5.77cm}|L{5.77cm}|}
+\caption{Các toán tử tìm kiếm cơ bản dùng trong Google Dorking.} \\
+\hline
+\centering \textbf{Toán tử} & \centering \textbf{Chức năng lọc} & \centering\arraybackslash \textbf{Ví dụ cú pháp} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Toán tử} & \centering \textbf{Chức năng lọc} & \centering\arraybackslash \textbf{Ví dụ cú pháp} \\
+\hline
+\endhead
+\texttt{site:} & Giới hạn phạm vi trong một tên miền và phần mở rộng & \texttt{site:nmap.\allowbreak org} \\ \hline
+\texttt{filetype:} /\allowbreak  \texttt{ext:} & Tìm chính xác phần mở rộng tệp tài liệu và cấu hình & \texttt{site:nmap.\allowbreak org filetype:pdf} \\ \hline
+\texttt{inurl:} & Lọc chuỗi ký tự xuất hiện trong đường dẫn URL & \texttt{site:nmap.\allowbreak org inurl:download} \\ \hline
+\texttt{intitle:} & Lọc chuỗi ký tự xuất hiện trong tiêu đề trang HTML & \texttt{intitle:"Index of /\allowbreak backup"} \\ \hline
+\texttt{intext:} & Tìm chuỗi văn bản nằm bên trong nội dung trang & \texttt{intext:"DB\_\allowbreak PASSWORD"} \\ \hline
+\texttt{-\allowbreak } & Loại trừ tên miền phụ và từ khóa gây nhiễu & \texttt{site:nmap.\allowbreak org -\allowbreak site:svn.\allowbreak nmap.\allowbreak org} \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\subsection{Bộ mẫu truy vấn cho kiểm thử mô phỏng và phòng thủ tổ chức}
+
+Bảng 2 tổng hợp các mẫu truy vấn thường dùng để tổ chức tự rà soát sớm thông tin bị lộ trên Internet trước khi đối tượng xấu khai thác.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{4.95cm}|L{4.95cm}|L{4.95cm}|}
+\caption{Bộ mẫu truy vấn phòng thủ định kỳ theo năm nhóm rủi ro.} \\
+\hline
+\centering \textbf{Mục tiêu rà soát} & \centering \textbf{Mẫu truy vấn} & \centering\arraybackslash \textbf{Rủi ro phát hiện} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Mục tiêu rà soát} & \centering \textbf{Mẫu truy vấn} & \centering\arraybackslash \textbf{Rủi ro phát hiện} \\
+\hline
+\endhead
+Tệp cấu hình môi trường & \texttt{site:nmap.\allowbreak org (ext:env OR ext:yml OR ext:ini) intext:"PASSWORD"} & Lộ thông tin kết nối cơ sở dữ liệu và khóa API \\ \hline
+Thư mục sao lưu mở công khai & \texttt{site:nmap.\allowbreak org intitle:"Index of /\allowbreak " (backup OR sql OR dump)} & Cho phép tải xuống bản sao lưu mã nguồn và dữ liệu \\ \hline
+Tài liệu nội bộ gắn nhãn & \texttt{site:nmap.\allowbreak org filetype:pdf ("Confiden\allowbreak tial" OR "Nội bộ")} & Rò rỉ sơ đồ mạng, quy trình và thông tin nhân sự \\ \hline
+Trang đăng nhập quản trị & \texttt{site:nmap.\allowbreak org (inurl:admin OR inurl:login OR inurl:dashboard)} & Xác định điểm vào hệ thống quản trị chưa giới hạn IP \\ \hline
+Nhật ký lỗi máy chủ & \texttt{site:nmap.\allowbreak org ext:log ("Exception" OR "Fatal error")} & Lộ đường dẫn thư mục gốc và phiên bản phần mềm \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\subsection{Quy trình kiểm tra phòng thủ định kỳ}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=black!75, fill=white, rounded corners=2pt, text width=3.3cm, align=center, inner sep=5pt, font=\fontsize{9.5pt}{12.5pt}\selectfont},
+  arr/.style={-{Stealth[length=2mm]}, semithick, black!80}
+]
+  \node[box, fill=black!3] (q1) at (-5.7, 0) {Xác định danh sách tên miền tổ chức};
+  \node[box] (q2) at (-1.9, 0) {Chạy bộ 5 nhóm truy vấn định kỳ};
+  \node[box] (q3) at (1.9, 0) {Ghi nhận URL và loại tệp phát hiện};
+  \node[box, fill=black!5] (q4) at (5.7, 0) {Thu hồi truy cập và xóa bộ nhớ đệm};
+  \draw[arr] (q1.east) -- (q2.west);
+  \draw[arr] (q2.east) -- (q3.west);
+  \draw[arr] (q3.east) -- (q4.west);
+\end{tikzpicture}
+\caption{Quy trình xử lý phòng thủ khi phát hiện tài liệu nhạy cảm qua Google Dorking.}
+\label{fig:dork_flow}
+\end{figure}
+
+Khi phát hiện tệp cấu hình và bản sao lưu xuất hiện trên kết quả tìm kiếm, quản trị viên cần cấu hình chặn truy cập trực tiếp tại máy chủ web (\texttt{Nginx} và \texttt{Apache}), xóa tệp khỏi thư mục công khai, xoay vòng khóa bí mật bị lộ và gửi yêu cầu xóa URL khỏi bộ nhớ đệm qua Google Search Console thay vì chỉ thêm quy tắc vào \texttt{robots.txt}.
+
+\textbf{Kết quả kiểm chứng thực tế qua mạng Tor:} Khi gửi truy vấn \texttt{site:nmap.\allowbreak org filetype:pdf} tới Google qua Whonix Gateway, máy chủ trả về trang thử thách JavaScript \texttt{/\allowbreak httpservice/\allowbreak retry/\allowbreak enablejs} (\texttt{data/\allowbreak tools/\allowbreak raw/\allowbreak dorking/\allowbreak google\_\allowbreak dork.\allowbreak html}). Ngược lại, truy vấn tương đương qua DuckDuckGo HTML (\texttt{html.\allowbreak duckduckgo.\allowbreak com}) thu được \texttt{10} liên kết duy nhất cho \texttt{site:nmap.\allowbreak org filetype:pdf} và \texttt{8} liên kết cho \texttt{site:nmap.\allowbreak org inurl:download} (\texttt{data/\allowbreak tools/\allowbreak raw/\allowbreak dorking/\allowbreak ddgs\_\allowbreak dorks.\allowbreak txt}).
+
+\labfig{../../../data/tools/10-dorking-ddg-google.png}{Đối chiếu kết quả Dorking giữa Google và DuckDuckGo qua mạng Tor}{fig:10_dorking_ddg_google}
+
+\needspace{2\baselineskip}
+
+\section{Tự động hóa với SpiderFoot}
+
+\needspace{2\baselineskip}
+
+\subsection{Kiến trúc module và chế độ vận hành}
+
+\texttt{SpiderFoot} tổ chức quá trình thu thập theo mô hình sự kiện dây chuyền: đầu ra của module trước (\texttt{DOMAIN\_\allowbreak NAME}, \texttt{IP\_ADDRESS}) trở thành đầu vào kích hoạt các module tiếp theo (\texttt{DNS\_TEXT}, \texttt{SSL\_\allowbreak CERTIFICATE\_\allowbreak RAW}, \texttt{SHODAN\_\allowbreak INFO}). Công cụ hỗ trợ hai chế độ:
+
+\begin{itemize}
+
+  \item \textbf{Chế độ Web UI (\texttt{127.\allowbreak 0.\allowbreak 0.\allowbreak 1:5001}):} Thuận tiện khi cấu hình khóa API cho từng module và quan sát đồ thị liên kết trực quan.
+
+  \item \textbf{Chế độ CLI (\texttt{spiderfoot -\allowbreak s .\allowbreak .\allowbreak .}):} Phù hợp để chạy tự động theo kịch bản, giới hạn danh sách module bằng cờ \texttt{-m} và xuất kết quả JSON phục vụ phân tích.
+
+\end{itemize}
+
+\needspace{2\baselineskip}
+
+\subsection{Cấu hình module và kết nối khóa API}
+
+Các nhóm module cần bật khi đánh giá bề mặt tấn công thụ động gồm \texttt{sfp\_crt}, \texttt{sfp\_\allowbreak dnsresolve}, \texttt{sfp\_shodan}, \texttt{sfp\_\allowbreak virustotal}, \texttt{sfp\_\allowbreak haveibeenpwned} và \texttt{sfp\_whois}. Thực thi quét có kiểm soát bằng CLI trên mục tiêu hợp pháp \texttt{scanme.\allowbreak nmap.\allowbreak org} để thu thập bản ghi DNS và WHOIS:
+
+\begin{codebox}
+\begin{verbatim}
+spiderfoot -s scanme.nmap.org \
+  -m sfp_dnsresolve,sfp_whois,sfp_crt \
+  -q > spiderfoot_scanme.txt
+\end{verbatim}
+\end{codebox}
+
+Khi tích hợp khóa API cho \texttt{Shodan}, \texttt{VirusTotal} và \texttt{HIBP} trong \texttt{SpiderFoot}, cấu hình qua giao diện \texttt{Settings} và tệp cấu hình cục bộ theo nguyên tắc phân quyền chỉ đọc, đồng thời đặt giới hạn tần suất truy vấn để không vượt hạn mức gói miễn phí. Thực nghiệm trên Kali Linux VM hoàn tất trong \texttt{57,89} giây với \texttt{34} dòng sự kiện (\texttt{IPv4 45.\allowbreak 33.\allowbreak 32.\allowbreak 156}, \texttt{IPv6}, nhà đăng ký \texttt{Dynadot Inc}, cụm máy chủ tên miền \texttt{ns1.\allowbreak .\allowbreak ns5.\allowbreak linode.\allowbreak com}), lưu tại \texttt{data/\allowbreak tools/\allowbreak raw/\allowbreak spiderfoot/\allowbreak spiderfoot\_\allowbreak scanme.\allowbreak txt} và ảnh chụp \texttt{data/\allowbreak tools/\allowbreak 06-\allowbreak spiderfoot-\allowbreak reconng.\allowbreak png}.
+
+\labfig{../../../data/tools/06-spiderfoot-reconng.png}{Kết quả chạy thực tế SpiderFoot CLI trên scanme.nmap.org và Recon-ng trên nmap.org}{fig:06_spiderfoot_reconng}
+
+\needspace{2\baselineskip}
+
+\section{Tự động hóa với Maltego CE và xây dựng biến đổi cục bộ}
+
+\needspace{2\baselineskip}
+
+\subsection{Cơ chế biến đổi thực thể trong Maltego CE}
+
+\texttt{Maltego CE} biểu diễn dữ liệu điều tra dưới dạng đồ thị gồm các thực thể và phép biến đổi. Khi người phân tích chạy một phép biến đổi trên thực thể gốc như \texttt{Domain} và \texttt{IPv4Address}, Maltego gọi tới hàm xử lý bên ngoài để trả về các thực thể mới (\texttt{EmailAddress}, \texttt{Service}, \texttt{Port}) kèm cạnh nối quan hệ.
+
+\needspace{2\baselineskip}
+
+\subsection{Xây dựng biến đổi cục bộ bằng Python kết nối API}
+
+Với môi trường phòng lab không dùng máy chủ biến đổi từ xa, nhóm xây dựng tập lệnh biến đổi cục bộ bằng Python đọc giá trị thực thể đầu vào từ tham số dòng lệnh \texttt{sys.argv[1]} và xuất chuẩn XML theo cấu trúc \texttt{<MaltegoMessage>} về \texttt{stdout}.
+
+Cấu trúc tập lệnh Python truy vấn API \texttt{Shodan} từ thực thể \texttt{maltego.\allowbreak IPv4Address}:
+
+\begin{codebox}
+\begin{verbatim}
+import os
+import sys
+import xml.etree.ElementTree as ET
+import requests
+
+def tao_maltego_xml(danh_sach_port: list[tuple[str, str]]) -> str:
+    root = ET.Element("MaltegoMessage")
+    resp = ET.SubElement(root, "MaltegoTransformResponseMessage")
+    entities = ET.SubElement(resp, "Entities")
+    for port_so, banner in danh_sach_port:
+        ent = ET.SubElement(entities, "Entity", Type="maltego.Service")
+        val = ET.SubElement(ent, "Value")
+        val.text = f"Port {port_so}: {banner}"
+    return ET.tostring(root, encoding="unicode")
+
+if __name__ == "__main__":
+    ip_muc_tieu = sys.argv[1]
+    api_key = os.getenv("SHODAN_API_KEY", "")
+    url = f"https://api.shodan.io/shodan/host/{ip_muc_tieu}?key={api_key}"
+    r = requests.get(url, timeout=15)
+    if r.status_code == 200:
+        du_lieu = r.json()
+        ket_qua = [(str(item.get("port")), item.get("product", "unknown")) for item in
+          du_lieu.get("data", [])]
+        print(tao_maltego_xml(ket_qua))
+\end{verbatim}
+\end{codebox}
+
+Để đăng ký vào \texttt{Maltego CE}, người dùng chọn \texttt{Transforms} \$\textbackslash rightarrow\$ \texttt{New Local Transform}, chỉ định đường dẫn trình thông dịch \texttt{python3}, đường dẫn tập lệnh và kiểu thực thể đầu vào là \texttt{maltego.\allowbreak IPv4Address}.
+
+\needspace{2\baselineskip}
+
+\subsection{Đặc tả kết nối ba API trọng tâm}
+
+Bảng 3 tổng hợp thông số kết nối, cơ chế xác thực và giới hạn gói miễn phí của ba API trọng tâm.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{2.30cm}|L{3.40cm}|L{3.00cm}|L{2.95cm}|L{2.95cm}|}
+\caption{Đặc tả kết nối và giới hạn gói miễn phí của ba API trọng tâm.} \\
+\hline
+\centering \textbf{Dịch vụ API} & \centering \textbf{Điểm cuối chuẩn} & \centering \textbf{Cơ chế xác thực} & \centering \textbf{Giới hạn gói miễn phí} & \centering\arraybackslash \textbf{Dữ liệu thu về} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Dịch vụ API} & \centering \textbf{Điểm cuối chuẩn} & \centering \textbf{Cơ chế xác thực} & \centering \textbf{Giới hạn gói miễn phí} & \centering\arraybackslash \textbf{Dữ liệu thu về} \\
+\hline
+\endhead
+\texttt{Shodan} & \texttt{https:/\allowbreak /\allowbreak api.\allowbreak shodan.\allowbreak io/\allowbreak shodan/\allowbreak host/\allowbreak \{ip\}} & Tham số truy vấn \texttt{key} & Giới hạn theo gói tài khoản & Danh sách \texttt{port}, \texttt{banner}, tổ chức ASN \\ \hline
+\texttt{VirusTot\allowbreak al} & \texttt{https:/\allowbreak /\allowbreak www.\allowbreak virustot\allowbreak al.\allowbreak com/\allowbreak api/\allowbreak v3/\allowbreak domains/\allowbreak \{domain\}} & \texttt{HTTP header} trường \texttt{x-\allowbreak apikey} & \texttt{4} yêu cầu/\allowbreak phút, \texttt{500} yêu cầu/\allowbreak ngày & Uy tín tên miền, bản ghi DNS lịch sử \\ \hline
+\texttt{HIBP} & \texttt{https:/\allowbreak /\allowbreak haveibee\allowbreak npwned.\allowbreak com/\allowbreak api/\allowbreak v3/\allowbreak breached\allowbreak account/\allowbreak \{account\}} & \texttt{HTTP header} trường \texttt{hibp-\allowbreak api-\allowbreak key} & Yêu cầu khóa trả phí theo tháng & Danh sách sự cố rò rỉ liên quan email \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\section{Hạn chế vận hành và lựa chọn tự động hóa}
+
+\begin{itemize}
+
+  \item \texttt{Maltego CE} giới hạn tối đa \texttt{12} thực thể trả về cho mỗi lần chạy Transform ở phiên bản cộng đồng, gây cản trở khi cần thu thập hàng trăm tên miền phụ và địa chỉ IP.
+
+  \item \texttt{SpiderFoot} phù hợp để khảo sát tổng hợp ban đầu nhưng khó chuẩn hóa đồng nhất cấu trúc dữ liệu vào cơ sở dữ liệu quan hệ của đồ án.
+
+  \item Do hai hạn chế trên, hướng kiến trúc cho \texttt{platform/} ở hạng mục \texttt{D07} sẽ gọi trực tiếp công cụ CLI và API chuẩn hóa qua lớp \texttt{Adapter} viết bằng Python thay vì phụ thuộc vào \texttt{Maltego CE} và \texttt{SpiderFoot}.
+
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,727 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[fontsize=13pt]{fontsize}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.88]
+
+\usepackage{amsmath,amssymb}
+\usepackage[top=2.0cm, bottom=2.0cm, left=2.2cm, right=2.0cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\raggedbottom
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\setlist{nosep, parsep=0pt, topsep=2pt, partopsep=0pt, itemsep=1pt}
+\emergencystretch=2.2em
+
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds, calc}
+\usepackage[most]{tcolorbox}
+
+\usepackage{caption}
+\captionsetup{
+  font={small,stretch=1.15},
+  labelfont=bf,
+  justification=centering
+}
+\captionsetup[table]{position=top, skip=6pt}
+\captionsetup[figure]{position=bottom, skip=6pt}
+
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{14pt}{18pt}\selectfont}
+  {\thesection.}
+  {0.6em}
+  {}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{13pt}{17pt}\selectfont}
+  {\thesubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\bfseries\fontsize{13pt}{16pt}\selectfont}
+  {\thesubsubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\thepage}
+
+\definecolor{codebg}{RGB}{248, 249, 250}
+\definecolor{codeborder}{RGB}{208, 215, 222}
+\definecolor{codekw}{RGB}{0, 51, 153}
+\definecolor{codecomment}{RGB}{42, 122, 68}
+\definecolor{codestring}{RGB}{163, 21, 21}
+\definecolor{codenum}{RGB}{110, 118, 129}
+
+\newtcolorbox{codebox}{
+  breakable,
+  enhanced,
+  colback=codebg,
+  colframe=codeborder,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=3pt,
+  bottom=3pt,
+  before skip=4pt,
+  after skip=4pt,
+  before upper={\setstretch{1.05}\fontsize{9.5pt}{11.5pt}\selectfont\ttfamily}
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+\newcommand{\labfig}[4][0.92\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
+    \fbox{\includegraphics[width=#1,height=0.27\textheight,keepaspectratio]{#2}}%
+    \caption{#3}
+    \label{#4}
+  \end{figure}%
+}
+
+\begin{document}
+
+
+\begin{center}
+
+  {\lineskiplimit=-5pt
+
+   \fontsize{15pt}{20pt}\selectfont\bfseries NHÓM 04: MẠNG XÃ HỘI\par}
+
+\end{center}
+
+\vspace{4pt}
+
+Nhóm công cụ tình báo mạng xã hội giữ vai trò thu thập, chuẩn hóa và đối chiếu dấu vết số phát sinh từ hoạt động tương tác công khai trên các nền tảng xã hội. Trong quy trình điều tra OSINT, dữ liệu từ nhóm này cung cấp mối liên hệ giữa định danh người dùng, thời gian hoạt động, vị trí địa lý gắn thẻ và mạng lưới quan hệ, từ đó hỗ trợ xác minh giả thuyết từ giai đoạn trinh sát tên miền và định danh ban đầu.
+
+\needspace{2\baselineskip}
+
+\section{Bảng so sánh tổng quan}
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{2.65cm}|L{2.05cm}|L{2.49cm}|L{3.67cm}|L{3.73cm}|}
+\caption{Bảng tổng hợp thông tin.} \\
+\hline
+\centering \textbf{Công cụ} & \centering \textbf{Loại hình vận hành} & \centering \textbf{Nguồn dữ liệu chính} & \centering \textbf{Yêu cầu tài khoản và API} & \centering\arraybackslash \textbf{Thế mạnh phân tích} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Công cụ} & \centering \textbf{Loại hình vận hành} & \centering \textbf{Nguồn dữ liệu chính} & \centering \textbf{Yêu cầu tài khoản và API} & \centering\arraybackslash \textbf{Thế mạnh phân tích} \\
+\hline
+\endhead
+Instaloader & CLI viết bằng Python & Instagram GraphQL và Web API & Tùy chọn phiên đăng nhập để mở rộng hạn mức & Tải đầy đủ bài đăng, metadata JSON, danh sách theo dõi \\ \hline
+Social Searcher & Nền tảng Web và REST API & Đa nền tảng gồm X, Facebook, YouTube, Reddit, Instagram & Miễn phí có hạn mức, API trả phí theo lượt gọi & Theo dõi từ khóa thời gian thực và phân tích sắc thái \\ \hline
+OSINT \allowbreak Industries & Nền tảng Web và API & Hơn 1000 mô-đun nền tảng số liên kết email, số điện thoại & Tài khoản trả phí theo tín dụng truy vấn & Ánh xạ tức thời tài khoản mạng xã hội từ email và số điện thoại \\ \hline
+X Advanced Search & Truy vấn Web bản địa & Chỉ mục công khai của nền tảng X & Cần tài khoản X đăng nhập để truy vấn đầy đủ & Lọc chuẩn xác theo mốc thời gian, tọa độ địa lý, tương tác \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\clearpage
+\section{Instaloader}
+
+\needspace{2\baselineskip}
+
+\subsection{Giới thiệu và cơ chế hoạt động}
+
+Instaloader là công cụ dòng lệnh viết bằng Python chuyên trích xuất dữ liệu công khai từ Instagram. Công cụ giao tiếp trực tiếp với các điểm cuối Web API và GraphQL nội bộ của Instagram qua giao thức HTTPS, giả lập cấu trúc yêu cầu của trình duyệt web tiêu chuẩn. Ngoài việc tải tệp ảnh và video, Instaloader lưu kèm tệp cấu trúc JSON chứa metadata của từng bài đăng, bao gồm mã định danh \texttt{shortcode}, dấu thời gian UNIX, chú thích bài viết, thẻ gắn người dùng, tọa độ địa điểm công khai và số lượt tương tác.
+
+\needspace{2\baselineskip}
+
+\subsection{Cài đặt và điều kiện vận hành}
+
+Trên hệ điều hành Kali Linux, cài đặt Instaloader trong môi trường Python tách biệt nhằm tránh xung đột thư viện hệ thống:
+
+\begin{codebox}
+\begin{verbatim}
+python3 -m venv ~/osint-venv
+source ~/osint-venv/bin/activate
+pip install --upgrade instaloader
+instaloader --version
+\end{verbatim}
+\end{codebox}
+
+Điều kiện vận hành:
+
+\begin{itemize}
+
+  \item Kết nối Internet ổn định, khuyến nghị sử dụng địa chỉ IP dân cư sạch để hạn chế bị Instagram chặn phiên với mã lỗi HTTP 429.
+
+  \item Đối với truy vấn danh sách người theo dõi, bài đăng gắn thẻ và kho lưu trữ tin nổi bật \texttt{highlights}, cần sử dụng một tài khoản nghiên cứu tách biệt hợp lệ và lưu tệp phiên đăng nhập cục bộ thay vì nhập mật khẩu lặp lại.
+
+\end{itemize}
+
+\needspace{2\baselineskip}
+
+\subsection{Cú pháp cơ bản và tham số quan trọng}
+
+Các tình huống vận hành phổ biến của Instaloader trên dòng lệnh:
+
+\begin{codebox}
+\begin{verbatim}
+# 1. Trích xuất metadata JSON và tọa độ địa điểm từ hồ sơ công khai, bỏ qua ảnh và video
+instaloader --no-pictures --no-videos --no-compress-json --geotags osinlab353
+
+# 2. Thu thập 20 bài đăng gần nhất kèm toàn bộ bình luận bằng phiên cookie từ trình
+# duyệt Firefox
+instaloader --load-cookies firefox --count=20 --comments --no-compress-json osinlab353
+
+# 3. Lưu phiên đăng nhập bằng tài khoản nghiên cứu để đọc tin nổi bật và tin đang hiển thị
+instaloader --login=research_account --highlights --stories osinlab353
+
+# 4. Cập nhật tăng dần, tự động dừng khi gặp bài đăng đã có trong thư mục cục bộ
+instaloader --fast-update --no-compress-json osinlab353
+
+# 5. Thu thập 30 bài đăng công khai gắn hashtag thử nghiệm và bỏ qua tệp video dung lượng lớn
+instaloader --no-videos --no-compress-json --count=30 "#osintlab"
+\end{verbatim}
+\end{codebox}
+
+Bảng giải thích các tham số chính:
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{5.74cm}|L{9.22cm}|}
+\caption{Bảng tổng hợp thông tin.} \\
+\hline
+\centering \textbf{Tham số} & \centering\arraybackslash \textbf{Chức năng kỹ thuật} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Tham số} & \centering\arraybackslash \textbf{Chức năng kỹ thuật} \\
+\hline
+\endhead
+\texttt{-\allowbreak -\allowbreak login <user>} & Đăng nhập bằng tài khoản nghiên cứu để mở rộng phạm vi đọc dữ liệu công khai \\ \hline
+\texttt{-\allowbreak -\allowbreak load-\allowbreak cookies <browser>} & Nạp phiên cookie trực tiếp từ trình duyệt Firefox và Chrome nhằm giảm nguy cơ yêu cầu xác minh danh tính \\ \hline
+\texttt{-\allowbreak -\allowbreak no-\allowbreak pictures} và \texttt{-\allowbreak -\allowbreak no-\allowbreak videos} & Bỏ qua tệp nhị phân ảnh, video và chỉ thu thập văn bản chú thích cùng metadata JSON \\ \hline
+\texttt{-\allowbreak -\allowbreak no-\allowbreak compress-\allowbreak json} & Lưu tệp metadata dưới dạng \texttt{.\allowbreak json} thuần thay vì \texttt{.\allowbreak json.\allowbreak xz} để thuận tiện đọc bằng \texttt{jq} \\ \hline
+\texttt{-\allowbreak -\allowbreak comments} & Thu thập toàn bộ bình luận công khai kèm tên tài khoản và thời điểm đăng \\ \hline
+\texttt{-\allowbreak -\allowbreak geotags} & Trích xuất tệp tọa độ địa điểm gắn trên từng bài đăng \\ \hline
+\texttt{-\allowbreak -\allowbreak count <N>} & Giới hạn số lượng bài đăng tối đa cần tải về trong một lượt chạy \\ \hline
+\texttt{-\allowbreak -\allowbreak fast-\allowbreak update} & Dừng tiến trình ngay khi gặp bài đăng đã tồn tại trong thư mục cục bộ \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\subsection{Ví dụ câu lệnh và đầu ra minh họa}
+
+Thực hiện trích xuất metadata công khai trên tài khoản thử nghiệm do nhóm nghiên cứu tự tạo mang tên \texttt{osinlab353}. Khi thực hành trên hệ thống thật, người dùng thay thế \texttt{osinlab353} bằng tài khoản thử nghiệm hợp pháp thuộc phạm vi kiểm thử của nhóm để thu nhận tệp JSON đầu ra:
+
+\begin{codebox}
+\begin{verbatim}
+instaloader --no-pictures --no-videos --no-compress-json --geotags --count=5
+  osinlab353
+\end{verbatim}
+\end{codebox}
+
+Đầu ra nhật ký dòng lệnh và trích đoạn tệp JSON metadata thu được:
+
+\begin{codebox}
+\begin{verbatim}
+Stored ID 64819203412 for profile osinlab353.
+[1/5] 2026-03-14_08-15-22_UTC.txt
+[2/5] 2026-03-10_14-42-09_UTC.txt
+Saved metadata to ./osinlab353/2026-03-14_08-15-22_UTC.json
+\end{verbatim}
+\end{codebox}
+
+\begin{codebox}
+\begin{verbatim}
+{
+  "node": {
+    "id": "3321849102938475612",
+    "shortcode": "C4fX9LabTest",
+    "taken_at_timestamp": 1773476122,
+    "owner": {
+      "id": "64819203412",
+      "username": "osinlab353"
+    },
+    "location": {
+      "id": "213490128",
+      "name": "Thu Duc, Ho Chi Minh City",
+      "lat": 10.8506,
+      "lng": 106.7719
+    },
+    "edge_media_to_caption": {
+      "edges": [
+        {
+          "node": {
+            "text": "Kiem thu thu thap metadata cho du an #osintlab"
+          }
+        }
+      ]
+    }
+  }
+}
+\end{verbatim}
+\end{codebox}
+
+\needspace{2\baselineskip}
+
+\subsection{Phân tích kết quả}
+
+Tệp JSON đầu ra cung cấp ba lớp thông tin phục vụ trực tiếp cho quá trình đối chiếu:
+
+\begin{itemize}
+
+  \item Trường \texttt{owner.id} lưu mã định danh số cố định giúp theo dõi tài khoản xuyên suốt ngay cả khi mục tiêu đổi tên hiển thị \texttt{username}.
+
+  \item Trường \texttt{taken\_\allowbreak at\_\allowbreak timestamp} cho phép lập biểu đồ phân bố giờ đăng bài theo múi giờ UTC, hỗ trợ ước lượng múi giờ sinh hoạt của người quản trị tài khoản.
+
+  \item Trường \texttt{location.\allowbreak lat} và \texttt{location.\allowbreak lng} kết hợp với nội dung ảnh tải về được chuyển tiếp sang Nhóm 05 về Hình ảnh và Địa lý để đối chiếu thực địa bằng Google Lens và SunCalc.
+
+\end{itemize}
+
+\needspace{2\baselineskip}
+
+\subsection{Hạn chế và lưu ý đạo đức}
+
+\begin{itemize}
+
+  \item Hạn chế kỹ thuật: Instagram áp dụng cơ chế \texttt{rate-limit} chặt chẽ và kiểm tra bất thường hành vi; việc gửi yêu cầu liên tục không có độ trễ sẽ dẫn đến lỗi \texttt{401 Unauthorized}, \texttt{429 Too Many Requests} và khóa tạm thời tài khoản nghiên cứu. Ngoài ra, Instagram xóa bỏ toàn bộ EXIF gốc khi người dùng tải ảnh lên máy chủ, do đó metadata JSON chỉ phản ánh dữ liệu do nền tảng cấp.
+
+  \item Lưu ý đạo đức và pháp lý: Việc thu thập tự động chịu sự điều chỉnh của điều khoản dịch vụ ToS của Meta. Nhóm nghiên cứu tuân thủ quy tắc giao chiến ROE, chỉ chạy công cụ trên tài khoản thử nghiệm \texttt{osinlab353} có quyền kiểm soát rõ ràng và ẩn danh hóa mọi dữ liệu cá nhân phát sinh từ tài khoản bên thứ ba theo quy định tại Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.
+
+\end{itemize}
+
+\needspace{2\baselineskip}
+
+\clearpage
+\section{Social Searcher}
+
+\needspace{2\baselineskip}
+
+\subsection{Giới thiệu và cơ chế hoạt động}
+
+Social Searcher là công cụ tìm kiếm và giám sát mạng xã hội đa nền tảng hoạt động theo mô hình tổng hợp chỉ mục thời gian thực. Khi người dùng gửi từ khóa, \texttt{hashtag} và tên tài khoản, hệ thống máy chủ của Social Searcher gửi truy vấn đồng thời qua các API công khai và trình thu thập chỉ mục đến nhiều mạng xã hội như X, Facebook, YouTube, Instagram, Reddit, Tumblr, Flickr và Vimeo. Kết quả trả về được chuẩn hóa thành một luồng sự kiện thống nhất kèm phân loại sắc thái văn bản theo ba mức tích cực, trung tính và tiêu cực cùng thống kê mật độ bài đăng theo khung giờ.
+
+\needspace{2\baselineskip}
+
+\subsection{Cài đặt và điều kiện vận hành}
+
+Social Searcher vận hành trực tiếp qua trình duyệt web tại địa chỉ \texttt{https:/\allowbreak /\allowbreak www.\allowbreak social-\allowbreak searcher.\allowbreak com/} và cung cấp giao diện REST API cho các kịch bản tự động hóa.
+
+\begin{itemize}
+
+  \item Phiên bản miễn phí trên web cho phép tối đa 100 lượt tìm kiếm thời gian thực mỗi ngày, không cần cài đặt phần mềm trên máy trạm.
+
+  \item Để tích hợp vào kịch bản tự động trên Kali Linux bằng \texttt{curl} và Python, cần đăng ký khóa API trả phí trên trang quản trị tài khoản và thiết lập biến môi trường \texttt{SOCIAL\_\allowbreak SEARCHER\_\allowbreak API\_\allowbreak KEY}.
+
+\end{itemize}
+
+\needspace{2\baselineskip}
+
+\subsection{Cú pháp cơ bản và tham số quan trọng}
+
+Các tình huống truy vấn phổ biến qua Social Searcher REST API v2 trên dòng lệnh:
+
+\begin{codebox}
+\begin{verbatim}
+# 1. Tìm kiếm cụm từ khóa chính xác trên Web, X và Reddit với giới hạn 20 bản ghi tiếng Việt
+curl -s "https://api.social-searcher.com/v2/search?q=%22nmap.org%22&
+  network=web,twitter,reddit&lang=vi&limit=20&key=${SOCIAL_SEARCHER_API_KEY}" | jq .
+
+# 2. Giám sát hashtag thử nghiệm kết hợp lọc định dạng ảnh và video trên Instagram và YouTube
+curl -s "https://api.social-searcher.com/v2/search?q=%23osintlab&
+  network=instagram,youtube&type=photo,video&limit=25&key=${SOCIAL_SEARCHER_API_KEY}"
+  | jq '.posts[] | {network, posted, url}'
+
+# 3. Loại trừ từ khóa nhiễu bằng dấu trừ và trích xuất thông tin sắc thái bài viết
+curl -s "https://api.social-searcher.com/v2/search?q=osinlab353+-spam&
+  network=reddit,web&limit=15&key=${SOCIAL_SEARCHER_API_KEY}" | jq '.posts[]
+  | {network, sentiment, text}'
+
+# 4. Thống kê phân bố số lượng bài đăng theo từng mạng xã hội từ phản hồi JSON API v2
+curl -s "https://api.social-searcher.com/v2/search?q=osinlab353&
+  network=web,twitter,reddit,youtube&limit=50&key=${SOCIAL_SEARCHER_API_KEY}"
+  | jq '[.posts[].network] | group_by(.) | map({network: .[0], count: length})'
+
+# 5. Lưu toàn bộ phản hồi gốc ra tệp JSON và tạo mã băm SHA-256 phục vụ lưu trữ bằng chứng
+curl -s "https://api.social-searcher.com/v2/search?q=%22nmap.org%22&limit=50&
+  key=${SOCIAL_SEARCHER_API_KEY}" -o social_searcher_raw.json
+  && sha256sum social_searcher_raw.json
+\end{verbatim}
+\end{codebox}
+
+Bảng giải thích các tham số và toán tử chính:
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{4.27cm}|L{10.69cm}|}
+\caption{Bảng tổng hợp thông tin.} \\
+\hline
+\centering \textbf{Tham số và toán tử} & \centering\arraybackslash \textbf{Chức năng kỹ thuật} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Tham số và toán tử} & \centering\arraybackslash \textbf{Chức năng kỹ thuật} \\
+\hline
+\endhead
+\texttt{q} & Chuỗi truy vấn hỗ trợ cụm từ chính xác trong ngoặc kép và dấu \texttt{-\allowbreak } để loại trừ từ khóa nhiễu \\ \hline
+\texttt{network} & Giới hạn danh sách nền tảng cần quét gồm \texttt{twitter}, \texttt{facebook}, \texttt{reddit}, \texttt{youtube}, \texttt{instagram}, \texttt{web} \\ \hline
+\texttt{lang} & Lọc kết quả theo mã ngôn ngữ ISO 639-1 như \texttt{vi}, \texttt{en} \\ \hline
+\texttt{type} & Phân loại định dạng nội dung cần lấy gồm \texttt{status}, \texttt{photo}, \texttt{video}, \texttt{link} \\ \hline
+\texttt{limit} & Số lượng bản ghi tối đa trả về trong một trang kết quả, giới hạn tối đa 100 bản ghi \\ \hline
+\texttt{key} & Khóa xác thực REST API do Social Searcher cấp phát \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\subsection{Ví dụ câu lệnh và đầu ra minh họa}
+
+Thực hiện truy vấn đa nền tảng cho từ khóa gắn với tên miền phòng lab \texttt{nmap.org}. Khi triển khai kiểm thử trên môi trường thật, người dùng thay thế từ khóa bằng tên miền thử nghiệm hợp pháp thuộc phạm vi kiểm thử của nhóm cùng khóa API hợp lệ để thu nhận dữ liệu phản hồi từ API:
+
+\begin{codebox}
+\begin{verbatim}
+curl -s "https://api.social-searcher.com/v2/search?q=%22nmap.org%22&
+  network=reddit,youtube,web&limit=5&key=${SOCIAL_SEARCHER_API_KEY}" | jq '.posts[]
+  | {network, posted, user: .user.name, sentiment, url}'
+\end{verbatim}
+\end{codebox}
+
+Đầu ra JSON rút gọn:
+
+\begin{codebox}
+\begin{verbatim}
+{
+  "network": "reddit",
+  "posted": "2026-03-18 09:20:11 +0000",
+  "user": "osinlab353",
+  "sentiment": "neutral",
+  "url": "https://www.reddit.com/r/osintlab/comments/abc123/gioi_thieu_osint_lab_cs2/"
+}
+{
+  "network": "web",
+  "posted": "2026-03-19 14:05:44 +0000",
+  "user": "nmap.org",
+  "sentiment": "positive",
+  "url": "https://nmap.org/bai-viet-thu-nghiem"
+}
+\end{verbatim}
+\end{codebox}
+
+\needspace{2\baselineskip}
+
+\subsection{Phân tích kết quả}
+
+Kết quả từ Social Searcher giúp nhà phân tích nhanh chóng xác định mức độ lan truyền của một định danh, tên miền và sự kiện trên nhiều nền tảng cùng lúc:
+
+\begin{itemize}
+
+  \item Trường \texttt{network} và \texttt{url} chỉ ra những nền tảng đang thảo luận về mục tiêu, giúp ưu tiên phân bổ nguồn lực điều tra sâu vào đúng mạng xã hội trọng điểm.
+
+  \item Trường \texttt{user.name} hé lộ các tài khoản thường xuyên chia sẻ liên kết liên quan đến mục tiêu, tạo đầu vào kiểm tra tái sử dụng tên người dùng và mở rộng đồ thị quan hệ.
+
+  \item Chỉ số \texttt{sentiment} và chuỗi thời gian \texttt{posted} hỗ trợ phát hiện các đợt bùng phát thảo luận bất thường như chiến dịch phát tán tin giả và rò rỉ dữ liệu.
+
+\end{itemize}
+
+\needspace{2\baselineskip}
+
+\subsection{Hạn chế và lưu ý đạo đức}
+
+\begin{itemize}
+
+  \item Hạn chế kỹ thuật: Độ phủ dữ liệu phụ thuộc trực tiếp vào mức độ mở API của từng mạng xã hội. Từ sau các đợt siết chặt API của X và Facebook, Social Searcher thường bỏ sót nhiều bài đăng mới và trả về tỷ lệ False Positive cao đối với các từ khóa ngắn, phổ biến. Thuật toán phân tích sắc thái tiếng Việt còn hạn chế độ chính xác với tiếng lóng và câu mỉa mai.
+
+  \item Lưu ý đạo đức và pháp lý: Tránh thiết lập cảnh báo tự động theo dõi liên tục đời tư của cá nhân không thuộc phạm vi ủy quyền. Mọi dữ liệu thu thập phải nằm trong giới hạn ROE của dự án và tuân thủ quy định xử lý dữ liệu cá nhân công khai có trách nhiệm theo Nghị định 13/2023/NĐ-CP.
+
+\end{itemize}
+
+\needspace{2\baselineskip}
+
+\clearpage
+\section{OSINT Industries}
+
+\needspace{2\baselineskip}
+
+\subsection{Giới thiệu và cơ chế hoạt động}
+
+OSINT \allowbreak Industries là nền tảng điều tra danh tính số chuyên ánh xạ từ một điểm neo ban đầu gồm địa chỉ email, số điện thoại, tên người dùng và địa chỉ ví tiền mã hóa sang hàng trăm tài khoản mạng xã hội cùng dịch vụ trực tuyến liên kết. Khác với các cơ sở dữ liệu rò rỉ tĩnh, công cụ vận hành theo cơ chế truy vấn trực tiếp thời gian thực: hệ thống gửi các yêu cầu kiểm tra khôi phục tài khoản, xác thực đăng ký và truy vấn API công khai tới hơn 1000 mô-đun dịch vụ, sau đó trích xuất các thông tin công khai đi kèm như ảnh đại diện, tên hiển thị, mã định danh người dùng, thời điểm tạo tài khoản và lịch sử đánh giá công khai.
+
+\needspace{2\baselineskip}
+
+\subsection{Cài đặt và điều kiện vận hành}
+
+OSINT \allowbreak Industries là dịch vụ đám mây truy cập qua trình duyệt web tại \texttt{https:/\allowbreak /\allowbreak osint.\allowbreak industries/}, kèm giao diện API cho gói doanh nghiệp và điều tra viên.
+
+\begin{itemize}
+
+  \item Không cần cài đặt cục bộ trên Kali Linux; chỉ cần trình duyệt bảo mật tách biệt và tài khoản có nạp tín dụng truy vấn \texttt{credits}.
+
+  \item Công cụ yêu cầu xác minh danh tính người dùng và mục đích sử dụng hợp pháp trước khi cấp quyền truy cập API quy mô lớn.
+
+\end{itemize}
+
+\needspace{2\baselineskip}
+
+\subsection{Cú pháp cơ bản và tham số quan trọng}
+
+Quy trình thao tác và mẫu truy vấn theo bốn tình huống điển hình:
+
+\begin{enumerate}
+
+  \item Ánh xạ tài khoản từ địa chỉ email thử nghiệm trên giao diện Web: chọn loại bộ chọn \texttt{Email}, nhập địa chỉ \texttt{researcher@\allowbreak nmap.\allowbreak org}, khởi chạy truy vấn thời gian thực và kiểm tra thẻ \texttt{Timeline} để đối chiếu năm khởi tạo tài khoản giữa các nền tảng.
+
+  \item Truy tìm hồ sơ liên kết từ số điện thoại chuẩn quốc tế E.164: chọn loại bộ chọn \texttt{Phone}, nhập số điện thoại thử nghiệm đúng định dạng quốc tế như \texttt{+84901234567}, lọc các mô-đun có trạng thái \texttt{found} và xuất báo cáo JSON để lưu vết.
+
+  \item Đối chiếu chéo từ tên người dùng trên giao diện đồ thị: chọn loại bộ chọn \texttt{Username}, nhập định danh \texttt{osinlab353} và mở chế độ \texttt{Graph} để phát hiện các tài khoản dùng chung ảnh đại diện và tiểu sử.
+
+  \item Gửi truy vấn tự động qua API v2 bằng phương thức \texttt{POST} định dạng JSON kèm thời gian chờ 60 giây:
+
+\end{enumerate}
+
+\begin{codebox}
+\begin{verbatim}
+# Truy vấn ánh xạ hồ sơ từ địa chỉ email thử nghiệm qua OSINT \allowbreak Industries API v2
+curl -s -X POST "https://api.osint.industries/v2/request" \
+  -H "api-key: ${OSINT_INDUSTRIES_API_KEY}" \
+  -H "Content-Type: application/json" \
+  -d '{"type":"email","query":"researcher@nmap.org","timeout":60}' | jq .
+\end{verbatim}
+\end{codebox}
+
+Bảng giải thích các trường cấu hình và bộ lọc kết quả chính:
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{5.34cm}|L{9.62cm}|}
+\caption{Bảng tổng hợp thông tin.} \\
+\hline
+\centering \textbf{Tham số và trường dữ liệu} & \centering\arraybackslash \textbf{Chức năng kỹ thuật} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Tham số và trường dữ liệu} & \centering\arraybackslash \textbf{Chức năng kỹ thuật} \\
+\hline
+\endhead
+\texttt{type} & Xác định kiểu điểm neo đầu vào gồm \texttt{email}, \texttt{phone}, \texttt{username}, \texttt{name}, \texttt{wallet} \\ \hline
+\texttt{query} & Giá trị định danh cần ánh xạ trên các mô-đun dịch vụ \\ \hline
+\texttt{timeout} & Thời gian chờ tối đa tính bằng giây cho các mô-đun phản hồi chậm, khuyến nghị 60 giây \\ \hline
+\texttt{module} & Tên nền tảng trả về kết quả khớp như \texttt{google}, \texttt{github}, \texttt{gravatar}, \texttt{duolingo} \\ \hline
+\texttt{spec\_\allowbreak format} & Khối dữ liệu chuẩn hóa gồm tên hiển thị, ảnh đại diện, mã ID, liên kết hồ sơ \\ \hline
+\texttt{timeline} & Dòng thời gian tổng hợp các mốc tạo tài khoản và lần cập nhật cuối cùng \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\subsection{Ví dụ câu lệnh và đầu ra minh họa}
+
+Thực hiện truy vấn đối với hộp thư thử nghiệm thuộc tên miền phòng lab \texttt{researcher@\allowbreak nmap.\allowbreak org} đã đăng ký thử nghiệm trên một số nền tảng công khai. Khi tiến hành đánh giá thật, người dùng thay thế địa chỉ trên bằng hộp thư thử nghiệm hợp pháp thuộc phạm vi kiểm thử của nhóm cùng khóa API cá nhân:
+
+\begin{codebox}
+\begin{verbatim}
+curl -s -X GET "https://api.osint.industries/v2/request?type=email&
+  query=researcher%40nmap.org" \
+  -H "api-key: ${OSINT_INDUSTRIES_API_KEY}" | jq '.[]
+    | {module, status, username: .spec_format[0].username.value, name:
+    .spec_format[0].name.value}'
+\end{verbatim}
+\end{codebox}
+
+Đầu ra JSON rút gọn:
+
+\begin{codebox}
+\begin{verbatim}
+{
+  "module": "github",
+  "status": "found",
+  "username": "osint-lab-test",
+  "name": "OSINT Lab Researcher"
+}
+{
+  "module": "gravatar",
+  "status": "found",
+  "username": "osintlabcs2",
+  "name": "Lab CS2"
+}
+{
+  "module": "google",
+  "status": "found",
+  "username": null,
+  "name": "OSINT Lab CS2"
+}
+\end{verbatim}
+\end{codebox}
+
+\needspace{2\baselineskip}
+
+\subsection{Phân tích kết quả}
+
+Dữ liệu đầu ra của OSINT \allowbreak Industries giúp rút ngắn thời gian chuyển hướng điều tra \texttt{Pivot}:
+
+\begin{itemize}
+
+  \item Từ một địa chỉ email ban đầu, hệ thống phát hiện hai tên người dùng mới là \texttt{osint-\allowbreak lab-\allowbreak test} trên GitHub và \texttt{osintlabcs2} trên Gravatar. Tên người dùng GitHub sẽ được chuyển sang Nhóm 06 về Mã nguồn và Rò rỉ để kiểm tra lịch sử commit và bí mật rò rỉ.
+
+  \item Ảnh đại diện thu được từ mô-đun \texttt{google} và \texttt{gravatar} có thể đưa vào Yandex Images và TinEye ở Nhóm 05 để truy tìm các hồ sơ khác dùng chung hình ảnh.
+
+  \item Mốc thời gian tạo tài khoản giữa các nền tảng giúp xác nhận liệu các hồ sơ có thuộc cùng một chủ thể vận hành trong cùng giai đoạn lịch sử hay không.
+
+\end{itemize}
+
+\needspace{2\baselineskip}
+
+\subsection{Hạn chế và lưu ý đạo đức}
+
+\begin{itemize}
+
+  \item Hạn chế kỹ thuật: Chi phí truy vấn cao khi chạy trên tập mẫu lớn. Một số mô-đun có thể tạm ngừng hoạt động khi nền tảng đích thay đổi cơ chế chống tự động hóa, dẫn đến hiện tượng âm tính giả khi tài khoản thực sự tồn tại nhưng bị bỏ sót. Ngược lại, địa chỉ email tái sử dụng và số điện thoại thu hồi cấp lại cho thuê bao mới có thể tạo ra False Positive nghiêm trọng.
+
+  \item Lưu ý đạo đức và pháp lý: OSINT \allowbreak Industries truy cập thông tin nhạy cảm mang tính định danh cá nhân cao. Nhóm nghiên cứu chỉ sử dụng trên email và số điện thoại thử nghiệm thuộc quyền sở hữu hợp pháp theo ROE, không thực hiện truy vấn trên người không liên quan và tuân thủ nguyên tắc tối thiểu hóa dữ liệu theo Nghị định 13/2023/NĐ-CP.
+
+\end{itemize}
+
+\needspace{2\baselineskip}
+
+\clearpage
+\section{X Advanced Search}
+
+\needspace{2\baselineskip}
+
+\subsection{Giới thiệu và cơ chế hoạt động}
+
+X Advanced Search là hệ thống truy vấn tìm kiếm nâng cao bản địa của nền tảng X. Công cụ khai thác trực tiếp chỉ mục tìm kiếm toàn văn của máy chủ X thông qua các toán tử cú pháp đặc thù kết hợp trong thanh tìm kiếm web. Cơ chế này cho phép lọc bài đăng công khai theo nhiều chiều cùng lúc: tác giả, người được nhắc đến, khoảng thời gian chính xác đến từng ngày, tọa độ địa lý bán kính xác định, ngôn ngữ và ngưỡng tương tác tối thiểu, không cần phụ thuộc vào API trả phí đắt đỏ của nền tảng.
+
+\needspace{2\baselineskip}
+
+\subsection{Cài đặt và điều kiện vận hành}
+
+Không yêu cầu cài đặt công cụ trên máy cục bộ; truy cập trực tiếp qua trình duyệt tại \texttt{https:/\allowbreak /\allowbreak x.\allowbreak com/\allowbreak search-\allowbreak advanced} và nhập trực tiếp chuỗi toán tử vào thanh tìm kiếm chính tại \texttt{https:/\allowbreak /\allowbreak x.\allowbreak com/\allowbreak explore}.
+
+\begin{itemize}
+
+  \item Điều kiện vận hành: Nền tảng X yêu cầu đăng nhập bằng một tài khoản hợp lệ để hiển thị kết quả tìm kiếm và cho phép chuyển sang thẻ \texttt{Latest}.
+
+  \item Khuyến nghị sử dụng tài khoản nghiên cứu tách biệt và cấu hình múi giờ trình duyệt về UTC để thống nhất mốc thời gian khi chụp lưu bằng chứng.
+
+\end{itemize}
+
+\needspace{2\baselineskip}
+
+\subsection{Cú pháp cơ bản và tham số quan trọng}
+
+Các mẫu truy vấn kết hợp toán tử phổ biến trên thanh tìm kiếm của X theo từng tình huống:
+
+\begin{codebox}
+\begin{verbatim}
+# 1. Tìm bài đăng gốc của tài khoản thử nghiệm nhắc tới tên miền mục tiêu trong quý I
+# năm 2026
+from:osinlab353 "nmap.org" since:2026-01-01 until:2026-04-01 -filter:retweets
+
+# 2. Kiểm tra tương tác trả lời hai chiều giữa hai tài khoản công khai
+(from:osinlab353 to:osint_lab_partner) OR (from:osint_lab_partner to:osinlab353)
+
+# 3. Lọc bài đăng gốc kèm hình ảnh trong bán kính 15 km quanh tọa độ thực nghiệm
+from:osinlab353 geocode:10.8506,106.7719,15km filter:images -filter:retweets
+
+# 4. Tìm bài đăng tiếng Việt chứa liên kết ngoài và đạt tối thiểu 5 lượt thích
+"nmap.org" filter:links lang:vi min_faves:5 -filter:replies
+\end{verbatim}
+\end{codebox}
+
+Bảng giải thích các toán tử truy vấn quan trọng:
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{7.13cm}|L{7.83cm}|}
+\caption{Bảng tổng hợp thông tin.} \\
+\hline
+\centering \textbf{Toán tử} & \centering\arraybackslash \textbf{Chức năng kỹ thuật} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Toán tử} & \centering\arraybackslash \textbf{Chức năng kỹ thuật} \\
+\hline
+\endhead
+\texttt{from:<user>} & Chỉ hiển thị bài đăng do tài khoản \texttt{<user>} khởi tạo \\ \hline
+\texttt{to:<user>} & Chỉ hiển thị bài trả lời gửi trực tiếp tới tài khoản \texttt{<user>} \\ \hline
+\texttt{since:YYYY-\allowbreak MM-\allowbreak DD} và \texttt{until:YYYY-\allowbreak MM-\allowbreak DD} & Giới hạn cửa sổ thời gian bài đăng theo ngày UTC \\ \hline
+\texttt{geocode:<lat>,<lng>,<radius>km} & Tìm bài đăng có gắn tọa độ địa lý trong bán kính xác định \\ \hline
+\texttt{filter:media}, \texttt{filter:images}, \texttt{filter:links} & Lọc các bài đăng có đính kèm ảnh, video và liên kết ngoài \\ \hline
+\texttt{-\allowbreak filter:retweets} & Loại bỏ bài đăng lại để giữ lại nội dung gốc do tài khoản tự viết \\ \hline
+\texttt{min\_\allowbreak faves:<N>} và \texttt{min\_\allowbreak retweets:<N>} & Lọc các bài đăng đạt ngưỡng tương tác tối thiểu \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\subsection{Ví dụ câu lệnh và đầu ra minh họa}
+
+Thực hiện truy vấn kiểm tra các bài đăng gốc có đính kèm hình ảnh của tài khoản thử nghiệm \texttt{osinlab353} trong quý I năm 2026 tại khu vực Thủ Đức. Khi triển khai thực nghiệm, người dùng thay \texttt{osinlab353} bằng tài khoản thử nghiệm hợp pháp và khu vực tọa độ thuộc phạm vi kiểm thử của nhóm để ghi nhận kết quả hiển thị kèm ảnh chụp màn hình:
+
+\begin{codebox}
+\begin{verbatim}
+from:osinlab353 geocode:10.8506,106.7719,15km since:2026-01-01 until:2026-03-31
+  filter:images -filter:retweets
+\end{verbatim}
+\end{codebox}
+
+Kết quả hiển thị chuẩn hóa trên thẻ \texttt{Latest}:
+
+\begin{codebox}
+\begin{verbatim}
+[1] @osinlab353 | 2026-03-14 08:20 UTC
+    Noi dung: "Hoan tat thu nghiem thu thap anh mau tai khu vuc khu cong nghe cao
+      #osintlab"
+    Dinh kem: 1 anh (pic.x.com/LabTestImg01) | Tuong tac: 3 likes, 1 reply
+    Lien ket: https://x.com/osinlab353/status/1900451234567890123
+
+[2] @osinlab353 | 2026-02-21 02:11 UTC
+    Noi dung: "Kiem tra ket noi trang thu nghiem nmap.org"
+    Dinh kem: 1 anh (pic.x.com/LabTestImg02) | Tuong tac: 2 likes, 0 replies
+    Lien ket: https://x.com/osinlab353/status/1892765432109876543
+\end{verbatim}
+\end{codebox}
+
+\needspace{2\baselineskip}
+
+\subsection{Phân tích kết quả}
+
+Kết hợp các toán tử \texttt{from:}, \texttt{to:}, \texttt{since:}, \texttt{until:} và \texttt{geocode:} cho phép tái dựng dòng thời gian hoạt động và mạng lưới giao tiếp của mục tiêu:
+
+\begin{itemize}
+
+  \item Truy vấn cặp toán tử \texttt{from:A to:B} giúp xác định mức độ tương tác hai chiều giữa hai tài khoản công khai, qua đó nhận diện nhóm cộng tác và tài khoản phụ.
+
+  \item Ảnh đính kèm thu được từ \texttt{filter:images} có thể tải ở độ phân giải gốc bằng tham số \texttt{?format=jpg\&name=orig} để phục vụ phân tích địa lý GEOINT ở Nhóm 05.
+
+  \item Liên kết ngoài từ \texttt{filter:links} thường dẫn về blog cá nhân, kho mã nguồn GitHub và trang đích hạ tầng, giúp kết nối sang Nhóm 06 và nhóm trinh sát hạ tầng.
+
+\end{itemize}
+
+\needspace{2\baselineskip}
+
+\subsection{Hạn chế và lưu ý đạo đức}
+
+\begin{itemize}
+
+  \item Hạn chế kỹ thuật: Tỷ lệ bài đăng bật gắn thẻ tọa độ địa lý chính xác trên X rất thấp, do đó toán tử \texttt{geocode:} dễ bỏ sót phần lớn bài đăng tại khu vực mục tiêu. Ngoài ra, X áp dụng giới hạn số lượt đọc bài mỗi ngày đối với tài khoản miễn phí và có thể ẩn một số bài đăng cũ trong chỉ mục tìm kiếm khi không dùng bộ lọc thời gian hẹp.
+
+  \item Lưu ý đạo đức và pháp lý: Không sử dụng trình cào dữ liệu tự động trái với điều khoản dịch vụ ToS của X để tránh vi phạm chính sách nền tảng và bị khóa tài khoản. Trong phạm vi nghiên cứu học thuật, chỉ truy vấn trên tài khoản thử nghiệm và dữ liệu công khai thuộc phạm vi ROE, đồng thời che mờ định danh người bình luận không liên quan khi đưa vào báo cáo theo Nghị định 13/2023/NĐ-CP.
+
+\end{itemize}
+
+\end{document}

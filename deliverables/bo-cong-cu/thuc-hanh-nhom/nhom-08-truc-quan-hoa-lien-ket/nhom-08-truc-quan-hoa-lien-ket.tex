@@ -1,0 +1,591 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[fontsize=13pt]{fontsize}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.88]
+
+\usepackage{amsmath,amssymb}
+\usepackage[top=2.0cm, bottom=2.0cm, left=2.2cm, right=2.0cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\raggedbottom
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\setlist{nosep, parsep=0pt, topsep=2pt, partopsep=0pt, itemsep=1pt}
+\emergencystretch=2.2em
+
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds, calc}
+\usepackage[most]{tcolorbox}
+
+\usepackage{caption}
+\captionsetup{
+  font={small,stretch=1.15},
+  labelfont=bf,
+  justification=centering
+}
+\captionsetup[table]{position=top, skip=6pt}
+\captionsetup[figure]{position=bottom, skip=6pt}
+
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{14pt}{18pt}\selectfont}
+  {\thesection.}
+  {0.6em}
+  {}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{13pt}{17pt}\selectfont}
+  {\thesubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\bfseries\fontsize{13pt}{16pt}\selectfont}
+  {\thesubsubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\thepage}
+
+\definecolor{codebg}{RGB}{248, 249, 250}
+\definecolor{codeborder}{RGB}{208, 215, 222}
+\definecolor{codekw}{RGB}{0, 51, 153}
+\definecolor{codecomment}{RGB}{42, 122, 68}
+\definecolor{codestring}{RGB}{163, 21, 21}
+\definecolor{codenum}{RGB}{110, 118, 129}
+
+\newtcolorbox{codebox}{
+  breakable,
+  enhanced,
+  colback=codebg,
+  colframe=codeborder,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=3pt,
+  bottom=3pt,
+  before skip=4pt,
+  after skip=4pt,
+  before upper={\setstretch{1.05}\fontsize{9.5pt}{11.5pt}\selectfont\ttfamily}
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+\newcommand{\labfig}[4][0.92\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
+    \fbox{\includegraphics[width=#1,height=0.27\textheight,keepaspectratio]{#2}}%
+    \caption{#3}
+    \label{#4}
+  \end{figure}%
+}
+
+\begin{document}
+
+
+\begin{center}
+
+  {\lineskiplimit=-5pt
+
+   \fontsize{15pt}{20pt}\selectfont\bfseries NHÓM 08: TRỰC QUAN HÓA VÀ TỔNG HỢP LIÊN KẾT\par}
+
+\end{center}
+
+\vspace{4pt}
+
+Nhóm công cụ này giữ vai trò điều phối, tự động hóa thu thập đa nguồn và xây dựng đồ thị quan hệ giữa các thực thể kỹ thuật đã phát hiện gồm tên miền, \texttt{subdomain}, địa chỉ IP, \texttt{DNS record}, \texttt{SSL/\allowbreak TLS certificate}, tài khoản và tài liệu. Thay vì thao tác rời rạc từng tiện ích đơn lẻ, các nền tảng trong nhóm giúp hợp nhất dữ liệu vào cơ sở dữ liệu tập trung, phát hiện mối liên hệ bắc cầu ẩn giấu giữa nhiều mảnh thông tin và xuất đồ thị trực quan phục vụ lập báo cáo đánh giá tổng thể.
+
+\needspace{2\baselineskip}
+
+\section{Bảng so sánh tổng quan}
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{2.65cm}|L{3.56cm}|C{1.90cm}|L{2.38cm}|L{4.11cm}|}
+\caption{Bảng tổng hợp thông tin.} \\
+\hline
+\centering \textbf{Công cụ} & \centering \textbf{Loại nguồn dữ liệu} & \centering \textbf{Giao diện} & \centering \textbf{Nhu cầu khóa API} & \centering\arraybackslash \textbf{Trường hợp sử dụng tiêu biểu} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Công cụ} & \centering \textbf{Loại nguồn dữ liệu} & \centering \textbf{Giao diện} & \centering \textbf{Nhu cầu khóa API} & \centering\arraybackslash \textbf{Trường hợp sử dụng tiêu biểu} \\
+\hline
+\endhead
+SpiderFoot & Hơn 200 module DNS, WHOIS, CT log, nguồn rò rỉ, IP & Web UI và CLI & Tùy chọn theo module & Tự động quét tổng hợp đa nguồn và vẽ biểu đồ tương quan \\ \hline
+Maltego CE & Thực thể mạng, tổ chức, định danh qua Transform Hub & Desktop GUI & Tùy chọn theo Transform & Phân tích đồ thị liên kết trực quan giữa nhiều nhóm thực thể \\ \hline
+Recon-ng & Module trinh sát web, DNS, danh bạ và kho dữ liệu SQLite & CLI tương tác & Tùy chọn theo module & Tự động hóa thu thập theo kịch bản và quản lý \texttt{workspace} có cấu trúc \\ \hline
+OSINT Framework & Danh mục web phân loại cây công cụ OSINT theo chủ đề & Web UI & Không & Tra cứu nhanh công cụ nguồn mở phù hợp theo từng loại thực thể đầu vào \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\clearpage
+\section{SpiderFoot}
+
+\needspace{2\baselineskip}
+
+\subsection{Giới thiệu và cơ chế hoạt động}
+
+SpiderFoot là nền tảng tự động hóa thu thập OSINT viết bằng Python với kiến trúc \texttt{event-\allowbreak driven}. Khi người dùng cung cấp một thực thể hạt giống như tên miền, dải IP, địa chỉ email cùng tên người dùng, SpiderFoot kích hoạt chuỗi module đăng ký nhận \texttt{event type} tương ứng; kết quả đầu ra của module này lập tức trở thành đầu vào cho module kế tiếp, chẳng hạn từ tên miền sang \texttt{DNS record}, địa chỉ IP, danh sách \texttt{port} mở từ dữ liệu thụ động và \texttt{SSL/\allowbreak TLS certificate}. Toàn bộ phát hiện được lưu trong cơ sở dữ liệu SQLite nội bộ và hiển thị dưới dạng bảng, biểu đồ tương quan cùng đồ thị nút-cạnh trên giao diện web cục bộ.
+
+\needspace{2\baselineskip}
+
+\subsection{Cài đặt và điều kiện vận hành}
+
+SpiderFoot có sẵn trên kho gói Kali Linux, hỗ trợ chạy trực tiếp dưới dạng dịch vụ web cục bộ tại cổng \texttt{5001} và qua dòng lệnh \texttt{spiderfoot} thông qua tệp thực thi \texttt{sf.py}. Nhiều module cơ bản như DNS, WHOIS, \texttt{CT log} và phân tích \texttt{HTTP header} hoạt động không cần khóa API; các module mở rộng như Shodan, VirusTotal, SecurityTrails và Have I Been Pwned yêu cầu khai báo khóa API riêng trong mục Settings.
+
+\begin{codebox}
+\begin{verbatim}
+sudo apt update
+sudo apt install -y spiderfoot
+spiderfoot -l 127.0.0.1:5001
+\end{verbatim}
+\end{codebox}
+
+Cần giới hạn địa chỉ lắng nghe ở \texttt{127.0.0.1} để tránh mở giao diện quản trị ra mạng LAN không mong muốn.
+
+\needspace{2\baselineskip}
+
+\subsection{Cú pháp cơ bản và tham số quan trọng}
+
+Các mẫu lệnh cơ bản theo từng tình huống khi khởi chạy Web UI, kiểm tra danh mục module và quét mục tiêu bằng SpiderFoot:
+
+\begin{codebox}
+\begin{verbatim}
+# Khởi chạy dịch vụ Web UI cục bộ lắng nghe trên địa chỉ loopback cổng 5001
+spiderfoot -l 127.0.0.1:5001
+
+# Liệt kê danh sách module và danh sách event type được SpiderFoot hỗ trợ
+spiderfoot -M && spiderfoot -T
+
+# Chạy phiên quét thụ động trên tên miền mục tiêu và xuất kết quả JSON
+spiderfoot -s nmap.org -u passive -o json -q > sf_osint_lab.json
+
+# Quét chọn lọc ba module DNS, CT log, WHOIS và xuất kết quả định dạng CSV
+spiderfoot -s nmap.org -m sfp_dnsresolve,sfp_crt,sfp_whois -o csv -q > sf_targeted.csv
+
+# Thu thập riêng các event type tên miền Internet và địa chỉ IP từ mục tiêu
+spiderfoot -s nmap.org -t INTERNET_NAME,IP_ADDRESS -o json -q > sf_events.json
+\end{verbatim}
+\end{codebox}
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{2.65cm}|L{12.31cm}|}
+\caption{Bảng tổng hợp thông tin.} \\
+\hline
+\centering \textbf{Tham số} & \centering\arraybackslash \textbf{Chức năng chính} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Tham số} & \centering\arraybackslash \textbf{Chức năng chính} \\
+\hline
+\endhead
+\texttt{-\allowbreak l} & Địa chỉ IP và cổng lắng nghe cho giao diện Web UI cục bộ \\ \hline
+\texttt{-\allowbreak M} & Liệt kê toàn bộ danh sách module khả dụng rồi thoát \\ \hline
+\texttt{-\allowbreak T} & Liệt kê toàn bộ danh sách \texttt{event type} khả dụng rồi thoát \\ \hline
+\texttt{-\allowbreak s} & Thực thể mục tiêu đầu vào cho phiên quét dòng lệnh \\ \hline
+\texttt{-\allowbreak u} & Chọn bộ cấu hình quét theo mục đích gồm \texttt{all}, \texttt{footprint}, \texttt{investigate}, \texttt{passive} \\ \hline
+\texttt{-\allowbreak m} & Chỉ định danh sách module cụ thể cần kích hoạt, phân cách bằng dấu phẩy \\ \hline
+\texttt{-\allowbreak t} & Lọc chỉ thu thập các \texttt{event type} mong muốn \\ \hline
+\texttt{-\allowbreak o} & Định dạng xuất dữ liệu gồm \texttt{tab}, \texttt{csv}, \texttt{json} \\ \hline
+\texttt{-\allowbreak q} & Giảm mức độ in thông báo trạng thái ra màn hình, thuận tiện chuyển hướng tệp \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\subsection{Ví dụ câu lệnh và đầu ra minh họa}
+
+Đoạn lệnh dưới đây minh họa cấu trúc bản ghi sự kiện JSON khi chạy ba module thụ động gồm \texttt{sfp\_whois}, \texttt{sfp\_crt} và \texttt{sfp\_\allowbreak dnsresolve} trên tên miền phòng lab \texttt{nmap.org}; khi tiến hành kiểm thử, người vận hành thay thế bằng tên miền mục tiêu hợp pháp thuộc phạm vi đánh giá của nhóm.
+
+\begin{codebox}
+\begin{verbatim}
+spiderfoot -s nmap.org -m sfp_whois,sfp_crt,sfp_dnsresolve -o json -q
+\end{verbatim}
+\end{codebox}
+
+\begin{codebox}
+\begin{verbatim}
+[
+  {
+    "module": "sfp_crt",
+    "type": "INTERNET_NAME",
+    "data": "portal.nmap.org",
+    "source": "nmap.org"
+  },
+  {
+    "module": "sfp_dnsresolve",
+    "type": "IP_ADDRESS",
+    "data": "203.0.113.45",
+    "source": "portal.nmap.org"
+  },
+  {
+    "module": "sfp_whois",
+    "type": "DOMAIN_REGISTRAR",
+    "data": "Example Lab Registrar LLC",
+    "source": "nmap.org"
+  }
+]
+\end{verbatim}
+\end{codebox}
+
+Số liệu thực nghiệm về thời gian quét cùng số lượng sự kiện thu thập của SpiderFoot được ghi nhận tại danh-gia-15-cong-cu.md, đồng thời cấu hình tích hợp khóa API cho module tự động hóa được trình bày tại dorking-va-tu-dong-hoa.md.
+
+\needspace{2\baselineskip}
+
+\subsection{Phân tích kết quả}
+
+Chuỗi sự kiện cho thấy cơ chế liên kết tự động giữa các lớp dữ liệu: \texttt{sfp\_crt} khai thác \texttt{CT log} phát hiện \texttt{subdomain} \texttt{portal.\allowbreak nmap.\allowbreak org}, sau đó \texttt{sfp\_\allowbreak dnsresolve} tự động phân giải \texttt{subdomain} này sang địa chỉ IP \texttt{203.\allowbreak 0.\allowbreak 113.\allowbreak 45}. Từ địa chỉ IP và \texttt{subdomain} mới, nhà phân tích có thể chuyển tiếp sang kiểm tra dịch vụ web thụ động, đối chiếu \texttt{SSL/\allowbreak TLS certificate} và lọc trùng trên đồ thị tổng hợp để xác định tài sản thuộc phạm vi đánh giá.
+
+\needspace{2\baselineskip}
+
+\subsection{Hạn chế và lưu ý đạo đức}
+
+Chế độ quét \texttt{-u all} dễ sinh ra lượng lớn dữ liệu nhiễu và \texttt{False Positive}, đặc biệt khi các module liên kết sang hạ tầng dùng chung như CDN và máy chủ lưu trữ chia sẻ ngoài phạm vi mục tiêu. Ngoài ra, một số module SpiderFoot gửi yêu cầu kết nối trực tiếp tới máy chủ mục tiêu như kiểm tra \texttt{HTTP header} và dò đường dẫn; do đó người vận hành cần chọn chế độ \texttt{-u passive} khi ROE chỉ cho phép thu thập thụ động, tuân thủ hạn mức API của nhà cung cấp và loại bỏ dữ liệu cá nhân không liên quan theo Nghị định 13/2023/NĐ-CP.
+
+\needspace{2\baselineskip}
+
+\clearpage
+\section{Maltego CE}
+
+\needspace{2\baselineskip}
+
+\subsection{Giới thiệu và cơ chế hoạt động}
+
+Maltego CE là nền tảng phân tích liên kết dạng đồ thị do Paterva phát triển. Công cụ biểu diễn mỗi mảnh thông tin dưới dạng một \texttt{Entity} như \texttt{Domain}, \texttt{DNS Name}, \texttt{IPv4 Address}, \texttt{Email Address}, \texttt{Person}, \texttt{Organization} và sử dụng các phép biến đổi gọi là \texttt{Transform} để mở rộng một thực thể thành tập thực thể liên quan thông qua API đám mây \texttt{Transform Hub} và máy chủ cục bộ. Điểm mạnh của Maltego CE là khả năng trực quan hóa đồ thị quan hệ phức tạp, giúp phát hiện các \texttt{hub node} kết nối nhiều nhánh hạ tầng và định danh khác nhau.
+
+\needspace{2\baselineskip}
+
+\subsection{Cài đặt và điều kiện vận hành}
+
+Maltego có sẵn trong kho gói Kali Linux và gói cài đặt chính thức từ nhà phát triển, chạy trên môi trường Java Runtime Environment. Phiên bản CE miễn phí yêu cầu đăng ký tài khoản cá nhân trên trang chủ Maltego để kích hoạt phiên làm việc, đồng thời giới hạn tối đa \texttt{12} thực thể trả về trên mỗi lượt chạy \texttt{Transform} và hạn chế tính năng xuất đồ thị quy mô lớn.
+
+\begin{codebox}
+\begin{verbatim}
+sudo apt update
+sudo apt install -y maltego
+maltego
+\end{verbatim}
+\end{codebox}
+
+Cần kết nối Internet ổn định để đồng bộ danh mục \texttt{Standard Transforms} trên \texttt{Transform Hub}.
+
+\needspace{2\baselineskip}
+
+\subsection{Cú pháp cơ bản và tham số quan trọng}
+
+Maltego CE vận hành trên giao diện đồ thị trực quan với bốn quy trình thao tác chuẩn theo từng tình huống:
+
+\begin{enumerate}
+
+  \item Khảo sát hạ tầng từ tên miền gốc: mở \texttt{Entity Palette > Infrastructure > Domain}, kéo thực thể vào khung đồ thị, nhấp chuột phải chọn \texttt{Run Transform > Standard Transforms > To DNS Name - NS} rồi chạy tiếp \texttt{To IP Address} và \texttt{To Netblock}.
+
+  \item Mở rộng dấu vết thư điện tử và dịch vụ web: trên nút \texttt{Domain}, chạy \texttt{Standard Transforms > To DNS Name - MX} cùng \texttt{To Website} để liên kết máy chủ thư điện tử với giao diện web tương ứng.
+
+  \item Chuẩn hóa bố cục và kiểm chứng nguồn gốc nút: chuyển chế độ sắp xếp tại \texttt{Layout > Hierarchical} kết hợp \texttt{Layout > Organic}, chọn nút trọng yếu để đối chiếu thuộc tính trong khung \texttt{Detail View} và \texttt{Property View}.
+
+  \item Tích hợp \texttt{Local Transform} viết bằng Python cho nguồn nội bộ: truy cập \texttt{Transforms > New Local Transform}, khai báo kiểu thực thể đầu vào, đường dẫn trình thông dịch \texttt{python3} và tập lệnh xử lý cục bộ.
+
+\end{enumerate}
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{5.74cm}|L{9.22cm}|}
+\caption{Bảng tổng hợp thông tin.} \\
+\hline
+\centering \textbf{Thành phần thao tác} & \centering\arraybackslash \textbf{Chức năng chính} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Thành phần thao tác} & \centering\arraybackslash \textbf{Chức năng chính} \\
+\hline
+\endhead
+\texttt{Entity Palette} & Kéo thả thực thể hạt giống như \texttt{Domain}, \texttt{IPv4}, \texttt{Email}, \texttt{Website} vào khung đồ thị \\ \hline
+\texttt{Standard Transforms} & Tập truy vấn có sẵn cho \texttt{DNS record}, WHOIS, \texttt{MX}, \texttt{NS} và chuyển đổi IP sang Netblock \\ \hline
+\texttt{Transform Hub} & Kho tích hợp mở rộng cho Shodan, VirusTotal, Have I Been Pwned và dữ liệu mối đe dọa \\ \hline
+\texttt{Layout Modes} & Sắp xếp đồ thị theo bố cục \texttt{Hierarchical}, \texttt{Circular} và \texttt{Organic} \\ \hline
+\texttt{Detail View} và \texttt{Property View} & Xem đầy đủ thuộc tính kỹ thuật và ghi chú nguồn gốc của từng nút được chọn \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\subsection{Ví dụ câu lệnh và đầu ra minh họa}
+
+Ví dụ dưới đây minh họa chuỗi biến đổi \texttt{Transform} trên mục tiêu học thuật hợp pháp \texttt{scanme.\allowbreak nmap.\allowbreak org}; khi thực hành đánh giá, người phân tích thay bằng tên miền hợp pháp thuộc phạm vi kiểm thử của nhóm, chụp ảnh màn hình đồ thị trực tiếp từ Maltego CE và lưu tệp \texttt{.mtgx} làm bằng chứng.
+
+\begin{codebox}
+\begin{verbatim}
+[Graph: scanme_lab.mtgx]
+Seed Entity: Domain ("scanme.nmap.org")
+  |- Transform: To IP Address [DNS]
+  |    +- IPv4Address: "45.33.32.156"
+  |- Transform: To Netblock [Using natural boundaries]
+  |    +- Netblock: "45.33.32.0-45.33.32.255" (ASN: AS63949 - Akamai Connected Cloud)
+  +- Transform: To Website [Quick lookup]
+       +- Website: "http://scanme.nmap.org" (Server header: Apache)
+\end{verbatim}
+\end{codebox}
+
+\needspace{2\baselineskip}
+
+{\linespread{1.08}\selectfont
+\subsection{Phân tích kết quả}
+
+Đồ thị Maltego giúp trực quan hóa nhanh mối quan hệ phân cấp từ tên miền \texttt{scanme.\allowbreak nmap.\allowbreak org} sang địa chỉ IPv4 \texttt{45.\allowbreak 33.\allowbreak 32.\allowbreak 156} và dải mạng thuộc hạ tầng đám mây \texttt{AS63949}. Khi áp dụng trên nhiều tên miền cùng thuộc một tổ chức, đồ thị cho thấy ngay các tên miền nào dùng chung cùng một máy chủ \texttt{NS}, cùng một địa chỉ IP hay cùng một dải mạng, từ đó khoanh vùng ranh giới hạ tầng chính xác trước khi chuyển sang bước kiểm tra sâu từng dịch vụ.
+
+\needspace{2\baselineskip}
+
+\subsection{Hạn chế và lưu ý đạo đức}
+
+Phiên bản Maltego CE áp đặt giới hạn tối đa \texttt{12} nút kết quả cho mỗi lượt \texttt{Transform}, dễ gây bỏ sót thực thể khi phân tích các tổ chức lớn có hàng trăm \texttt{subdomain}. Ngoài ra, các truy vấn \texttt{Standard Transforms} đi qua máy chủ trung gian của nhà cung cấp Maltego, nên không phù hợp khi cần giữ bí mật truy vấn nhạy cảm của khách hàng chưa được phép chia sẻ ra máy chủ bên thứ ba. Người dùng cần đọc kỹ ToS, tuân thủ giới hạn ROE và không lưu trữ dữ liệu cá nhân vào tệp đồ thị \texttt{.mtgx} chia sẻ công khai theo Nghị định 13/2023/NĐ-CP.
+
+\needspace{2\baselineskip}
+\par}
+
+\clearpage
+\section{Recon-ng}
+
+\needspace{2\baselineskip}
+
+\subsection{Giới thiệu và cơ chế hoạt động}
+
+Recon-ng là khung công tác trinh sát web mã nguồn mở viết bằng Python, mang phong cách giao diện dòng lệnh dạng module tương tự Metasploit. Kiến trúc của Recon-ng tách biệt rõ giữa nhân điều khiển, kho module mở rộng \texttt{Marketplace} và cơ sở dữ liệu SQLite độc lập cho từng \texttt{workspace}. Mỗi module thu thập như truy vấn \texttt{CT log}, phân giải \texttt{DNS record} và tìm kiếm máy chủ tự động đọc đầu vào từ các bảng dữ liệu chuẩn gồm \texttt{domains}, \texttt{hosts}, \texttt{contacts}, \texttt{ports} rồi ghi kết quả trở lại cơ sở dữ liệu, tạo thành dây chuyền xử lý thống nhất và dễ tái lập bằng tệp kịch bản \texttt{.rc}.
+
+\needspace{2\baselineskip}
+
+\subsection{Cài đặt và điều kiện vận hành}
+
+Recon-ng có sẵn trên kho gói Kali Linux và GitHub. Kể từ phiên bản v5, kho module không cài sẵn cùng nhân chương trình nên người dùng cần kết nối Internet để cài module từ \texttt{Marketplace} và cấu hình khóa API qua lệnh \texttt{keys add} cho các module cần xác thực như Shodan, VirusTotal và BuiltWith.
+
+\begin{codebox}
+\begin{verbatim}
+sudo apt update
+sudo apt install -y recon-ng
+recon-ng --version
+\end{verbatim}
+\end{codebox}
+
+\needspace{2\baselineskip}
+
+\subsection{Cú pháp cơ bản và tham số quan trọng}
+
+Các mẫu lệnh khởi chạy dòng lệnh và kịch bản tự động của Recon-ng theo từng tình huống áp dụng:
+
+\begin{codebox}
+\begin{verbatim}
+# Kiểm tra phiên bản Recon-ng đã cài đặt trên máy trạm phân tích
+recon-ng --version
+
+# Khởi chạy vỏ tương tác Recon-ng và bỏ qua bước kiểm tra cập nhật trực tuyến
+recon-ng --no-check
+
+# Tạo mới và mở ngay workspace cô lập cho một chiến dịch đánh giá
+recon-ng -w lab_osint_cs2 --no-check
+
+# Thực thi tự động tệp kịch bản tài nguyên trên workspace chỉ định
+recon-ng -w lab_osint_cs2 -r thu_thap_domain.rc --no-check
+
+# Tạo tệp kịch bản tài nguyên tối giản để cài đặt và chạy module chứng chỉ số
+printf "marketplace install recon/domains-hosts/certificate_transparency\nmodules load
+  recon/domains-hosts/certificate_transparency\noptions set SOURCE
+  nmap.org\nrun\nexit\n" > thu_thap_domain.rc
+\end{verbatim}
+\end{codebox}
+
+Quy trình lệnh tương tác chuẩn bên trong vỏ \texttt{recon-ng} để nạp module, thêm mục tiêu và xuất báo cáo:
+
+\begin{codebox}
+\begin{verbatim}
+workspaces create lab_osint_cs2
+marketplace refresh
+marketplace install recon/domains-hosts/certificate_transparency
+marketplace install recon/hosts-hosts/resolve
+marketplace install reporting/json
+db insert domains
+modules load recon/domains-hosts/certificate_transparency
+options set SOURCE nmap.org
+run
+\end{verbatim}
+\end{codebox}
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{5.74cm}|L{9.22cm}|}
+\caption{Bảng tổng hợp thông tin.} \\
+\hline
+\centering \textbf{Tham số /\allowbreak  Lệnh} & \centering\arraybackslash \textbf{Chức năng chính} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Tham số /\allowbreak  Lệnh} & \centering\arraybackslash \textbf{Chức năng chính} \\
+\hline
+\endhead
+\texttt{-\allowbreak w <ten>} & Khởi tạo và mở trực tiếp \texttt{workspace} từ dòng lệnh \\ \hline
+\texttt{-\allowbreak r <file.\allowbreak rc>} & Nạp và chạy tự động chuỗi lệnh từ tệp kịch bản tài nguyên \\ \hline
+\texttt{-\allowbreak -\allowbreak no-\allowbreak check} & Tắt bước kiểm tra phiên bản trực tuyến khi khởi động \texttt{recon-\allowbreak ng} \\ \hline
+\texttt{workspaces create <ten>} & Khởi tạo cơ sở dữ liệu SQLite tách biệt cho từng dự án đánh giá \\ \hline
+\texttt{marketplace search <tu\_\allowbreak khoa>} & Tìm kiếm module theo loại dữ liệu đầu vào và đầu ra \\ \hline
+\texttt{marketplace install <module>} & Tải và cài đặt module từ kho chính thức \\ \hline
+\texttt{keys add <service> <key>} & Lưu khóa API vào kho quản lý tập trung của Recon-ng \\ \hline
+\texttt{db schema} và \texttt{show hosts} & Xem cấu trúc bảng cơ sở dữ liệu và liệt kê các máy chủ đã thu thập \\ \hline
+\texttt{modules load <module>} & Nạp module để cấu hình tùy chọn qua \texttt{options set} và thực thi bằng \texttt{run} \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\subsection{Ví dụ câu lệnh và đầu ra minh họa}
+
+Ví dụ sau minh họa phiên truy vấn chứng chỉ số và liệt kê bảng \texttt{hosts} trong \texttt{workspace} \texttt{lab\_\allowbreak osint\_\allowbreak cs2} đối với tên miền phòng lab \texttt{nmap.org}; khi thực hành kiểm thử, người vận hành thay thế bằng tên miền mục tiêu hợp pháp thuộc phạm vi đánh giá của nhóm và xuất kết quả trực tiếp từ bảng SQLite qua module \texttt{reporting/\allowbreak json}.
+
+\begin{codebox}
+\begin{verbatim}
+[recon-ng][lab_osint_cs2][certificate_transparency] > options set SOURCE nmap.org
+SOURCE => nmap.org
+[recon-ng][lab_osint_cs2][certificate_transparency] > run
+[*] nmap.org
+[*] [host] api.nmap.org
+[*] [host] portal.nmap.org
+[*] [host] staging.nmap.org
+-------
+SUMMARY
+-------
+[*] 3 total (3 new) hosts found.
+
+[recon-ng][lab_osint_cs2] > show hosts
++----------------------------------------------------------------------+
+| rowid | host                       | ip_address   | module           |
++----------------------------------------------------------------------+
+| 1     | api.nmap.org     | 203.0.113.44 | certificate_t... |
+| 2     | portal.nmap.org  | 203.0.113.45 | certificate_t... |
+| 3     | staging.nmap.org | 203.0.113.46 | certificate_t... |
++----------------------------------------------------------------------+
+\end{verbatim}
+\end{codebox}
+
+Số liệu đo kiểm thời gian chạy, tỷ lệ phát hiện và lý do phân tầng tích hợp đối với Recon-ng được trình bày tại danh-gia-15-cong-cu.md.
+
+\needspace{2\baselineskip}
+
+\subsection{Phân tích kết quả}
+
+Việc lưu kết quả vào bảng \texttt{hosts} chuẩn hóa giúp loại bỏ trùng lặp ngay trong quá trình thu thập và cho phép nạp thẳng toàn bộ danh sách \texttt{host} sang các module kế tiếp như \texttt{recon/\allowbreak hosts-\allowbreak hosts/\allowbreak resolve}, \texttt{reporting/\allowbreak html} và \texttt{reporting/\allowbreak json}. Phát hiện \texttt{staging.\allowbreak nmap.\allowbreak org} là dấu hiệu đáng lưu ý trong đánh giá bề mặt tấn công vì môi trường thử nghiệm thường có cấu hình bảo mật lỏng lẻo hơn máy chủ chính thức, cần được ghi nhận để chuyển sang nhóm đánh giá dịch vụ web thụ động.
+
+\needspace{2\baselineskip}
+
+\subsection{Hạn chế và lưu ý đạo đức}
+
+Nhiều module trên \texttt{Marketplace} của Recon-ng phụ thuộc vào API bên thứ ba thay đổi cấu trúc thường xuyên và có thể lỗi thời nếu cộng đồng chưa cập nhật kịp, dẫn tới lỗi thu thập và trả về kết quả rỗng. Người thực hiện cần kiểm tra mô tả từng module trước khi chạy để tránh vô tình kích hoạt module gửi lưu lượng chủ động vượt phạm vi ROE, quản lý bảo mật tệp khóa API cá nhân và dọn sạch dữ liệu bảng \texttt{contacts} chứa thông tin cá nhân sau khi hoàn tất báo cáo theo Nghị định 13/2023/NĐ-CP.
+
+\needspace{2\baselineskip}
+
+\clearpage
+\section{OSINT Framework}
+
+\needspace{2\baselineskip}
+
+\subsection{Giới thiệu và cơ chế hoạt động}
+
+OSINT Framework là thư mục tra cứu trực tuyến mã nguồn mở do Justin Nordine xây dựng trên nền thư viện D3.js, tổ chức hàng trăm công cụ và nguồn dữ liệu mở theo sơ đồ cây phân cấp tương tác. Khác với SpiderFoot và Recon-ng, OSINT Framework không trực tiếp thực thi truy vấn thu thập dữ liệu mà đóng vai trò bản đồ định hướng quy trình: người phân tích bắt đầu từ loại manh mối hiện có gồm \texttt{Username}, \texttt{Email Address}, \texttt{Domain Name}, \texttt{IP Address}, \texttt{Images/\allowbreak Videos}, \texttt{Public Records} và \texttt{Dark Web}, rồi mở rộng từng nhánh con để chọn công cụ phù hợp nhất.
+
+\needspace{2\baselineskip}
+
+\subsection{Cài đặt và điều kiện vận hành}
+
+OSINT Framework được truy cập trực tiếp qua trình duyệt web tại địa chỉ công khai \texttt{https:/\allowbreak /\allowbreak osintframework.\allowbreak com/} mà không cần cài đặt phần mềm, không yêu cầu đăng nhập và không cần khóa API. Đối với môi trường cô lập, người dùng có thể sao chép kho mã nguồn tĩnh từ GitHub về chạy cục bộ trên máy trạm phân tích:
+
+\begin{codebox}
+\begin{verbatim}
+git clone https://github.com/lockfale/OSINT-Framework.git
+cd OSINT-Framework/public
+python3 -m http.server 8080 --bind 127.0.0.1
+\end{verbatim}
+\end{codebox}
+
+\needspace{2\baselineskip}
+
+\subsection{Cú pháp cơ bản và tham số quan trọng}
+
+OSINT Framework áp dụng bốn quy trình tra cứu chuẩn theo loại đầu mối hiện có và sử dụng hệ thống ký hiệu phân loại ngay sau tên từng nút tài nguyên:
+
+\begin{enumerate}
+
+  \item Khảo sát theo đầu mối tên miền: mở nhánh \texttt{Domain Name > Whois Records}, \texttt{Domain Name > Subdomains} và \texttt{Domain Name > DNS Records} để chọn công cụ tra cứu chứng chỉ số cùng lịch sử phân giải.
+
+  \item Điều tra theo địa chỉ IP hạ tầng: duyệt nhánh \texttt{IP Address > Geolocation}, \texttt{IP Address > Ports / Services} và \texttt{IP Address > Blacklist} nhằm đối chiếu vị trí địa lý và dịch vụ phơi lộ.
+
+  \item Mở rộng định danh người dùng và thư điện tử: truy cập \texttt{Email Address > Email Verification}, \texttt{Email Address > Breach Data} và \texttt{Username > Username Search Engines}.
+
+  \item Kiểm tra tài liệu và hình ảnh thu thập được: mở nhánh \texttt{Metadata} kết hợp \texttt{Images / Videos / Docs}, kiểm tra ký hiệu phân loại trước khi chuyển sang công cụ cục bộ.
+
+\end{enumerate}
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{4.10cm}|L{10.86cm}|}
+\caption{Bảng tổng hợp thông tin.} \\
+\hline
+\centering \textbf{Ký hiệu phân loại} & \centering\arraybackslash \textbf{Ý nghĩa kỹ thuật} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Ký hiệu phân loại} & \centering\arraybackslash \textbf{Ý nghĩa kỹ thuật} \\
+\hline
+\endhead
+\texttt{(T)} & Công cụ dạng \texttt{Tool}, yêu cầu cài đặt và vận hành cục bộ trên máy trạm \\ \hline
+\texttt{(D)} & Nguồn dữ liệu áp dụng kỹ thuật truy vấn \texttt{Google Dork} \\ \hline
+\texttt{(R)} & Nguồn dữ liệu thuộc nhóm \texttt{Registration required}, yêu cầu đăng ký tài khoản trước khi tra cứu \\ \hline
+\texttt{(M)} & Liên kết thuộc nhóm \texttt{Manual URL edit}, yêu cầu tự chỉnh sửa tham số trực tiếp trên URL \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\subsection{Ví dụ câu lệnh và đầu ra minh họa}
+
+Kịch bản dưới đây minh họa luồng rẽ nhánh lập danh mục kiểm tra từ đầu vào tên miền đơn lẻ \texttt{nmap.org}; khi triển khai thu thập, người phân tích thay bằng tên miền mục tiêu hợp pháp thuộc phạm vi kiểm thử của nhóm và ghi nhận các nguồn còn hoạt động vào nhật ký đánh giá.
+
+\begin{codebox}
+\begin{verbatim}
+Root: OSINT Framework
+  |- Domain Name
+  |    |- Whois Records > chọn WHOIS lookup và Historical WHOIS
+  |    |- Subdomains > chọn Certificate Transparency (crt.sh), Passive DNS
+  |    +- DNS Records > chọn kiểm tra bản ghi A, MX, TXT, SPF, DMARC
+  +- Metadata (khi tìm thấy tệp PDF từ bước trước)
+       +- chọn ExifTool (T), Metagoofil (T)
+\end{verbatim}
+\end{codebox}
+
+\needspace{2\baselineskip}
+
+\subsection{Phân tích kết quả}
+
+Việc đi theo cây phân cấp của OSINT Framework giúp quy trình thu thập không bỏ sót các nhóm nguồn dữ liệu quan trọng như lịch sử \texttt{DNS record}, \texttt{CT log}, bản ghi cấu hình email SPF, DMARC và tài liệu công khai. Kết quả đầu ra của bước này là một kế hoạch chọn công cụ có cấu trúc rõ ràng, liên kết trực tiếp sang các công cụ thực thi tự động như SpiderFoot, Recon-ng và nhóm công cụ tìm kiếm chuyên sâu.
+
+\needspace{2\baselineskip}
+
+\subsection{Hạn chế và lưu ý đạo đức}
+
+Vì OSINT Framework là danh mục tổng hợp liên kết cộng đồng, nhiều liên kết bên thứ ba có thể ngừng hoạt động, chuyển sang thu phí, thậm chí bị chiếm đoạt tên miền cũ; người phân tích cần kiểm tra uy tín trang đích trước khi nhập thông tin mục tiêu nhằm tránh rò rỉ dữ liệu truy vấn. Không nhập thông tin mật của tổ chức lên các trang web tra cứu công khai chưa được thẩm định, đồng thời luôn giữ toàn bộ hoạt động trong giới hạn ROE và quy định bảo vệ dữ liệu cá nhân tại Nghị định 13/2023/NĐ-CP.
+
+\end{document}

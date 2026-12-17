@@ -19,30 +19,32 @@ flowchart LR
 | Tầng | Số lượng | Mục đích | Tài liệu tương ứng |
 | :--- | :--- | :--- | :--- |
 | Tầng 1: Danh mục | `44` công cụ (`9` nhóm) | Bao quát cơ chế, cú pháp và giới hạn từng công cụ | `tong-quan-bo-cong-cu.md`, `thuc-hanh-nhom/nhom-01..09` |
-| Tầng 2: Đánh giá | `15` công cụ | Đo kiểm thời gian chạy, độ phủ và `False Positive` | `danh-gia-15-cong-cu.md` |
+| Tầng 2: Đánh giá | `15` công cụ | Đo kiểm thời gian chạy, độ phủ và cảnh báo sai | `danh-gia-15-cong-cu.md` |
 | Tầng 3: Tích hợp | `10` công cụ | Lựa chọn CLI và API ổn định đưa vào `platform/` | `quyet-dinh-tich-hop-nen-tang.md` |
 
 ## 2. Phân loại 44 Công cụ theo 9 Nhóm Chức năng
 
-Bảng dưới đây phân loại `44` công cụ theo `9` nhóm chức năng tác nghiệp; mỗi công cụ được xếp vào một nhóm chính theo chức năng trọng tâm để bảo đảm khi thống kê.
+Bảng 2 phân loại `44` công cụ theo `9` nhóm chức năng tác nghiệp; mỗi công cụ được xếp vào một nhóm chính theo chức năng trọng tâm để bảo đảm không trùng lặp khi thống kê.
+
+**Bảng 2:** Phân loại `44` công cụ OSINT theo `9` nhóm chức năng tác nghiệp.
 
 | Nhóm | Mục đích tác nghiệp | Danh sách công cụ | Số lượng | Tài liệu chi tiết |
 | :--- | :--- | :--- | :--- | :--- |
-| `01` | Trinh sát tên miền và hạ tầng | `Subfinder`, `Amass`, `theHarvester`, `httpx-toolkit`, `crt.sh`, `URLScan`, `BuiltWith`, `Wayback Machine` | `8` | [nhom-01-ten-mien-ha-tang.md](thuc-hanh-nhom/nhom-01-ten-mien-ha-tang.md) |
-| `02` | Quét `port` và dịch vụ phơi lộ | `Shodan`, `Censys`, `FOFA`, `GreyNoise`, `LeakIX` | `5` | [nhom-02-dich-vu-phoi-lo.md](thuc-hanh-nhom/nhom-02-dich-vu-phoi-lo.md) |
-| `03` | Trinh sát email và username | `Maigret`, `Sherlock`, `Holehe`, `Hunter.io`, `EmailRep` | `5` | [nhom-03-email-username.md](thuc-hanh-nhom/nhom-03-email-username.md) |
-| `04` | Phân tích mạng xã hội | `Instaloader`, `Social Searcher`, `OSINT Industries`, `X Advanced Search` | `4` | [nhom-04-mang-xa-hoi.md](thuc-hanh-nhom/nhom-04-mang-xa-hoi.md) |
-| `05` | Phân tích hình ảnh và địa lý | `Google Lens`, `Yandex Images`, `TinEye`, `GeoSpy AI`, `SunCalc` | `5` | [nhom-05-hinh-anh-dia-ly.md](thuc-hanh-nhom/nhom-05-hinh-anh-dia-ly.md) |
-| `06` | Tìm kiếm mã nguồn và rò rỉ | `Gitleaks`, `TruffleHog`, `GitHub Dorking`, `Grep.app`, `HaveIBeenPwned` | `5` | [nhom-06-ma-nguon-ro-ri.md](thuc-hanh-nhom/nhom-06-ma-nguon-ro-ri.md) |
-| `07` | Phân tích `metadata` tài liệu | `ExifTool`, `MAT2`, `Metagoofil`, `pdfinfo` | `4` | [nhom-07-metadata-tai-lieu.md](thuc-hanh-nhom/nhom-07-metadata-tai-lieu.md) |
-| `08` | Trực quan hóa và tự động hóa | `SpiderFoot`, `Maltego CE`, `Recon-ng`, `OSINT Framework` | `4` | [nhom-08-truc-quan-hoa-lien-ket.md](thuc-hanh-nhom/nhom-08-truc-quan-hoa-lien-ket.md) |
-| `09` | Tìm kiếm nâng cao và Dark Web | `Google Dorks`, `Ahmia`, `OnionScan`, `Intelligence X` | `4` | [nhom-09-tim-kiem-giam-sat.md](thuc-hanh-nhom/nhom-09-tim-kiem-giam-sat.md) |
+| `01` | Trinh sát tên miền và hạ tầng | `Subfinder`, `Amass`, `theHarvester`, `httpx-toolkit`, `crt.sh`, `URLScan`, `BuiltWith`, `Wayback Machine` | `8` | [nhom-01-ten-mien-ha-tang.md](../thuc-hanh-nhom/nhom-01-ten-mien-ha-tang/nhom-01-ten-mien-ha-tang.md) |
+| `02` | Quét `port` và dịch vụ phơi lộ | `Shodan`, `Censys`, `FOFA`, `GreyNoise`, `LeakIX` | `5` | [nhom-02-dich-vu-phoi-lo.md](../thuc-hanh-nhom/nhom-02-dich-vu-phoi-lo/nhom-02-dich-vu-phoi-lo.md) |
+| `03` | Trinh sát email và username | `Maigret`, `Sherlock`, `Holehe`, `Hunter.io`, `EmailRep` | `5` | [nhom-03-email-username.md](../thuc-hanh-nhom/nhom-03-email-username/nhom-03-email-username.md) |
+| `04` | Phân tích mạng xã hội | `Instaloader`, `Social Searcher`, `OSINT Industries`, `X Advanced Search` | `4` | [nhom-04-mang-xa-hoi.md](../thuc-hanh-nhom/nhom-04-mang-xa-hoi/nhom-04-mang-xa-hoi.md) |
+| `05` | Phân tích hình ảnh và địa lý | `Google Lens`, `Yandex Images`, `TinEye`, `GeoSpy AI`, `SunCalc` | `5` | [nhom-05-hinh-anh-dia-ly.md](../thuc-hanh-nhom/nhom-05-hinh-anh-dia-ly/nhom-05-hinh-anh-dia-ly.md) |
+| `06` | Tìm kiếm mã nguồn và rò rỉ | `Gitleaks`, `TruffleHog`, `GitHub Dorking`, `Grep.app`, `HaveIBeenPwned` | `5` | [nhom-06-ma-nguon-ro-ri.md](../thuc-hanh-nhom/nhom-06-ma-nguon-ro-ri/nhom-06-ma-nguon-ro-ri.md) |
+| `07` | Phân tích `metadata` tài liệu | `ExifTool`, `MAT2`, `Metagoofil`, `pdfinfo` | `4` | [nhom-07-metadata-tai-lieu.md](../thuc-hanh-nhom/nhom-07-metadata-tai-lieu/nhom-07-metadata-tai-lieu.md) |
+| `08` | Trực quan hóa và tự động hóa | `SpiderFoot`, `Maltego CE`, `Recon-ng`, `OSINT Framework` | `4` | [nhom-08-truc-quan-hoa-lien-ket.md](../thuc-hanh-nhom/nhom-08-truc-quan-hoa-lien-ket/nhom-08-truc-quan-hoa-lien-ket.md) |
+| `09` | Tìm kiếm nâng cao và Dark Web | `Google Dorks`, `Ahmia`, `OnionScan`, `Intelligence X` | `4` | [nhom-09-tim-kiem-giam-sat.md](../thuc-hanh-nhom/nhom-09-tim-kiem-giam-sat/nhom-09-tim-kiem-giam-sat.md) |
 
 Ghi chú phối hợp nghiệp vụ: trong bước phân tích hình ảnh (Nhóm `05`), công cụ `ExifTool` (xếp tại Nhóm `07`) được sử dụng kết hợp để trích xuất thông số EXIF trước khi tìm kiếm ảnh đảo ngược.
 
 ## 3. Ma trận Phối hợp Liên nhóm theo Loại Đầu mối
 
-Trong quá trình điều tra, nhà phân tích không chạy rời rạc từng công cụ mà xâu chuỗi đầu ra của nhóm trước làm đầu vào (`Pivot`) cho nhóm kế tiếp, tạo cầu nối dữ liệu giữa nhánh hạ tầng và nhánh định danh.
+Trong quá trình điều tra, nhà phân tích không chạy rời rạc từng công cụ mà xâu chuỗi đầu ra của nhóm trước làm đầu mối chuyển tiếp cho nhóm kế tiếp, tạo cầu nối dữ liệu giữa nhánh hạ tầng và nhánh định danh.
 
 ```mermaid
 flowchart TD
@@ -63,7 +65,7 @@ flowchart TD
 
 **Hình 2:** Luồng phối hợp dữ liệu giữa 9 nhóm công cụ OSINT trong hệ thống.
 
-**Bảng 2:** Ma trận phối hợp liên nhóm theo từng loại đầu mối ban đầu.
+**Bảng 3:** Ma trận phối hợp liên nhóm theo từng loại đầu mối ban đầu.
 
 | Loại đầu mối ban đầu | Chuỗi nhóm phối hợp | Kết quả mục tiêu thu về |
 | :--- | :--- | :--- |
@@ -78,63 +80,71 @@ Toàn bộ `44` công cụ được tách thành hai bảng tra cứu theo giao 
 
 ### 4.1. Bảng Tra cứu Lệnh CLI và API (`22` công cụ)
 
+Bảng 4 tổng hợp lệnh thực thi chuẩn và định dạng xuất của `22` công cụ giao diện dòng lệnh và API.
+
+**Bảng 4:** Tra cứu nhanh lệnh thực thi chuẩn cho `22` công cụ CLI và API.
+
 | Công cụ | Đầu vào | Lệnh thực thi chuẩn | Định dạng xuất |
 | :--- | :--- | :--- | :--- |
-| `Subfinder` | Tên miền | `subfinder -d scanme.nmap.org -silent -json -o subfinder.json` | JSONL |
-| `Amass` | Tên miền | `amass enum -passive -d scanme.nmap.org -o amass.txt` | TXT |
-| `theHarvester` | Tên miền | `theHarvester -d scanme.nmap.org -b crtsh,certspotter -f harv` | JSON, XML |
+| `Subfinder` | Tên miền | `subfinder -d nmap.org -silent -json -o subfinder.json` | JSONL |
+| `Amass` | Tên miền | `amass enum -passive -d nmap.org -timeout 2` | TXT |
+| `theHarvester` | Tên miền | `theHarvester -d nmap.org -b certspotter,rapiddns,urlscan,duckduckgo` | JSON, XML |
 | `httpx-toolkit` | Danh sách host | `httpx-toolkit -l hosts.txt -silent -status-code -title -json` | JSONL |
-| `crt.sh` | Tên miền | `curl -s "https://crt.sh/?q=%25.osint-lab-cs2.tech&output=json"` | JSON |
-| `URLScan` | URL, tên miền | `curl -s "https://urlscan.io/api/v1/search/?q=domain:osint-lab-cs2.tech"` | JSON |
-| `Wayback Machine` | Tên miền | `curl -s "https://web.archive.org/cdx/search/cdx?url=*.osint-lab-cs2.tech&output=json"` | JSON |
+| `crt.sh` | Tên miền | `curl -s "https://crt.sh/?q=%25.nmap.org&output=json"` | JSON |
+| `URLScan` | URL, tên miền | `curl -s "https://urlscan.io/api/v1/search/?q=domain:nmap.org"` | JSON |
+| `Wayback Machine` | Tên miền | `curl -s "https://web.archive.org/cdx/search/cdx?url=*.nmap.org&output=json"` | JSON |
 | `Shodan` | Địa chỉ IP | `shodan host 45.33.32.156` | JSON, TXT |
-| `Censys` | Địa chỉ IP | `censys view 203.0.113.10 --index-type hosts` | JSON |
-| `Maigret` | Username | `maigret osint_lab_test --timeout 10 --json simple -fo out/` | JSON |
-| `Sherlock` | Username | `sherlock osint_lab_test --timeout 10 --output sherlock.txt` | TXT, CSV |
-| `Holehe` | Email | `holehe test-lab@osint-lab-cs2.tech --only-used --no-color` | TXT, CSV |
-| `Instaloader` | Username | `instaloader --no-videos --no-compress-json --count 20 osint_lab_test` | JSON |
-| `Gitleaks` | Kho Git | `gitleaks detect --source ./repo-thu-nghiem -f json -r out.json` | JSON |
-| `TruffleHog` | Kho Git | `trufflehog git file://./repo-thu-nghiem --json > truffle.jsonl` | JSONL |
+| `Censys` | Địa chỉ IP | `curl -H "Authorization: Bearer <TOKEN>" https://api.platform.censys.io/v3/global/asset/host/45.33.32.156` | JSON |
+| `Maigret` | Username | `maigret osinlab353 --top-sites 50 --timeout 10` | JSON |
+| `Sherlock` | Username | `sherlock osinlab353 --timeout 10 --output sherlock.txt` | TXT, CSV |
+| `Holehe` | Email | `holehe osintlab123@protonmail.com --no-color` | TXT, CSV |
+| `Instaloader` | Username | `instaloader --no-videos --no-compress-json --count 20 osinlab353` | JSON |
+| `Gitleaks` | Kho Git | `gitleaks detect --source ./repo-thu-nghiem-v2 -f json -r out.json` | JSON |
+| `TruffleHog` | Kho Git | `trufflehog git file://./repo-thu-nghiem-v2 --no-verification --json > truffle.jsonl` | JSONL |
 | `ExifTool` | Tệp tin | `exiftool -j -a -u company_profile.pdf > metadata.json` | JSON |
 | `MAT2` | Tệp tin | `mat2 --show company_profile.pdf` | TXT |
-| `Metagoofil` | Tên miền | `metagoofil -d osint-lab-cs2.tech -t pdf,docx -l 20 -o ./docs` | HTML, TXT |
+| `Metagoofil` | Tên miền | `metagoofil -d nmap.org -t pdf -l 10 -n 2 -o ./docs` | HTML, TXT |
 | `pdfinfo` | Tệp PDF | `pdfinfo company_profile.pdf` | TXT |
-| `SpiderFoot` | Tên miền | `spiderfoot -s osint-lab-cs2.tech -m sfp_crt,sfp_shodan -o json` | JSON |
-| `Recon-ng` | Tên miền | `recon-ng -w lab_cs2 --no-check` | SQLite, CSV |
+| `SpiderFoot` | Tên miền | `spiderfoot -s scanme.nmap.org -m sfp_dnsresolve,sfp_whois,sfp_crt -q` | JSON, TXT |
+| `Recon-ng` | Tên miền | `recon-ng -r recon_bench.rc` | SQLite, CSV |
 | `OnionScan` | Địa chỉ `.onion` | `onionscan --jsonReport <service>.onion > onionscan.json` | JSON |
 
 ### 4.2. Bảng Tra cứu Truy vấn Web, Dork và Giao diện (`22` công cụ)
 
+Bảng 5 tổng hợp thao tác và truy vấn mẫu cho `22` công cụ nền web và giao diện đồ họa.
+
+**Bảng 5:** Tra cứu nhanh truy vấn mẫu cho `22` công cụ Web, Dork và GUI.
+
 | Công cụ | Đầu vào | Truy vấn mẫu và thao tác chuẩn | Dữ liệu thu về |
 | :--- | :--- | :--- | :--- |
-| `BuiltWith` | Tên miền | Tra cứu `https://builtwith.com/osint-lab-cs2.tech` | Ngăn xếp công nghệ, máy chủ web |
-| `FOFA` | Tên miền, IP | Truy vấn `ip="203.0.113.10" && port="8080"` | Dịch vụ phơi lộ, `HTTP header` |
-| `GreyNoise` | Địa chỉ IP | Truy vấn `https://viz.greynoise.io/ip/203.0.113.10` | Nhãn nhiễu quét Internet nền |
-| `LeakIX` | Tên miền, IP | Truy vấn `ip:203.0.113.10` trên cổng Web | Dịch vụ cấu hình sai, tệp lộ |
-| `Hunter.io` | Tên miền | Tìm kiếm `osint-lab-cs2.tech` mục Domain Search | Mẫu đặt tên email doanh nghiệp |
-| `EmailRep` | Email | Tra cứu `https://emailrep.io/test-lab@osint-lab-cs2.tech` | Điểm uy tín và hồ sơ liên kết |
-| `Social Searcher` | Từ khóa | Nhập từ khóa tại Web Search, chọn mạng nguồn | Bài đăng công khai và sắc thái |
+| `BuiltWith` | Tên miền | Tra cứu `https://builtwith.com/nmap.org` | Ngăn xếp công nghệ, máy chủ web |
+| `FOFA` | Tên miền, IP | Truy vấn `ip="45.33.32.156" && port="80"` | Dịch vụ phơi lộ, `HTTP header` |
+| `GreyNoise` | Địa chỉ IP | Truy vấn `https://viz.greynoise.io/ip/45.33.32.156` | Nhãn nhiễu quét Internet nền |
+| `LeakIX` | Tên miền, IP | Truy vấn `ip:45.33.32.156` trên cổng Web | Dịch vụ cấu hình sai, tệp lộ |
+| `Hunter.io` | Tên miền | Tìm kiếm `nmap.org` ở mục tìm kiếm theo tên miền | Mẫu đặt tên email doanh nghiệp |
+| `EmailRep` | Email | Tra cứu `https://emailrep.io/osintlab123@protonmail.com` | Điểm uy tín và hồ sơ liên kết |
+| `Social Searcher` | Từ khóa | Nhập từ khóa tại thanh tìm kiếm, chọn mạng nguồn | Bài đăng công khai và sắc thái |
 | `OSINT Industries` | Email, SĐT | Nhập định danh vào thanh tìm kiếm Web Portal | Danh sách tài khoản liên kết MXH |
-| `X Advanced Search` | Từ khóa, user | Truy vấn `from:osint_lab_test since:2026-01-01` | Bài đăng theo mốc thời gian |
+| `X Advanced Search` | Từ khóa, user | Truy vấn `from:osinlab353 since:2026-01-01` | Bài đăng theo mốc thời gian |
 | `Google Lens` | Tệp ảnh | Tải ảnh cắt vùng mục tiêu lên giao diện Web | Thực thể tương đồng và nguồn gốc |
-| `Yandex Images` | Tệp ảnh | Tải ảnh lên mục Search by Image | Kiến trúc, địa điểm và ảnh tương tự |
+| `Yandex Images` | Tệp ảnh | Tải ảnh lên mục tìm kiếm bằng hình ảnh | Kiến trúc, địa điểm và ảnh tương tự |
 | `TinEye` | Tệp ảnh, URL | Tải ảnh lên trang chủ để đối chiếu chỉ mục | Thời điểm xuất hiện và bản gốc ảnh |
 | `GeoSpy AI` | Tệp ảnh | Tải ảnh ngoại cảnh đã che thông tin nhạy cảm | Tọa độ ước lượng và độ tin cậy |
 | `SunCalc` | Tọa độ, ngày | Nhập tọa độ địa lý và ngày giờ chụp trên bản đồ | Góc phương vị và độ cao bóng nắng |
-| `GitHub Dorking` | Từ khóa, org | Truy vấn `org:osint-lab-cs2 filename:.env` | Tệp cấu hình và khóa bí mật lộ |
-| `Grep.app` | Biểu thức mã | Tìm chuỗi mẫu trên khung Search Regex Web | Kho mã nguồn công khai chứa mẫu |
+| `GitHub Dorking` | Từ khóa, org | Truy vấn `org:nmap filename:.env` | Tệp cấu hình và khóa bí mật lộ |
+| `Grep.app` | Biểu thức mã | Tìm chuỗi mẫu trên khung tìm kiếm biểu thức chính quy | Kho mã nguồn công khai chứa mẫu |
 | `HaveIBeenPwned` | Email | Kiểm tra địa chỉ email trên trang chủ dịch vụ | Danh sách sự cố rò rỉ đã ghi nhận |
-| `Maltego CE` | Thực thể gốc | Chọn thực thể `Domain`, chạy bộ Transform chuẩn | Đồ thị quan hệ nút và cạnh |
+| `Maltego CE` | Thực thể gốc | Chọn thực thể `Domain`, chạy bộ biến đổi chuẩn | Đồ thị quan hệ nút và cạnh |
 | `OSINT Framework` | Chủ đề tìm | Mở cây thư mục phân loại theo loại đầu mối | Danh sách công cụ chuyên biệt theo nhánh |
-| `Google Dorks` | Tên miền | Truy vấn `site:osint-lab-cs2.tech (ext:env OR ext:pdf)` | Tệp tài liệu và đường dẫn lập chỉ mục |
+| `Google Dorks` | Tên miền | Truy vấn `site:nmap.org (ext:pdf OR inurl:download)` | Tệp tài liệu và đường dẫn lập chỉ mục |
 | `Ahmia` | Từ khóa | Tìm từ khóa an toàn trên `https://ahmia.fi` | Địa chỉ `.onion` đã lọc vi phạm |
 | `Intelligence X` | Tên miền, email | Nhập đầu mối tra cứu kho lưu trữ đa nguồn | Tài liệu rò rỉ lịch sử và chỉ mục Dark Web |
 
 ## 5. Tình trạng Vận hành, Mức tương tác và Ràng buộc Môi trường
 
-Bảng dưới đây phân bổ đầy đủ `44/44` công cụ theo môi trường thực thi, mức độ tương tác với mục tiêu và ràng buộc chi phí tại phòng lab.
+Bảng 6 phân bổ đầy đủ `44/44` công cụ theo môi trường thực thi, mức độ tương tác với mục tiêu và ràng buộc chi phí tại phòng lab.
 
-| Nhóm vận hành | Danh sách công cụ (`44/44`) | Mức tương tác | Chi phí và lưu ý phòng lab |
+**Bảng 6:** Phân bổ `44/44` công cụ theo môi trường vận hành, mức tương tác và chi phí.
 | :--- | :--- | :--- | :--- |
 | Thực thi cục bộ trên Kali Linux | `Subfinder`, `Amass`, `theHarvester`, `httpx-toolkit`, `Maigret`, `Sherlock`, `Holehe`, `Gitleaks`, `TruffleHog`, `ExifTool`, `MAT2`, `pdfinfo`, `Recon-ng` | Thụ động (`httpx-toolkit`, `Holehe` phát yêu cầu HTTP nhẹ) | Miễn phí; chạy ổn định qua `Whonix Gateway` khi giới hạn tốc độ hợp lý |
 | Dịch vụ tra cứu Web mở | `crt.sh`, `Wayback Machine`, `Google Lens`, `Yandex Images`, `TinEye`, `GeoSpy AI`, `SunCalc`, `GitHub Dorking`, `Grep.app`, `Maltego CE`, `OSINT Framework` | Thụ động | Miễn phí bản tiêu chuẩn; `Maltego CE` giới hạn `12` thực thể mỗi lượt Transform |

@@ -1,0 +1,726 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[fontsize=13pt]{fontsize}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.88]
+
+\usepackage{amsmath,amssymb}
+\usepackage[top=2.0cm, bottom=2.0cm, left=2.2cm, right=2.0cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\raggedbottom
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\setlist{nosep, parsep=0pt, topsep=2pt, partopsep=0pt, itemsep=1pt}
+\emergencystretch=2.2em
+
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds, calc}
+\usepackage[most]{tcolorbox}
+
+\usepackage{caption}
+\captionsetup{
+  font={small,stretch=1.15},
+  labelfont=bf,
+  justification=centering
+}
+\captionsetup[table]{position=top, skip=6pt}
+\captionsetup[figure]{position=bottom, skip=6pt}
+
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{14pt}{18pt}\selectfont}
+  {\thesection.}
+  {0.6em}
+  {}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{13pt}{17pt}\selectfont}
+  {\thesubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\bfseries\fontsize{13pt}{16pt}\selectfont}
+  {\thesubsubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\thepage}
+
+\definecolor{codebg}{RGB}{248, 249, 250}
+\definecolor{codeborder}{RGB}{208, 215, 222}
+\definecolor{codekw}{RGB}{0, 51, 153}
+\definecolor{codecomment}{RGB}{42, 122, 68}
+\definecolor{codestring}{RGB}{163, 21, 21}
+\definecolor{codenum}{RGB}{110, 118, 129}
+
+\newtcolorbox{codebox}{
+  breakable,
+  enhanced,
+  colback=codebg,
+  colframe=codeborder,
+  boxrule=0.5pt,
+  arc=2pt,
+  left=8pt,
+  right=8pt,
+  top=3pt,
+  bottom=3pt,
+  before skip=4pt,
+  after skip=4pt,
+  before upper={\setstretch{1.05}\fontsize{9.5pt}{11.5pt}\selectfont\ttfamily}
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+\newcommand{\labfig}[4][0.92\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
+    \fbox{\includegraphics[width=#1,height=0.27\textheight,keepaspectratio]{#2}}%
+    \caption{#3}
+    \label{#4}
+  \end{figure}%
+}
+
+\begin{document}
+
+
+\begin{center}
+
+  {\lineskiplimit=-5pt
+
+   \fontsize{15pt}{20pt}\selectfont\bfseries NHÓM 03: CÔNG CỤ ĐIỀU TRA EMAIL VÀ USERNAME\par}
+
+\end{center}
+
+\vspace{4pt}
+
+Nhóm công cụ điều tra email và \texttt{username} tập trung liên kết dấu vết định danh số của cá nhân và tài khoản dịch vụ trên hàng trăm nền tảng trực tuyến công khai. Trong quy trình OSINT, nhóm này giúp xác minh tính tồn tại của tài khoản, kiểm tra độ uy tín thư điện tử, phát hiện mẫu định danh tổ chức và đánh giá rủi ro rò rỉ thông tin tài khoản mà vẫn giữ đúng ranh giới pháp lý và quyền riêng tư.
+
+\needspace{2\baselineskip}
+
+\section{Bảng so sánh tổng quan}
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{2.65cm}|L{2.50cm}|L{1.87cm}|L{4.20cm}|L{3.37cm}|}
+\caption{Bảng tổng hợp thông tin.} \\
+\hline
+\centering \textbf{Công cụ} & \centering \textbf{Hình thức} & \centering \textbf{Đầu vào chính} & \centering \textbf{Cơ chế kiểm tra} & \centering\arraybackslash \textbf{Yêu cầu khóa API} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Công cụ} & \centering \textbf{Hình thức} & \centering \textbf{Đầu vào chính} & \centering \textbf{Cơ chế kiểm tra} & \centering\arraybackslash \textbf{Yêu cầu khóa API} \\
+\hline
+\endhead
+Maigret & CLI viết bằng Python & Username & Đối chiếu trạng thái HTTP, nội dung trang, trích xuất hồ sơ & Không yêu cầu \\ \hline
+Sherlock & CLI viết bằng Python & Username & Kiểm tra \texttt{status code} và mẫu phản hồi trên mạng xã hội & Không yêu cầu \\ \hline
+Holehe & CLI viết bằng Python & Địa chỉ email & Kiểm tra phản hồi chức năng quên mật khẩu, đăng ký công khai & Không yêu cầu \\ \hline
+Hunter.io & Web và REST API & Tên miền, email & Chỉ mục email doanh nghiệp công khai, xác minh SMTP và MX & Hạn mức miễn phí theo tháng \\ \hline
+EmailRep & Web và REST API & Địa chỉ email & Tổng hợp điểm uy tín, lịch sử rò rỉ, tuổi miền, dấu vết mạng xã hội & Khóa miễn phí tăng hạn mức \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\clearpage
+\section{Maigret}
+
+\needspace{2\baselineskip}
+
+\subsection{Giới thiệu và cơ chế hoạt động}
+
+Maigret là công cụ dòng lệnh mã nguồn mở viết bằng Python kế thừa và mở rộng từ Sherlock, chuyên thu thập hồ sơ người dùng theo \texttt{username} trên hơn 2.500 trang web và mạng xã hội công khai. Khác với phương pháp chỉ kiểm tra mã HTTP 200 đơn giản, Maigret áp dụng bộ nhận diện nội dung trang gồm chuỗi lỗi đặc trưng, thẻ HTML và cấu trúc JSON, đồng thời tự động trích xuất \texttt{metadata} hồ sơ công khai như tên hiển thị, ảnh đại diện, liên kết mạng xã hội khác để tiếp tục truy vấn đệ quy theo các định danh mới tìm thấy.
+
+\needspace{2\baselineskip}
+
+\subsection{Cài đặt và điều kiện vận hành}
+
+Cài đặt Maigret trong môi trường tách biệt trên Kali Linux bằng \texttt{pipx}:
+
+\begin{codebox}
+\begin{verbatim}
+sudo apt update && sudo apt install -y pipx
+pipx install maigret
+maigret --version
+\end{verbatim}
+\end{codebox}
+
+Maigret không yêu cầu khóa API bên thứ ba. Do gửi hàng trăm yêu cầu HTTPS song song tới nhiều nền tảng công khai, công cụ cần kết nối mạng ổn định và nên giới hạn tập trang mục tiêu qua tham số \texttt{--top-sites} để giảm thời gian chờ và tránh bị chặn tạm thời theo IP.
+
+\needspace{2\baselineskip}
+
+\subsection{Cú pháp cơ bản và tham số quan trọng}
+
+Các mẫu lệnh cơ bản khi điều tra \texttt{username} bằng Maigret theo từng tình huống:
+
+\begin{codebox}
+\begin{verbatim}
+# Tìm kiếm username trên 200 trang phổ biến nhất và xuất tệp JSON đơn giản
+maigret osinlab353 --top-sites 200 --timeout 10 -J simple --folderoutput ./maigret_out
+
+# Tắt chế độ truy vấn đệ quy sang username phụ để giữ chặt phạm vi kiểm thử
+maigret osinlab353 --top-sites 100 --timeout 10 --no-recursion
+
+# Thu hẹp kiểm tra trên nhóm trang lập trình theo thẻ phân loại và xuất định dạng NDJSON
+maigret osinlab353 --tags coding --timeout 10 -J ndjson --folderoutput
+  ./maigret_coding
+
+# Tạo đồng thời báo cáo HTML trực quan và bảng CSV phục vụ đối chiếu thủ công
+maigret osinlab353 --top-sites 150 --html --csv --folderoutput ./maigret_reports
+
+# Quét toàn bộ cơ sở dữ liệu hơn 2.500 nền tảng với ngưỡng chờ 8 giây mỗi kết nối
+maigret osinlab353 -a --timeout 8 --no-recursion --folderoutput ./maigret_full
+\end{verbatim}
+\end{codebox}
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{3.74cm}|L{11.22cm}|}
+\caption{Bảng tổng hợp thông tin.} \\
+\hline
+\centering \textbf{Tham số} & \centering\arraybackslash \textbf{Chức năng} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Tham số} & \centering\arraybackslash \textbf{Chức năng} \\
+\hline
+\endhead
+\texttt{<username>} & Tên người dùng mục tiêu cần kiểm tra sự hiện diện. \\ \hline
+\texttt{-\allowbreak -\allowbreak top-\allowbreak sites <n>} & Giới hạn kiểm tra trong nhóm \texttt{n} nền tảng phổ biến nhất để tăng tốc và giảm nhiễu. \\ \hline
+\texttt{-\allowbreak -\allowbreak tags <tags>} & Lọc kiểm tra theo nhóm chủ đề và mã quốc gia như \texttt{coding}, \texttt{social}, \texttt{us}. \\ \hline
+\texttt{-\allowbreak -\allowbreak timeout <sec>} & Thời gian chờ tối đa tính bằng giây cho mỗi kết nối HTTP. \\ \hline
+\texttt{-\allowbreak J <format>} & Xuất kết quả dạng JSON \texttt{simple} và \texttt{ndjson} phục vụ tổng hợp dữ liệu. \\ \hline
+\texttt{-\allowbreak -\allowbreak html} & Tạo báo cáo trực quan HTML kèm liên kết và tóm tắt thuộc tính hồ sơ. \\ \hline
+\texttt{-\allowbreak -\allowbreak no-\allowbreak recursion} & Tắt chế độ tự động truy vấn tiếp các \texttt{username} phụ trích xuất được để giữ phạm vi ROE. \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\subsection{Ví dụ câu lệnh và đầu ra minh họa}
+
+Thực thi truy vấn tìm kiếm hồ sơ trên tài khoản thử nghiệm \texttt{osinlab353} do nhóm quản lý, thay bằng tài khoản hợp pháp thuộc phạm vi được phép của nhóm khi triển khai:
+
+\begin{codebox}
+\begin{verbatim}
+maigret osinlab353 --top-sites 50 --timeout 10 --no-recursion -J simple
+\end{verbatim}
+\end{codebox}
+
+Mẫu đầu ra nhật ký rút gọn ghi nhận:
+
+\begin{codebox}
+\begin{verbatim}
+[*] Checking username osinlab353 on:
+[+] GitHub: https://github.com/osinlab353
+[+] GitLab: https://gitlab.com/osinlab353
+[+] Keybase: https://keybase.io/osinlab353
+[*] Search by username osinlab353 returned 3 accounts.
+\end{verbatim}
+\end{codebox}
+
+Kết quả đo kiểm thực nghiệm và độ chính xác của công cụ được ghi nhận tại danh-gia-15-cong-cu.md.
+
+\needspace{2\baselineskip}
+
+\subsection{Phân tích kết quả}
+
+Mỗi liên kết tìm thấy cần được kiểm chứng chéo bằng cách đối chiếu ảnh đại diện, tiểu sử, múi giờ hoạt động và các dự án công khai để khẳng định các tài khoản cùng thuộc một chủ thể duy nhất, tránh ngộ nhận trùng tên \texttt{username collision}. Từ tài khoản GitHub công khai, nhà phân tích có thể xem địa chỉ email trong siêu dữ liệu commit Git và liên kết sang bước phân tích bằng EmailRep.
+
+\needspace{2\baselineskip}
+
+\subsection{Hạn chế và lưu ý đạo đức}
+Tỷ lệ \texttt{False Positive} xuất hiện phổ biến trên các nền tảng sử dụng Cloudflare chống bot trả về trang thử thách HTTP 403 và 503, cũng như trên các trang cho phép trùng tên người dùng phổ thông. Kết quả Maigret luôn đòi hỏi bước xác minh thủ công trước khi đưa vào báo cáo.
+
+Về đạo đức và pháp luật, chỉ thực hiện truy vấn trên tài khoản thử nghiệm của chính nhóm nghiên cứu và đối tượng có văn bản ủy quyền rõ ràng trong ROE. Việc thu thập và liên kết hồ sơ cá nhân thuộc nhóm dữ liệu cá nhân cơ bản theo Nghị định 13/2023/NĐ-CP; cần tắt đệ quy ngoài phạm vi bằng \texttt{-\allowbreak -\allowbreak no-\allowbreak recursion} và ẩn danh toàn bộ thông tin định danh khi trình bày báo cáo.
+
+\needspace{2\baselineskip}
+
+\clearpage
+\section{Sherlock}
+
+\needspace{2\baselineskip}
+
+\subsection{Giới thiệu và cơ chế hoạt động}
+
+Sherlock là công cụ dòng lệnh gọn nhẹ viết bằng Python, tập trung vào nhiệm vụ duy nhất là kiểm tra nhanh sự tồn tại của một \texttt{username} trên khoảng 400 nền tảng mạng xã hội và diễn đàn phổ biến. Công cụ đọc danh sách cấu hình trang web trong tệp \texttt{data.json}, gửi yêu cầu HTTP đồng thời tới mẫu URL hồ sơ của từng dịch vụ và xác định trạng thái tồn tại dựa trên \texttt{status code}, chuyển hướng URL và chuỗi thông báo lỗi đặc trưng.
+
+Nhờ cơ chế tối giản không thực hiện trích xuất sâu nội dung trang, Sherlock có tốc độ phản hồi nhanh và phù hợp cho bước sàng lọc sơ bộ trước khi đào sâu bằng Maigret.
+
+\needspace{2\baselineskip}
+
+\subsection{Cài đặt và điều kiện vận hành}
+
+Cài đặt trực tiếp Sherlock từ kho gói chuẩn trên Kali Linux:
+
+\begin{codebox}
+\begin{verbatim}
+sudo apt update && sudo apt install -y sherlock
+sherlock --version
+\end{verbatim}
+\end{codebox}
+
+Công cụ hoạt động độc lập không cần khóa API và hỗ trợ lưu kết quả trực tiếp ra tệp văn bản và bảng CSV.
+
+\needspace{2\baselineskip}
+
+\subsection{Cú pháp cơ bản và tham số quan trọng}
+
+Các mẫu lệnh cơ bản khi sàng lọc \texttt{username} bằng Sherlock:
+
+\begin{codebox}
+\begin{verbatim}
+# Kiểm tra một username, chỉ in nền tảng tìm thấy và xuất ra tệp CSV cùng tệp văn bản
+sherlock osinlab353 --print-found --timeout 10 --csv --output sherlock_osint_lab.txt
+
+# Giới hạn kiểm tra trên danh sách nền tảng cụ thể để giảm nhiễu và thời gian chạy
+sherlock osinlab353 --site GitHub --site GitLab --site Reddit --print-found
+
+# Kiểm tra đồng thời nhiều username và lưu kết quả riêng từng tệp vào một thư mục
+sherlock osinlab353 lab_admin_test --print-found --folderoutput ./sherlock_batch
+
+# Định tuyến yêu cầu qua mạng Tor khi triển khai trong môi trường phòng thí nghiệm cô lập
+sherlock osinlab353 --tor --timeout 15 --print-found
+
+# Hiển thị cả các trang tìm thấy lẫn không tìm thấy để đối chiếu kết quả âm tính
+sherlock osinlab353 --site GitHub --site Keybase --print-all --timeout 10
+\end{verbatim}
+\end{codebox}
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{4.60cm}|L{10.36cm}|}
+\caption{Bảng tổng hợp thông tin.} \\
+\hline
+\centering \textbf{Tham số} & \centering\arraybackslash \textbf{Chức năng} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Tham số} & \centering\arraybackslash \textbf{Chức năng} \\
+\hline
+\endhead
+\texttt{<username>} & Một hay nhiều \texttt{username} cần kiểm tra, phân tách bằng dấu cách. \\ \hline
+\texttt{-\allowbreak -\allowbreak print-\allowbreak found} & Chỉ hiển thị các trang xác nhận có tồn tại tài khoản, ẩn các dòng không tìm thấy. \\ \hline
+\texttt{-\allowbreak -\allowbreak print-\allowbreak all} & Hiển thị toàn bộ kết quả kiểm tra bao gồm cả nền tảng không tìm thấy tài khoản. \\ \hline
+\texttt{-\allowbreak -\allowbreak timeout <sec>} & Thiết lập ngưỡng thời gian chờ phản hồi cho mỗi trang web. \\ \hline
+\texttt{-\allowbreak -\allowbreak site <name>} & Chỉ kiểm tra trên một nền tảng cụ thể như \texttt{-\allowbreak -\allowbreak site GitHub}. \\ \hline
+\texttt{-\allowbreak -\allowbreak csv} & Xuất kết quả dạng bảng CSV gồm tên trang, URL, \texttt{status code} và thời gian phản hồi. \\ \hline
+\texttt{-\allowbreak -\allowbreak output <file>} & Ghi danh sách URL tìm thấy ra tệp văn bản để lưu vết. \\ \hline
+\texttt{-\allowbreak -\allowbreak folderoutput <dir>} & Chỉ định thư mục lưu kết quả khi kiểm tra nhiều \texttt{username} cùng lúc. \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\subsection{Ví dụ câu lệnh và đầu ra minh họa}
+
+Thực thi sàng lọc nhanh trên tài khoản thử nghiệm \texttt{osinlab353}, thay bằng tài khoản hợp pháp thuộc phạm vi được phép của nhóm khi vận hành:
+
+\begin{codebox}
+\begin{verbatim}
+sherlock osinlab353 --print-found --timeout 10 --site GitHub --site GitLab --site
+  Reddit
+\end{verbatim}
+\end{codebox}
+
+Mẫu đầu ra ghi nhận:
+
+\begin{codebox}
+\begin{verbatim}
+[*] Checking username osinlab353 on:
+[+] GitHub: https://github.com/osinlab353
+[+] GitLab: https://gitlab.com/osinlab353
+[*] Search completed with 2 results
+\end{verbatim}
+\end{codebox}
+
+Kết quả đo kiểm thực nghiệm và độ chính xác của công cụ được ghi nhận tại danh-gia-15-cong-cu.md.
+
+\needspace{2\baselineskip}
+
+\subsection{Phân tích kết quả}
+
+Đầu ra của Sherlock cung cấp danh sách URL tinh gọn, dễ đối chiếu chéo với Maigret. Khi hai công cụ cùng xác nhận một tài khoản tồn tại trên các nền tảng lớn như GitHub và GitLab, độ tin cậy của dữ liệu tăng lên rõ rệt. Danh sách URL hợp lệ sau đó được dùng để thu thập thông tin công khai phục vụ dựng dòng thời gian hoạt động.
+
+\needspace{2\baselineskip}
+
+\subsection{Hạn chế và lưu ý đạo đức}
+
+Do chỉ kiểm tra cấu trúc phản hồi cơ bản, Sherlock dễ gặp \texttt{False Positive} khi một nền tảng thay đổi giao diện trang lỗi 404 sang trả về mã HTTP 200 kèm thông báo JavaScript. Công cụ cũng không trích xuất được thông tin hồ sơ như Maigret.
+
+Người sử dụng cần tuân thủ tốc độ truy vấn hợp lý theo ToS của các trang web, chỉ kiểm tra \texttt{username} nằm trong phạm vi ROE hợp pháp và không thu thập dữ liệu cá nhân ngoài phạm vi nghiên cứu theo Nghị định 13/2023/NĐ-CP.
+
+\needspace{2\baselineskip}
+
+\clearpage
+\section{Holehe}
+
+\needspace{2\baselineskip}
+
+\subsection{Giới thiệu và cơ chế hoạt động}
+
+Holehe là công cụ dòng lệnh mã nguồn mở viết bằng Python, thực hiện kiểm tra xem một địa chỉ email đã được đăng ký tài khoản trên hơn 120 dịch vụ trực tuyến phổ biến hay chưa. Cơ chế kỹ thuật của Holehe dựa trên việc gửi yêu cầu tới các điểm cuối công khai phục vụ kiểm tra khả dụng đăng ký và khôi phục mật khẩu của từng trang web, sau đó đọc mã phản hồi JSON và thông báo trạng thái trả về.
+
+Điểm quan trọng về mặt vận hành là Holehe được thiết kế chỉ kích hoạt các điểm cuối không gửi thư cảnh báo tới hộp thư của chủ tài khoản mục tiêu.
+
+\needspace{2\baselineskip}
+
+\subsection{Cài đặt và điều kiện vận hành}
+
+Cài đặt Holehe trên Kali Linux bằng \texttt{pipx}:
+
+\begin{codebox}
+\begin{verbatim}
+pipx install holehe
+holehe --help
+\end{verbatim}
+\end{codebox}
+
+Công cụ không yêu cầu khóa API. Do một số nền tảng áp dụng \texttt{rate-limit} chặt theo địa chỉ IP nguồn, không nên chạy lặp lại liên tục nhiều lần trong thời gian ngắn.
+
+\needspace{2\baselineskip}
+
+\subsection{Cú pháp cơ bản và tham số quan trọng}
+
+Các mẫu lệnh cơ bản khi kiểm tra dấu chân dịch vụ của địa chỉ email bằng Holehe:
+
+\begin{codebox}
+\begin{verbatim}
+# Kiểm tra email mục tiêu, chỉ hiển thị dịch vụ đã đăng ký và xuất tệp CSV
+holehe osintlab123@protonmail.com --only-used --no-clear -C
+
+# Tắt mã màu ANSI để lưu đầu ra văn bản sạch vào tệp nhật ký
+holehe osintlab123@protonmail.com --only-used --no-color --no-clear > holehe_log.txt
+
+# Tăng ngưỡng thời gian chờ HTTP lên 15 giây khi kết nối qua đường truyền có độ trễ cao
+holehe osintlab123@protonmail.com --only-used -T 15 --no-clear
+
+# In đầy đủ trạng thái đã dùng, chưa dùng và bị giới hạn tần suất để đánh giá độ phủ
+holehe osintlab123@protonmail.com --no-color --no-clear
+
+# Kiểm tra tuần tự danh sách nhiều địa chỉ email đọc từ tệp văn bản
+while read -r mail; do holehe "$mail" --only-used --no-color --no-clear -C; done <
+  emails.txt
+\end{verbatim}
+\end{codebox}
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{2.94cm}|L{12.02cm}|}
+\caption{Bảng tổng hợp thông tin.} \\
+\hline
+\centering \textbf{Tham số} & \centering\arraybackslash \textbf{Chức năng} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Tham số} & \centering\arraybackslash \textbf{Chức năng} \\
+\hline
+\endhead
+\texttt{<email>} & Địa chỉ email mục tiêu cần kiểm tra sự hiện diện tài khoản. \\ \hline
+\texttt{-\allowbreak -\allowbreak only-\allowbreak used} & Chỉ hiển thị các nền tảng xác nhận email đã được đăng ký và ẩn các mục còn lại. \\ \hline
+\texttt{-\allowbreak -\allowbreak no-\allowbreak color} & Tắt mã màu ANSI để đầu ra sạch khi ghi vào tệp nhật ký. \\ \hline
+\texttt{-\allowbreak -\allowbreak no-\allowbreak clear} & Không xóa màn hình terminal trước khi in kết quả. \\ \hline
+\texttt{-\allowbreak C} & Tự động xuất toàn bộ kết quả kiểm tra ra tệp bảng tính CSV có cấu trúc. \\ \hline
+\texttt{-\allowbreak T <sec>} & Thiết lập ngưỡng timeout cho từng yêu cầu HTTP. \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\subsection{Ví dụ câu lệnh và đầu ra minh họa}
+
+Thực thi kiểm tra trên hộp thư phòng thí nghiệm \texttt{osintlab123@\allowbreak protonmail.\allowbreak com} do nhóm kiểm soát, thay bằng địa chỉ email hợp pháp thuộc phạm vi được phép của nhóm khi triển khai:
+
+\begin{codebox}
+\begin{verbatim}
+holehe osintlab123@protonmail.com --only-used --no-color --no-clear
+\end{verbatim}
+\end{codebox}
+
+Mẫu đầu ra ghi nhận:
+
+\begin{codebox}
+\begin{verbatim}
+***************************
+osintlab123@protonmail.com
+***************************
+[+] github.com
+[+] gravatar.com
+[+] protonmail.ch
+
+[+] Email used, [-] Email not used, [x] Rate limit
+121 websites checked in 14.32 seconds
+\end{verbatim}
+\end{codebox}
+
+Kết quả đo kiểm thực nghiệm và độ chính xác của công cụ được ghi nhận tại danh-gia-15-cong-cu.md.
+
+\needspace{2\baselineskip}
+
+\subsection{Phân tích kết quả}
+
+Kết quả của Holehe giúp định hình dấu chân dịch vụ của địa chỉ email: sự xuất hiện trên \texttt{gravatar.\allowbreak com} gợi ý có thể truy vấn mã băm MD5 và SHA-256 của email để xem ảnh đại diện công khai cùng tiểu sử gắn liền, còn sự xuất hiện trên \texttt{github.com} xác nhận liên kết với hồ sơ lập trình viên tìm thấy qua Maigret. Những nền tảng trả về ký hiệu \texttt{[x]} cho biết đang bị giới hạn tốc độ, không được diễn giải thành chưa đăng ký.
+
+\needspace{2\baselineskip}
+
+\subsection{Hạn chế và lưu ý đạo đức}
+
+Các trang web thường xuyên cập nhật cơ chế chống liệt kê tài khoản và bật CAPTCHA, dẫn đến tỷ lệ \texttt{[x] Rate limit} tăng cao và phát sinh \texttt{False Positive} khi API phía máy chủ thay đổi định dạng phản hồi.
+
+Dù Holehe nhắm vào các điểm cuối không gửi thông báo, hành vi gửi yêu cầu trực tiếp tới chức năng đăng ký và khôi phục mật khẩu của bên thứ ba vẫn mang tính tương tác chủ động. Vì vậy, chỉ sử dụng Holehe trên địa chỉ email thử nghiệm của chính nhóm nghiên cứu và trong phạm vi ROE được phê duyệt rõ ràng, tuân thủ ToS của các dịch vụ và quy định bảo vệ dữ liệu cá nhân theo Nghị định 13/2023/NĐ-CP.
+
+\needspace{2\baselineskip}
+
+\clearpage
+\section{Hunter.io}
+
+\needspace{2\baselineskip}
+
+\subsection{Giới thiệu và cơ chế hoạt động}
+
+Hunter.io là nền tảng OSINT doanh nghiệp chuyên lập chỉ mục địa chỉ email công khai gắn với tên miền tổ chức. Hệ thống thu thập tự động dữ liệu từ các trang web công khai gồm trang liên hệ, thông cáo báo chí, hồ sơ tác giả và tài liệu công bố, trích xuất quy ước đặt tên email chuẩn của doanh nghiệp như \texttt{\{first\}.\{last\}@domain.com} và cung cấp tính năng xác minh email kỹ thuật thông qua kiểm tra cú pháp, bản ghi DNS MX và phản hồi máy chủ SMTP.
+
+\needspace{2\baselineskip}
+
+\subsection{Cài đặt và điều kiện vận hành}
+
+Truy cập trực tiếp giao diện web tại \texttt{https:/\allowbreak /\allowbreak hunter.\allowbreak io/} và sử dụng REST API bằng \texttt{curl} trên Kali Linux. Tài khoản miễn phí cung cấp khóa API với hạn mức 25 lượt tìm kiếm tên miền Domain Search và 50 lượt xác minh địa chỉ email Email Verifier mỗi tháng.
+
+\begin{codebox}
+\begin{verbatim}
+curl -s "https://api.hunter.io/v2/domain-search?domain=nmap.org&
+  api_key=${HUNTER_API_KEY}" | jq '.'
+\end{verbatim}
+\end{codebox}
+
+\needspace{2\baselineskip}
+
+\subsection{Cú pháp cơ bản và tham số quan trọng}
+
+Các mẫu tra cứu trên REST API và giao diện web Hunter.io theo từng bước nghiệp vụ:
+
+\begin{codebox}
+\begin{verbatim}
+# Đếm số lượng địa chỉ email đã lập chỉ mục theo tên miền trước khi dùng hạn mức tìm kiếm
+curl -s "https://api.hunter.io/v2/email-count?domain=nmap.org&
+  api_key=${HUNTER_API_KEY}" | jq '.data'
+
+# Liệt kê danh sách email công khai và quy ước đặt tên chuẩn qua điểm cuối Domain Search
+curl -s "https://api.hunter.io/v2/domain-search?domain=nmap.org&limit=10&
+  api_key=${HUNTER_API_KEY}" | jq '.data | {pattern, emails: [.emails[].value]}'
+
+# Suy đoán địa chỉ email theo họ tên nhân sự và tên miền tổ chức qua Email Finder
+curl -s "https://api.hunter.io/v2/email-finder?domain=nmap.org&first_name=Test&
+  last_name=Lab&api_key=${HUNTER_API_KEY}" | jq '.data | {email, score}'
+
+# Xác minh khả năng nhận thư của một địa chỉ email qua kiểm tra MX và SMTP
+curl -s "https://api.hunter.io/v2/email-verifier?email=osintlab123@protonmail.com&
+  api_key=${HUNTER_API_KEY}" | jq '.data
+  | {email, status, score, mx_records, smtp_check}'
+\end{verbatim}
+\end{codebox}
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{4.60cm}|L{10.36cm}|}
+\caption{Bảng tổng hợp thông tin.} \\
+\hline
+\centering \textbf{Điểm cuối và tham số} & \centering\arraybackslash \textbf{Chức năng} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Điểm cuối và tham số} & \centering\arraybackslash \textbf{Chức năng} \\
+\hline
+\endhead
+\texttt{/\allowbreak v2/\allowbreak email-\allowbreak count} & Trả về tổng số địa chỉ email được lập chỉ mục theo tên miền mà không trừ lượt tìm kiếm. \\ \hline
+\texttt{/\allowbreak v2/\allowbreak domain-\allowbreak search} & Liệt kê danh sách email công khai, quy ước đặt tên \texttt{pattern} và nguồn URL trích xuất theo tên miền. \\ \hline
+\texttt{/\allowbreak v2/\allowbreak email-\allowbreak finder} & Suy đoán địa chỉ email hợp lệ từ họ tên và tên miền dựa trên mẫu chung của tổ chức. \\ \hline
+\texttt{/\allowbreak v2/\allowbreak email-\allowbreak verifier} & Kiểm tra khả năng nhận thư của một địa chỉ email dựa trên bản ghi MX, SMTP và cấu hình \texttt{accept-\allowbreak all}. \\ \hline
+\texttt{domain=<domain>} & Chỉ định tên miền tổ chức cần tra cứu. \\ \hline
+\texttt{limit=<n>} & Giới hạn số địa chỉ email trả về trong một lượt gọi API. \\ \hline
+\texttt{api\_\allowbreak key=<key>} & Khóa xác thực tài khoản Hunter.io. \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\subsection{Ví dụ câu lệnh và đầu ra minh họa}
+
+Thực thi gọi điểm cuối \texttt{email-\allowbreak verifier} đối với hộp thư kiểm thử \texttt{osintlab123@\allowbreak protonmail.\allowbreak com}, thay bằng địa chỉ email hợp pháp thuộc phạm vi được phép của nhóm khi triển khai:
+
+\begin{codebox}
+\begin{verbatim}
+curl -s "https://api.hunter.io/v2/email-verifier?email=osintlab123@protonmail.com&
+  api_key=${HUNTER_API_KEY}" | jq '.data
+  | {email, status, score, mx_records, smtp_check}'
+\end{verbatim}
+\end{codebox}
+
+Mẫu đầu ra JSON ghi nhận:
+
+\begin{codebox}
+\begin{verbatim}
+{
+  "email": "osintlab123@protonmail.com",
+  "status": "valid",
+  "score": 94,
+  "mx_records": true,
+  "smtp_check": true
+}
+\end{verbatim}
+\end{codebox}
+
+\needspace{2\baselineskip}
+
+\subsection{Phân tích kết quả}
+
+Trường \texttt{status: valid} kết hợp \texttt{score: 94}, \texttt{mx\_\allowbreak records: true} và \texttt{smtp\_\allowbreak check: true} xác nhận miền có máy chủ nhận thư hoạt động và hộp thư tồn tại về mặt kỹ thuật. Đối với phân hệ \texttt{Domain Search}, mảng \texttt{sources} đi kèm từng email cho phép nhà phân tích truy ngược chính xác trang web công khai nào đang để lộ địa chỉ thư nội bộ, giúp tổ chức đánh giá mức độ phơi lộ thông tin liên hệ.
+
+\needspace{2\baselineskip}
+
+\subsection{Hạn chế và lưu ý đạo đức}
+
+Các hệ thống thư điện tử cấu hình chế độ \texttt{accept-all} luôn chấp nhận mọi địa chỉ gửi tới, làm giảm độ chính xác của bước xác minh SMTP với kết quả \texttt{status: accept\_\allowbreak all}. Dữ liệu \texttt{Domain Search} có thể chứa địa chỉ của nhân sự đã nghỉ việc nếu trang nguồn cũ chưa được cập nhật, phát sinh \texttt{False Positive}.
+
+Người thực hiện cần tuân thủ ToS của Hunter.io, không sử dụng kết quả để gửi thư rác hay kịch bản lừa đảo xã hội ngoài phạm vi được ủy quyền, tuân thủ ROE và che mờ thông tin định danh nhân sự theo Nghị định 13/2023/NĐ-CP.
+
+\needspace{2\baselineskip}
+
+\clearpage
+\section{EmailRep}
+
+\needspace{2\baselineskip}
+
+\subsection{Giới thiệu và cơ chế hoạt động}
+
+EmailRep tại \texttt{emailrep.io} là dịch vụ đánh giá uy tín địa chỉ email theo hướng tình báo nguồn mở. Khi nhận một địa chỉ email, hệ thống tổng hợp hàng trăm tín hiệu từ dữ liệu công khai gồm tuổi đời tên miền, cấu hình bản ghi xác thực email SPF và DMARC, sự hiện diện của email trong các vụ rò rỉ dữ liệu đã công bố \texttt{data\_\allowbreak breach}, dấu vết hồ sơ trên mạng xã hội và lịch sử báo cáo lạm dụng thư rác.
+
+Kết quả trả về gồm điểm phân loại uy tín \texttt{reputation} theo bốn mức \texttt{high}, \texttt{medium}, \texttt{low}, \texttt{none}, cờ nghi vấn \texttt{suspicious} và danh sách thuộc tính phục vụ đánh giá rủi ro tài khoản.
+
+\needspace{2\baselineskip}
+
+\subsection{Cài đặt và điều kiện vận hành}
+
+Truy cập trực tiếp tại \texttt{https:/\allowbreak /\allowbreak emailrep.\allowbreak io/} và gọi REST API trên Kali Linux bằng \texttt{curl}. Yêu cầu đặt header \texttt{User-Agent} rõ ràng; đăng ký khóa API miễn phí giúp mở rộng hạn mức truy vấn hàng ngày:
+
+\begin{codebox}
+\begin{verbatim}
+curl -s -H "User-Agent: OSINT-Lab-Study" -H "Key: ${EMAILREP_API_KEY}" \
+  "https://emailrep.io/osintlab123@protonmail.com" | jq '.'
+\end{verbatim}
+\end{codebox}
+
+\needspace{2\baselineskip}
+
+\subsection{Cú pháp cơ bản và tham số quan trọng}
+
+Các mẫu tra cứu web và gọi EmailRep REST API bằng \texttt{curl} theo từng tình huống:
+
+\begin{codebox}
+\begin{verbatim}
+# Tra cứu nhanh hồ sơ uy tín của địa chỉ email trực tiếp trên giao diện web
+https://emailrep.io/osintlab123@protonmail.com
+
+# Truy vấn REST API kèm User-Agent định danh và khóa API để tăng hạn mức hàng ngày
+curl -s -H "User-Agent: OSINT-Lab-Study" -H "Key: ${EMAILREP_API_KEY}"
+  "https://emailrep.io/osintlab123@protonmail.com" | jq '.'
+
+# Bật tham số summary=true để nhận thêm đoạn giải thích lý do đánh giá rủi ro
+curl -s -H "User-Agent: OSINT-Lab-Study" -H "Key: ${EMAILREP_API_KEY}"
+  "https://emailrep.io/osintlab123@protonmail.com?summary=true"
+  | jq '{reputation, suspicious, summary}'
+
+# Trích xuất các chỉ báo rò rỉ dữ liệu, thư tạm thời và tài khoản mạng xã hội bằng jq
+curl -s -H "User-Agent: OSINT-Lab-Study"
+  "https://emailrep.io/osintlab123@protonmail.com"
+  | jq '{email, reputation, suspicious, references, details: {data_breach:
+  .details.data_breach, disposable: .details.disposable, profiles:
+  .details.profiles}}'
+\end{verbatim}
+\end{codebox}
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}\sloppy
+\begin{longtable}{|L{4.44cm}|L{10.52cm}|}
+\caption{Bảng tổng hợp thông tin.} \\
+\hline
+\centering \textbf{Trường và tham số} & \centering\arraybackslash \textbf{Ý nghĩa} \\
+\hline
+\endfirsthead
+\hline
+\centering \textbf{Trường và tham số} & \centering\arraybackslash \textbf{Ý nghĩa} \\
+\hline
+\endhead
+\texttt{reputation} & Mức độ uy tín tổng hợp của địa chỉ email gồm \texttt{high}, \texttt{medium}, \texttt{low} và \texttt{none}. \\ \hline
+\texttt{suspicious} & Cờ cảnh báo hành vi đáng ngờ \texttt{true} và \texttt{false} dựa trên mô hình rủi ro. \\ \hline
+\texttt{references} & Số lượng nguồn uy tín công khai có ghi nhận sự tồn tại của email. \\ \hline
+\texttt{summary=true} & Tham số truy vấn yêu cầu trả về thêm phần tóm tắt nguyên nhân đánh giá. \\ \hline
+\texttt{details.\allowbreak data\_\allowbreak breach} & Cho biết địa chỉ email từng xuất hiện trong các vụ rò rỉ dữ liệu công khai hay chưa. \\ \hline
+\texttt{details.\allowbreak disposable} & Xác định email thuộc dịch vụ thư tạm thời hay hộp thư chuẩn. \\ \hline
+\texttt{details.\allowbreak profiles} & Danh sách nền tảng công khai phát hiện có liên kết với email như \texttt{github} và \texttt{gravatar}. \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+
+\subsection{Ví dụ câu lệnh và đầu ra minh họa}
+
+Thực thi truy vấn uy tín đối với hộp thư kiểm thử hợp pháp \texttt{osintlab123@\allowbreak protonmail.\allowbreak com}, thay bằng địa chỉ email thuộc phạm vi được phép của nhóm khi vận hành:
+
+\begin{codebox}
+\begin{verbatim}
+curl -s -H "User-Agent: OSINT-Lab-Study"
+  "https://emailrep.io/osintlab123@protonmail.com" | jq '.'
+\end{verbatim}
+\end{codebox}
+
+Mẫu đầu ra JSON ghi nhận:
+
+\begin{codebox}
+\begin{verbatim}
+{
+  "email": "osintlab123@protonmail.com",
+  "reputation": "low",
+  "suspicious": false,
+  "references": 2,
+  "details": {
+    "blacklisted": false,
+    "malicious_activity": false,
+    "credentials_leaked": false,
+    "data_breach": false,
+    "disposable": false,
+    "deliverable": true,
+    "profiles": ["github", "gravatar"]
+  }
+}
+\end{verbatim}
+\end{codebox}
+
+\needspace{2\baselineskip}
+
+\subsection{Phân tích kết quả}
+
+Địa chỉ email phòng thí nghiệm mới khởi tạo nên có mức \texttt{reputation: low} và \texttt{references: 2}, đồng thời các cờ rủi ro \texttt{blacklisted}, \texttt{credentials\_\allowbreak leaked}, \texttt{data\_\allowbreak breach} và \texttt{disposable} đều mang giá trị \texttt{false}. Danh sách \texttt{profiles} gồm \texttt{github} và \texttt{gravatar} khớp với kết quả kiểm tra từ Holehe, tạo thành bằng chứng đối chiếu chéo chặt chẽ. Trường hợp \texttt{credentials\_\allowbreak leaked: true} xuất hiện trên tài khoản nằm trong phạm vi kiểm thử, cần lập tức khuyến nghị chủ tài khoản đổi mật khẩu và bật xác thực đa yếu tố MFA.
+
+\needspace{2\baselineskip}
+
+\subsection{Hạn chế và lưu ý đạo đức}
+
+Email mới tạo hợp pháp thường bị xếp hạng \texttt{reputation: low} do ít \texttt{references} trên Internet, dễ gây hiểu nhầm thành tài khoản giả mạo gây \texttt{False Positive} nếu không xem xét ngữ cảnh tuổi đời tên miền. Hạn mức truy vấn không có khóa API rất thấp và dễ gặp lỗi HTTP \texttt{429}.
+
+Quá trình truy vấn trên EmailRep mang tính thụ động và chỉ cung cấp chỉ báo boolean \texttt{true} và \texttt{false} thay vì mật khẩu rò rỉ. Người nghiên cứu cần tuân thủ ToS của nền tảng, chỉ tra cứu địa chỉ email thuộc phạm vi ROE và xử lý dữ liệu liên quan đến cá nhân đúng theo quy định của Nghị định 13/2023/NĐ-CP.
+
+\end{document}

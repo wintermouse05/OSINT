@@ -37,16 +37,16 @@ Các mẫu lệnh cơ bản khi khai thác Shodan CLI theo từng tình huống 
 
 ```bash
 # Tra cứu toàn bộ port mở, banner dịch vụ, ASN và CVE ước tính của một địa chỉ IP
-shodan host 203.0.113.10
+shodan host 45.33.32.156
 
 # Tìm kiếm các máy chủ gắn với tên miền mục tiêu và chỉ in các trường cần thiết
-shodan search --fields ip_str,port,org,hostnames "hostname:osint-lab-cs2.tech"
+shodan search --fields ip_str,port,org,hostnames "hostname:nmap.org"
 
 # Đếm nhanh tổng số máy chủ phơi lộ trong dải mạng CIDR mà không tiêu tốn hạn mức hiển thị
 shodan count "net:203.0.113.0/24"
 
 # Tải kết quả tìm kiếm thành tệp JSON nén cục bộ phục vụ lưu vết và phân tích ngoại tuyến
-shodan download shodan_lab_hosts "hostname:osint-lab-cs2.tech"
+shodan download shodan_lab_hosts "hostname:nmap.org"
 
 # Trích xuất danh sách IP, port và tên dịch vụ từ tệp dữ liệu đã tải bằng lệnh parse
 shodan parse --fields ip_str,port,product --separator , shodan_lab_hosts.json.gz
@@ -66,17 +66,17 @@ shodan parse --fields ip_str,port,product --separator , shodan_lab_hosts.json.gz
 
 ### 2.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực thi tra cứu hồ sơ dịch vụ phơi lộ đối với địa chỉ IP kiểm thử `203.0.113.10` thuộc hạ tầng `osint-lab-cs2.tech`, thay bằng địa chỉ IP hợp pháp thuộc phạm vi được phép của nhóm khi vận hành:
+Thực thi tra cứu hồ sơ dịch vụ phơi lộ đối với địa chỉ IP kiểm thử `45.33.32.156` thuộc hạ tầng `nmap.org`, thay bằng địa chỉ IP hợp pháp thuộc phạm vi được phép của nhóm khi vận hành:
 
 ```bash
-shodan host 203.0.113.10
+shodan host 45.33.32.156
 ```
 
 Mẫu đầu ra dạng văn bản ghi nhận:
 
 ```text
-203.0.113.10
-Hostnames:               osint-lab-cs2.tech
+45.33.32.156
+Hostnames:               nmap.org
 Country:                 Vietnam
 Organization:            Example Lab Hosting
 ASN:                     AS64512
@@ -126,13 +126,13 @@ Các mẫu lệnh cơ bản khi sử dụng Censys CLI trên chỉ mục `Hosts`
 
 ```bash
 # Lấy toàn bộ hồ sơ JSON của một địa chỉ IP và lưu thẳng ra tệp cục bộ
-censys view 203.0.113.10 -o censys_host.json
+censys view 45.33.32.156 -o censys_host.json
 
 # Xem lịch sử trạng thái dịch vụ của địa chỉ IP tại một thời điểm trước đó theo chuẩn RFC3339
-censys view 203.0.113.10 --at-time 2026-01-15T00:00:00Z
+censys view 45.33.32.156 --at-time 2026-01-15T00:00:00Z
 
 # Tìm kiếm các máy chủ đang trình ra chứng chỉ TLS chứa tên miền mục tiêu
-censys search "services.tls.certificates.leaf_data.names: osint-lab-cs2.tech" --pages 1
+censys search "services.tls.certificates.leaf_data.names: nmap.org" --pages 1
 
 # Lọc các máy chủ trong một ASN cụ thể có mở cổng HTTPS 443
 censys search "autonomous_system.asn: 64512 and services.port: 443" --index-type hosts --pages 1
@@ -154,17 +154,17 @@ censys search "services.http.response.html_title: 'OSINT Lab'" -o censys_search.
 
 ### 3.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực thi truy vấn thông tin dịch vụ của địa chỉ IP kiểm thử `203.0.113.10` đại diện cho máy chủ `osint-lab-cs2.tech`, thay bằng địa chỉ IP hợp pháp thuộc phạm vi được phép của nhóm khi triển khai:
+Thực thi truy vấn thông tin dịch vụ của địa chỉ IP kiểm thử `45.33.32.156` đại diện cho máy chủ `nmap.org`, thay bằng địa chỉ IP hợp pháp thuộc phạm vi được phép của nhóm khi triển khai:
 
 ```bash
-censys view 203.0.113.10 | jq '{ip, autonomous_system: .autonomous_system.asn, services: [.services[] | {port, service_name}]}'
+censys view 45.33.32.156 | jq '{ip, autonomous_system: .autonomous_system.asn, services: [.services[] | {port, service_name}]}'
 ```
 
 Mẫu đầu ra JSON ghi nhận:
 
 ```json
 {
-  "ip": "203.0.113.10",
+  "ip": "45.33.32.156",
   "autonomous_system": 64512,
   "services": [
     {"port": 22, "service_name": "SSH"},
@@ -199,7 +199,7 @@ FOFA hỗ trợ tổ hợp toán tử logic linh hoạt gồm `&&`, `||` và `!=
 Truy cập trực tiếp giao diện web tại `https://en.fofa.info/`. Khi dùng REST API trên Kali Linux, yêu cầu tài khoản có cặp thông tin xác thực `email` và `key`, đồng thời mã hóa chuỗi truy vấn bằng Base64:
 
 ```bash
-QUERY_B64=$(printf 'domain="osint-lab-cs2.tech"' | base64 -w 0)
+QUERY_B64=$(printf 'domain="nmap.org"' | base64 -w 0)
 curl -s "https://fofa.info/api/v1/search/all?email=${FOFA_EMAIL}&key=${FOFA_KEY}&qbase64=${QUERY_B64}&size=10" | jq '.'
 ```
 
@@ -209,16 +209,16 @@ Các mẫu truy vấn web và tra cứu API theo từng tình huống trên FOFA
 
 ```bash
 # Lọc tài sản thuộc tên miền mục tiêu đang phản hồi HTTP 200 tại Việt Nam
-domain="osint-lab-cs2.tech" && status_code="200" && country="VN"
+domain="nmap.org" && status_code="200" && country="VN"
 
 # Truy tìm máy chủ dùng chung favicon theo mã băm MurmurHash3 và loại trừ máy chủ đứng sau Cloudflare
 icon_hash="-123456789" && server!="cloudflare"
 
 # Khoanh vùng các dịch vụ mang chứng chỉ SSL/TLS của tên miền đang mở cổng quản trị thay thế
-cert="osint-lab-cs2.tech" && (port="8080" || port="8443")
+cert="nmap.org" && (port="8080" || port="8443")
 
 # Gọi FOFA REST API bằng curl sau khi mã hóa Base64 biểu thức lọc
-QUERY_B64=$(printf 'host="osint-lab-cs2.tech"' | base64 -w 0) && curl -s "https://fofa.info/api/v1/search/all?email=${FOFA_EMAIL}&key=${FOFA_KEY}&qbase64=${QUERY_B64}&size=10" | jq '.'
+QUERY_B64=$(printf 'host="nmap.org"' | base64 -w 0) && curl -s "https://fofa.info/api/v1/search/all?email=${FOFA_EMAIL}&key=${FOFA_KEY}&qbase64=${QUERY_B64}&size=10" | jq '.'
 ```
 
 | Bộ lọc và tham số | Chức năng |
@@ -232,10 +232,10 @@ QUERY_B64=$(printf 'host="osint-lab-cs2.tech"' | base64 -w 0) && curl -s "https:
 
 ### 4.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực thi truy vấn tìm kiếm tài sản trên FOFA đối với mục tiêu kiểm thử hợp pháp `osint-lab-cs2.tech`, thay bằng tên miền thuộc phạm vi được phép của nhóm khi triển khai:
+Thực thi truy vấn tìm kiếm tài sản trên FOFA đối với mục tiêu kiểm thử hợp pháp `nmap.org`, thay bằng tên miền thuộc phạm vi được phép của nhóm khi triển khai:
 
 ```text
-host="osint-lab-cs2.tech"
+host="nmap.org"
 ```
 
 Mẫu đầu ra JSON từ FOFA API ghi nhận:
@@ -245,8 +245,8 @@ Mẫu đầu ra JSON từ FOFA API ghi nhận:
   "error": false,
   "size": 2,
   "results": [
-    ["https://osint-lab-cs2.tech", "203.0.113.10", "443", "https"],
-    ["osint-lab-cs2.tech:22", "203.0.113.10", "22", "ssh"]
+    ["https://nmap.org", "45.33.32.156", "443", "https"],
+    ["nmap.org:22", "45.33.32.156", "22", "ssh"]
   ]
 }
 ```
@@ -274,7 +274,7 @@ Thay vì liệt kê dịch vụ mục tiêu đang mở như Shodan, GreyNoise tr
 Truy cập giao diện web tại `https://viz.greynoise.io/` và sử dụng Community API trực tiếp bằng `curl` trên Kali Linux:
 
 ```bash
-curl -s "https://api.greynoise.io/v3/community/203.0.113.10" | jq '.'
+curl -s "https://api.greynoise.io/v3/community/45.33.32.156" | jq '.'
 ```
 
 Community API cho phép tra cứu miễn phí theo địa chỉ IP đơn lẻ với hạn mức hàng ngày; gói trả phí và khóa API cung cấp thêm ngôn ngữ truy vấn GNQL và lịch sử hành vi.
@@ -285,10 +285,10 @@ Các mẫu tra cứu Community API bằng `curl` và truy vấn ngôn ngữ GNQL
 
 ```bash
 # Tra cứu nhanh tình trạng quét nền của một IP qua Community API không cần khóa
-curl -s "https://api.greynoise.io/v3/community/203.0.113.10" | jq '.'
+curl -s "https://api.greynoise.io/v3/community/45.33.32.156" | jq '.'
 
 # Gửi yêu cầu Community API kèm khóa cá nhân và lọc các trường phân loại chính
-curl -s -H "key: ${GREYNOISE_API_KEY}" "https://api.greynoise.io/v3/community/203.0.113.10" | jq '{ip, noise, riot, classification, last_seen}'
+curl -s -H "key: ${GREYNOISE_API_KEY}" "https://api.greynoise.io/v3/community/45.33.32.156" | jq '{ip, noise, riot, classification, last_seen}'
 
 # Truy vấn trên GreyNoise Visualizer theo cú pháp GNQL để tìm IP quét độc hại trong dải mạng
 classification:malicious ip:203.0.113.0/24
@@ -307,17 +307,17 @@ classification:malicious cve:CVE-2024-0001
 
 ### 5.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực thi kiểm tra hồ sơ GreyNoise Community API đối với địa chỉ IP kiểm thử `203.0.113.10`, thay bằng địa chỉ IP hợp pháp thuộc phạm vi được phép của nhóm khi vận hành:
+Thực thi kiểm tra hồ sơ GreyNoise Community API đối với địa chỉ IP kiểm thử `45.33.32.156`, thay bằng địa chỉ IP hợp pháp thuộc phạm vi được phép của nhóm khi vận hành:
 
 ```bash
-curl -s "https://api.greynoise.io/v3/community/203.0.113.10" | jq '.'
+curl -s "https://api.greynoise.io/v3/community/45.33.32.156" | jq '.'
 ```
 
 Mẫu đầu ra JSON ghi nhận:
 
 ```json
 {
-  "ip": "203.0.113.10",
+  "ip": "45.33.32.156",
   "noise": false,
   "riot": false,
   "message": "IP not observed scanning the internet or contained in RIOT data set."
@@ -347,7 +347,7 @@ Trong đánh giá OSINT phòng thủ, LeakIX giúp phát hiện sớm các đi�
 Truy cập giao diện web tại `https://leakix.net/` và gọi REST API bằng `curl` trên Kali Linux:
 
 ```bash
-curl -s -H "Accept: application/json" "https://leakix.net/host/203.0.113.10" | jq '.'
+curl -s -H "Accept: application/json" "https://leakix.net/host/45.33.32.156" | jq '.'
 ```
 
 Tài khoản miễn phí đăng ký trên LeakIX cung cấp khóa `api-key` dùng trong `HTTP header` để tra cứu theo tên miền `/domain/<domain>` và thực hiện tìm kiếm nâng cao với hạn mức theo ngày.
@@ -358,13 +358,13 @@ Các mẫu tra cứu LeakIX qua REST API và biểu thức tìm kiếm web theo 
 
 ```bash
 # Tra cứu danh sách dịch vụ và sự kiện rò rỉ theo địa chỉ IP qua REST API
-curl -s -H "Accept: application/json" -H "api-key: ${LEAKIX_API_KEY}" "https://leakix.net/host/203.0.113.10" | jq '.'
+curl -s -H "Accept: application/json" -H "api-key: ${LEAKIX_API_KEY}" "https://leakix.net/host/45.33.32.156" | jq '.'
 
 # Truy vấn tổng hợp dịch vụ và cảnh báo rò rỉ của tên miền cùng mọi subdomain
-curl -s -H "Accept: application/json" -H "api-key: ${LEAKIX_API_KEY}" "https://leakix.net/domain/osint-lab-cs2.tech" | jq '.'
+curl -s -H "Accept: application/json" -H "api-key: ${LEAKIX_API_KEY}" "https://leakix.net/domain/nmap.org" | jq '.'
 
 # Tìm kiếm trên luồng rò rỉ cấu hình với scope=leak và bộ lọc tên miền chính xác
-curl -s -G -H "Accept: application/json" -H "api-key: ${LEAKIX_API_KEY}" --data-urlencode 'q=+host:"osint-lab-cs2.tech"' --data-urlencode "scope=leak" "https://leakix.net/search" | jq '.'
+curl -s -G -H "Accept: application/json" -H "api-key: ${LEAKIX_API_KEY}" --data-urlencode 'q=+host:"nmap.org"' --data-urlencode "scope=leak" "https://leakix.net/search" | jq '.'
 
 # Biểu thức tìm kiếm trên giao diện web LeakIX để lọc sự kiện theo dải CIDR và plugin cụ thể
 +ip:"203.0.113.0/24" +plugin:ElasticSearchOpenPlugin
@@ -380,10 +380,10 @@ curl -s -G -H "Accept: application/json" -H "api-key: ${LEAKIX_API_KEY}" --data-
 
 ### 6.4. Ví dụ câu lệnh và đầu ra minh họa
 
-Thực thi truy vấn trạng thái dịch vụ và kiểm tra rò rỉ cấu hình trên IP kiểm thử `203.0.113.10`, thay bằng địa chỉ IP hợp pháp thuộc phạm vi được phép của nhóm khi triển khai:
+Thực thi truy vấn trạng thái dịch vụ và kiểm tra rò rỉ cấu hình trên IP kiểm thử `45.33.32.156`, thay bằng địa chỉ IP hợp pháp thuộc phạm vi được phép của nhóm khi triển khai:
 
 ```bash
-curl -s -H "Accept: application/json" "https://leakix.net/host/203.0.113.10" | jq '{Services_count: (.Services | length), Leaks_count: (.Leaks | length)}'
+curl -s -H "Accept: application/json" "https://leakix.net/host/45.33.32.156" | jq '{Services_count: (.Services | length), Leaks_count: (.Leaks | length)}'
 ```
 
 Mẫu đầu ra JSON ghi nhận:
