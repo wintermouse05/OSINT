@@ -1,0 +1,391 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[fontsize=13pt]{fontsize}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.88]
+
+\usepackage{amsmath,amssymb}
+\usepackage[top=2.0cm, bottom=2.0cm, left=2.2cm, right=2.0cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\raggedbottom
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\setlist{nosep, parsep=0pt, topsep=2pt, partopsep=0pt, itemsep=1pt}
+\emergencystretch=1.8em
+
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds, calc}
+\usepackage{listings}
+
+\usepackage{caption}
+\captionsetup{
+  font={small,stretch=1.15},
+  labelfont=bf,
+  justification=centering
+}
+\captionsetup[table]{position=top, skip=6pt}
+\captionsetup[figure]{position=bottom, skip=6pt}
+
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{14pt}{18pt}\selectfont}
+  {\thesection.}
+  {0.6em}
+  {}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{13pt}{17pt}\selectfont}
+  {\thesubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\thepage}
+
+\definecolor{codebg}{RGB}{248, 249, 250}
+\definecolor{codeborder}{RGB}{208, 215, 222}
+\definecolor{codekw}{RGB}{0, 51, 153}
+\definecolor{codecomment}{RGB}{42, 122, 68}
+\definecolor{codestring}{RGB}{163, 21, 21}
+\definecolor{codenum}{RGB}{110, 118, 129}
+
+\lstset{
+  basicstyle=\ttfamily\fontsize{9.5pt}{11.5pt}\selectfont,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestring},
+  numberstyle=\tiny\color{codenum},
+  numbers=left,
+  numbersep=8pt,
+  stepnumber=1,
+  breaklines=true,
+  breakatwhitespace=true,
+  frame=single,
+  rulecolor=\color{codeborder},
+  backgroundcolor=\color{codebg},
+  xleftmargin=18pt,
+  xrightmargin=6pt,
+  aboveskip=5pt,
+  belowskip=5pt,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  tabsize=2,
+  literate=
+    {á}{{\'a}}1 {à}{{\`a}}1 {ả}{{\h{a}}}1 {ã}{{\~a}}1 {ạ}{{\d{a}}}1
+    {ă}{{\u{a}}}1 {ắ}{{\'{\u{a}}}}1 {ằ}{{\`{\u{a}}}}1 {ẳ}{{\h{\u{a}}}}1 {ẵ}{{\~{\u{a}}}}1 {ặ}{{\d{\u{a}}}}1
+    {â}{{\^a}}1 {ấ}{{\'{\^a}}}1 {ầ}{{\`{\^a}}}1 {ẩ}{{\h{\^a}}}1 {ẫ}{{\~{\^a}}}1 {ậ}{{\d{\^a}}}1
+    {é}{{\'e}}1 {è}{{\`e}}1 {ẻ}{{\h{e}}}1 {ẽ}{{\~e}}1 {ẹ}{{\d{e}}}1
+    {ê}{{\^e}}1 {ế}{{\'{\^e}}}1 {ề}{{\`{\^e}}}1 {ể}{{\h{\^e}}}1 {ễ}{{\~{\^e}}}1 {ệ}{{\d{\^e}}}1
+    {í}{{\'i}}1 {ì}{{\`i}}1 {ỉ}{{\h{i}}}1 {ĩ}{{\~i}}1 {ị}{{\d{i}}}1
+    {ó}{{\'o}}1 {ò}{{\`o}}1 {ỏ}{{\h{o}}}1 {õ}{{\~o}}1 {ọ}{{\d{o}}}1
+    {ô}{{\^o}}1 {ố}{{\'{\^o}}}1 {ồ}{{\`{\^o}}}1 {ổ}{{\h{\^o}}}1 {ỗ}{{\~{\^o}}}1 {ộ}{{\d{\^o}}}1
+    {ơ}{{\ohorn}}1 {ớ}{{\'{\ohorn}}}1 {ờ}{{\`{\ohorn}}}1 {ở}{{\h{\ohorn}}}1 {ỡ}{{\~{\ohorn}}}1 {ợ}{{\d{\ohorn}}}1
+    {ú}{{\'u}}1 {ù}{{\`u}}1 {ủ}{{\h{u}}}1 {ũ}{{\~u}}1 {ụ}{{\d{u}}}1
+    {ư}{{\uhorn}}1 {ứ}{{\'{\uhorn}}}1 {ừ}{{\`{\uhorn}}}1 {ử}{{\h{\uhorn}}}1 {ữ}{{\~{\uhorn}}}1 {ự}{{\d{\uhorn}}}1
+    {ý}{{\'y}}1 {ỳ}{{\`y}}1 {ỷ}{{\h{y}}}1 {ỹ}{{\~y}}1 {ỵ}{{\d{y}}}1
+    {đ}{{\dj}}1 {Đ}{{\DJ}}1
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\parindent}{1.0cm}
+\setlength{\parskip}{2pt}
+
+\newcommand{\labfig}[4][0.92\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
+    \fbox{\includegraphics[width=#1,height=0.27\textheight,keepaspectratio]{#2}}%
+    \caption{#3}
+    \label{#4}
+  \end{figure}%
+}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{15pt}{20pt}\selectfont\bfseries CASE STUDY 3: KẾ HOẠCH VÀ THIẾT LẬP GIÁM SÁT\\PHÁT HIỆN CHIẾN DỊCH PHISHING\par}
+\end{center}
+\vspace{4pt}
+
+\section{Thông tin chung}
+
+Thông tin cấu hình mục tiêu và phạm vi giám sát cho Case Study 3 được tổng hợp tại Bảng~\ref{tab:cs3_info}.
+
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|L{4.8cm}|L{11.4cm}|}
+  \caption{Thông tin chung và cấu hình giám sát mục tiêu Case Study 3.}
+  \label{tab:cs3_info} \\
+  \hline
+  \textbf{Thuộc tính} & \textbf{Nội dung} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Thuộc tính} & \textbf{Nội dung} \\
+  \hline
+  \endhead
+  Mã tình huống & Case Study 3 \\ \hline
+  Chủ đề thực nghiệm & Phát hiện tên miền giả mạo thương hiệu, phân tích hạ tầng và cảnh báo sớm phishing \\ \hline
+  Thương hiệu mục tiêu & \texttt{paypal.\allowbreak com} với từ khóa giám sát \texttt{paypal} \\ \hline
+  Chu kỳ thực nghiệm & Phiên \texttt{T1} (\texttt{2026-\allowbreak 12-\allowbreak 15T18:19:48Z}) đối chứng phiên \texttt{T2} (\texttt{2026-\allowbreak 12-\allowbreak 15T18:23:24Z}), cách nhau 3 phút 36 giây khởi chạy và 5 phút 20 giây hoàn tất \\ \hline
+  Múi giờ chuẩn lưu trữ \texttt{log} & \texttt{UTC} \\ \hline
+  Hồ sơ liên kết & \texttt{../\allowbreak 02-bao-cao-dieu-tra/\allowbreak 02-bao-cao-dieu-tra.pdf}, \texttt{../../\allowbreak mau-ap-dung/\allowbreak cs3/\allowbreak bao-cao-osint/\allowbreak bao-cao-osint.pdf} \\ \hline
+  Môi trường thực thi & Kali Linux VM và Whonix Gateway khôi phục snapshot \texttt{clean-\allowbreak baseline} \\ \hline
+\end{longtable}
+
+\section{Kịch bản, kiến trúc phễu ba tầng và quy chuẩn phân loại}
+
+\subsection{Bối cảnh và kiến trúc xử lý ba tầng}
+
+Khác với Case Study 1 và Case Study 2 do nhóm tự dựng hạ tầng mồi, Case Study 3 áp dụng phương pháp thu thập thụ động trên dữ liệu công khai ngoài Internet để bảo vệ thương hiệu mục tiêu \texttt{paypal.com}. Quy trình xử lý được tổ chức theo mô hình phễu ba tầng nối tiếp nhằm cân bằng giữa độ phủ thu thập và giới hạn tần suất của các giao diện lập trình ứng dụng miễn phí. Luồng xử lý ba tầng được minh họa trên Hình~\ref{fig:cs3_funnel}.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.85cm and 0.35cm,
+    tool/.style={
+      draw=black!60,
+      fill=white,
+      rounded corners=2pt,
+      minimum width=2.35cm,
+      minimum height=0.88cm,
+      align=center,
+      inner sep=3pt,
+      font=\fontsize{9.5pt}{12pt}\selectfont
+    },
+    tier/.style={
+      draw=black!75,
+      fill=white,
+      rounded corners=2pt,
+      text width=13.4cm,
+      align=left,
+      inner sep=7pt,
+      font=\fontsize{11.5pt}{15pt}\selectfont
+    },
+    opsec/.style={
+      draw=black!65,
+      fill=black!4,
+      rounded corners=2pt,
+      text width=13.4cm,
+      align=left,
+      inner sep=6pt,
+      font=\fontsize{11pt}{14.5pt}\selectfont
+    },
+    arr/.style={-{Stealth[length=2.4mm]}, semithick, black!80}
+  ]
+    \node[opsec] (p0) {\textbf{Tiền kiểm OPSEC:} Kiểm tra \texttt{py\_compile} và xác nhận Tor (\texttt{IsTor=true}).};
+
+    \node[tool, below=0.95cm of p0, xshift=-6.4cm] (s1) {\faTerminal\\[-1pt]\texttt{dnstwist}};
+    \node[tool, right=0.20cm of s1] (s2) {\faCertificate\\[-1pt]\texttt{crt.sh}};
+    \node[tool, right=0.20cm of s2] (s3) {\faSearch\\[-1pt]\texttt{urlscan.io}};
+    \node[tool, right=0.20cm of s3] (s4) {\faDatabase\\[-1pt]\texttt{OpenPhish}};
+    \node[tool, right=0.20cm of s4] (s5) {\faBug\\[-1pt]\texttt{Phishing.DB}};
+    \node[tool, right=0.20cm of s5] (s6) {\faFilter\\[-1pt]Lọc 23 miền};
+
+    \begin{scope}[on background layer]
+      \node[draw=black!55, dashed, fill=black!2, rounded corners=3pt, inner sep=7pt, fit=(s1)(s6)] (toolsbox) {};
+    \end{scope}
+
+    \node[tier, below=0.85cm of toolsbox] (t1) {\textbf{Tầng 1 — Thu thập đa nguồn (\texttt{cs3\_step1\_collect.sh}):}\\Gom ứng viên từ 5 nguồn thụ động và loại trừ 23 tên miền PayPal chính thức.};
+    \node[tier, below=0.85cm of t1] (t2) {\textbf{Tầng 2 — Chấm điểm và cảnh báo (\texttt{phishing\_monitor.py}):}\\Chuẩn hóa \texttt{IDNA/NFKC}, chấm điểm 0--100, khử trùng \texttt{T1/T2} và trích 30 mẫu.};
+    \node[tier, below=0.85cm of t2, fill=black!3] (t3) {\textbf{Tầng 3 — Kiểm chứng và hạ tầng (\texttt{cs3\_step2\_verify.sh}):}\\Kiểm chứng 30 mẫu (\texttt{VirusTotal}, \texttt{urlscan}), phân tích 50 mục tiêu và khóa \texttt{SHA-256}.};
+
+    \draw[arr] (p0.south) -- (toolsbox.north);
+    \draw[arr] (toolsbox.south) -- (t1.north);
+    \draw[arr] (t1.south) -- (t2.north);
+    \draw[arr] (t2.south) -- (t3.north);
+  \end{tikzpicture}
+  \caption{Kiến trúc phễu ba tầng của hệ thống phát hiện và phân tích hạ tầng phishing.}
+  \label{fig:cs3_funnel}
+\end{figure}
+
+Cơ chế vận hành của từng tầng xử lý được phân tách như sau:
+
+\begin{itemize}
+  \item \textbf{Tiền kiểm OPSEC:} Kịch bản kiểm tra cú pháp mã nguồn Python bằng \texttt{py\_compile}, đồng thời truy vấn \texttt{check.torproject.org/\allowbreak api/\allowbreak ip} tối đa 3 lần để xác nhận lưu lượng đi qua mạng Tor trước khi tạo thư mục phiên chạy và cập nhật liên kết \texttt{latest}.
+  \item \textbf{Tầng 1:} Tập hợp ứng viên từ \texttt{dnstwist} hai chế độ (\texttt{--registered} cho fuzzing có bộ đệm TTL 24 giờ và từ điển 60 từ khóa), \texttt{crt.sh} truy vấn chứng chỉ chưa hết hạn kết hợp khử trùng lặp theo trường \texttt{.id}, \texttt{urlscan.io}, \texttt{OpenPhish}, \texttt{Phishing.Database} và kiểm tra đầu nối \texttt{PhishTank}. Đầu nối \texttt{URLhaus} bị loại bỏ sau khi ghi nhận mã phản hồi \texttt{HTTP 410}. Tập 23 tên miền chính thức của PayPal được loại trừ trước khi đưa vào chấm điểm.
+  \item \textbf{Tầng 2:} Kịch bản \texttt{phishing\_\allowbreak monitor.py} chuẩn hóa chuỗi \texttt{IDNA/Punycode} theo chuẩn \texttt{NFKC}, quy đổi ký tự đồng dạng, tách các URL dùng địa chỉ IPv4 trần ra tệp \texttt{alerts/\allowbreak ip\_\allowbreak based\_\allowbreak urls.txt}, phân loại ngữ cảnh hạ tầng (\texttt{abused\_paas}, \texttt{compromised\_\allowbreak host}, \texttt{attacker\_\allowbreak domain}), tính \texttt{Risk Score} theo hai lớp, lưu trạng thái vào \texttt{state/\allowbreak seen\_\allowbreak alerts.json} để lọc trùng từ phiên \texttt{T1} sang \texttt{T2} và trích xuất 30 mẫu đối chứng vào \texttt{alerts/\allowbreak sample\_\allowbreak 12\_\allowbreak domains.txt} (giới hạn \texttt{SAMPLE\_\allowbreak LIMIT=30} do \texttt{VirusTotal} miễn phí chỉ cho phép 4 yêu cầu/phút và 500 yêu cầu/ngày).
+  \item \textbf{Tầng 3:} Kịch bản \texttt{cs3\_\allowbreak step2\_\allowbreak verify.sh} kiểm chứng 30 mẫu trên \texttt{VirusTotal v3} và \texttt{urlscan.io}, tự động tổng hợp \texttt{enriched/\allowbreak evaluation\_\allowbreak summary.json}, chạy \texttt{infra\_\allowbreak analyzer.py} trên 50 mục tiêu theo 5 lớp thụ động và đóng gói chuỗi bằng chứng \texttt{SHA-256}. Giới hạn \texttt{PIVOT\_\allowbreak LIMIT=50} được chọn để vừa mở rộng tìm cụm hạ tầng ra ngoài 30 mẫu, vừa tránh chạy hàng nghìn miền chết gây 3--5 giờ chờ timeout \texttt{dig}/\texttt{HTTP} và tránh làm cạn hạn mức \texttt{HTTP 429} của \texttt{ipinfo.io} cùng \texttt{RDAP} qua nút thoát Tor.
+\end{itemize}
+
+\subsection{Bộ nhãn chuẩn và mô hình chấm điểm rủi ro hai lớp}
+
+Mỗi tên miền trong tập 30 mẫu đối chứng được phân loại theo nhóm nhãn chuẩn tại Bảng~\ref{tab:cs3_labels} để tính chỉ số \texttt{Precision} và \texttt{False Positive Rate}.
+
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|L{2.6cm}|L{3.2cm}|L{5.6cm}|L{3.6cm}|}
+  \caption{Quy tắc phân loại nhãn ứng viên tên miền theo bằng chứng kiểm chứng.}
+  \label{tab:cs3_labels} \\
+  \hline
+  \textbf{Nhãn chính} & \textbf{Nhãn chi tiết} & \textbf{Điều kiện xác nhận} & \textbf{Cách xử lý} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Nhãn chính} & \textbf{Nhãn chi tiết} & \textbf{Điều kiện xác nhận} & \textbf{Cách xử lý} \\
+  \hline
+  \endhead
+  \texttt{True Positive} & \texttt{TP\_\allowbreak LIVE} / \texttt{TP\_\allowbreak DEAD} & \texttt{VirusTotal} có từ 03 engine trở lên gắn cờ độc hại hoặc \texttt{urlscan.\allowbreak io} xác nhận độc hại & Đưa vào nhóm phân tích hạ tầng \\ \hline
+  \texttt{False Positive} & \texttt{FP\_\allowbreak MARKMONITOR} / \texttt{FP\_\allowbreak CLEAN} & Tên miền phòng vệ do \texttt{MarkMonitor} quản lý, dùng \texttt{NS} của PayPal hoặc sạch trên cả hai nguồn & Đưa vào mẫu số tính \texttt{False Positive Rate} \\ \hline
+  \texttt{Needs Review} & \texttt{LIVE\_\allowbreak REVIEW} / \texttt{DEAD\_\allowbreak NO\_\allowbreak WEB} & \texttt{VirusTotal} dưới 03 engine và chưa có kết luận độc hại từ \texttt{urlscan.\allowbreak io} & Tách riêng miền đang hoạt động để rà soát thủ công \\ \hline
+\end{longtable}
+
+Công thức tính \texttt{Risk Score} trên thang điểm 0--100 trong \texttt{phishing\_\allowbreak monitor.py} được xác định như sau:
+\begin{equation}
+  \text{Risk Score} = \min\Big(100,\; w_{\text{hard-trigger}} + w_{\text{brand}} + w_{\text{subdomain}} + w_{\text{lure}} + w_{\text{ssl}} + w_{\text{tld}}\Big)
+\end{equation}
+
+Chi tiết trọng số từng tín hiệu được quy định tại Bảng~\ref{tab:cs3_weights}, với ngưỡng phát cảnh báo sớm đặt tại \texttt{risk\_\allowbreak score >= 60} tương ứng mức \texttt{HIGH} (60--84) và \texttt{CRITICAL} (85--100).
+
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|C{1.3cm}|L{4.2cm}|L{7.2cm}|C{2.2cm}|}
+  \caption{Trọng số chấm điểm rủi ro hai lớp trong \texttt{phishing\_\allowbreak monitor.py}.}
+  \label{tab:cs3_weights} \\
+  \hline
+  \textbf{Lớp} & \textbf{Tín hiệu} & \textbf{Điều kiện kích hoạt} & \textbf{Trọng số} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Lớp} & \textbf{Tín hiệu} & \textbf{Điều kiện kích hoạt} & \textbf{Trọng số} \\
+  \hline
+  \endhead
+  Lớp 1 & \texttt{confirmed\_\allowbreak phishing\_\allowbreak feed} & Xuất hiện trong \texttt{OpenPhish}, \texttt{Phishing.\allowbreak Database} hoặc \texttt{URLhaus} khi khớp trên toàn bộ URL & \texttt{+90} \\ \hline
+  Lớp 2 & \texttt{brand\_\allowbreak similarity} & Thu từ \texttt{dnstwist}, khớp ký tự đồng dạng hoặc khoảng cách \texttt{Damerau-\allowbreak Levenshtein <= 1} & \texttt{+25} \\ \hline
+  Lớp 2 & \texttt{subdomain\_\allowbreak brand\_\allowbreak spoof} & Chuỗi thương hiệu nằm ở phần \texttt{subdomain} của một tên miền gốc khác & \texttt{+15} \\ \hline
+  Lớp 2 & \texttt{single\_\allowbreak lure\_\allowbreak word} / \texttt{multi\_\allowbreak lure\_\allowbreak words} & Khớp 01 từ (\texttt{+20}) hoặc từ 02 từ trở lên (\texttt{+30}) trong từ điển 60 từ khóa dụ dỗ & \texttt{+20} / \texttt{+30} \\ \hline
+  Lớp 2 & \texttt{recent\_\allowbreak ssl\_\allowbreak 7d} / \texttt{recent\_\allowbreak ssl\_\allowbreak 30d} & Chứng chỉ trên \texttt{crt.\allowbreak sh} có tuổi tối đa 07 ngày (\texttt{+25}) hoặc 08--30 ngày (\texttt{+15}) & \texttt{+25} / \texttt{+15} \\ \hline
+  Lớp 2 & \texttt{high\_\allowbreak risk\_\allowbreak tld} & Sử dụng đuôi tên miền giá rẻ có tỷ lệ lạm dụng cao như \texttt{.\allowbreak xyz}, \texttt{.\allowbreak top}, \texttt{.\allowbreak cfd}, \texttt{.\allowbreak icu}, \texttt{.\allowbreak tk}, \texttt{.\allowbreak online} & \texttt{+15} \\ \hline
+\end{longtable}
+
+\section{Phạm vi và quy tắc an toàn OPSEC}
+
+Toàn bộ thực nghiệm Case Study 3 tuân thủ quy ước phạm vi chung tại \texttt{deliverables/\allowbreak pham-vi-roe/\allowbreak roe-va-pham-vi.md}.
+
+\subsection{Tài sản và nguồn dữ liệu trong phạm vi}
+
+\begin{itemize}
+  \item \textbf{Thương hiệu mục tiêu giả lập:} \texttt{paypal.com}, chỉ thu thập dữ liệu công khai liên quan đến các tên miền nghi ngờ giả mạo thương hiệu.
+  \item \textbf{Nguồn dữ liệu hợp lệ:} Chỉ truy vấn thụ động thông qua API và kho dữ liệu công khai của \texttt{dnstwist}, \texttt{crt.sh}, \texttt{urlscan.io}, \texttt{OpenPhish}, \texttt{Phishing.Database}, \texttt{VirusTotal}, \texttt{ipinfo.io}, \texttt{ipwho.is}, \texttt{Shodan InternetDB}, \texttt{RDAP} và \texttt{whois}.
+\end{itemize}
+
+\subsection{Quy tắc bảo vệ an toàn khi xử lý liên kết độc hại}
+
+\begin{itemize}
+  \item \textbf{Thu thập thụ động:} Không sử dụng \texttt{nmap}, \texttt{nuclei}, \texttt{gobuster} hay các công cụ quét chủ động hướng tới địa chỉ IP đích vì nhiều URL lừa đảo nằm trên máy chủ hợp pháp bị xâm nhập.
+  \item \textbf{Quy tắc quan sát gián tiếp:} Giao diện trang nghi ngờ được ưu tiên thu thập qua ảnh chụp sandbox của \texttt{urlscan.io}. Nếu cần kiểm tra trực tiếp khi máy chủ đích chặn bot, chỉ mở trong tab cô lập của \texttt{Firefox Container CS3} trên máy ảo Kali Linux rồi khôi phục thủ công về snapshot \texttt{clean-baseline}.
+  \item \textbf{Quản lý khóa API và định dạng báo cáo:} Bộ mã nguồn thực thi và tệp mẫu \texttt{.env.example} được lưu tại \texttt{deliverables/\allowbreak kich-\allowbreak ban-\allowbreak thuc-\allowbreak nghiem/\allowbreak cs3/\allowbreak scripts/\allowbreak }, còn khóa \texttt{VT\_API\_KEY} thật được nạp qua tệp \texttt{.env} đặt ngoài kho mã nguồn (hoặc gắn chỉ đọc sang \texttt{/\allowbreak media/\allowbreak sf\_\allowbreak osint\_\allowbreak scripts/\allowbreak .env}). Mọi tên miền và URL nghi ngờ khi đưa vào báo cáo được đặt nguyên bản trong dấu backtick để giữ chính xác thông tin đối chiếu nhưng không mở trực tiếp ngoài \texttt{Container CS3}.
+\end{itemize}
+
+\section{Quy trình thiết lập môi trường và cấu trúc lưu trữ theo phiên}
+
+Cấu hình môi trường phòng lab cô lập áp dụng cho Case Study 3 được trình bày tại Bảng~\ref{tab:cs3_env}.
+
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|L{3.6cm}|L{6.4cm}|L{5.8cm}|}
+  \caption{Cấu hình môi trường phòng lab cô lập áp dụng cho Case Study 3.}
+  \label{tab:cs3_env} \\
+  \hline
+  \textbf{Thành phần môi trường} & \textbf{Cấu hình vận hành} & \textbf{Mục đích sử dụng} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Thành phần môi trường} & \textbf{Cấu hình vận hành} & \textbf{Mục đích sử dụng} \\
+  \hline
+  \endhead
+  Máy Host & Windows 11, Proton VPN giao thức \texttt{WireGuard} bật \texttt{Kill Switch} & Ẩn địa chỉ IP thật ở lớp mạng ngoài \\ \hline
+  Cổng định tuyến & Whonix Gateway CLI, 1280 MB RAM, 1 vCPU & Định tuyến toàn bộ lưu lượng qua mạng Tor \\ \hline
+  Máy trạm phân tích & Kali Linux VM, 3584 MB RAM, 2 vCPU, \texttt{Internal Network: Whonix} & Thực thi bộ kịch bản thu thập, chấm điểm và phân tích hạ tầng \\ \hline
+  Trạng thái và trình duyệt & Snapshot \texttt{clean-\allowbreak baseline}; Firefox ESR dùng \texttt{Container CS3}, tắt WebRTC & Cô lập phiên làm việc với \texttt{urlscan.\allowbreak io} và \texttt{VirusTotal} \\ \hline
+\end{longtable}
+
+\subsection{Cấu trúc lưu trữ độc lập theo phiên}
+
+Dữ liệu thực nghiệm trên Kali Linux được lưu tại \texttt{\textasciitilde/\allowbreak osint-\allowbreak cases/\allowbreak case-\allowbreak 03/\allowbreak } theo từng phiên độc lập \texttt{runs/\allowbreak <UTC\_\allowbreak RUN\_\allowbreak ID>/\allowbreak }, tách riêng khỏi thư mục trạng thái dài hạn \texttt{state/}:
+
+\begin{lstlisting}[language=bash]
+~/osint-cases/case-03/
+|-- latest -> runs/<UTC_RUN_ID>
+|-- case-03-evidence.tar.gz -> case-03-<UTC_RUN_ID>-evidence.tar.gz
+|-- scripts/
+|   |-- phishing_monitor.py
+|   |-- infra_analyzer.py
+|   |-- paypal_lure_dictionary.txt
+|   `-- official_paypal_domains.txt
+|-- state/
+|   |-- seen_alerts.json
+|   |-- dnstwist_fuzz_cache.json
+|   `-- master_manifest.sha256
+`-- runs/<UTC_RUN_ID>/
+    |-- raw/
+    |-- alerts/
+    |-- enriched/
+    |-- screenshots/
+    |-- logs/
+    `-- manifest.sha256
+\end{lstlisting}
+
+\subsection{Gắn thư mục kịch bản và kiểm tra tiền điều kiện}
+
+Từ máy Host, gắn thư mục chứa bộ kịch bản chỉ đọc vào máy ảo Kali Linux trước khi khởi chạy thu thập:
+
+\begin{lstlisting}[language=bash]
+$vbox = "C:\Program Files\Oracle\VirtualBox\VBoxManage.exe"
+& $vbox sharedfolder add "kali-linux-2026.3-virtualbox-amd64" --name "osint_scripts" --hostpath "<VM_SCRIPTS_DIR>" --transient --readonly --automount
+\end{lstlisting}
+
+Trong Terminal Kali Linux, kiểm tra cú pháp các tệp Python và Bash trước khi chạy phiên \texttt{T1}:
+
+\begin{lstlisting}[language=bash]
+python3 -m py_compile /media/sf_osint_scripts/*.py && bash -n /media/sf_osint_scripts/cs3_step*.sh
+wc -l /media/sf_osint_scripts/paypal_lure_dictionary.txt /media/sf_osint_scripts/official_paypal_domains.txt
+\end{lstlisting}
+
+\labfig{../../../../data/cs3/assets/01-cs3-monitor-setup.png}{Kiểm tra cú pháp mã nguồn, từ điển và cấu trúc lưu trữ theo phiên trên Kali Linux.}{fig:cs3_setup}
+
+\section{Kế hoạch phân bổ công cụ và tham số thực thi}
+
+Các công cụ thu thập, kiểm chứng và phân tích hạ tầng cùng thời gian thực thi và tham số giới hạn qua mạng Tor được tổng hợp tại Bảng~\ref{tab:cs3_tools}.
+
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|L{2.6cm}|L{2.4cm}|L{2.6cm}|L{3.6cm}|L{3.2cm}|}
+  \caption{Kế hoạch phân bổ công cụ OSINT, thời gian thực thi và tham số vận hành cho Case Study 3.}
+  \label{tab:cs3_tools} \\
+  \hline
+  \textbf{Công cụ} & \textbf{Nhiệm vụ} & \textbf{Thời gian (\texttt{UTC})} & \textbf{Tham số vận hành} & \textbf{Đầu ra chính} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Công cụ} & \textbf{Nhiệm vụ} & \textbf{Thời gian (\texttt{UTC})} & \textbf{Tham số vận hành} & \textbf{Đầu ra chính} \\
+  \hline
+  \endhead
+  \texttt{dnstwist} & Sinh biến thể miền & \texttt{18:19:48Z} -- \texttt{18:28:24Z} & \texttt{timeout 900} fuzz, \texttt{300} dict, TTL 1440 phút & \texttt{dnstwist\_\allowbreak paypal.json}, \texttt{dnstwist\_\allowbreak dict.json} \\ \hline
+  \texttt{crt.\allowbreak sh} & Truy vấn \texttt{CT log} & \texttt{18:19:48Z} -- \texttt{18:28:24Z} & 150s tổng quát, 90s cho \texttt{CRTSH\_\allowbreak TOP\_\allowbreak N=10} & \texttt{crtsh\_\allowbreak paypal.json}, \texttt{crtsh\_\allowbreak targeted.json} \\ \hline
+  \texttt{OpenPhish}, \texttt{Phishing.\allowbreak Database} & Gom feed lừa đảo & \texttt{18:19:48Z} -- \texttt{18:28:24Z} & \texttt{Phishing.\allowbreak Database} 150s retry 2 lần & \texttt{openphish\_\allowbreak all.txt}, \texttt{phishing\_\allowbreak db\_\allowbreak active.txt} \\ \hline
+  \texttt{phishing\_\allowbreak monitor.py} & Chấm điểm, lọc trùng & \texttt{18:23:04Z} và \texttt{18:28:24Z} & \texttt{SAMPLE\_\allowbreak LIMIT=30}, \texttt{Damerau-\allowbreak Levenshtein <= 1} & \texttt{alerts\_\allowbreak all.json}, \texttt{sample\_\allowbreak 12\_\allowbreak domains.txt} \\ \hline
+  \texttt{VirusTotal v3}, \texttt{urlscan.\allowbreak io} & Kiểm chứng 30 mẫu & \texttt{18:28:51Z} -- \texttt{19:13:10Z} & \texttt{sleep 16} cho VT, 45s retry 3 lần & \texttt{vt\_\allowbreak checks.json}, \texttt{evaluation\_\allowbreak summary.json} \\ \hline
+  \texttt{infra\_\allowbreak analyzer.py} & Pivot hạ tầng 5 lớp & \texttt{19:13:10Z} & \texttt{PIVOT\_\allowbreak LIMIT=50}, \texttt{dig} 25s, HTTP 30s, RDAP 40s & \texttt{infra\_\allowbreak pivot.txt}, \texttt{infra\_\allowbreak report.json} \\ \hline
+  \texttt{sha256sum}, \texttt{tar} & Đóng gói toàn vẹn & \texttt{19:48:20Z} & \texttt{manifest.\allowbreak sha256}, \texttt{.\allowbreak tar.\allowbreak gz.\allowbreak sha256} & \texttt{case-\allowbreak 03-\allowbreak ...-\allowbreak evidence.tar.gz} \\ \hline
+\end{longtable}
+
+\end{document}

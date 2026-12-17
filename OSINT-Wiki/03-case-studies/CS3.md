@@ -2,9 +2,9 @@
 
 [Trang chủ](../README.md) · [Bảng việc](../05-ke-hoach/TASKS.md) · [Nguồn](../90-nguon/README.md)
 
-Mốc kiểm kê: 21/11/2026.
+Mốc cập nhật: 16/12/2026.
 
-**Trạng thái: Đã hoàn thiện bản thiết kế (hướng thụ động `paypal.com`, dùng `OpenPhish`, `crt.sh`, `urlscan.io`, `dnstwist`, `VirusTotal`, `ipinfo.io`, `shodan`) tại [CS3 Kế hoạch](../../deliverables/kich-ban-thuc-nghiem/cs3/01-ke-hoach-va-thiet-lap.md), [CS3 Báo cáo](../../deliverables/kich-ban-thuc-nghiem/cs3/02-bao-cao-dieu-tra.md) và [CS3 Hồ sơ Áp dụng](../../deliverables/kich-ban-thuc-nghiem/mau-ap-dung/cs3/bao-cao-osint.md); đang chờ chạy lab thật lấy số liệu và ảnh bổ sung.** Nguồn [S02 §5.3](../90-nguon/trich-xuat/S02-de-tai.md), [S01 tháng 12/2026](../90-nguon/trich-xuat/S01-de-cuong.md).
+**Trạng thái: Đã hoàn thành thực nghiệm thật trên Kali Linux và Whonix Gateway (phiên `2026-12-15T18-19-48Z` và `2026-12-15T18-23-24Z`) với cấu hình Mức 1 (`30` mẫu kiểm chứng, `50` mục tiêu hạ tầng), tổng hợp `3.008` ứng viên, `1.260` cảnh báo (`T2` ghi nhận `0` cảnh báo mới), `08 TP`, `05 FP` (`MarkMonitor`), `17 Needs_Review`, `Precision = 61,54%`, `FPR = 38,46%`. Đã cập nhật đồng bộ tại [CS3 Kế hoạch](../../deliverables/kich-ban-thuc-nghiem/cs3/01-ke-hoach-va-thiet-lap.md), [CS3 Báo cáo](../../deliverables/kich-ban-thuc-nghiem/cs3/02-bao-cao-dieu-tra.md) và [CS3 Hồ sơ Áp dụng](../../deliverables/kich-ban-thuc-nghiem/mau-ap-dung/cs3/bao-cao-osint.md).** Nguồn [S02 §5.3](../90-nguon/trich-xuat/S02-de-tai.md), [S01 tháng 12/2026](../90-nguon/trich-xuat/S01-de-cuong.md).
 
 ## Mục tiêu
 

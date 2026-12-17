@@ -1,0 +1,458 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[fontsize=13pt]{fontsize}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.88]
+
+\usepackage{amsmath,amssymb}
+\usepackage[top=2.0cm, bottom=2.0cm, left=2.2cm, right=2.0cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\raggedbottom
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{pdflscape}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\setlist{nosep, parsep=0pt, topsep=2pt, partopsep=0pt, itemsep=1pt}
+\emergencystretch=1.8em
+
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds, calc}
+\usepackage{listings}
+
+\usepackage{caption}
+\captionsetup{
+  font={small,stretch=1.15},
+  labelfont=bf,
+  justification=centering
+}
+\captionsetup[table]{position=top, skip=6pt}
+\captionsetup[figure]{position=bottom, skip=6pt}
+
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{14pt}{18pt}\selectfont}
+  {\thesection.}
+  {0.6em}
+  {}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{13pt}{17pt}\selectfont}
+  {\thesubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\thepage}
+
+\definecolor{codebg}{RGB}{248, 249, 250}
+\definecolor{codeborder}{RGB}{208, 215, 222}
+\definecolor{codekw}{RGB}{0, 51, 153}
+\definecolor{codecomment}{RGB}{42, 122, 68}
+\definecolor{codestring}{RGB}{163, 21, 21}
+\definecolor{codenum}{RGB}{110, 118, 129}
+
+\lstset{
+  basicstyle=\ttfamily\fontsize{9.5pt}{11.5pt}\selectfont,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestring},
+  numberstyle=\tiny\color{codenum},
+  numbers=left,
+  numbersep=8pt,
+  stepnumber=1,
+  breaklines=true,
+  breakatwhitespace=true,
+  frame=single,
+  rulecolor=\color{codeborder},
+  backgroundcolor=\color{codebg},
+  xleftmargin=18pt,
+  xrightmargin=6pt,
+  aboveskip=5pt,
+  belowskip=5pt,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  tabsize=2,
+  literate=
+    {á}{{\'a}}1 {à}{{\`a}}1 {ả}{{\h{a}}}1 {ã}{{\~a}}1 {ạ}{{\d{a}}}1
+    {ă}{{\u{a}}}1 {ắ}{{\'{\u{a}}}}1 {ằ}{{\`{\u{a}}}}1 {ẳ}{{\h{\u{a}}}}1 {ẵ}{{\~{\u{a}}}}1 {ặ}{{\d{\u{a}}}}1
+    {â}{{\^a}}1 {ấ}{{\'{\^a}}}1 {ầ}{{\`{\^a}}}1 {ẩ}{{\h{\^a}}}1 {ẫ}{{\~{\^a}}}1 {ậ}{{\d{\^a}}}1
+    {é}{{\'e}}1 {è}{{\`e}}1 {ẻ}{{\h{e}}}1 {ẽ}{{\~e}}1 {ẹ}{{\d{e}}}1
+    {ê}{{\^e}}1 {ế}{{\'{\^e}}}1 {ề}{{\`{\^e}}}1 {ể}{{\h{\^e}}}1 {ễ}{{\~{\^e}}}1 {ệ}{{\d{\^e}}}1
+    {í}{{\'i}}1 {ì}{{\`i}}1 {ỉ}{{\h{i}}}1 {ĩ}{{\~i}}1 {ị}{{\d{i}}}1
+    {ó}{{\'o}}1 {ò}{{\`o}}1 {ỏ}{{\h{o}}}1 {õ}{{\~o}}1 {ọ}{{\d{o}}}1
+    {ô}{{\^o}}1 {ố}{{\'{\^o}}}1 {ồ}{{\`{\^o}}}1 {ổ}{{\h{\^o}}}1 {ỗ}{{\~{\^o}}}1 {ộ}{{\d{\^o}}}1
+    {ơ}{{\ohorn}}1 {ớ}{{\'{\ohorn}}}1 {ờ}{{\`{\ohorn}}}1 {ở}{{\h{\ohorn}}}1 {ỡ}{{\~{\ohorn}}}1 {ợ}{{\d{\ohorn}}}1
+    {ú}{{\'u}}1 {ù}{{\`u}}1 {ủ}{{\h{u}}}1 {ũ}{{\~u}}1 {ụ}{{\d{u}}}1
+    {ư}{{\uhorn}}1 {ứ}{{\'{\uhorn}}}1 {ừ}{{\`{\uhorn}}}1 {ử}{{\h{\uhorn}}}1 {ữ}{{\~{\uhorn}}}1 {ự}{{\d{\uhorn}}}1
+    {ý}{{\'y}}1 {ỳ}{{\`y}}1 {ỷ}{{\h{y}}}1 {ỹ}{{\~y}}1 {ỵ}{{\d{y}}}1
+    {đ}{{\dj}}1 {Đ}{{\DJ}}1
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\parindent}{1.0cm}
+\setlength{\parskip}{2pt}
+
+\newcommand{\labfig}[4][0.92\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
+    \fbox{\includegraphics[width=#1,height=0.27\textheight,keepaspectratio]{#2}}%
+    \caption{#3}
+    \label{#4}
+  \end{figure}%
+}
+
+\begin{document}
+
+\begin{center}
+  {\fontsize{15pt}{20pt}\selectfont\bfseries CASE STUDY 3: BÁO CÁO PHÁT HIỆN, PHÂN TÍCH HẠ TẦNG\\VÀ CẢNH BÁO SỚM PHISHING\par}
+\end{center}
+\vspace{4pt}
+
+\section{Tóm tắt kết quả}
+
+Thực nghiệm Case Study 3 được triển khai theo phương thức thu thập thụ động trên dữ liệu công khai để giám sát các tên miền giả mạo thương hiệu \texttt{paypal.com} qua hai chu kỳ đối chứng \texttt{T1} (\texttt{2026-\allowbreak 12-\allowbreak 15T18:19:48Z}) và \texttt{T2} (\texttt{2026-\allowbreak 12-\allowbreak 15T18:23:24Z}). Sau khi loại trừ 23 tên miền chính thức, hệ thống hợp nhất được 3.008 ứng viên từ \texttt{dnstwist}, \texttt{crt.sh}, \texttt{OpenPhish} và \texttt{Phishing.Database}, phát sinh 1.260 cảnh báo vượt ngưỡng \texttt{Risk Score >= 60} tại phiên \texttt{T1} (1.259 mức \texttt{CRITICAL}, 01 mức \texttt{HIGH}) và ghi nhận 0 cảnh báo mới tại phiên \texttt{T2} nhờ cơ chế khử trùng lặp trạng thái. Trên tập 30 mẫu đối chứng kiểm tra qua \texttt{VirusTotal v3}, \texttt{urlscan.io} và thăm dò trạng thái HTTP, kết quả xác nhận 08 tên miền \texttt{True Positive} (01 \texttt{TP\_LIVE}, 07 \texttt{TP\_DEAD}), 05 tên miền \texttt{False Positive} thuộc nhóm phòng vệ thương hiệu \texttt{MarkMonitor} (\texttt{FP\_\allowbreak MARKMONITOR}) và 17 tên miền \texttt{Needs Review} (01 \texttt{LIVE\_REVIEW}, 16 \texttt{DEAD\_NO\_WEB}), đạt \texttt{Precision = 61,54\%} và \texttt{False Positive Rate = 38,46\%}. Phân tích hạ tầng thụ động 5 lớp trên 50 mục tiêu phát hiện 08 tên miền đang phân giải IPv4, bóc tách 01 cụm dùng chung IPv4 \texttt{99.83.176.46} (\texttt{AS16509 Amazon.com, Inc.}) cùng 02 máy chủ \texttt{Dedicated/\allowbreak VPS Origin} tại \texttt{AS214036 UltaHost Inc} và \texttt{AS24940 Hetzner Online GmbH}.
+
+\section{Quy trình thực thi, công cụ và kết quả thu thập}
+
+\subsection{Môi trường thực thi, danh mục công cụ và dòng thời gian}
+
+Quá trình thu thập thụ động, kiểm chứng sandbox và phân tích hạ tầng được vận hành trong môi trường cô lập theo cấu hình tại Bảng~\ref{tab:cs3_rpt_env}.
+
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|L{3.6cm}|L{6.4cm}|L{5.8cm}|}
+  \caption{Cấu hình môi trường phòng lab cô lập khi điều tra Case Study 3.}
+  \label{tab:cs3_rpt_env} \\
+  \hline
+  \textbf{Thành phần môi trường} & \textbf{Cấu hình vận hành} & \textbf{Mục đích cô lập} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Thành phần môi trường} & \textbf{Cấu hình vận hành} & \textbf{Mục đích cô lập} \\
+  \hline
+  \endhead
+  Máy Host & Windows 11, Proton VPN giao thức \texttt{WireGuard} bật \texttt{Kill Switch} & Ẩn địa chỉ IP thật ở lớp mạng ngoài \\ \hline
+  Cổng định tuyến & Whonix Gateway CLI, 1280 MB RAM, 1 vCPU & Định tuyến toàn bộ lưu lượng qua Tor (\texttt{TorExit=45.\allowbreak 66.\allowbreak 35.\allowbreak 20}) \\ \hline
+  Máy trạm thực thi & Kali Linux VM, 3584 MB RAM, 2 vCPU, \texttt{Internal Network: Whonix} & Chạy bộ kịch bản thu thập, chấm điểm và phân tích hạ tầng \\ \hline
+  Trạng thái và trình duyệt & Snapshot \texttt{clean-\allowbreak baseline}; Firefox ESR dùng \texttt{Container CS3}, tắt WebRTC & Xem sandbox \texttt{urlscan.\allowbreak io} tách biệt cookie và phiên mạng \\ \hline
+\end{longtable}
+
+Danh mục công cụ và kịch bản sử dụng trong Case Study 3 được tổng hợp tại Bảng~\ref{tab:cs3_rpt_tools}.
+
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|L{2.4cm}|L{2.2cm}|L{3.8cm}|L{3.4cm}|L{2.6cm}|}
+  \caption{Bộ công cụ thu thập, kiểm chứng, thời điểm thực thi và đầu ra lưu trữ trong Case Study 3.}
+  \label{tab:cs3_rpt_tools} \\
+  \hline
+  \textbf{Công cụ} & \textbf{Thời điểm (\texttt{UTC})} & \textbf{Chức năng chính} & \textbf{Đầu ra lưu trữ} & \textbf{Ghi chú thực thi} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Công cụ} & \textbf{Thời điểm (\texttt{UTC})} & \textbf{Chức năng chính} & \textbf{Đầu ra lưu trữ} & \textbf{Ghi chú thực thi} \\
+  \hline
+  \endhead
+  \texttt{dnstwist} & \texttt{18:19:48Z} -- \texttt{18:28:24Z} & Sinh biến thể gõ nhầm và ghép từ điển của \texttt{paypal.\allowbreak com} & \texttt{raw/\allowbreak dnstwist\_\allowbreak paypal.json}, \texttt{dnstwist\_\allowbreak dict.json} & Cache TTL 24 giờ cho fuzzing \\ \hline
+  \texttt{crt.\allowbreak sh} & \texttt{18:19:48Z} -- \texttt{18:28:24Z} & Truy vấn \texttt{CT log} của \texttt{SSL/\allowbreak TLS certificate} còn hiệu lực & \texttt{raw/\allowbreak crtsh\_\allowbreak paypal.json}, \texttt{crtsh\_\allowbreak targeted.json} & Gặp \texttt{HTTP 429} trên vòng lặp mục tiêu \\ \hline
+  \texttt{OpenPhish}, \texttt{Phishing.\allowbreak Database} & \texttt{18:19:48Z} -- \texttt{18:28:24Z} & Thu thập danh sách URL lừa đảo công khai & \texttt{raw/\allowbreak openphish\_\allowbreak all.txt}, \texttt{phishing\_\allowbreak db\_\allowbreak active.txt} & Lọc khớp trên toàn bộ đường dẫn URL \\ \hline
+  \texttt{phishing\_\allowbreak monitor.py} & \texttt{18:23:04Z} và \texttt{18:28:24Z} & Chuẩn hóa \texttt{IDNA/\allowbreak NFKC}, chấm điểm hai lớp và lọc trùng & \texttt{alerts/candidates\_\allowbreak scored.json}, \texttt{alerts\_\allowbreak all.json} & Trích 30 mẫu sang \texttt{sample\_\allowbreak 12\_\allowbreak domains.txt} \\ \hline
+  \texttt{VirusTotal v3}, \texttt{urlscan.\allowbreak io} & \texttt{18:28:51Z} -- \texttt{19:13:10Z} & Kiểm chứng 30 mẫu và tổng hợp \texttt{evaluation\_\allowbreak summary.json} & \texttt{enriched/\allowbreak vt\_\allowbreak checks.json}, \texttt{urlscan\_\allowbreak 12\_\allowbreak checks.json} & Tuân thủ \texttt{sleep 16} cho \texttt{VirusTotal} \\ \hline
+  \texttt{infra\_\allowbreak analyzer.py} & \texttt{19:13:10Z} & Phân tích hạ tầng thụ động 5 lớp trên 50 mục tiêu & \texttt{enriched/\allowbreak infra\_\allowbreak pivot.txt}, \texttt{infra\_\allowbreak report.json} & Dùng \texttt{dig}, \texttt{ipinfo}, \texttt{ipwho.\allowbreak is}, \texttt{ShodanDB}, \texttt{RDAP} \\ \hline
+  \texttt{sha256sum} và \texttt{tar} & \texttt{19:48:20Z} & Tạo \texttt{hash SHA-\allowbreak 256} và đóng gói bằng chứng theo phiên & \texttt{manifest.\allowbreak sha256}, \texttt{case-\allowbreak 03-\allowbreak ...-\allowbreak evidence.tar.gz} & Khóa toàn vẹn 26 tệp trong phiên \\ \hline
+\end{longtable}
+
+Dòng thời gian thực thi thu thập và kiểm chứng theo chuẩn \texttt{UTC} được ghi nhận tại Bảng~\ref{tab:cs3_rpt_timeline}.
+
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|L{3.6cm}|L{7.4cm}|L{4.8cm}|}
+  \caption{Nhật trình thực hiện thu thập và kiểm chứng Case Study 3 theo chuẩn UTC.}
+  \label{tab:cs3_rpt_timeline} \\
+  \hline
+  \textbf{Phiên chạy (\texttt{UTC})} & \textbf{Hoạt động thực hiện} & \textbf{Tệp bằng chứng} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Phiên chạy (\texttt{UTC})} & \textbf{Hoạt động thực hiện} & \textbf{Tệp bằng chứng} \\
+  \hline
+  \endhead
+  \texttt{2026-\allowbreak 12-\allowbreak 15T18:19:48Z} -- \texttt{18:23:04Z} & Phiên \texttt{T1}: chạy \texttt{cs3\_\allowbreak step1\_\allowbreak collect.sh} với \texttt{RESET\_\allowbreak STATE=1} (\texttt{Elapsed: 214s}) & \texttt{collection.\allowbreak log}, \texttt{monitor.\allowbreak log}, \texttt{alerts\_\allowbreak all.json} \\ \hline
+  \texttt{2026-\allowbreak 12-\allowbreak 15T18:23:24Z} -- \texttt{18:28:24Z} & Phiên \texttt{T2}: chạy \texttt{cs3\_\allowbreak step1\_\allowbreak collect.sh} giữ nguyên \texttt{seen\_\allowbreak alerts.json} (\texttt{Elapsed: 309s}) & \texttt{02-\allowbreak candidates-\allowbreak collection.png}, \texttt{05-\allowbreak early-\allowbreak warning-\allowbreak alerts.png} \\ \hline
+  \texttt{2026-\allowbreak 12-\allowbreak 15T18:28:51Z} -- \texttt{19:48:20Z} & Chạy \texttt{cs3\_\allowbreak step2\_\allowbreak verify.sh}: kiểm chứng 30 mẫu, phân tích 50 mục tiêu và đóng gói (\texttt{Elapsed: 4772s}) & \texttt{03a-\allowbreak virustotal-\allowbreak checks.png}, \texttt{03b-\allowbreak urlscan-\allowbreak sandbox.png}, \texttt{04-\allowbreak infra-\allowbreak pivot.png}, \texttt{manifest.\allowbreak sha256} \\ \hline
+\end{longtable}
+
+\subsection{Kết quả và phân tích theo từng giai đoạn}
+
+\subsubsection{Thu thập đa nguồn, chấm điểm và đối chứng khử trùng lặp \texttt{T1} sang \texttt{T2}}
+
+Kịch bản \texttt{cs3\_\allowbreak step1\_\allowbreak collect.sh} được thực thi hai lần liên tiếp để vừa thu thập dữ liệu thô, vừa kiểm chứng cơ chế khử trùng lặp cảnh báo:
+
+\begin{lstlisting}[language=bash]
+RESET_STATE=1 bash cs3_step1_collect.sh
+bash cs3_step1_collect.sh
+\end{lstlisting}
+
+Thống kê khối lượng dữ liệu thô thu thập từ các nguồn và đóng góp sau bước hợp nhất được trình bày tại Bảng~\ref{tab:cs3_raw_stats}.
+
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|L{3.8cm}|L{3.4cm}|C{2.0cm}|L{5.4cm}|}
+  \caption{Thống kê bản ghi thô và trạng thái phản hồi từ các nguồn thu thập.}
+  \label{tab:cs3_raw_stats} \\
+  \hline
+  \textbf{Nguồn thu thập} & \textbf{Trạng thái HTTP / Cache} & \textbf{Số bản ghi} & \textbf{Ghi chú kỹ thuật} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Nguồn thu thập} & \textbf{Trạng thái HTTP / Cache} & \textbf{Số bản ghi} & \textbf{Ghi chú kỹ thuật} \\
+  \hline
+  \endhead
+  \texttt{dnstwist} (fuzzing) & \texttt{CACHE HIT} (age=197m) & 1.369 & Phát hiện tên miền biến thể ký tự đã đăng ký DNS \\ \hline
+  \texttt{dnstwist} (dictionary) & \texttt{CACHE HIT} & 240 & Sinh từ 60 từ khóa dụ dỗ chuẩn hóa \\ \hline
+  \texttt{crt.\allowbreak sh} (tổng quát) & \texttt{HTTP 200} & 1.332 & Chứng chỉ còn hiệu lực; vòng lặp mục tiêu dừng sớm do \texttt{HTTP 429} \\ \hline
+  \texttt{OpenPhish} & \texttt{HTTP 200} & 300 & Đóng góp 01 URL khớp trực tiếp thương hiệu (\texttt{paypal-\allowbreak support-\allowbreak portal.com}) \\ \hline
+  \texttt{Phishing.\allowbreak Database} & \texttt{HTTP 200} & 393.248 & Đóng góp 1.259 cảnh báo sau bước lọc toàn đường dẫn URL \\ \hline
+  \texttt{PhishTank} / \texttt{URLhaus} & \texttt{HTTP 403} / \texttt{HTTP 410} & 0 & \texttt{PhishTank} chặn truy cập ẩn danh; \texttt{URLhaus} ngừng đầu nối \texttt{text\_\allowbreak online} \\ \hline
+\end{longtable}
+
+Sau bước loại trừ 23 tên miền chính thức của PayPal, \texttt{phishing\_\allowbreak monitor.py} ghi nhận tổng cộng 3.008 ứng viên, phân bổ thành 2.940 thực thể nhóm \texttt{attacker\_\allowbreak domain} và 68 thực thể nhóm \texttt{abused\_paas}, không có URL dùng địa chỉ IPv4 trần (\texttt{IP\_URLs=0}). Tại phiên \texttt{T1} (\texttt{2026-\allowbreak 12-\allowbreak 15T18:19:48Z}, hoàn tất chấm điểm lúc \texttt{18:23:04Z} sau 214 giây), hệ thống phát 1.260 cảnh báo vượt ngưỡng \texttt{Risk Score >= 60} (1.259 mức \texttt{CRITICAL}, 01 mức \texttt{HIGH}), lưu toàn bộ vào \texttt{state/\allowbreak seen\_\allowbreak alerts.json} và trích 30 mẫu đối chứng gồm 15 tên miền vượt ngưỡng cùng 15 tên miền dưới ngưỡng vào \texttt{alerts/\allowbreak sample\_\allowbreak 12\_\allowbreak domains.txt}.
+
+\labfig{../../../../data/cs3/assets/02-candidates-collection.png}{Thống kê nguồn thu thập và danh sách 30 mẫu đối chứng trên Kali Linux.}{fig:cs3_cand}
+
+Sau khoảng nghỉ 20 giây kể từ khi \texttt{T1} kết thúc, phiên \texttt{T2} khởi chạy lúc \texttt{2026-\allowbreak 12-\allowbreak 15T18:23:24Z} và hoàn tất chấm điểm lúc \texttt{18:28:24Z} sau 309 giây (cách nhau 3 phút 36 giây giữa hai mốc khởi chạy và 5 phút 20 giây giữa hai mốc hoàn tất). Kết quả \texttt{T2} vẫn quét đủ 3.008 ứng viên nhưng xuất \texttt{Alerts\_New=0}, xác nhận cơ chế khử trùng lặp hoạt động ổn định. Riêng với trường hợp \texttt{paypal-\allowbreak support-\allowbreak portal.com}, khoảng cách giữa thời điểm phát hiện (\texttt{2026-\allowbreak 12-\allowbreak 15T18:23:24Z}) và mốc lưu trữ trên feed \texttt{OpenPhish} là 4.386,47 giờ do feed cộng đồng vẫn giữ lại các URL từ đợt phát tán trước, tách biệt với thời gian xử lý thực tế của kịch bản (214--309 giây).
+
+\labfig{../../../../data/cs3/assets/05-early-warning-alerts.png}{Đầu ra cảnh báo sớm và trạng thái khử trùng lặp \texttt{T1} sang \texttt{T2}.}{fig:cs3_alerts}
+
+\subsubsection{Kiểm chứng độc hại và phân loại 30 mẫu đối chứng}
+
+Kịch bản \texttt{cs3\_\allowbreak step2\_\allowbreak verify.sh} thực hiện truy vấn \texttt{VirusTotal v3}, \texttt{urlscan.io} và thăm dò trạng thái HTTP trực tiếp trên tập 30 mẫu, đồng thời xuất báo cáo tổng hợp vào \texttt{enriched/\allowbreak evaluation\_\allowbreak summary.json}. Kết quả phân loại 30 mẫu được tổng hợp tại Bảng~\ref{tab:cs3_eval}.
+
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|L{2.8cm}|C{0.9cm}|L{3.5cm}|C{1.3cm}|L{3.2cm}|L{3.2cm}|}
+  \caption{Kết quả kiểm chứng 30 mẫu đối chứng trên \texttt{VirusTotal v3}, \texttt{urlscan.io} và trạng thái HTTP.}
+  \label{tab:cs3_eval} \\
+  \hline
+  \textbf{Nhóm nhãn} & \textbf{SL} & \textbf{Đại diện tiêu biểu} & \textbf{VT} & \textbf{HTTP / IPv4} & \textbf{Ghi chú phân loại} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Nhóm nhãn} & \textbf{SL} & \textbf{Đại diện tiêu biểu} & \textbf{VT} & \textbf{HTTP / IPv4} & \textbf{Ghi chú phân loại} \\
+  \hline
+  \endhead
+  \texttt{TP\_\allowbreak LIVE} & 01 & \texttt{paypal\allowbreak recovery.\allowbreak com} & 9 & \texttt{UNREACH-\allowbreak ABLE} / \texttt{159.\allowbreak 100.\allowbreak 17.\allowbreak 236} & Còn bản ghi \texttt{A} tại \texttt{UltaHost}, cổng web ngừng phản hồi \\ \hline
+  \texttt{TP\_\allowbreak DEAD} & 07 & \texttt{myaccountpaypal.\allowbreak com}, \texttt{paypal-\allowbreak recovery.com} & 3--10 & \texttt{DEAD\_\allowbreak NXDOMAIN} & Đã bị thu hồi hoặc gỡ bản ghi DNS \\ \hline
+  \texttt{FP\_\allowbreak MARKMONITOR} & 05 & \texttt{paypal-\allowbreak profile.com}, \texttt{paypal-\allowbreak checkout.com} & 0--3 & \texttt{HTTP 200} / \texttt{99.\allowbreak 83.\allowbreak 176.\allowbreak 46} & Tên miền phòng vệ do \texttt{MarkMonitor Inc.\allowbreak } quản lý \\ \hline
+  \texttt{LIVE\_\allowbreak REVIEW} & 01 & \texttt{paypal-\allowbreak support-\allowbreak portal.com} & 0 & \texttt{HTTP 303} / \texttt{104.\allowbreak 21.\allowbreak 73.\allowbreak 177} & \texttt{OpenPhish} báo động; kiểm tra tay thấy \texttt{Malicious} \\ \hline
+  \texttt{DEAD\_\allowbreak NO\_\allowbreak WEB} & 16 & \texttt{account.\allowbreak paypal.\allowbreak com.\allowbreak account\allowbreak verification.xyz} & 0--2 & \texttt{DEAD\_\allowbreak NXDOMAIN} & Chưa có bản ghi DNS hoặc đã ngừng hoạt động \\ \hline
+\end{longtable}
+
+Trên 13 mẫu đã xác định kết luận (08 \texttt{True Positive} và 05 \texttt{False Positive}), độ chính xác đạt \texttt{Precision = 8 /\allowbreak  13 = 61,54\%} và tỷ lệ cảnh báo giả đạt \texttt{FPR = 5 /\allowbreak  13 = 38,46\%}. Toàn bộ 05 trường hợp \texttt{False Positive} đều bắt nguồn từ các tên miền phòng vệ do \texttt{MarkMonitor Inc.} đăng ký cho PayPal nhưng nằm ngoài danh sách 23 tên miền chính thức ban đầu.
+
+\labfig{../../../../data/cs3/assets/03a-virustotal-checks.png}{Bảng tổng hợp kiểm chứng 30 mẫu đối chứng trong \texttt{enriched/\allowbreak evaluation\_\allowbreak summary.json}.}{fig:cs3_vt}
+
+Đối với trường hợp \texttt{LIVE\_REVIEW} là \texttt{paypal-\allowbreak support-\allowbreak portal.com}, trong bước chạy tự động \texttt{VirusTotal} trả 0 và đầu nối \texttt{urlscan.io} trả \texttt{SKIP} nên hệ thống xếp vào hàng đợi cần rà soát. Khi điều tra viên kiểm tra thủ công kết quả quét lưu sẵn \texttt{01a27a76-\allowbreak bc42-\allowbreak 750b-\allowbreak bf95-\allowbreak b08180f83f68} trên \texttt{urlscan.io}, ảnh chụp xác nhận Google Safe Browsing gắn cờ \texttt{Malicious}, chuỗi chuyển hướng đi từ \texttt{https://\allowbreak luffypiece.com/} (\texttt{HTTP 301}) qua \texttt{https://\allowbreak paypal-support-portal.com/} (\texttt{HTTP 303}) và \texttt{/login.php} (\texttt{HTTP 303}) tới \texttt{/login\_up.php} qua \texttt{Cloudflare, Inc.} (\texttt{104.21.73.177}), trong khi giao diện đích tại thời điểm chụp hiển thị màn hình đăng nhập quản trị \texttt{Plesk Obsidian 18.0.81}.
+
+\labfig{../../../../data/cs3/assets/03b-urlscan-sandbox.png}{Toàn cảnh kết quả kiểm chứng gián tiếp \texttt{paypal-\allowbreak support-\allowbreak portal.com} trên \texttt{urlscan.io}.}{fig:cs3_urlscan}
+
+Để đối chiếu thêm trạng thái thực tế của liên kết chuyển hướng đích, điều tra viên mở đường dẫn trong tab cô lập \texttt{Firefox Container CS3} trên Kali Linux (Hình~\ref{fig:cs3_live}), xác nhận trang \texttt{/login\_up.php} trả về giao diện đăng nhập \texttt{Plesk Obsidian 18.0.81} khớp với ảnh chụp sandbox của \texttt{urlscan.io}.
+
+\labfig{../../../../data/cs3/assets/03b-2-live-support-portal.png}{Kiểm chứng giao diện đích của \texttt{paypal-\allowbreak support-\allowbreak portal.com} trong \texttt{Firefox Container CS3}.}{fig:cs3_live}
+
+\subsubsection{Phân tích hạ tầng thụ động 5 lớp và gom cụm}
+
+Do \texttt{VirusTotal v3} bị giới hạn 4 yêu cầu/phút nên bước kiểm chứng chỉ lấy 30 mẫu (Hình~\ref{fig:cs3_vt}). Sang bước phân tích hạ tầng, \texttt{infra\_\allowbreak analyzer.py} mở rộng lên \texttt{PIVOT\_\allowbreak LIMIT=50} mục tiêu trong \texttt{enriched/\allowbreak pivot\_\allowbreak targets.txt} bằng cách giữ toàn bộ 30 mẫu đối chứng cộng thêm 20 tên miền gốc đa dạng từ 1.260 cảnh báo trong \texttt{alerts\_\allowbreak all.json}. Hệ thống không chạy hết toàn bộ 1.260 cảnh báo vì khoảng 80--85\% miền từ \texttt{Phishing.Database} đã chuyển sang \texttt{DEAD\_NXDOMAIN} (sẽ mất 3--5 giờ chờ timeout \texttt{dig}/\texttt{HTTP} qua Tor) và truy vấn dồn dập qua nút thoát Tor sẽ kích hoạt giới hạn \texttt{HTTP 429} của \texttt{ipinfo.io} cùng \texttt{RDAP}. Trong 50 mục tiêu, có 42 tên miền \texttt{DEAD\_NXDOMAIN} và 08 tên miền đang phân giải bản ghi \texttt{A} (06 miền thuộc tập 30 mẫu và 02 miền thuộc nhóm 20 miền mở rộng), tổng hợp tại Bảng~\ref{tab:cs3_infra}.
+
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|L{4.2cm}|L{1.8cm}|C{2.4cm}|C{1.6cm}|L{2.5cm}|L{2.4cm}|}
+  \caption{Chi tiết 08 tên miền phân giải IPv4 trong phân tích hạ tầng 5 lớp (06 miền từ 30 mẫu và 02 miền mở rộng).}
+  \label{tab:cs3_infra} \\
+  \hline
+  \textbf{Tên miền} & \textbf{Nguồn} & \textbf{IPv4} & \textbf{HTTP} & \textbf{ASN} & \textbf{Registrar / Tuổi} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Tên miền} & \textbf{Nguồn} & \textbf{IPv4} & \textbf{HTTP} & \textbf{ASN} & \textbf{Registrar / Tuổi} \\
+  \hline
+  \endhead
+  \texttt{paypal-support-\allowbreak portal.com} & Tập 30 mẫu & \texttt{104.\allowbreak 21.\allowbreak 73.\allowbreak 177} & \texttt{303} & \texttt{AS13335 Cloudflare} (CDN) & \texttt{Cloudflare, Inc.\allowbreak } (17 ngày) \\ \hline
+  \texttt{paypal\allowbreak recovery.\allowbreak com} & Tập 30 mẫu & \texttt{159.\allowbreak 100.\allowbreak 17.\allowbreak 236} & \texttt{UNREACH-\allowbreak ABLE} & \texttt{AS214036 UltaHost} (VPS) & \texttt{Wild West Domains} (468 ngày) \\ \hline
+  \texttt{paypal-\allowbreak profile.com}, \texttt{paypal-\allowbreak checkout.com}, \texttt{paypal-\allowbreak confirmation.com}, \texttt{paypalcheckout.\allowbreak com} & Tập 30 mẫu & \texttt{99.\allowbreak 83.\allowbreak 176.\allowbreak 46} & \texttt{200} & \texttt{AS16509 Amazon} (CDN) & \texttt{MarkMonitor Inc.\allowbreak } (2.897--6.856 ngày) \\ \hline
+  \texttt{paypal-account.\allowbreak c1w.xyz} & Mở rộng (\texttt{alerts\_\allowbreak all}) & \texttt{166.\allowbreak 117.\allowbreak 53.\allowbreak 61} & \texttt{200} & \texttt{AS16509 Amazon} (CDN) & Chưa trích được RDAP \\ \hline
+  \texttt{paypal-secure-login-\allowbreak authen\allowbreak tication.\allowbreak loophole.site} & Mở rộng (\texttt{alerts\_\allowbreak all}) & \texttt{138.\allowbreak 201.\allowbreak 126.\allowbreak 72} & \texttt{302} & \texttt{AS24940 Hetzner} (VPS) & Không tra RDAP cho miền PaaS \\ \hline
+\end{longtable}
+
+Kết quả gom cụm ở Lớp 5 ghi nhận 01 cụm IPv4 (\texttt{99.83.176.46}) gồm 04 tên miền phòng vệ của \texttt{MarkMonitor Inc.} và 01 cụm ASN (\texttt{AS16509 Amazon.com, Inc.}) gồm 05 tên miền. Do \texttt{99.83.176.46} thuộc hạ tầng \texttt{CDN/WAF}, báo cáo giữ mức tin cậy \texttt{A2} và phân biệt rõ đây là hạ tầng phòng vệ thương hiệu chứ không phải máy chủ của kẻ tấn công.
+
+\labfig{../../../../data/cs3/assets/04-infra-pivot.png}{Bảng phân tích hạ tầng 5 lớp của 08 miền sống và kết quả gom cụm IP/ASN.}{fig:cs3_infra}
+
+\subsection{Đóng gói toàn vẹn bằng chứng}
+
+Toàn bộ 26 tệp dữ liệu trong phiên \texttt{2026-\allowbreak 12-\allowbreak 15T18-\allowbreak 23-\allowbreak 24Z} được băm kiểm tra bằng \texttt{sha256sum} vào \texttt{manifest.sha256} và nén thành gói lưu trữ \texttt{case-\allowbreak 03-\allowbreak 2026-\allowbreak 12-\allowbreak 15T18-\allowbreak 23-\allowbreak 24Z-\allowbreak evidence.tar.gz} có mã băm \texttt{954ad6e7\allowbreak 9dd19761\allowbreak 1a909ab5\allowbreak d9b915a0\allowbreak 377e3827\allowbreak ad332749\allowbreak a21abb12\allowbreak 0259cc7f}.
+
+\section{Tổng hợp phân tích hạ tầng, chiến dịch và Admiralty Code}
+
+\subsection{Sơ đồ pivot hạ tầng}
+
+Mối liên kết giữa thương hiệu mục tiêu, các nhóm tên miền phát hiện và hạ tầng lưu trữ được minh họa trên Hình~\ref{fig:cs3_pivot}.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    ent/.style={draw=black!75, fill=white, rounded corners=2pt, text width=3.45cm, align=center, inner sep=6pt, font=\fontsize{10pt}{14pt}\selectfont},
+    infra/.style={draw=black!70, fill=black!4, rounded corners=2pt, text width=3.45cm, align=center, inner sep=6pt, font=\fontsize{10pt}{14pt}\selectfont},
+    fp/.style={draw=black!55, dashed, fill=black!2, rounded corners=2pt, text width=3.45cm, align=center, inner sep=6pt, font=\fontsize{10pt}{14pt}\selectfont},
+    arr/.style={-{Stealth[length=2.4mm]}, semithick, black!80},
+    darr/.style={-{Stealth[length=2.4mm]}, dashed, black!55}
+  ]
+    \node[ent, fill=black!6, text width=4.6cm] (brand) at (0, 0) {\textbf{\texttt{paypal.com}}\\Thương hiệu mục tiêu};
+
+    \node[ent] (l1) at (-5.7, -2.5) {\texttt{paypal-support-}\\\texttt{portal.com} (\texttt{LIVE})};
+    \node[ent] (tp1) at (-1.9, -2.5) {\texttt{paypalrecovery.com}\\(\texttt{TP\_LIVE})};
+    \node[ent] (tp3) at (1.9, -2.5) {\texttt{...loophole.site}\\(\texttt{HTTP 302})};
+    \node[fp] (fp1) at (5.7, -2.5) {Cụm \texttt{MarkMonitor}\\(\texttt{FP\_MARKMONITOR})};
+
+    \node[infra] (ip1) at (-5.7, -5.0) {\texttt{104.21.73.177}\\(\texttt{Cloudflare CDN})};
+    \node[infra] (ip2) at (-1.9, -5.0) {\texttt{159.100.17.236}\\(\texttt{UltaHost VPS})};
+    \node[infra] (ip3) at (1.9, -5.0) {\texttt{138.201.126.72}\\(\texttt{Hetzner VPS})};
+    \node[fp] (ip4) at (5.7, -5.0) {\texttt{99.83.176.46}\\(\texttt{AS16509 Amazon})};
+
+    \draw[arr] (brand.south) -- ++(0,-0.75) -| (l1.north);
+    \draw[arr] (brand.south) -- ++(0,-0.75) -| (tp1.north);
+    \draw[arr] (brand.south) -- ++(0,-0.75) -| (tp3.north);
+    \draw[darr] (brand.south) -- ++(0,-0.75) -| (fp1.north);
+
+    \draw[arr] (l1.south) -- (ip1.north);
+    \draw[arr] (tp1.south) -- (ip2.north);
+    \draw[arr] (tp3.south) -- (ip3.north);
+    \draw[darr] (fp1.south) -- (ip4.north);
+  \end{tikzpicture}
+  \caption{Sơ đồ liên kết hạ tầng giữa các tên miền giám sát và máy chủ lưu trữ.}
+  \label{fig:cs3_pivot}
+\end{figure}
+
+\subsection{Tổng hợp chiến dịch và các trang giả mạo đã xác nhận}
+
+Từ 1.260 cảnh báo thu được trong \texttt{alerts/\allowbreak alerts\_\allowbreak all.json}, kết quả 30 mẫu kiểm chứng và phân tích hạ tầng 50 mục tiêu, hệ thống xác định rõ 08 tên miền \texttt{True Positive} qua \texttt{VirusTotal} (3--10 engine), 01 tên miền giả mạo đang hoạt động chuyển hướng (\texttt{paypal-\allowbreak support-\allowbreak portal.com}, được \texttt{OpenPhish} và \texttt{Google Safe Browsing} gắn cờ \texttt{Malicious}) cùng 03 mô hình chiến dịch tấn công chính tổng hợp tại Bảng~\ref{tab:cs3_campaigns}.
+
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|L{3.2cm}|L{2.4cm}|L{4.4cm}|L{4.6cm}|}
+  \caption{Tổng hợp các mô hình chiến dịch lừa đảo nhắm vào thương hiệu \texttt{paypal.com}.}
+  \label{tab:cs3_campaigns} \\
+  \hline
+  \textbf{Nhóm chiến dịch} & \textbf{Quy mô} & \textbf{Đại diện đã xác nhận} & \textbf{Hạ tầng và thủ đoạn} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Nhóm chiến dịch} & \textbf{Quy mô} & \textbf{Đại diện đã xác nhận} & \textbf{Hạ tầng và thủ đoạn} \\
+  \hline
+  \endhead
+  Mạo danh \texttt{subdomain} đa tầng & 826 cảnh báo (65,6\%) & \texttt{account.paypal.com.\allowbreak account\allowbreak verification.xyz}, \texttt{account.paypai.com.\allowbreak mpp\allowbreak restoreapp.xyz} & Đặt giả chuỗi \texttt{account.\allowbreak paypal.\allowbreak com} ở phần \texttt{subdomain} trên tên miền giá rẻ \texttt{.\allowbreak xyz} \\ \hline
+  Lạm dụng nền tảng PaaS miễn phí & 68 cảnh báo (5,4\%) & \texttt{11infopaypal-\allowbreak update05.\allowbreak duckdns.org}, \texttt{bluering-\allowbreak web-\allowbreak shop-\allowbreak paypal.\allowbreak pages.dev} & Tận dụng \texttt{SSL/\allowbreak TLS} wildcard hợp lệ của \texttt{duckdns}, \texttt{pages.\allowbreak dev}, \texttt{vercel}, \texttt{000webhostapp} \\ \hline
+  \texttt{Typosquatting}, \texttt{VPS} riêng và chuyển hướng & 366 cảnh báo (29,0\%) & 08 \texttt{TP} (\texttt{paypal\allowbreak recovery.\allowbreak com} trên \texttt{159.\allowbreak 100.\allowbreak 17.\allowbreak 236}) và 01 miền sống \texttt{paypal-\allowbreak support-\allowbreak portal.com} & Dùng tên miền ghép từ khóa, hầm nối \texttt{loophole.\allowbreak site} (\texttt{Hetzner}) hoặc chuyển hướng 301/303 qua \texttt{Cloudflare} \\ \hline
+\end{longtable}
+
+\subsection{Bảng phát hiện và đánh giá Admiralty Code}
+
+Tổng hợp các phát hiện chính kèm bằng chứng đối chiếu, độ tin cậy \texttt{Admiralty Code} và giới hạn suy luận được trình bày tại Bảng~\ref{tab:cs3_findings}.
+
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|C{1.1cm}|L{4.0cm}|L{3.0cm}|C{1.4cm}|C{1.2cm}|L{3.5cm}|}
+  \caption{Tổng hợp phát hiện và đánh giá độ tin cậy \texttt{Admiralty Code}.}
+  \label{tab:cs3_findings} \\
+  \hline
+  \textbf{Mã} & \textbf{Quan sát thực tế} & \textbf{Bằng chứng} & \textbf{Rủi ro} & \textbf{Code} & \textbf{Giới hạn suy luận} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Mã} & \textbf{Quan sát thực tế} & \textbf{Bằng chứng} & \textbf{Rủi ro} & \textbf{Code} & \textbf{Giới hạn suy luận} \\
+  \hline
+  \endhead
+  \texttt{F-\allowbreak 01} & Phát hiện 08 tên miền \texttt{True Positive} giả mạo \texttt{PayPal} trên tập 30 mẫu & \texttt{vt\_\allowbreak checks.json}, \texttt{evaluation\_\allowbreak summary.json} & Cao & \texttt{A1} & 07/08 tên miền đã chuyển sang trạng thái \texttt{DEAD\_\allowbreak NXDOMAIN} \\ \hline
+  \texttt{F-\allowbreak 02} & \texttt{paypal-\allowbreak support-\allowbreak portal.com} chuyển hướng 301/303 qua \texttt{Cloudflare} và bị gắn cờ \texttt{Malicious} & \texttt{03b-\allowbreak urlscan-\allowbreak sandbox.png}, \texttt{infra\_\allowbreak report.json} & Cao & \texttt{A1} & IP đích ẩn sau \texttt{CDN/\allowbreak WAF} nên chưa lộ IP máy chủ nguồn \\ \hline
+  \texttt{F-\allowbreak 03} & 02 tên miền đặt trên \texttt{VPS} riêng (\texttt{159.\allowbreak 100.\allowbreak 17.\allowbreak 236} và \texttt{138.\allowbreak 201.\allowbreak 126.\allowbreak 72}) & \texttt{infra\_\allowbreak pivot.txt}, \texttt{04-\allowbreak infra-\allowbreak pivot.png} & Trung bình & \texttt{A2} & Miền \texttt{loophole.\allowbreak site} thuộc nền tảng hầm nối dùng chung \\ \hline
+  \texttt{F-\allowbreak 04} & Cụm 04 tên miền trỏ \texttt{99.\allowbreak 83.\allowbreak 176.\allowbreak 46} là tên miền phòng vệ do \texttt{MarkMonitor Inc.\allowbreak } quản lý & \texttt{evaluation\_\allowbreak summary.json}, \texttt{infra\_\allowbreak report.json} & Thấp & \texttt{A1} & Cần bổ sung danh sách \texttt{MarkMonitor} vào tập loại trừ để giảm \texttt{FPR} \\ \hline
+\end{longtable}
+
+\subsection{Đánh giá tác động}
+
+\begin{itemize}
+  \item \textbf{Tác động lên người dùng cuối:} Các trang lừa đảo hoạt động qua chuỗi chuyển hướng nhiều chặng như \texttt{paypal-\allowbreak support-\allowbreak portal.com} có thể đánh cắp thông tin đăng nhập và thẻ thanh toán trước khi bị thu hồi tên miền.
+  \item \textbf{Tác động lên công tác vận hành SOC:} Việc chưa đưa các tên miền phòng vệ của \texttt{MarkMonitor Inc.} vào danh sách loại trừ làm tăng \texttt{False Positive Rate} lên 38,46\% trong tập đối chứng, gây tốn lượt truy vấn kiểm tra thủ công.
+\end{itemize}
+
+\section{Đóng góp của Case Study 3 cho hệ thống Automated OSINT Platform}
+
+Từ kết quả thực nghiệm, ba yêu cầu kỹ thuật được xác định để tích hợp vào nền tảng \texttt{platform/}:
+
+\begin{itemize}
+  \item \textbf{Bộ lọc loại trừ theo thông tin đăng ký (\texttt{Registrar Allowlist}):} Bổ sung cơ chế tự động giảm điểm hoặc loại trừ các tên miền có \texttt{registrar} thuộc \texttt{MarkMonitor Inc.} hoặc \texttt{NS} thuộc \texttt{ns*-\allowbreak pchnet.paypal.com} nhằm hạ tỷ lệ báo động giả.
+  \item \textbf{Phân tách ngữ cảnh hạ tầng (\texttt{abused\_paas} vs \texttt{attacker\_\allowbreak domain}):} Tự động phân biệt tên miền kẻ tấn công tự mua với tên miền con trên 23 nền tảng PaaS miễn phí để tránh tra cứu nhầm tuổi tên miền của nhà cung cấp dịch vụ.
+  \item \textbf{Lưu trữ trạng thái khử trùng lặp:} Duy trì bảng trạng thái cảnh báo tương tự \texttt{seen\_\allowbreak alerts.json} giữa các chu kỳ quét định kỳ để chỉ đẩy thông báo cho cảnh báo mới phát sinh.
+\end{itemize}
+
+\section{Kết luận, hạn chế, khuyến nghị và danh mục bằng chứng}
+
+\subsection{Kết luận}
+
+Thực nghiệm Case Study 3 đã vận hành thành công quy trình thu thập đa nguồn, chấm điểm hai lớp, khử trùng lặp \texttt{T1} sang \texttt{T2} và phân tích hạ tầng thụ động 5 lớp cho thương hiệu \texttt{paypal.com}. Trên 3.008 ứng viên và 1.260 cảnh báo, hệ thống xác nhận 08 tên miền \texttt{True Positive} qua \texttt{VirusTotal} (\texttt{Precision = 61,54\%}) cùng 01 tên miền giả mạo đang hoạt động chuyển hướng (\texttt{paypal-\allowbreak support-\allowbreak portal.com} bị \texttt{OpenPhish} và \texttt{Google Safe Browsing} gắn cờ \texttt{Malicious}), bóc tách rõ 03 mô hình chiến dịch tấn công (826 cảnh báo mạo danh \texttt{subdomain}, 68 cảnh báo lạm dụng PaaS, 366 cảnh báo \texttt{typosquatting}/chuyển hướng), phát hiện 01 cụm IPv4 phòng vệ thương hiệu và 02 máy chủ VPS độc lập, đồng thời đóng gói chuỗi bằng chứng khóa mã băm \texttt{SHA-256} gồm 26 tệp.
+
+\subsection{Hạn chế thực nghiệm}
+
+\begin{itemize}
+  \item Truy vấn mục tiêu trên \texttt{crt.sh} gặp giới hạn tốc độ \texttt{HTTP 429} qua nút thoát Tor nên vòng lặp mục tiêu phải ngắt sớm để bảo vệ kết nối.
+  \item Dịch vụ \texttt{urlscan.io} trả về \texttt{SKIP} trong phiên thu thập tự động và \texttt{PhishTank} trả \texttt{HTTP 403} khi không có khóa API riêng, làm giảm nguồn ảnh chụp tự động hàng loạt.
+  \item Danh sách 23 tên miền chính thức chưa bao phủ hết các tên miền phòng vệ do \texttt{MarkMonitor Inc.} đăng ký, dẫn tới 05 cảnh báo \texttt{False Positive} trong tập 30 mẫu.
+\end{itemize}
+
+\subsection{Khuyến nghị quy trình cảnh báo sớm}
+
+\begin{itemize}
+  \item \textbf{Cập nhật tập loại trừ:} Bổ sung ngay 05 tên miền phòng vệ của \texttt{MarkMonitor Inc.} vào \texttt{official\_\allowbreak paypal\_\allowbreak domains.txt} và tích hợp quy tắc kiểm tra \texttt{registrar} tự động.
+  \item \textbf{Giám sát định kỳ:} Thiết lập lịch chạy \texttt{cs3\_\allowbreak step1\_\allowbreak collect.sh} theo chu kỳ 15--30 phút kết hợp \texttt{seen\_\allowbreak alerts.json} để theo dõi chỉ các cảnh báo mới (\texttt{Alerts\_\allowbreak New > 0}).
+  \item \textbf{Xử lý gỡ bỏ:} Chuyển thông tin \texttt{abuse\_email} trích từ \texttt{RDAP} của \texttt{paypalrecovery.com} (\texttt{Wild West Domains, LLC}) và \texttt{paypal-\allowbreak support-\allowbreak portal.com} (\texttt{Cloudflare, Inc.}) sang quy trình yêu cầu gỡ bỏ.
+\end{itemize}
+
+\subsection{Danh mục bằng chứng}
+
+Các tệp bằng chứng chính và mã băm \texttt{SHA-256} đối chiếu từ \texttt{manifest.sha256} của phiên \texttt{2026-\allowbreak 12-\allowbreak 15T18-\allowbreak 23-\allowbreak 24Z} được liệt kê tại Bảng~\ref{tab:cs3_evidence}.
+
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|C{1.2cm}|L{4.4cm}|L{2.4cm}|L{2.4cm}|L{3.8cm}|}
+  \caption{Danh mục bằng chứng và mã băm kiểm chứng toàn vẹn \texttt{SHA-256}.}
+  \label{tab:cs3_evidence} \\
+  \hline
+  \textbf{Mã} & \textbf{Tên tệp} & \textbf{Giai đoạn} & \textbf{SHA-256} & \textbf{Nội dung minh chứng} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Mã} & \textbf{Tên tệp} & \textbf{Giai đoạn} & \textbf{SHA-256} & \textbf{Nội dung minh chứng} \\
+  \hline
+  \endhead
+  \texttt{EV-\allowbreak 01} & \texttt{01-\allowbreak cs3-\allowbreak monitor-\allowbreak setup.png}, \texttt{logs/\allowbreak collection.log} & Thiết lập & \texttt{ea0e7e72} & Kiểm tra cú pháp, từ điển 60 từ và log thu thập \\ \hline
+  \texttt{EV-\allowbreak 02} & \texttt{02-\allowbreak candidates-\allowbreak collection.png}, \texttt{raw/\allowbreak openphish\_\allowbreak all.txt}, \texttt{phishing\_\allowbreak db\_\allowbreak active.txt} & Thu thập & \texttt{d3c039ef}, \texttt{3e9ed442} & Dữ liệu thô từ các nguồn thụ động \\ \hline
+  \texttt{EV-\allowbreak 03} & \texttt{03a-\allowbreak virustotal-\allowbreak checks.png}, \texttt{03b-\allowbreak urlscan-\allowbreak sandbox.png}, \texttt{03b-\allowbreak 2-\allowbreak live-\allowbreak support-\allowbreak portal.png}, \texttt{evaluation\_\allowbreak summary.json} & Kiểm chứng & \texttt{2d1de849} & Kết quả kiểm chứng 30 mẫu, sandbox \texttt{urlscan.\allowbreak io} và Firefox \texttt{CS3} \\ \hline
+  \texttt{EV-\allowbreak 04} & \texttt{04-\allowbreak infra-\allowbreak pivot.png}, \texttt{enriched/\allowbreak infra\_\allowbreak report.json} & Phân tích hạ tầng & \texttt{1856e621} & Phân tích 5 lớp trên 50 mục tiêu (8 sống, 42 chết) và gom cụm IP/ASN \\ \hline
+  \texttt{EV-\allowbreak 05} & \texttt{05-\allowbreak early-\allowbreak warning-\allowbreak alerts.png}, \texttt{alerts/\allowbreak alerts\_\allowbreak all.json}, \texttt{monitor.\allowbreak log} & Cảnh báo sớm & \texttt{22c2755d}, \texttt{403780c3} & Cảnh báo 1.260 tên miền và đối chứng \texttt{T1} sang \texttt{T2} \\ \hline
+  \texttt{EV-\allowbreak 06} & \texttt{case-\allowbreak 03-\allowbreak 2026-\allowbreak 12-\allowbreak 15T18-\allowbreak 23-\allowbreak 24Z-\allowbreak evidence.tar.gz} & Đóng gói & \texttt{954ad6e7} & Gói nén toàn bộ 26 tệp bằng chứng trong phiên \\ \hline
+\end{longtable}
+
+\end{document}

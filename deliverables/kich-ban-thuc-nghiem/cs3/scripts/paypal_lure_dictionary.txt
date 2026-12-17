@@ -1,0 +1,72 @@
+# Từ điển từ khóa dụ dỗ (lure) dùng chung cho dnstwist, crt.sh và phishing_monitor.py
+# 10 từ đầu tiên là nhóm ưu tiên cao nhất dùng mặc định cho truy vấn mục tiêu crt.sh (CRTSH_TOP_N=10)
+
+# Nhóm ưu tiên hàng đầu (10 từ - Xác thực, Xác minh & Thanh toán cốt lõi)
+login
+verify
+secure
+signin
+account
+update
+billing
+support
+confirm
+wallet
+
+# Nhóm 1 (mở rộng): Xác thực & Tài khoản (11 từ)
+logon
+auth
+myaccount
+profile
+portal
+user
+client
+member
+access
+password
+credential
+
+# Nhóm 2 (mở rộng): Xác minh & Bảo mật (19 từ)
+verification
+security
+confirmation
+validate
+validation
+protect
+safe
+trust
+alert
+check
+unlock
+restore
+recover
+recovery
+suspended
+limited
+limitation
+unusual
+activity
+
+# Nhóm 3 (mở rộng): Thanh toán & Tranh chấp (11 từ)
+payment
+pay
+invoice
+refund
+dispute
+resolution
+claim
+card
+bank
+transfer
+checkout
+
+# Nhóm 4 (mở rộng): Hỗ trợ & Dịch vụ (9 từ)
+help
+service
+center
+notify
+notice
+online
+web
+app
+mobile

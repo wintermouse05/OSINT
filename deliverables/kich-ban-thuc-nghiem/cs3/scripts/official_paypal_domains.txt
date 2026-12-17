@@ -1,0 +1,27 @@
+# Danh sach ten mien chinh thuc cua PayPal, Inc.
+# Nguon xac minh:
+# 1) PayPal Developer / Bug Bounty Scope (https://hackerone.com/paypal)
+# 2) Xac minh ban ghi uy quyen NS (ns*-pchnet.paypal.com) & Registrar (MarkMonitor Inc.) qua Verisign RDAP
+paypal.com
+paypalinc.com
+paypalcorp.com
+paypalobjects.com
+braintreepayments.com
+venmo.com
+xoom.com
+paypalcredit.com
+paypalworld.com
+paypalc3.com
+paypal-ads.com
+paypal-communication.com
+paypal-mktg.com
+paypal-status.com
+paypal.me
+paypal.co.uk
+paypal.de
+paypal.fr
+paypal.ca
+paypal.com.au
+paypal.jp
+paypal.sg
+paypal.vn

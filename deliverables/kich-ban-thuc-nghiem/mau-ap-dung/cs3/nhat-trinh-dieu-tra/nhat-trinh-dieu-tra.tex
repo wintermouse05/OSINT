@@ -1,0 +1,158 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[fontsize=13pt]{fontsize}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.88]
+
+\usepackage{amsmath,amssymb}
+\usepackage[top=2.0cm, bottom=2.0cm, left=2.2cm, right=2.0cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\raggedbottom
+
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{pdflscape}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\setlist{nosep, parsep=0pt, topsep=2pt, partopsep=0pt, itemsep=1pt}
+\emergencystretch=1.8em
+
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+\usepackage{caption}
+\captionsetup{
+  font={small,stretch=1.15},
+  labelfont=bf,
+  justification=centering
+}
+\captionsetup[table]{position=top, skip=6pt}
+
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{14pt}{18pt}\selectfont}
+  {\thesection.}
+  {0.6em}
+  {}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\thepage}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\begin{document}
+
+\begin{center}
+  {\lineskiplimit=-5pt
+   \fontsize{15pt}{20pt}\selectfont\bfseries NHẬT TRÌNH ĐIỀU TRA OSINT — CASE STUDY 3\par}
+\end{center}
+\vspace{4pt}
+
+\needspace{2\baselineskip}
+\section{Thông tin phiên điều tra}
+
+Thông tin định danh phiên điều tra và môi trường thực thi được ghi nhận tại Bảng~\ref{tab:log_info}.
+
+{\setstretch{1.15}
+\begin{longtable}{|L{5.5cm}|L{10.2cm}|}
+\caption{Thông tin định danh phiên điều tra OSINT.} \label{tab:log_info} \\
+\hline
+\centering\textbf{Trường thông tin} & \centering\arraybackslash\textbf{Nội dung điền} \\
+\hline
+\endfirsthead
+\hline
+\centering\textbf{Trường thông tin} & \centering\arraybackslash\textbf{Nội dung điền} \\
+\hline
+\endhead
+Mã vụ việc & \texttt{OSINT-\allowbreak CASE-\allowbreak 03} \\ \hline
+Mã phiên & \texttt{2026-\allowbreak 12-\allowbreak 15T18-\allowbreak 19-\allowbreak 48Z} (\texttt{T1}) và \texttt{2026-\allowbreak 12-\allowbreak 15T18-\allowbreak 23-\allowbreak 24Z} (\texttt{T2}) \\ \hline
+Người thực hiện & \texttt{Đỗ Duy Đông}, \texttt{Nguyễn Phan Hùng Linh} \\ \hline
+Người rà soát & \texttt{ThS.\allowbreak  Đỗ Hoàng Cường}, \texttt{ThS.\allowbreak  Huỳnh Thụy Bảo Trân} \\ \hline
+Môi trường thực thi & Windows 11 với Proton VPN, Whonix Gateway (\texttt{TorExit=45.\allowbreak 66.\allowbreak 35.\allowbreak 20}), Kali Linux VM (\texttt{clean-\allowbreak baseline}), \texttt{Container CS3} \\ \hline
+Hồ sơ liên kết & \texttt{../\allowbreak bao-cao-osint/\allowbreak bao-cao-osint.pdf} (chứa mã \texttt{EV-01}--\texttt{EV-05}, \texttt{F-01}--\texttt{F-04}) và \texttt{../\allowbreak so-do-pivot/\allowbreak so-do-pivot.pdf} \\ \hline
+Tham chiếu \texttt{ROE} & \texttt{deliverables/\allowbreak pham-\allowbreak vi-\allowbreak roe/\allowbreak roe-\allowbreak va-\allowbreak pham-\allowbreak vi.\allowbreak md} \\ \hline
+Thời điểm bắt đầu (\texttt{UTC}) & \texttt{2026-\allowbreak 12-\allowbreak 15T18:19:48Z} \\ \hline
+Thời điểm kết thúc (\texttt{UTC}) & \texttt{2026-\allowbreak 12-\allowbreak 15T19:48:20Z} \\ \hline
+Tệp bảng băm toàn vẹn & \texttt{manifest.\allowbreak sha256} và \texttt{case-03-2026-12-15T18-23-24Z-\allowbreak evidence.\allowbreak tar.gz.sha256} \\ \hline
+\end{longtable}}
+
+\section{Dòng thời gian thao tác}
+
+Toàn bộ câu lệnh thực thi, tệp đầu ra và mã băm kiểm chứng theo thứ tự thời gian được ghi nhận tại Bảng~\ref{tab:log_timeline}.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{|C{2.1cm}|L{1.5cm}|L{2.4cm}|L{2.6cm}|L{2.5cm}|C{2.0cm}|L{2.2cm}|}
+\caption{Nhật trình dòng thời gian thao tác và kiểm chứng toàn vẹn.} \label{tab:log_timeline} \\
+\hline
+\textbf{STT / UTC} & \centering\textbf{Giai đoạn} & \centering\textbf{Công cụ} & \centering\textbf{Lệnh thực thi} & \centering\textbf{Tệp đầu ra} & \textbf{SHA-256} & \centering\arraybackslash\textbf{Kết quả} \\
+\hline
+\endfirsthead
+\hline
+\textbf{STT / UTC} & \centering\textbf{Giai đoạn} & \centering\textbf{Công cụ} & \centering\textbf{Lệnh thực thi} & \centering\textbf{Tệp đầu ra} & \textbf{SHA-256} & \centering\arraybackslash\textbf{Kết quả} \\
+\hline
+\endhead
+\texttt{01}\newline\texttt{18:19:48Z} & Thu thập \texttt{T1} & \texttt{cs3\_step1\_\allowbreak collect.sh} & \texttt{RESET\_\allowbreak STATE=1 bash cs3\_\allowbreak step1\_\allowbreak collect.\allowbreak sh} & \texttt{alerts/\allowbreak alerts\_\allowbreak all.json}, \texttt{logs/\allowbreak monitor.\allowbreak log} & Đã thay ở \texttt{T2} & 3.008 ứng viên, 1.260 cảnh báo mới \\ \hline
+\texttt{02}\newline\texttt{18:23:24Z} & Thu thập \texttt{T2} & \texttt{cs3\_step1\_\allowbreak collect.sh} & \texttt{bash cs3\_\allowbreak step1\_\allowbreak collect.\allowbreak sh} & \texttt{logs/\allowbreak collection.\allowbreak log}, \texttt{alerts/sample\_\allowbreak 12\_\allowbreak \allowbreak domains.txt} & \texttt{ea0e7e72}, \texttt{b24c0ca5} & 3.008 ứng viên, 0 cảnh báo mới \\ \hline
+\texttt{03}\newline\texttt{18:28:51Z} & Kiểm chứng & \texttt{cs3\_step2\_\allowbreak verify.sh} & \texttt{bash cs3\_\allowbreak step2\_\allowbreak verify.\allowbreak sh} & \texttt{enriched/\allowbreak vt\_\allowbreak checks.json}, \texttt{evaluation\_\allowbreak summary.json} & \texttt{a12fd0c3}, \texttt{2d1de849} & 08 TP, 05 FP, 17 Needs\_\allowbreak Review \\ \hline
+\texttt{04}\newline\texttt{19:13:10Z} & Pivot hạ tầng & \texttt{infra\_\allowbreak analyzer.\allowbreak py} & Chạy với \texttt{PIVOT\_\allowbreak LIMIT=50} & \texttt{enriched/\allowbreak infra\_\allowbreak pivot.txt}, \texttt{infra\_\allowbreak report.json} & \texttt{8e3ce6dd}, \texttt{1856e621} & 50 mục tiêu, 01 cụm IP \texttt{99.\allowbreak 83.\allowbreak 176.\allowbreak 46} \\ \hline
+\texttt{05}\newline\texttt{19:48:20Z} & Đóng gói & \texttt{sha256sum}, \texttt{tar} & Tạo \texttt{manifest.\allowbreak sha256} và nén gói bằng chứng & \texttt{case-03-...-\allowbreak evidence.\allowbreak tar.gz} & \texttt{954ad6e7} & Khóa toàn vẹn 26 tệp \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+\section{Kết quả âm, giới hạn kỹ thuật và ngoại lệ}
+
+Các truy vấn không có kết quả, lỗi giới hạn tốc độ hoặc sự cố kỹ thuật được ghi nhận tại Bảng~\ref{tab:log_negative}.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{|C{3.1cm}|L{3.3cm}|L{4.5cm}|L{4.4cm}|}
+\caption{Ghi nhận kết quả âm và ngoại lệ kỹ thuật trong phiên.} \label{tab:log_negative} \\
+\hline
+\textbf{Thời điểm (UTC)} & \centering\textbf{Công cụ hoặc nguồn} & \centering\textbf{Hiện tượng} & \centering\arraybackslash\textbf{Hướng xử lý} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Thời điểm (UTC)} & \centering\textbf{Công cụ hoặc nguồn} & \centering\textbf{Hiện tượng} & \centering\arraybackslash\textbf{Hướng xử lý} \\
+\hline
+\endhead
+\texttt{2026-12-15T\allowbreak 18:23:24Z} & \texttt{crt.\allowbreak sh} và \texttt{PhishTank} & \texttt{crt.\allowbreak sh} gặp \texttt{HTTP 429} liên tiếp 2 lần ở vòng lặp mục tiêu; \texttt{PhishTank} trả \texttt{HTTP 403} & Dừng sớm vòng lặp mục tiêu \texttt{crt.\allowbreak sh} và giữ nguồn \texttt{OpenPhish}, \texttt{Phishing.\allowbreak Database} \\ \hline
+\texttt{2026-12-15T\allowbreak 18:28:51Z} & \texttt{urlscan.\allowbreak io} API & Trả trạng thái \texttt{SKIP} ở bước thu thập tự động & Mở trang kết quả \texttt{urlscan.\allowbreak io} qua \texttt{Firefox Container CS3} để lấy bằng chứng \\ \hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+\section{Xác nhận bàn giao cuối phiên}
+
+Các hạng mục kiểm tra toàn vẹn và khôi phục môi trường trước khi kết thúc phiên được xác nhận tại Bảng~\ref{tab:log_handover}.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{|L{7.2cm}|C{2.0cm}|L{3.2cm}|C{2.7cm}|}
+\caption{Bảng kiểm xác nhận bàn giao cuối phiên điều tra.} \label{tab:log_handover} \\
+\hline
+\centering\textbf{Hạng mục kiểm tra} & \textbf{Trạng thái} & \centering\textbf{Người xác nhận} & \textbf{Thời điểm (UTC)} \\
+\hline
+\endfirsthead
+\hline
+\centering\textbf{Hạng mục kiểm tra} & \textbf{Trạng thái} & \centering\textbf{Người xác nhận} & \textbf{Thời điểm (UTC)} \\
+\hline
+\endhead
+Khớp toàn bộ \texttt{hash SHA-\allowbreak 256} trong \texttt{manifest.\allowbreak sha256} với 26 tệp trong phiên & $\boxtimes$ & Đỗ Duy Đông & \texttt{19:48:20Z} \\ \hline
+Đã nạp \texttt{VT\_\allowbreak API\_\allowbreak KEY} qua \texttt{.\allowbreak env} chỉ đọc và che thông tin nhạy cảm trên ảnh chụp & $\boxtimes$ & Nguyễn Phan Hùng Linh & \texttt{19:48:20Z} \\ \hline
+Đã xuất gói \texttt{.\allowbreak tar.\allowbreak gz} và \texttt{.\allowbreak sha256} sang \texttt{<VM\_\allowbreak EXCHANGE\_\allowbreak DIR>} qua cơ chế ngắt mạng & $\boxtimes$ & Đỗ Duy Đông & \texttt{20:34:39Z} \\ \hline
+\end{longtable}}
+
+\end{document}
