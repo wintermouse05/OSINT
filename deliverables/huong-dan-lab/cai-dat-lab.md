@@ -1,4 +1,4 @@
-# Hướng dẫn Xây dựng và Vận hành Phòng Lab OSINT
+# Hướng dẫn xây dựng và vận hành phòng lab OSINT
 
 Bảng 1 tổng hợp thông số môi trường chuẩn và trạng thái kiểm chứng của phòng lab thực nghiệm.
 
@@ -13,7 +13,7 @@ Bảng 1 tổng hợp thông số môi trường chuẩn và trạng thái kiể
 | Tài liệu phạm vi đối chiếu | `deliverables/pham-vi-roe/roe-va-pham-vi.md` |
 | Trạng thái kiểm chứng | Đã kiểm chứng toàn vẹn bộ cài, chống rò rỉ DNS/WebRTC và đóng băng snapshot `clean-baseline` |
 
-## 1. Mục tiêu và Yêu cầu Kỹ thuật
+## 1. Mục tiêu và yêu cầu kỹ thuật
 
 Phòng lab OSINT được thiết kế nhằm tách biệt hoàn toàn hoạt động thu thập thông tin nguồn mở khỏi máy chủ vật lý, tuân thủ khung phạm vi thực nghiệm `ROE` của đề tài và đáp ứng bốn yêu cầu kỹ thuật cốt lõi:
 
@@ -22,7 +22,7 @@ Phòng lab OSINT được thiết kế nhằm tách biệt hoàn toàn hoạt đ
 3. **Tái lập:** Khôi phục toàn bộ máy ảo về trạng thái sạch ban đầu thông qua snapshot `clean-baseline` trước mỗi kịch bản điều tra mới.
 4. **Toàn vẹn dữ liệu:** Lưu trữ dữ liệu thô theo cấu trúc thư mục cố định, đồng bộ dấu thời gian chuẩn `UTC`, ghi nhật trình điều tra và tính mã băm `SHA-256` ngay sau khi thu thập để bảo đảm chuỗi bằng chứng.
 
-## 2. Cấu hình Hệ thống và Nguồn Cài đặt
+## 2. Cấu hình hệ thống và nguồn cài đặt
 
 ### 2.1. Thành phần phần cứng và phần mềm
 
@@ -74,7 +74,7 @@ Bảng 4 ghi nhận thông tin đăng nhập mặc định của hai máy ảo v
 | Thoát toàn màn hình VM | Tổ hợp `Right Ctrl + F` | Đưa cửa sổ máy ảo về chế độ cửa sổ chuẩn |
 | Mở thanh menu khi ẩn | Tổ hợp `Right Ctrl + Home` | Truy cập nhanh `Machine`, `View`, `Devices` của VirtualBox |
 
-## 3. Kiến trúc Hệ thống Lab
+## 3. Kiến trúc hệ thống lab
 
 ### 3.1. Kiến trúc phân lớp thành phần
 
@@ -116,7 +116,7 @@ flowchart TD
 
 Từ sơ đồ trên Hình 2, mọi gói tin phát sinh từ Kali Linux đều bị ép đi qua địa chỉ cổng `10.152.152.10` của Whonix Gateway. Tại đây, cơ chế proxy trong suốt chuyển tiếp lưu lượng TCP qua cổng `TransPort` (`9040`) và chuyển hướng mọi truy vấn phân giải tên miền qua cổng `DNSPort` (`5300`) của trình nền Tor, đồng thời tường lửa áp dụng luật `DROP` để hủy toàn bộ gói tin UDP ngoài chuẩn DNS và gói ICMP rò rỉ. Ở tầng ngoài trên máy Host, cơ chế `Kill Switch` của Proton VPN hoạt động theo nguyên tắc đóng hoàn toàn lưu lượng khi mất kết nối đường hầm `WireGuard`, loại bỏ rủi ro lộ địa chỉ IP thật từ một điểm lỗi đơn lẻ.
 
-## 4. Quy trình Cài đặt và Cấu hình
+## 4. Quy trình cài đặt và cấu hình
 
 ### 4.1. Chuẩn bị phần mềm và lớp VPN trên Host
 
@@ -190,7 +190,7 @@ Hình 6 cho thấy `curl` trả về `{"IsTor":true,"IP":"23.129.64.135"}` với
 
 Hình 7 xác nhận khóa `media.peerconnection.enabled` ở trạng thái `false` cùng tiện ích `Firefox Multi-Account Containers` tách riêng ba nhóm `cs1`, `cs2`, `cs3` trên cửa sổ Firefox kích thước mặc định.
 
-### 4.6. Cài đặt công cụ nền tảng và tạo Snapshot gốc
+### 4.6. Cài đặt công cụ nền tảng và tạo snapshot gốc
 
 1. Cập nhật hệ thống và cài đặt bộ công cụ thu thập nền tảng trên Kali Linux để đóng băng tại mốc `clean-baseline`. Các công cụ đặc thù bổ sung hoặc nền tảng điều phối `platform/` được triển khai tiếp trên nền snapshot này trong giai đoạn thực nghiệm.
 
@@ -236,7 +236,7 @@ flowchart LR
 
 Chu trình trên Hình 9 bảo đảm mọi dữ liệu thu thập đều xuất phát từ một trạng thái hệ điều hành đồng nhất, được đóng gói kèm mã băm toàn vẹn trước khi đưa ra máy Host và xóa sạch toàn bộ dấu vết tạm thời bằng thao tác hoàn nguyên snapshot.
 
-## 5. Kiểm chứng Vận hành và Danh mục Kiểm tra Chống Rò rỉ
+## 5. Kiểm chứng vận hành và danh mục kiểm tra chống rò rỉ
 
 ### 5.1. Thông số vận hành ghi nhận trên môi trường thực nghiệm
 
@@ -270,9 +270,9 @@ Trước khi bắt đầu thu thập dữ liệu cho bất kỳ kịch bản nà
 
 Chỉ khi toàn bộ năm tiêu chí tại Bảng 6 đều đạt chuẩn, người thực hiện mới được phép chuyển sang bước thu thập dữ liệu.
 
-## 6. Quản lý Dữ liệu, Xuất Bằng chứng và Khôi phục Snapshot
+## 6. Quản lý dữ liệu, xuất bằng chứng và khôi phục snapshot
 
-Trước khi chạy công cụ thu thập, khởi tạo cấu trúc thư mục quy ước cho từng Case Study trên Kali Linux để điều hướng đầu ra của công cụ và lưu nhật trình điều tra theo biểu mẫu `deliverables/bieu-mau/mau-nhat-trinh-dieu-tra.md`:
+Trước khi chạy công cụ thu thập, khởi tạo cấu trúc thư mục quy ước cho từng Case Study trên Kali Linux để điều hướng đầu ra của công cụ và lưu nhật trình điều tra theo biểu mẫu `deliverables/bieu-mau/mau-nhat-trinh-dieu-tra/mau-nhat-trinh-dieu-tra.md`:
 
 ```bash
 mkdir -p ~/osint-cases/case-01/{raw,logs,screenshots}
@@ -305,7 +305,7 @@ Quy trình xuất gói dữ liệu ra khỏi máy ảo, kiểm chứng lại to�
 3. Đối chiếu mã băm `SHA-256` của tệp `case-01-evidence.tar.gz` trên máy Host bằng PowerShell `Get-FileHash .\case-01-evidence.tar.gz -Algorithm SHA256` khớp với giá trị đã ghi nhận trên Kali Linux trước khi lưu trữ vào kho dữ liệu.
 4. Trong quá trình thử nghiệm liên tiếp cùng một Case Study, máy ảo được giữ nguyên trạng thái để làm việc liên tục. Việc khôi phục cả `Whonix-Gateway-CLI` và `kali-linux-2026.3-virtualbox-amd64` về Snapshot `clean-baseline` được thực hiện khi kết thúc một Case Study để chuyển sang kịch bản mới, ngay sau khi truy cập các trang web nghi ngờ chứa mã độc, hoặc khi hệ thống phát sinh lỗi cấu hình.
 
-## 7. Xử lý Sự cố Thường gặp
+## 7. Xử lý sự cố thường gặp
 
 Bảng 7 tổng hợp các sự cố kỹ thuật phổ biến trong quá trình dựng và vận hành phòng lab cùng phương án khắc phục chuẩn.
 
@@ -319,9 +319,9 @@ Bảng 7 tổng hợp các sự cố kỹ thuật phổ biến trong quá trình
 | Tor trong Whonix kẹt ở bước kết nối hoặc `whonixcheck` báo timeout | Mạng cục bộ chặn lưu lượng UDP của Proton VPN hoặc nút vào Tor bị nghẽn | Đổi máy chủ Proton VPN hoặc chuyển giao thức sang `OpenVPN (TCP)`, sau đó chạy lại `whonixcheck` |
 | Màn hình Kali tự khóa tối đen khi chờ tải gói `apt` lâu | Bộ quản lý năng lượng và trình bảo vệ màn hình kích hoạt sau thời gian chờ | Nhấn `Shift` hoặc di chuyển chuột để đăng nhập lại bằng tài khoản `kali`, sau đó tắt khóa màn hình trong Power Manager và Screensaver |
 
-## 8. Tài liệu Tham chiếu
+## 8. Tài liệu tham chiếu
 
 1. Tài liệu quy định phạm vi thực nghiệm và cam kết an toàn: `deliverables/pham-vi-roe/roe-va-pham-vi.md`.
-2. Biểu mẫu nhật trình điều tra chuẩn Chain of Custody: `deliverables/bieu-mau/mau-nhat-trinh-dieu-tra.md`.
+2. Biểu mẫu nhật trình điều tra chuẩn Chain of Custody: `deliverables/bieu-mau/mau-nhat-trinh-dieu-tra/mau-nhat-trinh-dieu-tra.md`.
 3. Whonix Project, *Whonix Transparent Proxy and Stream Isolation Documentation*, `https://www.whonix.org/wiki/Stream_Isolation`.
 4. Michael Bazzell, *Open Source Intelligence Techniques: Resources for Searching and Analyzing Online Information*, 10th Edition, 2023.

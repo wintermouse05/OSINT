@@ -13,12 +13,12 @@
 | Phân loại chia sẻ (`TLP`) | `TLP:GREEN` |
 | Tham chiếu `ROE` | `deliverables/pham-vi-roe/roe-va-pham-vi.md` (Mục `3.1`) |
 
-## 2. Tóm tắt Điều hành
+## 2. Tóm tắt kết quả
 
 - **Bối cảnh và mục tiêu:** Mô phỏng sự cố lộ tệp `.env` trên Pastebin (`01/11/2026`) và GitHub Gist (`07/11/2026`) kèm bẫy `DNS Canarytoken`, sau đó đánh giá khả năng phát hiện bí mật, mở rộng danh tính và đo tốc độ thu thập tự động.
 - **Kết quả chính:** `Gitleaks` phát hiện `01` khóa giả định dạng AWS tại commit `b94dae7`; `Sherlock` trả về `44` liên kết từ username `osinlab353` và xác nhận `02` tài khoản thuộc lab; `Canarytokens` ghi nhận `50` cảnh báo DNS từ `41` IP resolver trong `63 giờ`.
 - **Tác động trọng yếu:** Khóa `AWS`, `DB_PASS` và `SMTP_PASS` bị trình quét tự động tiếp cận theo chu kỳ `~5 giờ`, khiến việc xóa bài đăng muộn không bảo vệ được bí mật đã lộ.
-- **Hành động ưu tiên:** Thu hồi và xoay vòng ngay khóa lộ lọt, xóa bí mật khỏi lịch sử Git bằng `git filter-repo`, và tích hợp `Gitleaks` vào `pre-commit` kèm rule cho `DB_PASS`, `SMTP_PASS`.
+- **Hành động ưu tiên:** Thu hồi và xoay vòng ngay khóa rò rỉ, xóa bí mật khỏi lịch sử Git bằng `git filter-repo`, và tích hợp `Gitleaks` vào `pre-commit` kèm rule cho `DB_PASS`, `SMTP_PASS`.
 
 | Mức độ rủi ro tổng thể | Phát hiện mức Cao | Phát hiện mức Trung bình | Phát hiện mức Thấp |
 | :--- | :--- | :--- | :--- |

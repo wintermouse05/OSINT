@@ -25,7 +25,7 @@ Mô hình trên Hình 1 kết hợp thu thập định kỳ, so sánh biến đ�
 
 | Cụm module trên `platform/` | Nguồn dữ liệu điều phối | Chu kỳ khuyến nghị | Đầu ra tự động |
 | :--- | :--- | :--- | :--- |
-| **Giám sát Rò rỉ Bí mật** | Quét mã nguồn công khai (`Gitleaks`) và bẫy DNS thụ động (`Canarytoken`) | Tại `pre-commit` và hàng ngày | Cảnh báo khóa lộ lọt kèm commit và `entropy` |
+| **Giám sát Rò rỉ Bí mật** | Quét mã nguồn công khai (`Gitleaks`) và bẫy DNS thụ động (`Canarytoken`) | Tại `pre-commit` và hàng ngày | Cảnh báo khóa rò rỉ kèm commit và `entropy` |
 | **Quản lý Bề mặt Tấn công (`EASM`)** | `subfinder`, `amass -passive`, `crt.sh`, `httpx-toolkit`, `shodan`, `exiftool` | Hàng tuần; hoặc trước khi xuất bản tài liệu PDF | Danh sách tài sản thay đổi, `port` mở thừa và `Security Header` |
 | **Giám sát Phishing Thương hiệu** | `dnstwist`, `crt.sh`, `urlscan.io`, `OpenPhish`, `phishing_monitor.py` | Mỗi `15 phút` với `CT log`; hàng ngày với `dnstwist` | Cảnh báo `Risk Score >= 60` kèm mốc thời gian `UTC` |
 
@@ -65,7 +65,7 @@ Mô hình trên Hình 1 kết hợp thu thập định kỳ, so sánh biến đ�
 
 ## 4. Vận hành Kiểm tra Định kỳ và Ví dụ Tính `KPI` Cuối tháng
 
-Trong vận hành thực tế, doanh nghiệp thiết lập tập tài sản gốc ở chu kỳ đầu tiên (`baseline.json`), sau đó để `platform/` quét định kỳ so sánh sai khác (`Diff`) nhằm phát hiện kịp thời các `port` mở thừa, tên miền mới hoặc bí mật lộ lọt.
+Trong vận hành thực tế, doanh nghiệp thiết lập tập tài sản gốc ở chu kỳ đầu tiên (`baseline.json`), sau đó để `platform/` quét định kỳ so sánh sai khác (`Diff`) nhằm phát hiện kịp thời các `port` mở thừa, tên miền mới hoặc bí mật rò rỉ.
 
 ### 4.1. Ví dụ bảng tổng hợp `KPI` cuối tháng tại một doanh nghiệp mẫu
 
@@ -83,6 +83,6 @@ Dựa trên giả lập `01` tháng vận hành tại một doanh nghiệp thư�
 
 ## 5. Lộ trình Triển khai Cho Doanh nghiệp Theo `3` Giai đoạn
 
-1. **Giai đoạn 1 (`Tháng 1` — Kiểm kê và Thiết lập Tập tài sản gốc):** Áp dụng `ROE` và biểu mẫu tại `deliverables/bieu-mau/`, chạy `platform/` thiết lập tập tài sản gốc và xử lý ngay các `port` thừa, bí mật lộ lọt và `metadata`.
+1. **Giai đoạn 1 (`Tháng 1` — Kiểm kê và Thiết lập Tập tài sản gốc):** Áp dụng `ROE` và biểu mẫu tại `deliverables/bieu-mau/`, chạy `platform/` thiết lập tập tài sản gốc và xử lý ngay các `port` thừa, bí mật rò rỉ và `metadata`.
 2. **Giai đoạn 2 (`Tháng 2` — Tự động hóa và Kết nối Cảnh báo):** Kích hoạt lịch chạy định kỳ trên `platform/`, kết nối cảnh báo `JSON`/`Webhook` vào kênh trực vận hành hoặc `SIEM`/`SOAR`.
 3. **Giai đoạn 3 (`Tháng 3 trở đi` — Tối ưu `KPI`):** Theo dõi bảng `07` chỉ số `KPI` hàng tháng, tinh chỉnh trọng số `Risk Score` để giảm `False Positive Rate` và chuẩn hóa quy trình gỡ bỏ tên miền giả mạo.

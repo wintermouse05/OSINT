@@ -15,7 +15,7 @@
 | Phân loại chia sẻ (`TLP`) | `TLP:GREEN` |
 | Tham chiếu `ROE` | `deliverables/pham-vi-roe/roe-va-pham-vi.md` (Mục `3.2`) |
 
-## 2. Tóm tắt Điều hành
+## 2. Tóm tắt kết quả
 
 - **Bối cảnh và mục tiêu:** Đánh giá External Attack Surface (`EASM`) trên tên miền `osint-lab-cs2.tech` và máy chủ `203.0.113.10` bằng công cụ thụ động và kiểm tra trạng thái sống.
 - **Kết quả chính:** Tổng hợp `06` `subdomain` không trùng (`Union`), gồm `04` `subdomain` web sống, `01` `mail.` chỉ có DNS và `01` `old-test.` đã chết trên `crt.sh`; `Overlap` giữa `subfinder` và `crt.sh` đạt `80%`; phát hiện `04` `port` mở gồm `port` thừa `8080`, `X-Powered-By: PHP/8.2.10`, thiếu `Security Header` và `metadata` PDF chứa tác giả cùng tọa độ GPS giả.

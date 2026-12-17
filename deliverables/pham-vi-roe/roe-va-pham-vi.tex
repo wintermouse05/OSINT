@@ -1,0 +1,330 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[fontsize=13pt]{fontsize}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.88]
+
+\usepackage{amsmath,amssymb}
+\usepackage[top=2.0cm, bottom=2.0cm, left=2.2cm, right=2.0cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\raggedbottom
+
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\setlist{nosep, parsep=0pt, topsep=2pt, partopsep=0pt, itemsep=1pt}
+\emergencystretch=1.8em
+
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+
+\usepackage{caption}
+\captionsetup{
+  font={small,stretch=1.15},
+  labelfont=bf,
+  justification=centering
+}
+\captionsetup[table]{position=top, skip=6pt}
+\captionsetup[figure]{position=bottom, skip=6pt}
+
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{14pt}{18pt}\selectfont}
+  {\thesection.}
+  {0.6em}
+  {}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{13pt}{17pt}\selectfont}
+  {\thesubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\thepage}
+
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\parindent}{1.0cm}
+\setlength{\parskip}{2pt}
+
+\begin{document}
+
+\begin{center}
+  {\lineskiplimit=-5pt
+   \fontsize{15pt}{20pt}\selectfont\bfseries QUY TẮC PHẠM VI THỰC NGHIỆM ROE VÀ CAM KẾT AN TOÀN OSINT\par}
+\end{center}
+\vspace{4pt}
+
+\needspace{2\baselineskip}
+\section{Cơ sở pháp lý, thông tin chung và nguyên tắc miễn trừ}
+
+Tài liệu này quy định Quy tắc Phạm vi Thực nghiệm (\texttt{ROE}) và cam kết tuân thủ pháp lý cho hoạt động thu thập thông tin nguồn mở thuộc \textbf{Đề cương Thực tập Dự án Tốt nghiệp} tại \textbf{Khoa Công nghệ Thông tin, Trường Đại học Khoa học Tự nhiên}. Mọi kịch bản chỉ thực hiện trên hạ tầng do nhóm tự sở hữu hoặc qua truy vấn thụ động từ dữ liệu công khai hợp pháp, tuân thủ Luật An ninh mạng 2018 và Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân. Thông tin chung được tổng hợp tại Bảng~\ref{tab:roe_info}.
+
+{\setstretch{1.15}
+\begin{longtable}{|L{4.6cm}|L{11.1cm}|}
+\caption{Thông tin chung và chuẩn vận hành của đề tài.} \label{tab:roe_info} \\
+\hline
+\centering\textbf{Thuộc tính} & \centering\arraybackslash\textbf{Nội dung quy định} \\
+\hline
+\endfirsthead
+\hline
+\centering\textbf{Thuộc tính} & \centering\arraybackslash\textbf{Nội dung quy định} \\
+\hline
+\endhead
+Đề tài & Nghiên cứu bộ công cụ OSINT: các kỹ thuật thu thập và phân tích thông tin nguồn mở phục vụ điều tra và phòng thủ an ninh mạng \\
+\hline
+Thời gian thực hiện & Từ tháng 09/2026 đến tháng 03/2027 \\
+\hline
+Giảng viên hướng dẫn & ThS. Đỗ Hoàng Cường, ThS. Huỳnh Thụy Bảo Trân \\
+\hline
+Nhóm sinh viên thực hiện & Nguyễn Phan Hùng Linh (23127081), Đỗ Duy Đông (23127171), Lương Văn Dũng (23127353), Trần Hữu Nghĩa (23127437) \\
+\hline
+Môi trường vận hành & Kali Linux VM định tuyến qua Whonix Gateway và Proton VPN trên máy Host \\
+\hline
+Chuẩn lưu trữ \texttt{log} và toàn vẹn & Múi giờ \texttt{UTC} theo chuẩn \texttt{ISO 8601} kèm kiểm chứng \texttt{hash SHA-256} \\
+\hline
+\end{longtable}}
+
+\noindent\textbf{Nguyên tắc giới hạn chung:} Nhóm thực hiện không vượt cơ chế xác thực hoặc tường trả phí, không gửi lưu lượng gây quá tải dịch vụ, và không thu thập, lưu trữ hoặc phát tán dữ liệu cá nhân thật của tổ chức, cá nhân bên ngoài.
+
+\needspace{2\baselineskip}
+\section{Ma trận kỹ thuật, giới hạn tốc độ và chính sách che thông tin}
+
+\subsection{Phân cấp kỹ thuật được phép và giới hạn truy vấn}
+
+Phân cấp kỹ thuật và giới hạn tốc độ truy vấn áp dụng cho toàn bộ quá trình thực nghiệm được quy định tại Bảng~\ref{tab:roe_tech}.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{|C{3.5cm}|L{5.6cm}|L{6.4cm}|}
+\caption{Phân cấp kỹ thuật thu thập được phép và giới hạn thực thi.} \label{tab:roe_tech} \\
+\hline
+\textbf{Phân nhóm kỹ thuật} & \centering\textbf{Công cụ áp dụng} & \centering\arraybackslash\textbf{Điều kiện và giới hạn thực thi} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Phân nhóm kỹ thuật} & \centering\textbf{Công cụ áp dụng} & \centering\arraybackslash\textbf{Điều kiện và giới hạn thực thi} \\
+\hline
+\endhead
+\textbf{Thu thập thụ động} & \texttt{crt.sh}, \texttt{shodan}, \texttt{whois}, \texttt{dig}, \texttt{subfinder}, \texttt{amass -passive}, \texttt{urlscan.io}, \texttt{OpenPhish}, \texttt{VirusTotal}, \texttt{ipinfo.io} & Chỉ đọc dữ liệu đã lập chỉ mục công khai; giữ mức truy vấn $\le 4$ requests/phút qua \texttt{sleep 16} đối với API miễn phí \texttt{VirusTotal} \\
+\hline
+\textbf{Thu thập bán chủ động có kiểm soát} & \texttt{httpx-toolkit}, \texttt{curl}, \texttt{exiftool} & Chỉ gửi yêu cầu \texttt{HTTP GET} hoặc \texttt{HEAD} tới tên miền và địa chỉ IP do chính nhóm sở hữu ở Case Study 2 \\
+\hline
+\textbf{Kỹ thuật ngoài phạm vi} & \texttt{nmap}, \texttt{masscan}, \texttt{nuclei}, \texttt{hydra}, \texttt{sqlmap} & Không sử dụng lên máy chủ bên ngoài hoặc dải IP lân cận của nhà cung cấp đám mây \\
+\hline
+\end{longtable}}
+
+\subsection{Danh mục thông tin cần che trước khi lưu trữ}
+
+Trước khi đưa ảnh chụp màn hình hoặc tệp đầu ra vào thư mục \texttt{data/}, người thực hiện kiểm tra và che 05 nhóm thông tin sau:
+\begin{enumerate}[leftmargin=1.1cm]
+  \item Địa chỉ email đăng nhập cá nhân, số điện thoại và mã khách hàng trên \texttt{tenten.vn}, \texttt{ProtonMail}, \texttt{Pastebin}, \texttt{GitHub}.
+  \item Chi tiết thanh toán, số thẻ và hóa đơn mua tên miền hoặc thuê Cloud VM.
+  \item Khóa \texttt{API} bí mật (\texttt{VT\_\allowbreak API\_\allowbreak KEY}, \texttt{Shodan API Key}, \texttt{DuckDNS Token}), mật khẩu và \texttt{SSH private key}.
+  \item Địa chỉ IP thật của máy Host Windows 11 hoặc thông tin mạng nội bộ cá nhân.
+  \item Tên tài khoản hệ điều hành cá nhân xuất hiện trên đường dẫn thư mục.
+\end{enumerate}
+
+\needspace{2\baselineskip}
+\section{Hồ sơ phạm vi và cam kết riêng cho từng Case Study}
+
+\subsection{Case Study 1 --- Điều tra rò rỉ dữ liệu giả lập}
+
+Phạm vi tài sản, công cụ và quy trình thu hồi sau thực nghiệm cho Case Study 1 được quy định tại Bảng~\ref{tab:roe_cs1}.
+
+{\setstretch{1.15}
+\begin{longtable}{|L{4.2cm}|L{11.5cm}|}
+\caption{Hồ sơ phạm vi và cam kết cho Case Study 1.} \label{tab:roe_cs1} \\
+\hline
+\centering\textbf{Hạng mục} & \centering\arraybackslash\textbf{Quy định áp dụng cho Case Study 1} \\
+\hline
+\endfirsthead
+\hline
+\centering\textbf{Hạng mục} & \centering\arraybackslash\textbf{Quy định áp dụng cho Case Study 1} \\
+\hline
+\endhead
+\textbf{Tài sản trong phạm vi} & Hộp thư \texttt{osintlab123@protonmail.com}, tài khoản \texttt{osinlab353} trên Pastebin, GitHub Gist lab, tên miền \texttt{osint-lab.\allowbreak duckdns.org} và \texttt{DNS Canarytoken} \\
+\hline
+\textbf{Công cụ được phép} & \texttt{dig}, \texttt{git}, \texttt{gitleaks}, \texttt{scan\_\allowbreak lab.py} (DuckDuckGo), \texttt{sherlock}, \texttt{Canarytokens Portal} \\
+\hline
+\textbf{Hành vi ngoài phạm vi} & Không thử đăng nhập hoặc kiểm tra mật khẩu trên 42 tài khoản trùng tên ngoài lab do \texttt{Sherlock} trả về; không đưa khóa thật vào tệp \texttt{.env} mồi \\
+\hline
+\textbf{Thu hồi sau thực nghiệm} & Sau khi đóng gói \texttt{evidence.sha256}, vô hiệu hóa \texttt{DNS Canarytoken} và lưu bản sao chưa che riêng tại \texttt{\_local/\allowbreak raw\_\allowbreak unredacted/} \\
+\hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+\subsection{Case Study 2 --- Đánh giá bề mặt tấn công bên ngoài (\texttt{External Attack Surface})}
+
+Phạm vi tài sản, công cụ và quy trình thu hồi sau thực nghiệm cho Case Study 2 được quy định tại Bảng~\ref{tab:roe_cs2}.
+
+{\setstretch{1.15}
+\begin{longtable}{|L{4.2cm}|L{11.5cm}|}
+\caption{Hồ sơ phạm vi và cam kết cho Case Study 2.} \label{tab:roe_cs2} \\
+\hline
+\centering\textbf{Hạng mục} & \centering\arraybackslash\textbf{Quy định áp dụng cho Case Study 2} \\
+\hline
+\endfirsthead
+\hline
+\centering\textbf{Hạng mục} & \centering\arraybackslash\textbf{Quy định áp dụng cho Case Study 2} \\
+\hline
+\endhead
+\textbf{Tài sản trong phạm vi} & Tên miền tự sở hữu \texttt{osint-lab-cs2.tech} đăng ký tại \texttt{tenten.vn} và Cloud VM \texttt{203.0.113.10} mở 04 \texttt{port} gồm \texttt{22}, \texttt{80}, \texttt{443}, \texttt{8080} \\
+\hline
+\textbf{Công cụ được phép} & \texttt{subfinder}, \texttt{amass -passive}, \texttt{crt.sh}, \texttt{dig}, \texttt{whois}, \texttt{httpx-toolkit}, \texttt{curl}, \texttt{URLScan}, \texttt{BuiltWith}, \texttt{shodan}, \texttt{exiftool} \\
+\hline
+\textbf{Hành vi ngoài phạm vi} & Không quét lan sang các IP khác cùng subnet trên AWS hoặc GCP; không nhúng tên thật hoặc tọa độ địa lý thật vào \texttt{company\_\allowbreak profile.pdf} \\
+\hline
+\textbf{Thu hồi sau thực nghiệm} & Tắt Cloud VM và đóng \texttt{port} thử nghiệm \texttt{8080} sau khi hoàn tất thu thập và đối chiếu \texttt{Shodan} \\
+\hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+\subsection{Case Study 3 --- Giám sát phát hiện chiến dịch \texttt{phishing}}
+
+Phạm vi tài sản, công cụ và quy trình thu hồi sau thực nghiệm cho Case Study 3 được quy định tại Bảng~\ref{tab:roe_cs3}.
+
+{\setstretch{1.15}
+\begin{longtable}{|L{4.2cm}|L{11.5cm}|}
+\caption{Hồ sơ phạm vi và cam kết cho Case Study 3.} \label{tab:roe_cs3} \\
+\hline
+\centering\textbf{Hạng mục} & \centering\arraybackslash\textbf{Quy định áp dụng cho Case Study 3} \\
+\hline
+\endfirsthead
+\hline
+\centering\textbf{Hạng mục} & \centering\arraybackslash\textbf{Quy định áp dụng cho Case Study 3} \\
+\hline
+\endhead
+\textbf{Tài sản trong phạm vi} & Dữ liệu công khai xoay quanh thương hiệu mục tiêu \texttt{paypal.com} trên \texttt{dnstwist}, \texttt{crt.sh}, \texttt{urlscan.io}, \texttt{OpenPhish}, \texttt{VirusTotal}, \texttt{whois}, \texttt{dig}, \texttt{ipinfo.io}, \texttt{shodan} \\
+\hline
+\textbf{Công cụ được phép} & Toàn bộ công cụ truy vấn thụ động nêu trên và kịch bản \texttt{phishing\_\allowbreak monitor.py} \\
+\hline
+\textbf{Hành vi ngoài phạm vi} & Không tự dựng trang giả mạo; không truy cập trực tiếp URL nghi ngờ bằng trình duyệt thường mà chỉ xem qua sandbox \texttt{urlscan.io}; không quét chủ động IP bên ngoài \\
+\hline
+\textbf{Thu hồi sau thực nghiệm} & Đóng phiên terminal chứa biến môi trường \texttt{VT\_\allowbreak API\_\allowbreak KEY}, khôi phục \texttt{Container CS3} và máy ảo về snapshot \texttt{clean-baseline} \\
+\hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+\section{Phân cấp sự cố, dừng khẩn cấp và kênh báo cáo}
+
+Quy trình phân cấp sự cố và xử lý khẩn cấp trong quá trình thực nghiệm được minh họa trên Hình~\ref{fig:roe_incident}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=1.0cm and 0.5cm,
+  box/.style={rectangle, draw=black!75, rounded corners=3pt, fill=black!3, text width=4.6cm, align=center, font=\small, inner sep=6pt},
+  dec/.style={diamond, aspect=2.2, draw=black!75, fill=black!6, align=center, font=\small, inner sep=3pt},
+  arr/.style={->, >=Stealth, thick}
+]
+  \node[box, text width=7.2cm] (e0) {Phát hiện bất thường khi chạy thực nghiệm};
+  \node[dec, below=0.8cm of e0] (e1) {Phân loại cấp độ sự cố};
+  \node[box, below=1.4cm of e1] (a2) {\textbf{Cấp 2:} Dừng tiến trình, ngắt mạng Kali VM và báo GVHD trong 30 phút};
+  \node[box, left=0.5cm of a2] (a1) {\textbf{Cấp 1:} Tạm dừng 16--60 giây, đổi nguồn hoặc ghi \texttt{log} phiên};
+  \node[box, right=0.5cm of a2] (a3) {\textbf{Cấp 3:} Đóng tường lửa, thu hồi VM và báo GVHD trong 2 giờ};
+
+  \draw[arr] (e0) -- (e1);
+  \draw[arr] (e1.west) -| node[above, pos=0.25, font=\footnotesize] {Lỗi API 429 / timeout} (a1.north);
+  \draw[arr] (e1.south) -- node[right, font=\footnotesize] {Lệch phạm vi / lộ PII} (a2.north);
+  \draw[arr] (e1.east) -| node[above, pos=0.25, font=\footnotesize] {Truy cập lạ VM CS2} (a3.north);
+\end{tikzpicture}
+\caption{Lưu đồ phân cấp sự cố và quy trình xử lý khẩn cấp trong quá trình thực nghiệm.}
+\label{fig:roe_incident}
+\end{figure}
+
+Lưu đồ trên Hình~\ref{fig:roe_incident} phân tách ba mức phản ứng tương ứng với mức độ rủi ro kỹ thuật và pháp lý, bảo đảm mọi sự cố vượt phạm vi hoặc nghi ngờ rò rỉ thông tin đều được ngắt kết nối ngay lập tức và báo cáo kịp thời. Chi tiết thời hạn báo cáo và đầu mối xử lý được nêu tại Bảng~\ref{tab:roe_incident}.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{|C{1.8cm}|L{5.6cm}|C{2.6cm}|L{5.4cm}|}
+\caption{Chi tiết phân cấp sự cố, thời hạn báo cáo và đầu mối xử lý.} \label{tab:roe_incident} \\
+\hline
+\textbf{Cấp độ} & \centering\textbf{Tình huống điển hình} & \textbf{Thời hạn} & \centering\arraybackslash\textbf{Đầu mối tiếp nhận và xử lý} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Cấp độ} & \centering\textbf{Tình huống điển hình} & \textbf{Thời hạn} & \centering\arraybackslash\textbf{Đầu mối tiếp nhận và xử lý} \\
+\hline
+\endhead
+\textbf{Cấp 1} & Máy chủ \texttt{crt.sh} trả lỗi \texttt{502} hoặc \texttt{VirusTotal} báo \texttt{429} & Ghi vào \texttt{log} phiên & Tăng thời gian chờ \texttt{sleep}, không gửi lặp liên tục \\
+\hline
+\textbf{Cấp 2} & Phát hiện lệnh chạy ngoài danh sách trong phạm vi hoặc ảnh chứa thông tin cá nhân chưa che & $\le 30$ phút & Dừng công cụ, ngắt mạng Kali VM, báo nhóm trưởng và giảng viên hướng dẫn \\
+\hline
+\textbf{Cấp 3} & Phát hiện truy cập lạ hoặc khai thác nhắm vào Cloud VM Case Study 2 & $\le 2$ giờ & Đóng kết nối \texttt{Inbound TCP} trên tường lửa, tắt VM và lưu \texttt{log} \\
+\hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+\section{Bảng kiểm trước phiên và xác nhận cam kết}
+
+\subsection{Bảng kiểm trước mỗi phiên chạy lab}
+
+Các điều kiện an toàn bắt buộc phải được rà soát theo Bảng~\ref{tab:roe_precheck} trước khi khởi chạy bất kỳ kịch bản nào.
+
+{\setstretch{1.15}
+\begin{longtable}{|C{1.3cm}|L{12.0cm}|C{2.0cm}|}
+\caption{Danh mục kiểm tra an toàn bắt buộc trước mỗi phiên chạy lab.} \label{tab:roe_precheck} \\
+\hline
+\textbf{STT} & \centering\textbf{Hạng mục kiểm tra trước khi thực thi} & \textbf{Xác nhận} \\
+\hline
+\endfirsthead
+\hline
+\textbf{STT} & \centering\textbf{Hạng mục kiểm tra trước khi thực thi} & \textbf{Xác nhận} \\
+\hline
+\endhead
+\texttt{01} & Máy Host đã bật Proton VPN giao thức \texttt{WireGuard} và kích hoạt \texttt{Kill Switch} & $\boxtimes$ \\
+\hline
+\texttt{02} & Whonix Gateway và Kali Linux VM đã khôi phục về snapshot \texttt{clean-baseline} & $\boxtimes$ \\
+\hline
+\texttt{03} & Trình duyệt Firefox ESR sử dụng đúng \texttt{Container} riêng cho Case Study và đã tắt WebRTC & $\boxtimes$ \\
+\hline
+\texttt{04} & Đồng hồ ghi \texttt{log} sử dụng chuẩn \texttt{UTC} qua lệnh \texttt{date -u} & $\boxtimes$ \\
+\hline
+\texttt{05} & Hồ sơ phạm vi tại mục 3 của Case Study tương ứng đã được kiểm tra và khớp mục tiêu & $\boxtimes$ \\
+\hline
+\texttt{06} & Không lưu cứng khóa \texttt{API} trong mã nguồn; đã chuẩn bị lệnh \texttt{sha256sum} đóng gói cuối phiên & $\boxtimes$ \\
+\hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+\subsection{Xác nhận cam kết thực hiện theo từng Case Study}
+
+Nhóm sinh viên gồm Nguyễn Phan Hùng Linh, Đỗ Duy Đông, Lương Văn Dũng và Trần Hữu Nghĩa cam kết tuân thủ quy định về phạm vi, đạo đức nghiên cứu và bảo mật thông tin nêu trên trong suốt quá trình thực hiện dự án tốt nghiệp (Bảng~\ref{tab:roe_commit}).
+
+{\setstretch{1.15}\setlength{\tabcolsep}{4pt}
+\begin{longtable}{|C{2.1cm}|L{3.1cm}|C{2.7cm}|L{3.4cm}|L{3.7cm}|}
+\caption{Xác nhận trách nhiệm thực hiện theo từng Case Study.} \label{tab:roe_commit} \\
+\hline
+\textbf{Case Study} & \centering\textbf{Thành viên phụ trách} & \textbf{Thời gian (UTC)} & \centering\textbf{Bằng chứng sở hữu / phạm vi} & \centering\arraybackslash\textbf{Trạng thái xác nhận} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Case Study} & \centering\textbf{Thành viên phụ trách} & \textbf{Thời gian (UTC)} & \centering\textbf{Bằng chứng sở hữu / phạm vi} & \centering\arraybackslash\textbf{Trạng thái xác nhận} \\
+\hline
+\endhead
+\textbf{Case Study 1} & Nguyễn Phan Hùng Linh, Lương Văn Dũng & \texttt{2026-11-01} đến \texttt{2026-11-11} & Tài khoản lab và tên miền \texttt{DuckDNS} riêng & Đã xác nhận (ThS. Đỗ Hoàng Cường, ThS. Huỳnh Thụy Bảo Trân) \\
+\hline
+\textbf{Case Study 2} & Đỗ Duy Đông, Trần Hữu Nghĩa & Ngày D đến Ngày D+7 & Tên miền tại \texttt{tenten.vn} và Cloud VM đã che thanh toán & Đã xác nhận (ThS. Đỗ Hoàng Cường, ThS. Huỳnh Thụy Bảo Trân) \\
+\hline
+\textbf{Case Study 3} & Đỗ Duy Đông, Nguyễn Phan Hùng Linh & Ngày D đến Ngày D+3 & Phạm vi thu thập thụ động theo mục 3.3 & Đã xác nhận (ThS. Đỗ Hoàng Cường, ThS. Huỳnh Thụy Bảo Trân) \\
+\hline
+\end{longtable}}
+
+\end{document}

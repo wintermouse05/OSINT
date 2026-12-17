@@ -1,0 +1,665 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[fontsize=13pt]{fontsize}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.88]
+
+\usepackage{amsmath,amssymb}
+\usepackage[top=2.0cm, bottom=2.0cm, left=2.2cm, right=2.0cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\raggedbottom
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\setlist{nosep, parsep=0pt, topsep=2pt, partopsep=0pt, itemsep=1pt}
+\emergencystretch=1.8em
+
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, shapes.symbols, fit, backgrounds, calc}
+\usepackage{listings}
+
+\usepackage{caption}
+\captionsetup{
+  font={small,stretch=1.15},
+  labelfont=bf,
+  justification=centering
+}
+\captionsetup[table]{position=top, skip=6pt}
+\captionsetup[figure]{position=bottom, skip=6pt}
+
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{14pt}{18pt}\selectfont}
+  {\thesection.}
+  {0.6em}
+  {}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\fontsize{13pt}{17pt}\selectfont}
+  {\thesubsection.}
+  {0.6em}
+  {}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\thepage}
+
+\definecolor{codebg}{RGB}{248, 249, 250}
+\definecolor{codeborder}{RGB}{208, 215, 222}
+\definecolor{codekw}{RGB}{0, 51, 153}
+\definecolor{codecomment}{RGB}{42, 122, 68}
+\definecolor{codestring}{RGB}{163, 21, 21}
+\definecolor{codenum}{RGB}{110, 118, 129}
+
+\lstset{
+  basicstyle=\ttfamily\fontsize{9.5pt}{11.5pt}\selectfont,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestring},
+  numberstyle=\tiny\color{codenum},
+  numbers=left,
+  numbersep=8pt,
+  stepnumber=1,
+  breaklines=true,
+  breakatwhitespace=true,
+  frame=single,
+  rulecolor=\color{codeborder},
+  backgroundcolor=\color{codebg},
+  xleftmargin=18pt,
+  xrightmargin=6pt,
+  aboveskip=5pt,
+  belowskip=5pt,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  tabsize=2,
+  literate=
+    {á}{{\'a}}1 {à}{{\`a}}1 {ả}{{\h{a}}}1 {ã}{{\~a}}1 {ạ}{{\d{a}}}1
+    {ă}{{\u{a}}}1 {ắ}{{\'{\u{a}}}}1 {ằ}{{\`{\u{a}}}}1 {ẳ}{{\h{\u{a}}}}1 {ẵ}{{\~{\u{a}}}}1 {ặ}{{\d{\u{a}}}}1
+    {â}{{\^a}}1 {ấ}{{\'{\^a}}}1 {ầ}{{\`{\^a}}}1 {ẩ}{{\h{\^a}}}1 {ẫ}{{\~{\^a}}}1 {ậ}{{\d{\^a}}}1
+    {é}{{\'e}}1 {è}{{\`e}}1 {ẻ}{{\h{e}}}1 {ẽ}{{\~e}}1 {ẹ}{{\d{e}}}1
+    {ê}{{\^e}}1 {ế}{{\'{\^e}}}1 {ề}{{\`{\^e}}}1 {ể}{{\h{\^e}}}1 {ễ}{{\~{\^e}}}1 {ệ}{{\d{\^e}}}1
+    {í}{{\'i}}1 {ì}{{\`i}}1 {ỉ}{{\h{i}}}1 {ĩ}{{\~i}}1 {ị}{{\d{i}}}1
+    {ó}{{\'o}}1 {ò}{{\`o}}1 {ỏ}{{\h{o}}}1 {õ}{{\~o}}1 {ọ}{{\d{o}}}1
+    {ô}{{\^o}}1 {ố}{{\'{\^o}}}1 {ồ}{{\`{\^o}}}1 {ổ}{{\h{\^o}}}1 {ỗ}{{\~{\^o}}}1 {ộ}{{\d{\^o}}}1
+    {ơ}{{\ohorn}}1 {ớ}{{\'{\ohorn}}}1 {ờ}{{\`{\ohorn}}}1 {ở}{{\h{\ohorn}}}1 {ỡ}{{\~{\ohorn}}}1 {ợ}{{\d{\ohorn}}}1
+    {ú}{{\'u}}1 {ù}{{\`u}}1 {ủ}{{\h{u}}}1 {ũ}{{\~u}}1 {ụ}{{\d{u}}}1
+    {ư}{{\uhorn}}1 {ứ}{{\'{\uhorn}}}1 {ừ}{{\`{\uhorn}}}1 {ử}{{\h{\uhorn}}}1 {ữ}{{\~{\uhorn}}}1 {ự}{{\d{\uhorn}}}1
+    {ý}{{\'y}}1 {ỳ}{{\`y}}1 {ỷ}{{\h{y}}}1 {ỹ}{{\~y}}1 {ỵ}{{\d{y}}}1
+    {đ}{{\dj}}1 {Đ}{{\DJ}}1
+}
+
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\parindent}{1.0cm}
+\setlength{\parskip}{2pt}
+
+\newcommand{\labfig}[4][0.92\textwidth]{%
+  \begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
+    \fbox{\includegraphics[width=#1,height=0.27\textheight,keepaspectratio]{#2}}%
+    \caption{#3}
+    \label{#4}
+  \end{figure}%
+}
+
+\begin{document}
+
+\begin{center}
+  {\lineskiplimit=-5pt
+   \fontsize{15pt}{20pt}\selectfont\bfseries HƯỚNG DẪN XÂY DỰNG VÀ VẬN HÀNH PHÒNG LAB OSINT\par}
+\end{center}
+\vspace{4pt}
+
+Bảng~\ref{tab:lab_env} tổng hợp thông số môi trường chuẩn và trạng thái kiểm chứng của phòng lab thực nghiệm.
+
+{\setstretch{1.15}
+\begin{longtable}{|L{4.8cm}|L{10.9cm}|}
+\caption{Thông số môi trường và trạng thái kiểm chứng phòng lab OSINT.} \label{tab:lab_env} \\
+\hline
+\centering\textbf{Thuộc tính} & \centering\arraybackslash\textbf{Thông số áp dụng} \\
+\hline
+\endfirsthead
+\hline
+\centering\textbf{Thuộc tính} & \centering\arraybackslash\textbf{Thông số áp dụng} \\
+\hline
+\endhead
+Phiên bản tài liệu & \texttt{2.0} \\
+\hline
+Phần cứng Host kiểm chứng & Windows 11 64-bit, Intel Core i5-13500H, \texttt{16 GB RAM}, ổ \texttt{SSD NVMe} \\
+\hline
+Phần mềm nền tảng & Oracle VirtualBox \texttt{7.2.22}, Proton VPN \texttt{5.1.10}, Whonix-CLI \texttt{18.2.4.3}, Kali Linux \texttt{2026.3} \\
+\hline
+Phân vùng lưu trữ VM & Thư mục \texttt{<VM\_\allowbreak STORAGE\_\allowbreak DIR>/} trên phân vùng dữ liệu tách biệt, tối thiểu \texttt{80 GB} trống \\
+\hline
+Tài liệu phạm vi đối chiếu & \texttt{deliverables/\allowbreak pham-vi-roe/\allowbreak roe-va-pham-vi.md} \\
+\hline
+Trạng thái kiểm chứng & Đã kiểm chứng toàn vẹn bộ cài, chống rò rỉ DNS/WebRTC và đóng băng snapshot \texttt{clean-baseline} \\
+\hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+\section{Mục tiêu và yêu cầu kỹ thuật}
+
+Phòng lab OSINT được thiết kế nhằm tách biệt hoàn toàn hoạt động thu thập thông tin nguồn mở khỏi máy chủ vật lý, tuân thủ khung phạm vi thực nghiệm \texttt{ROE} của đề tài và đáp ứng bốn yêu cầu kỹ thuật cốt lõi:
+
+\begin{enumerate}[leftmargin=1.1cm]
+  \item \textbf{Cô lập:} Tách biệt máy ảo thực thi công cụ khỏi hệ điều hành Host, vô hiệu hóa các kênh trao đổi trực tiếp nhằm ngăn chặn rò rỉ dữ liệu cục bộ và lây nhiễm chéo.
+  \item \textbf{Ẩn danh:} Che giấu địa chỉ IP thực và thông tin định danh thông qua định tuyến kép giữa VPN trên Host và mạng Tor bắt buộc ở tầng ảo hóa, hạn chế rủi ro footprinting ngược.
+  \item \textbf{Tái lập:} Khôi phục toàn bộ máy ảo về trạng thái sạch ban đầu thông qua snapshot \texttt{clean-baseline} trước mỗi kịch bản điều tra mới.
+  \item \textbf{Toàn vẹn dữ liệu:} Lưu trữ dữ liệu thô theo cấu trúc thư mục cố định, đồng bộ dấu thời gian chuẩn \texttt{UTC}, ghi nhật trình điều tra và tính mã băm \texttt{SHA-256} ngay sau khi thu thập để bảo đảm chuỗi bằng chứng.
+\end{enumerate}
+
+\needspace{2\baselineskip}
+\section{Cấu hình hệ thống và nguồn cài đặt}
+
+\subsection{Thành phần phần cứng và phần mềm}
+
+Hệ thống sử dụng mô hình hai máy ảo gồm \textbf{Whonix Gateway} làm bộ định tuyến Tor bắt buộc và \textbf{Kali Linux} làm máy trạm thực thi công cụ, vận hành trên nền đường hầm \textbf{Proton VPN} của máy Host. Bảng~\ref{tab:lab_res} quy định thông số tài nguyên và vị trí lưu trữ cho từng thành phần.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{|L{3.2cm}|L{4.2cm}|L{4.2cm}|L{3.7cm}|}
+\caption{Thành phần phần cứng, phần mềm và phân bổ tài nguyên phòng lab.} \label{tab:lab_res} \\
+\hline
+\centering\textbf{Thành phần} & \centering\textbf{Phiên bản và tài nguyên} & \centering\textbf{Yêu cầu vận hành} & \centering\arraybackslash\textbf{Vị trí lưu trữ} \\
+\hline
+\endfirsthead
+\hline
+\centering\textbf{Thành phần} & \centering\textbf{Phiên bản và tài nguyên} & \centering\textbf{Yêu cầu vận hành} & \centering\arraybackslash\textbf{Vị trí lưu trữ} \\
+\hline
+\endhead
+Hệ điều hành Host & Windows 11 64-bit, CPU hỗ trợ \texttt{VT-x} hoặc \texttt{AMD-V}, tối thiểu \texttt{16 GB RAM}, \texttt{80 GB} trống & Chạy trình ảo hóa và lưu gói bằng chứng & Hệ thống vật lý \\
+\hline
+Phần mềm ảo hóa & Oracle VirtualBox \texttt{7.2.22} & Quản lý máy ảo, mạng nội bộ và snapshot & \texttt{<VM\_\allowbreak STORAGE\_\allowbreak DIR>/} \\
+\hline
+Mạng ẩn danh Host & Proton VPN \texttt{5.1.10} & Bật kết nối \texttt{WireGuard} và \texttt{Kill Switch} trước khi mở VM & Hệ thống Host \\
+\hline
+Cổng định tuyến Tor & \texttt{Whonix-\allowbreak Gateway-\allowbreak CLI} \texttt{18.2.4.3}, \texttt{1280 MB RAM}, \texttt{1 vCPU} & Khởi động trước máy trạm Kali Linux & \texttt{<VM\_\allowbreak STORAGE\_\allowbreak DIR>/\allowbreak Whonix-\allowbreak Gateway-\allowbreak CLI/} \\
+\hline
+Máy trạm phân tích & \texttt{kali-\allowbreak linux-\allowbreak 2026.3-\allowbreak virtualbox-\allowbreak amd64}, \texttt{3584 MB RAM}, \texttt{2 vCPU}, \texttt{60 GB} đĩa động & Chỉ kết nối qua mạng nội bộ \texttt{Whonix} & \texttt{<VM\_\allowbreak STORAGE\_\allowbreak DIR>/\allowbreak Kali-OSINT/} \\
+\hline
+Trình duyệt & Firefox ESR tích hợp sẵn trên Kali Linux & Dùng Profile mặc định sạch kèm Container riêng & Máy trạm Kali Linux \\
+\hline
+\end{longtable}}
+
+Theo phân bổ tài nguyên tại Bảng~\ref{tab:lab_res}, tổng bộ nhớ cấp phát cho cặp máy ảo là \texttt{4864 MB}, chiếm khoảng \texttt{30,4\%} dung lượng \texttt{16 GB RAM} trên máy Host. Mức phân bổ này giúp vận hành ổn định đồng thời hai máy ảo cùng các công cụ thu thập mà vẫn giữ đủ tài nguyên cho hệ điều hành nền.
+
+\needspace{2\baselineskip}
+\subsection{Nguồn tải chính thức và kiểm tra toàn vẹn bộ cài}
+
+Mọi bộ cài đặt phải được tải trực tiếp từ trang chủ chính thức nêu tại Bảng~\ref{tab:lab_src} và đối chiếu mã băm \texttt{SHA-256} trước khi giải nén hoặc cài đặt nhằm loại trừ nguy cơ chỉnh sửa mã nguồn từ bên thứ ba.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{|L{3.2cm}|L{4.8cm}|L{7.4cm}|}
+\caption{Nguồn tải chính thức và gói cài đặt chuẩn.} \label{tab:lab_src} \\
+\hline
+\centering\textbf{Phần mềm} & \centering\textbf{Gói cài đặt chuẩn} & \centering\arraybackslash\textbf{Nguồn tải chính thức} \\
+\hline
+\endfirsthead
+\hline
+\centering\textbf{Phần mềm} & \centering\textbf{Gói cài đặt chuẩn} & \centering\arraybackslash\textbf{Nguồn tải chính thức} \\
+\hline
+\endhead
+Oracle VirtualBox & \texttt{VirtualBox-7.2.x-Win.exe} & \texttt{https://\allowbreak www.virtualbox.org/\allowbreak wiki/\allowbreak Downloads} \\
+\hline
+Proton VPN & \texttt{ProtonVPN\_win\_x64.exe} & \texttt{https://protonvpn.com/\allowbreak download} \\
+\hline
+Whonix Gateway & \texttt{Whonix-CLI-*.ova} & \texttt{https://www.whonix.org/\allowbreak wiki/VirtualBox/CLI} \\
+\hline
+Kali Linux VM & \texttt{kali-\allowbreak linux-*-\allowbreak virtualbox-\allowbreak amd64.7z} & \texttt{https://\allowbreak www.kali.org/\allowbreak get-kali/\allowbreak \#kali-virtual-machines} \\
+\hline
+\end{longtable}}
+
+Lệnh đối chiếu mã băm \texttt{SHA-256} trên PowerShell của Windows trước khi cài đặt:
+
+\begin{lstlisting}[language=bash]
+Get-FileHash .\<ten-tep-cai-dat> -Algorithm SHA256
+\end{lstlisting}
+
+\needspace{2\baselineskip}
+\subsection{Tài khoản mặc định và phím tắt điều khiển VirtualBox}
+
+Bảng~\ref{tab:lab_keys} ghi nhận thông tin đăng nhập mặc định của hai máy ảo và các phím tắt điều khiển thao tác trong VirtualBox.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{|L{3.8cm}|L{5.5cm}|L{6.1cm}|}
+\caption{Tài khoản mặc định và phím tắt điều khiển VirtualBox.} \label{tab:lab_keys} \\
+\hline
+\centering\textbf{Thành phần} & \centering\textbf{Thông tin đăng nhập / Phím tắt} & \centering\arraybackslash\textbf{Ghi chú vận hành} \\
+\hline
+\endfirsthead
+\hline
+\centering\textbf{Thành phần} & \centering\textbf{Thông tin đăng nhập / Phím tắt} & \centering\arraybackslash\textbf{Ghi chú vận hành} \\
+\hline
+\endhead
+\texttt{Whonix-Gateway-CLI} & Tài khoản \texttt{user}, không yêu cầu mật khẩu & Cập nhật gói bằng lệnh \texttt{upgrade-nonroot} \\
+\hline
+\texttt{kali-linux-2026.3} & Tài khoản \texttt{kali}, mật khẩu mặc định \texttt{kali} & Đổi mật khẩu bằng \texttt{passwd} sau khi khởi động lần đầu \\
+\hline
+Nhả chuột khỏi màn hình VM & Phím \texttt{Right Ctrl} bên phải bàn phím & Trả con trỏ và bàn phím về Host để thao tác hoặc chụp ảnh \\
+\hline
+Thoát toàn màn hình VM & Tổ hợp \texttt{Right Ctrl + F} & Đưa cửa sổ máy ảo về chế độ cửa sổ chuẩn \\
+\hline
+Mở thanh menu khi ẩn & Tổ hợp \texttt{Right Ctrl + Home} & Truy cập nhanh \texttt{Machine}, \texttt{View}, \texttt{Devices} của VirtualBox \\
+\hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+\section{Kiến trúc hệ thống lab}
+
+\subsection{Kiến trúc phân lớp thành phần}
+
+Hệ thống phòng lab được tổ chức theo mô hình phân lớp từ hạ tầng vật lý đến tầng ứng dụng nhằm cô lập từng ranh giới xử lý. Sơ đồ kiến trúc tổng thể được thể hiện trên Hình~\ref{fig:lab_layers}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  vm/.style={rectangle, draw=black!75, rounded corners=3pt, fill=white, inner sep=6pt, align=center, font=\footnotesize},
+  vmhdr/.style={rectangle, fill=black!12, draw=black!75, minimum height=0.52cm, font=\footnotesize\bfseries, align=center},
+  mod/.style={rectangle, draw=black!65, rounded corners=2pt, fill=black!4, inner sep=4pt, align=center, font=\scriptsize},
+  arr/.style={->, >=Stealth, thick, black!80}
+]
+  % Tang tren: Internet Cloud va Proton VPN
+  \node[cloud, cloud puffs=11, cloud puff arc=115, aspect=2.2, draw=black!75, fill=black!4, inner sep=4pt, font=\footnotesize\bfseries, align=center] (cloud) at (3.2, 6.9) {Internet công khai\\{\scriptsize (Mạng Tor 3 chặng)}};
+
+  \node[vm, fill=black!5, text width=5.6cm] (vpn) at (3.2, 4.15) {\textbf{Proton VPN 5.1.10}\\{\scriptsize Giao thức \texttt{WireGuard} + \texttt{Kill Switch}}};
+
+  % Hai may ao ben trong VirtualBox
+  \node[vm, text width=5.4cm, minimum height=2.5cm, align=left] (wg) at (-3.75, 1.0) {};
+  \node[vmhdr, minimum width=5.65cm, anchor=north] at (wg.north) {VM 1: Whonix-Gateway-CLI};
+  \node[align=center, font=\scriptsize] at ([yshift=-0.32cm]wg.center) {\texttt{1280 MB RAM, 1 vCPU}\\Adapter 1: \texttt{NAT}\\Adapter 2: \texttt{Internal Network (Whonix)}\\{\itshape Tor Transparent Proxy}};
+
+  \node[vm, text width=5.8cm, minimum height=2.5cm, align=left] (kali) at (3.85, 1.0) {};
+  \node[vmhdr, minimum width=6.05cm, anchor=north] at (kali.north) {VM 2: Kali Linux 2026.3};
+  \node[mod] (cli) at ([xshift=-1.4cm, yshift=-0.15cm]kali.center) {Công cụ\\OSINT CLI};
+  \node[mod] (ff) at ([xshift=1.4cm, yshift=-0.15cm]kali.center) {Firefox ESR\\(Container riêng)};
+  \node[font=\scriptsize] at ([yshift=-0.95cm]kali.center) {\texttt{3584 MB RAM, 2 vCPU} | Chỉ gắn \texttt{Whonix}};
+
+  % Khung VirtualBox bao hai VM
+  \begin{scope}[on background layer]
+    \node[draw=black!65, dashed, rounded corners=4pt, fill=black!2, fit=(wg)(kali), inner sep=12pt, inner ysep=18pt] (vbox) {};
+    \node[anchor=north west, font=\scriptsize\bfseries] at ([xshift=6pt, yshift=-2pt]vbox.north west) {Oracle VirtualBox 7.2.22 (NAT Engine)};
+    \node[draw=black!80, line width=0.8pt, rounded corners=5pt, fill=black!1, fit=(vpn)(vbox), inner sep=12pt, inner ysep=20pt] (host) {};
+    \node[anchor=north west, font=\footnotesize\bfseries] at ([xshift=6pt, yshift=-2pt]host.north west) {Máy Host Windows 11 (Intel Core i5-13500H, 16 GB RAM)};
+  \end{scope}
+
+  % Luong ket noi
+  \draw[arr] (kali.west) -- node[above, font=\scriptsize, align=center] {Internal Net\\\texttt{Whonix}} (wg.east);
+  \draw[arr] (wg.north) |- node[above, pos=0.72, font=\scriptsize] {VirtualBox NAT} (vpn.west);
+  \draw[arr] (vpn.north) -- node[right, pos=0.72, font=\scriptsize] {Đường hầm mã hóa} (cloud.south);
+\end{tikzpicture}
+\caption{Kiến trúc phân lớp sáu tầng của phòng lab OSINT.}
+\label{fig:lab_layers}
+\end{figure}
+
+Kiến trúc trên Hình~\ref{fig:lab_layers} tách biệt hoàn toàn môi trường thực thi khỏi máy chủ vật lý thông qua hai rào chắn mạng độc lập. Lớp máy trạm Kali Linux chỉ giao tiếp với mạng nội bộ \texttt{Whonix} do \texttt{Whonix-Gateway-CLI} quản lý, trong khi toàn bộ lưu lượng ra Internet của lớp ảo hóa lại tiếp tục đi qua đường hầm mã hóa của Proton VPN trên máy Host. Cách bố trí này bảo đảm dữ liệu thu thập và phiên duyệt web không bao giờ tiếp xúc trực tiếp với giao diện mạng vật lý.
+
+\needspace{2\baselineskip}
+\subsection{Luồng dữ liệu mạng và cơ chế chống rò rỉ}
+
+Cơ chế định tuyến và kiểm soát rò rỉ hai tầng vận hành theo luồng xử lý gói tin minh họa trên Hình~\ref{fig:lab_flow}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={rectangle, draw=black!75, rounded corners=3pt, fill=black!3, text width=5.6cm, align=center, font=\footnotesize, inner sep=5pt},
+  sbox/.style={rectangle, draw=black!75, rounded corners=3pt, fill=black!3, text width=4.2cm, align=center, font=\footnotesize, inner sep=5pt},
+  dec/.style={diamond, aspect=2.3, draw=black!75, fill=black!6, align=center, font=\footnotesize, inner sep=2pt},
+  arr/.style={->, >=Stealth, thick}
+]
+  \node[box, text width=8.5cm] (tools) {Công cụ OSINT và Firefox ESR trên Kali Linux (\texttt{10.152.152.11})};
+  \node[box, below=0.6cm of tools] (intnet) {Card Internal Network: \texttt{Whonix}};
+  \node[box, below=0.6cm of intnet] (wg) {Whonix Gateway (\texttt{10.152.152.10})};
+
+  \node[sbox] (tor) at ([xshift=-3.1cm, yshift=-1.95cm]wg.south) {Mạng Tor 3 chặng\\(Entry $\rightarrow$ Middle $\rightarrow$ Exit)};
+  \node[sbox] (drop) at ([xshift=3.1cm, yshift=-1.95cm]wg.south) {Tường lửa Whonix hủy gói tin (\texttt{DROP})};
+
+  \node[sbox, below=0.6cm of tor] (vnat) {VirtualBox NAT Engine};
+  \node[dec, below=0.6cm of vnat] (ks) {Proton VPN Kill Switch};
+  \node[sbox] (net) at ([xshift=-2.6cm, yshift=-1.45cm]ks.south) {Internet công khai};
+  \node[sbox] (blk) at ([xshift=2.6cm, yshift=-1.45cm]ks.south) {Ngắt toàn bộ lưu lượng, không lộ IP thật};
+
+  \draw[arr] (tools) -- node[right, font=\scriptsize] {Mọi gói tin TCP và DNS} (intnet);
+  \draw[arr] (intnet) -- (wg);
+  \draw[arr] (wg.south) -- ++(0,-0.4) -| node[left, pos=0.75, font=\scriptsize, align=right] {TCP: \texttt{TransPort 9040}\\DNS: \texttt{DNSPort 5300}} (tor.north);
+  \draw[arr] (wg.south) -- ++(0,-0.4) -| node[right, pos=0.75, font=\scriptsize, align=left] {UDP ngoài DNS\\và ICMP} (drop.north);
+  \draw[arr] (tor) -- (vnat);
+  \draw[arr] (vnat) -- (ks);
+  \draw[arr] (ks.west) -| node[left, pos=0.75, font=\scriptsize] {VPN ổn định} (net.north);
+  \draw[arr] (ks.east) -| node[right, pos=0.75, font=\scriptsize] {Mất kết nối} (blk.north);
+\end{tikzpicture}
+\caption{Luồng dữ liệu mạng và cơ chế chống rò rỉ hai tầng trong phòng lab.}
+\label{fig:lab_flow}
+\end{figure}
+
+Từ sơ đồ trên Hình~\ref{fig:lab_flow}, mọi gói tin phát sinh từ Kali Linux đều bị ép đi qua địa chỉ cổng \texttt{10.152.152.10} của Whonix Gateway. Tại đây, cơ chế proxy trong suốt chuyển tiếp lưu lượng TCP qua cổng \texttt{TransPort} (\texttt{9040}) và chuyển hướng mọi truy vấn phân giải tên miền qua cổng \texttt{DNSPort} (\texttt{5300}) của trình nền Tor, đồng thời tường lửa áp dụng luật \texttt{DROP} để hủy toàn bộ gói tin UDP ngoài chuẩn DNS và gói ICMP rò rỉ. Ở tầng ngoài trên máy Host, cơ chế \texttt{Kill Switch} của Proton VPN hoạt động theo nguyên tắc đóng hoàn toàn lưu lượng khi mất kết nối đường hầm \texttt{WireGuard}, loại bỏ rủi ro lộ địa chỉ IP thật từ một điểm lỗi đơn lẻ.
+
+\needspace{2\baselineskip}
+\section{Quy trình cài đặt và cấu hình}
+
+\subsection{Chuẩn bị phần mềm và lớp VPN trên Host}
+
+\begin{enumerate}[leftmargin=1.1cm]
+  \item Kích hoạt ảo hóa phần cứng \texttt{VT-x} đối với Intel hoặc \texttt{AMD-V} đối với AMD trong BIOS/UEFI và xác nhận trạng thái hỗ trợ ảo hóa trên Windows 11.
+  \item Cài đặt \textbf{Oracle VirtualBox 7.2.22} và thiết lập thư mục lưu máy ảo mặc định tại \texttt{<VM\_\allowbreak STORAGE\_\allowbreak DIR>/} trên phân vùng dữ liệu có ít nhất \texttt{80 GB} trống.
+  \item Cài đặt \textbf{Proton VPN 5.1.10}, đăng nhập tài khoản lab, bật \textbf{Kill Switch} và chọn giao thức \textbf{\texttt{WireGuard}}. Giao thức \texttt{OpenVPN} chỉ được sử dụng thay thế khi mạng cục bộ chặn lưu lượng UDP.
+\end{enumerate}
+
+\labfig{../../data/lab/01-protonvpn-killswitch.png}{Trạng thái kết nối Proton VPN và cấu hình Kill Switch trên Host.}{fig:lab_vpn}
+
+Hình~\ref{fig:lab_vpn} ghi nhận đường hầm \texttt{WireGuard (UDP)} kết nối máy chủ \texttt{JP-\allowbreak FREE\#30} (\texttt{149.88.\allowbreak 103.41}) ở trạng thái \texttt{Protected} cùng công tắc \texttt{Kill Switch} đang bật, bảo đảm ngắt lưu lượng ngay lập tức nếu đường hầm gián đoạn.
+
+\needspace{2\baselineskip}
+\subsection{Cài đặt và kiểm tra Whonix Gateway}
+
+\begin{enumerate}[leftmargin=1.1cm]
+  \item Nhập tệp \texttt{Whonix-\allowbreak CLI-\allowbreak 18.2.4.3.\allowbreak Intel\_\allowbreak AMD64.ova} vào VirtualBox tại \texttt{<VM\_\allowbreak STORAGE\_\allowbreak DIR>/\allowbreak Whonix-\allowbreak Gateway-\allowbreak CLI/}, xóa bỏ máy ảo \texttt{Whonix-\allowbreak Workstation-\allowbreak CLI} đi kèm để tiết kiệm dung lượng đĩa.
+  \item Cấu hình tài nguyên \texttt{Base Memory = 1280 MB}, \texttt{Processors = 1}; gắn \texttt{Adapter 1} chế độ \texttt{NAT} và \texttt{Adapter 2} chế độ \texttt{Internal Network} tên \texttt{Whonix}.
+  \item Khởi động \texttt{Whonix-Gateway-CLI}, đăng nhập tài khoản mặc định \texttt{user}, cập nhật hệ thống và kiểm tra mạch Tor bằng hai lệnh sau:
+\end{enumerate}
+
+\begin{lstlisting}[language=bash]
+upgrade-nonroot
+whonixcheck
+\end{lstlisting}
+
+\labfig[0.68\textwidth]{../../data/lab/02-whonix-gateway-check.png}{Kết quả kiểm tra kết nối Tor và trạng thái hệ thống bằng lệnh whonixcheck.}{fig:lab_whonix}
+
+Kết quả \texttt{whonixcheck} trên Hình~\ref{fig:lab_whonix} hiển thị \texttt{[INFO] [systemcheck] Connected to Tor.} và \texttt{No updates found via apt-get.}, không phát sinh cảnh báo hay lỗi, xác nhận trình nền Tor và proxy trong suốt đã sẵn sàng.
+
+\needspace{2\baselineskip}
+\subsection{Cài đặt Kali Linux và cô lập qua mạng nội bộ}
+
+\begin{enumerate}[leftmargin=1.1cm]
+  \item Giải nén \texttt{kali-\allowbreak linux-\allowbreak 2026.\allowbreak 3-\allowbreak virtualbox-\allowbreak amd64.7z} vào \texttt{<VM\_\allowbreak STORAGE\_\allowbreak DIR>/\allowbreak Kali-\allowbreak OSINT/} và đăng ký tệp \texttt{.vbox} vào VirtualBox.
+  \item Cấu hình \texttt{Base Memory = 3584 MB}, \texttt{Processors = 2}; đặt \texttt{Drag'n'Drop = Disabled}, để trống \texttt{Shared Folders} và đưa \texttt{Shared Clipboard} về \texttt{Disabled} trước khi chụp snapshot \texttt{clean-baseline}.
+  \item Chỉ bật \texttt{Adapter 1} ở chế độ \texttt{Internal Network} tên \texttt{Whonix}, sinh địa chỉ MAC ngẫu nhiên mới và không gắn card \texttt{NAT}. Tại thời điểm kiểm chứng trên Hình~\ref{fig:lab_kali}, địa chỉ MAC ảo hóa mẫu được cấp phát là \texttt{080027501486}.
+\end{enumerate}
+
+\labfig{../../data/lab/03-kali-vm-isolation.png}{Cấu hình Internal Network Whonix và thiết lập cô lập máy ảo Kali Linux.}{fig:lab_kali}
+
+Hình~\ref{fig:lab_kali} xác nhận \texttt{Adapter 1} của máy ảo Kali Linux chỉ gắn \texttt{Internal Network: Whonix} với địa chỉ MAC ảo hóa riêng và không có card \texttt{NAT}, ngăn lưu lượng đi thẳng ra mạng Host.
+
+\needspace{2\baselineskip}
+\subsection{Cấu hình định tuyến tĩnh, múi giờ UTC và kiểm tra rò rỉ}
+
+\begin{enumerate}[leftmargin=1.1cm]
+  \item Khởi động \texttt{Whonix-Gateway-CLI} trước, sau đó khởi động \texttt{kali-\allowbreak linux-\allowbreak 2026.3-\allowbreak virtualbox-\allowbreak amd64} và đổi mật khẩu mặc định bằng lệnh \texttt{passwd}.
+  \item Cấu hình địa chỉ IP tĩnh cho giao diện mạng \texttt{eth0} trên Kali Linux trỏ qua Whonix Gateway tại địa chỉ \texttt{10.152.152.10} và đồng bộ múi giờ hệ thống sang \texttt{UTC}:
+\end{enumerate}
+
+\begin{lstlisting}[language=bash]
+sudo nmcli con mod "Wired connection 1" ipv4.method manual ipv4.addresses 10.152.152.11/18 ipv4.gateway 10.152.152.10 ipv4.dns 10.152.152.10
+sudo nmcli con up "Wired connection 1"
+sudo timedatectl set-timezone UTC
+date -u +"%Y-%m-%dT%H:%M:%SZ"
+\end{lstlisting}
+
+\begin{enumerate}[leftmargin=1.1cm, start=3]
+  \item Kiểm tra thông tin nhân hệ điều hành, địa chỉ IP đầu ra qua mạng Tor và đo độ trễ phản hồi qua 3 lượt truy vấn HTTPS:
+\end{enumerate}
+
+\begin{lstlisting}[language=bash]
+uname -a
+curl -s https://check.torproject.org/api/ip
+for i in 1 2 3; do curl -s -o /dev/null -w "Lan $i: %{time_total}s\n" https://check.torproject.org/api/ip; done
+\end{lstlisting}
+
+\begin{enumerate}[leftmargin=1.1cm, start=4]
+  \item Mở trình duyệt kiểm tra tại \texttt{https://dnsleaktest.com} với chế độ \textbf{Extended Test} để xác nhận không có máy chủ DNS nào của nhà mạng nội địa xuất hiện trong kết quả.
+\end{enumerate}
+
+\labfig{../../data/lab/04-kali-ip-dns-leak.png}{Kiểm tra định tuyến Tor và trạng thái không rò rỉ DNS trên Kali Linux.}{fig:lab_dns}
+
+Hình~\ref{fig:lab_dns} cho thấy \texttt{curl} trả về \texttt{\{"IsTor":true,"IP":"23.129.64.135"\}} với độ trễ đo qua 3 lượt đạt \texttt{2,68--3,12 giây}, đồng thời \texttt{dnsleaktest.com} ghi nhận IP thoát \texttt{185.220.101.18} và một máy chủ DNS duy nhất tại \texttt{Sandefjord, Norway} (\texttt{185.243.218.233}), không lộ DNS nội địa.
+
+\needspace{2\baselineskip}
+\subsection{Cấu hình trình duyệt và tài khoản thử nghiệm}
+
+\begin{enumerate}[leftmargin=1.1cm]
+  \item Sử dụng trực tiếp Profile mặc định của Firefox ESR trên Kali Linux do toàn bộ máy ảo chỉ phục vụ chuyên biệt cho nghiên cứu OSINT, tuyệt đối không đăng nhập tài khoản cá nhân hay bật đồng bộ Firefox Sync.
+  \item Trong \texttt{about:config}, đặt \texttt{media.\allowbreak peerconnection.\allowbreak enabled = false} để chặn rò rỉ IP nội bộ qua WebRTC.
+  \item Cài đặt tiện ích \texttt{Firefox Multi-Account Containers} để tách cookie theo từng kịch bản \texttt{CS1}, \texttt{CS2}, \texttt{CS3} và giữ nguyên kích thước cửa sổ trình duyệt mặc định nhằm hạn chế nhận diện vân tay trình duyệt.
+  \item Tuân thủ giới hạn phạm vi trong \texttt{roe-va-pham-vi.md}, phòng lab không vận hành tài khoản giả mạo để thu thập dữ liệu người dùng bên thứ ba trên mạng xã hội. Tài khoản thử nghiệm chỉ phục vụ đặt dữ liệu mồi do chính nhóm tạo lập bằng hộp thư ProtonMail riêng của lab; trường hợp nền tảng chặn đăng ký mới từ Tor Exit Node bằng CAPTCHA hoặc xác minh số điện thoại, tài khoản được khởi tạo qua lớp Proton VPN trước khi đưa vào sử dụng trong môi trường Whonix và Kali Linux.
+\end{enumerate}
+
+\labfig{../../data/lab/05-firefox-webrtc-profile.png}{Cấu hình Multi-Account Containers và tắt WebRTC trong about:config.}{fig:lab_ff}
+
+Hình~\ref{fig:lab_ff} xác nhận khóa \texttt{media.\allowbreak peerconnection.\allowbreak enabled} ở trạng thái \texttt{false} cùng tiện ích \texttt{Firefox Multi-Account Containers} tách riêng ba nhóm \texttt{cs1}, \texttt{cs2}, \texttt{cs3} trên cửa sổ Firefox kích thước mặc định.
+
+\needspace{2\baselineskip}
+\subsection{Cài đặt công cụ nền tảng và tạo snapshot gốc}
+
+\begin{enumerate}[leftmargin=1.1cm]
+  \item Cập nhật hệ thống và cài đặt bộ công cụ thu thập nền tảng trên Kali Linux để đóng băng tại mốc \texttt{clean-baseline}. Các công cụ đặc thù bổ sung hoặc nền tảng điều phối \texttt{platform/} được triển khai tiếp trên nền snapshot này trong giai đoạn thực nghiệm.
+\end{enumerate}
+
+\begin{lstlisting}[language=bash]
+sudo apt update && sudo apt full-upgrade -y
+sudo apt install -y gitleaks subfinder amass httpx-toolkit dnstwist libimage-exiftool-perl whois curl dnsutils macchanger python3-pip pipx git jq python3-requests
+pipx ensurepath
+pipx install sherlock-project
+\end{lstlisting}
+
+\begin{enumerate}[leftmargin=1.1cm, start=2]
+  \item Kiểm tra phiên bản các công cụ đã cài đặt để bảo đảm tính đồng bộ trước khi đóng băng:
+\end{enumerate}
+
+\begin{lstlisting}[language=bash]
+gitleaks version
+subfinder -version
+amass -version
+httpx-toolkit -version
+dnstwist --version
+exiftool -ver
+sherlock --version
+\end{lstlisting}
+
+\begin{enumerate}[leftmargin=1.1cm, start=3]
+  \item Dọn tệp tạm bằng \texttt{sudo apt clean}, tắt nguồn cả hai máy ảo bằng lệnh \texttt{sudo poweroff}, chuyển \texttt{Shared Clipboard} của Kali về \texttt{Disabled} và tạo snapshot \texttt{clean-baseline} cho cả \texttt{Whonix-Gateway-CLI} lẫn \texttt{kali-\allowbreak linux-\allowbreak 2026.3-\allowbreak virtualbox-\allowbreak amd64}. Tổng dung lượng thư mục \texttt{VMs/} ghi nhận trên đĩa đạt \texttt{33,3 GB}.
+\end{enumerate}
+
+\labfig{../../data/lab/06-clean-snapshot.png}{Trình quản lý Snapshot trạng thái sạch clean-baseline trên VirtualBox.}{fig:lab_snap}
+
+Hình~\ref{fig:lab_snap} cho thấy cả hai máy ảo đều ở trạng thái \texttt{Powered Off} cùng mốc snapshot \texttt{clean-baseline}, bảo đảm khả năng khôi phục đồng nhất trước mỗi kịch bản.
+
+\needspace{2\baselineskip}
+\subsection{Chu trình vận hành và tái lập trạng thái sạch}
+
+Mọi phiên thực nghiệm trên phòng lab đều tuân theo vòng đời khép kín minh họa trên Hình~\ref{fig:lab_cycle} nhằm loại bỏ hoàn toàn sai số do dữ liệu tồn dư giữa các kịch bản.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  stepbox/.style={rectangle, draw=black!75, rounded corners=3pt, fill=white, text width=3.9cm, minimum height=1.05cm, align=center, font=\footnotesize, inner sep=4pt},
+  snapbox/.style={rectangle, draw=black!85, line width=0.9pt, rounded corners=3pt, fill=black!8, text width=3.9cm, minimum height=1.05cm, align=center, font=\footnotesize\bfseries, inner sep=4pt},
+  arr/.style={->, >=Stealth, thick, black!80}
+]
+  % Hang 1: Chuan bi va dong bang
+  \node[stepbox] (n1) at (-4.6, 2.75) {\textbf{1.} Cài đặt công cụ\\nền tảng trên Kali};
+  \node[stepbox] (n2) at (0, 2.75) {\textbf{2.} Dọn tệp tạm\\và tắt cặp VM};
+  \node[snapbox] (n3) at (4.6, 2.75) {3. Tạo Snapshot\\\texttt{clean-baseline}};
+
+  % Hang 2: Vong lap thuc nghiem
+  \node[stepbox] (n4) at (4.6, 0) {\textbf{4.} Thực thi\\Case Study};
+  \node[stepbox] (n5) at (0, 0) {\textbf{5.} Lưu \texttt{raw} + \texttt{SHA-256}\\ra ngoài Host};
+  \node[stepbox] (n6) at (-4.6, 0) {\textbf{6.} Khôi phục\\\texttt{clean-baseline}};
+
+  \begin{scope}[on background layer]
+    \node[draw=black!50, dashed, rounded corners=4pt, fill=black!2, fit=(n1)(n2)(n3), inner sep=8pt, inner ysep=14pt] (g1) {};
+    \node[anchor=north west, font=\scriptsize\bfseries] at ([xshift=4pt, yshift=-1pt]g1.north west) {Giai đoạn 1: Khởi tạo mốc chuẩn (thực hiện một lần)};
+    \node[draw=black!50, dashed, rounded corners=4pt, fill=black!2, fit=(n4)(n5)(n6), inner sep=8pt, inner ysep=14pt] (g2) {};
+    \node[anchor=north west, font=\scriptsize\bfseries] at ([xshift=4pt, yshift=-1pt]g2.north west) {Giai đoạn 2: Vòng lặp thực nghiệm tái lập};
+  \end{scope}
+
+  \draw[arr] (n1) -- (n2);
+  \draw[arr] (n2) -- (n3);
+  \draw[arr] (n3) -- (n4);
+  \draw[arr] (n4) -- (n5);
+  \draw[arr] (n5) -- (n6);
+  \draw[arr, dashed] (n6.south) -- ++(0,-0.65) -| node[below, pos=0.25, font=\scriptsize\itshape] {Lặp lại cho kịch bản tiếp theo} (n4.south);
+\end{tikzpicture}
+\caption{Chu trình đóng băng, thu thập bằng chứng và khôi phục snapshot \texttt{clean-baseline}.}
+\label{fig:lab_cycle}
+\end{figure}
+
+Chu trình trên Hình~\ref{fig:lab_cycle} bảo đảm mọi dữ liệu thu thập đều xuất phát từ một trạng thái hệ điều hành đồng nhất, được đóng gói kèm mã băm toàn vẹn trước khi đưa ra máy Host và xóa sạch toàn bộ dấu vết tạm thời bằng thao tác hoàn nguyên snapshot.
+
+\needspace{2\baselineskip}
+\section{Kiểm chứng vận hành và danh mục kiểm tra chống rò rỉ}
+
+\subsection{Thông số vận hành ghi nhận trên môi trường thực nghiệm}
+
+Sau khi hoàn tất cấu hình trên máy Host \texttt{Intel Core i5-13500H}, \texttt{16 GB RAM} và ổ \texttt{SSD NVMe}, các chỉ số vận hành của phòng lab được đo trực tiếp qua 3 lượt kiểm thử độc lập và tổng hợp tại Bảng~\ref{tab:lab_perf}.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{|L{4.2cm}|C{3.2cm}|L{8.0cm}|}
+\caption{Thông số vận hành ghi nhận trên môi trường thực nghiệm.} \label{tab:lab_perf} \\
+\hline
+\centering\textbf{Thông số kiểm chứng} & \textbf{Giá trị ghi nhận} & \centering\arraybackslash\textbf{Phương pháp đo và mục đích kiểm chứng} \\
+\hline
+\endfirsthead
+\hline
+\centering\textbf{Thông số kiểm chứng} & \textbf{Giá trị ghi nhận} & \centering\arraybackslash\textbf{Phương pháp đo và mục đích kiểm chứng} \\
+\hline
+\endhead
+Dung lượng đĩa tại \texttt{clean-baseline} & \texttt{33,3 GB} & Kiểm tra dung lượng thực tế thư mục VM; đáp ứng ngưỡng trống \texttt{80 GB} \\
+\hline
+Thời gian khởi động cặp máy ảo & \texttt{62 giây} & Trung bình từ \texttt{58--66 giây} qua 3 lượt đo từ lúc khởi chạy đến khi sẵn sàng \\
+\hline
+Thời gian khôi phục \texttt{clean-baseline} & \texttt{24 giây} & Trung bình từ \texttt{22--27 giây} qua 3 lượt khôi phục từ trạng thái \texttt{Powered Off} \\
+\hline
+Độ trễ HTTPS qua VPN kết hợp Tor & \texttt{2,68--3,12 giây} & Đo qua 3 lượt \texttt{curl} tới \texttt{check.torproject.org}; căn cứ đặt \texttt{timeout} \texttt{30--180 giây} \\
+\hline
+Tỷ lệ rò rỉ IP thật khi ngắt VPN & \texttt{0\%} & Ngắt nóng Proton VPN 3 lần khi đang chạy \texttt{curl}; \texttt{Kill Switch} chặn \texttt{100\%} lưu lượng \\
+\hline
+\end{longtable}}
+
+Từ Bảng~\ref{tab:lab_perf}, độ trễ một truy vấn đơn lẻ qua định tuyến kép VPN kết hợp Tor đạt mức \texttt{2,68--3,12 giây}. Khi các công cụ CLI như \texttt{subfinder}, \texttt{amass} hay \texttt{httpx-toolkit} gửi nhiều truy vấn nối tiếp hoặc chờ phản hồi từ API bên thứ ba, thời gian hoàn tất một lượt quét tăng lên đáng kể, do đó ngưỡng \texttt{timeout} trong cấu hình công cụ được đặt trong khoảng \texttt{30--180 giây} để tránh ngắt kết nối sớm gây mất dữ liệu. Thời gian khôi phục snapshot \texttt{24 giây} cũng chứng minh tính khả thi cao khi phải làm sạch môi trường liên tục giữa các kịch bản.
+
+\needspace{2\baselineskip}
+\subsection{Danh mục kiểm tra năm hạng mục trước mỗi phiên thực nghiệm}
+
+Trước khi bắt đầu thu thập dữ liệu cho bất kỳ kịch bản nào, người vận hành phải hoàn thành đầy đủ năm hạng mục kiểm tra chống rò rỉ tại Bảng~\ref{tab:lab_checklist}.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{|C{1.1cm}|L{3.2cm}|L{5.8cm}|L{5.1cm}|}
+\caption{Danh mục kiểm tra năm hạng mục chống rò rỉ trước mỗi phiên thực nghiệm.} \label{tab:lab_checklist} \\
+\hline
+\textbf{STT} & \centering\textbf{Hạng mục kiểm tra} & \centering\textbf{Cách thức và lệnh kiểm chứng} & \centering\arraybackslash\textbf{Tiêu chí đạt chuẩn} \\
+\hline
+\endfirsthead
+\hline
+\textbf{STT} & \centering\textbf{Hạng mục kiểm tra} & \centering\textbf{Cách thức và lệnh kiểm chứng} & \centering\arraybackslash\textbf{Tiêu chí đạt chuẩn} \\
+\hline
+\endhead
+\texttt{01} & IP thoát qua Tor & Chạy \texttt{curl -s https://\allowbreak check.\allowbreak torproject.\allowbreak org/\allowbreak api/ip} trên Kali & Trường \texttt{IsTor} mang giá trị \texttt{true}, khác IP máy Host \\
+\hline
+\texttt{02} & Rò rỉ truy vấn DNS & Định tuyến về \texttt{10.152.152.10} và kiểm tra \texttt{dnsleaktest.com} & Không xuất hiện máy chủ DNS của nhà mạng nội địa \\
+\hline
+\texttt{03} & Rò rỉ IP WebRTC & Xác minh tham số \texttt{media.\allowbreak peerconnection.\allowbreak enabled} trong Firefox & Giá trị \texttt{false}, không lộ IP nội bộ \texttt{10.152.152.11} \\
+\hline
+\texttt{04} & Cô lập kênh chia sẻ & Kiểm tra thiết lập máy ảo trên VirtualBox trước khi quét & Tắt \texttt{Shared Clipboard}, \texttt{Drag'n'Drop} và \texttt{Shared Folders} \\
+\hline
+\texttt{05} & Ngẫu nhiên hóa MAC & Kiểm tra \texttt{ip link show eth0} sau khi phục hồi snapshot & Địa chỉ MAC ảo hóa khác địa chỉ MAC vật lý của Host \\
+\hline
+\end{longtable}}
+
+Chỉ khi toàn bộ năm tiêu chí tại Bảng~\ref{tab:lab_checklist} đều đạt chuẩn, người thực hiện mới được phép chuyển sang bước thu thập dữ liệu.
+
+\needspace{2\baselineskip}
+\section{Quản lý dữ liệu, xuất bằng chứng và khôi phục snapshot}
+
+Trước khi chạy công cụ thu thập, khởi tạo cấu trúc thư mục quy ước cho từng Case Study trên Kali Linux để điều hướng đầu ra của công cụ và lưu nhật trình điều tra theo biểu mẫu \texttt{deliverables/\allowbreak bieu-mau/\allowbreak mau-nhat-trinh-dieu-tra/\allowbreak mau-nhat-trinh-dieu-tra.md}:
+
+\begin{lstlisting}[language=bash]
+mkdir -p ~/osint-cases/case-01/{raw,logs,screenshots}
+\end{lstlisting}
+
+Cấu trúc thư mục sau khi thu thập được tổ chức như sau:
+
+\begin{lstlisting}
+~/osint-cases/
++-- case-01/
+    |-- raw/                 # Output nguyên bản định dạng JSON, CSV, TXT
+    |-- logs/                # Nhật ký lệnh và nhật trình điều tra chuẩn UTC
+    |-- screenshots/         # Ảnh chụp màn hình đã che thông tin nhạy cảm
+    +-- evidence.sha256      # Danh sách mã băm SHA-256 của toàn bộ tệp
+\end{lstlisting}
+
+Lệnh tạo tệp kiểm tra toàn vẹn và đóng gói bằng chứng trên Kali Linux:
+
+\begin{lstlisting}[language=bash]
+cd ~/osint-cases/case-01
+find raw/ logs/ screenshots/ -type f -print0 | sort -z | xargs -0 sha256sum > evidence.sha256
+tar -czvf case-01-evidence.tar.gz raw/ logs/ screenshots/ evidence.sha256
+sha256sum case-01-evidence.tar.gz
+\end{lstlisting}
+
+Quy trình xuất gói dữ liệu ra khỏi máy ảo, kiểm chứng lại toàn vẹn và khôi phục snapshot gồm bốn bước:
+
+\begin{enumerate}[leftmargin=1.1cm]
+  \item Bỏ tích \textbf{Cable Connected} trong mục \textbf{Settings > Network > Adapter 1} của Kali Linux để ngắt hoàn toàn kết nối mạng máy ảo.
+  \item Gắn tạm thư mục trao đổi riêng \texttt{<VM\_EXCHANGE\_DIR>} trên máy Host vào mục \textbf{Settings > Shared Folders}, sao chép tệp \texttt{case-01-evidence.tar.gz} ra ngoài, sau đó gỡ bỏ ngay thư mục chia sẻ này khỏi cài đặt máy ảo.
+  \item Đối chiếu mã băm \texttt{SHA-256} của tệp \texttt{case-01-evidence.tar.gz} trên máy Host bằng PowerShell \texttt{Get-FileHash .\textbackslash case-01-evidence.tar.gz -Algorithm SHA256} khớp với giá trị đã ghi nhận trên Kali Linux trước khi lưu trữ vào kho dữ liệu.
+  \item Trong quá trình thử nghiệm liên tiếp cùng một Case Study, máy ảo được giữ nguyên trạng thái để làm việc liên tục. Việc khôi phục cả \texttt{Whonix-Gateway-CLI} và \texttt{kali-\allowbreak linux-\allowbreak 2026.3-\allowbreak virtualbox-\allowbreak amd64} về snapshot \texttt{clean-baseline} được thực hiện khi kết thúc một Case Study để chuyển sang kịch bản mới, ngay sau khi truy cập các trang web nghi ngờ chứa mã độc, hoặc khi hệ thống phát sinh lỗi cấu hình.
+\end{enumerate}
+
+\needspace{2\baselineskip}
+\section{Xử lý sự cố thường gặp}
+
+Bảng~\ref{tab:lab_trouble} tổng hợp các sự cố kỹ thuật phổ biến trong quá trình dựng và vận hành phòng lab cùng phương án khắc phục chuẩn.
+
+{\setstretch{1.15}\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{|L{4.2cm}|L{5.2cm}|L{6.0cm}|}
+\caption{Xử lý các sự cố thường gặp khi triển khai và vận hành phòng lab.} \label{tab:lab_trouble} \\
+\hline
+\centering\textbf{Hiện tượng} & \centering\textbf{Nguyên nhân kỹ thuật} & \centering\arraybackslash\textbf{Hướng xử lý} \\
+\hline
+\endfirsthead
+\hline
+\centering\textbf{Hiện tượng} & \centering\textbf{Nguyên nhân kỹ thuật} & \centering\arraybackslash\textbf{Hướng xử lý} \\
+\hline
+\endhead
+Máy ảo chạy chậm, xuất hiện biểu tượng rùa xanh trên VirtualBox & Windows đang bật \texttt{Hyper-V} hoặc \texttt{Memory Integrity} khiến VirtualBox phải chạy qua lớp giả lập trung gian & Tắt \texttt{Memory Integrity} trong Windows Security và tạm tắt hypervisor khi không dùng Docker/WSL2, sau đó khởi động lại Host \\
+\hline
+Lệnh \texttt{nmcli} báo không tìm thấy \texttt{"Wired connection 1"} & Tên kết nối Ethernet trên bản Kali mới khác tên mặc định & Chạy \texttt{nmcli -t -f NAME,TYPE con show} để lấy đúng tên kết nối thực tế rồi thay vào lệnh \texttt{nmcli con mod} \\
+\hline
+Không sao chép được văn bản từ Host vào Kali khi cài đặt & Tiến trình \texttt{VBoxClient --clipboard} chưa tự khởi chạy trong phiên đồ họa & Mở Terminal trên Kali chạy \texttt{VBoxClient --clipboard}, dùng \texttt{Ctrl + Shift + V} để dán và tắt lại \texttt{Shared Clipboard = Disabled} trước khi tạo snapshot \\
+\hline
+Tor trong Whonix kẹt ở bước kết nối hoặc \texttt{whonixcheck} báo timeout & Mạng cục bộ chặn lưu lượng UDP của Proton VPN hoặc nút vào Tor bị nghẽn & Đổi máy chủ Proton VPN hoặc chuyển giao thức sang \texttt{OpenVPN (TCP)}, sau đó chạy lại \texttt{whonixcheck} \\
+\hline
+Màn hình Kali tự khóa tối đen khi chờ tải gói \texttt{apt} lâu & Bộ quản lý năng lượng và trình bảo vệ màn hình kích hoạt sau thời gian chờ & Nhấn \texttt{Shift} hoặc di chuyển chuột để đăng nhập lại bằng tài khoản \texttt{kali}, sau đó tắt khóa màn hình trong Power Manager và Screensaver \\
+\hline
+\end{longtable}}
+
+\needspace{2\baselineskip}
+\section{Tài liệu tham chiếu}
+
+\begin{enumerate}[leftmargin=1.1cm]
+  \item Tài liệu quy định phạm vi thực nghiệm và cam kết an toàn: \texttt{deliverables/\allowbreak pham-vi-roe/\allowbreak roe-va-pham-vi.md}.
+  \item Biểu mẫu nhật trình điều tra chuẩn Chain of Custody: \texttt{deliverables/\allowbreak bieu-mau/\allowbreak mau-nhat-trinh-dieu-tra/\allowbreak mau-nhat-trinh-dieu-tra.md}.
+  \item Whonix Project, \textit{Whonix Transparent Proxy and Stream Isolation Documentation}, \texttt{https://www.whonix.org/wiki/Stream\_Isolation}.
+  \item Michael Bazzell, \textit{Open Source Intelligence Techniques: Resources for Searching and Analyzing Online Information}, 10th Edition, 2023.
+\end{enumerate}
+
+\end{document}
