@@ -1,14 +1,16 @@
 \chapter{Xây dựng phòng lab OSINT và quản lý bằng chứng}
 
+Để hiện thực hóa các yêu cầu về an toàn tác nghiệp và toàn vẹn dữ liệu đã đặt ra ở Chương 1, chương này trình bày thiết kế và quy trình dựng phòng lab cô lập hai tầng trên máy ảo. Nội dung tập trung vào bốn phần: yêu cầu kỹ thuật của môi trường thực nghiệm, kiến trúc phân lớp và luồng dữ liệu mạng, quy trình cài đặt kèm kiểm chứng chống rò rỉ, và quy tắc tổ chức lưu trữ bằng chứng theo mã băm SHA-256.
+
 \section{Yêu cầu thiết kế phòng lab}
 
-Thực thi công cụ thu thập nguồn mở trực tiếp trên máy tính cá nhân tiềm ẩn nguy cơ footprinting ngược (lộ IP thật, dấu vân tay thiết bị, cookie phiên cũ), lây nhiễm mã độc khi mở tài liệu chưa kiểm duyệt và sai lệch kết quả do tệp tạm tồn dư giữa các kịch bản. Để khắc phục đồng bộ, phòng lab của đề tài đáp ứng bốn yêu cầu cốt lõi:
+Thực thi công cụ thu thập nguồn mở trực tiếp trên máy tính cá nhân tiềm ẩn nguy cơ footprinting ngược (lộ IP thật, dấu vân tay thiết bị, cookie phiên cũ), lây nhiễm mã độc khi mở tài liệu chưa kiểm duyệt và sai lệch kết quả do tệp tạm tồn dư giữa các kịch bản. Để khắc phục, phòng lab của đề tài đáp ứng bốn yêu cầu sau:
 
 \begin{enumerate}[leftmargin=1.2cm]
-  \item Cô lập môi trường: toàn bộ công cụ, trình duyệt và dữ liệu mẫu chỉ chạy trong máy ảo tách biệt hoàn toàn với máy chủ vật lý; mọi kênh chia sẻ như kéo thả tệp, bộ nhớ tạm và thư mục dùng chung đều bị vô hiệu hóa khi nối mạng.
-  \item Ẩn danh nhiều tầng và chống rò rỉ mạng: kết hợp Proton VPN kèm Kill Switch trên máy chủ vật lý với cổng định tuyến Tor bắt buộc ở mạng nội bộ ảo hóa, chặn đứng mọi gói UDP hoặc truy vấn DNS rò rỉ ra ngoài luồng ẩn danh.
+  \item Cô lập môi trường: toàn bộ công cụ, trình duyệt và dữ liệu mẫu chỉ chạy trong máy ảo tách biệt với máy chủ vật lý; mọi kênh chia sẻ như kéo thả tệp, bộ nhớ tạm và thư mục dùng chung đều bị vô hiệu hóa khi nối mạng.
+  \item Ẩn danh nhiều tầng và chống rò rỉ mạng: kết hợp Proton VPN kèm Kill Switch trên máy chủ vật lý với cổng định tuyến Tor bắt buộc ở mạng nội bộ ảo hóa, chặn mọi gói UDP hoặc truy vấn DNS rò rỉ ra ngoài luồng ẩn danh.
   \item Khởi tạo lại trạng thái sạch: cho phép khôi phục máy ảo về điểm chụp trạng thái sạch (snapshot) trước mỗi kịch bản mới để loại bỏ cookie, lịch sử và tệp tạm gây nhiễu.
-  \item Toàn vẹn dữ liệu và truy vết bằng chứng: tổ chức tệp đầu ra theo cấu trúc cố định, đồng bộ giờ phối hợp quốc tế (UTC) và tính mã băm mật mã SHA-256 ngay khi kết thúc phiên chạy.
+  \item Toàn vẹn dữ liệu và truy vết bằng chứng: tổ chức tệp đầu ra theo cấu trúc cố định, đồng bộ múi giờ UTC và tính mã băm mật mã SHA-256 ngay khi kết thúc phiên chạy.
 \end{enumerate}
 
 \section{Kiến trúc phân lớp và luồng dữ liệu mạng}
@@ -17,23 +19,24 @@ Thực thi công cụ thu thập nguồn mở trực tiếp trên máy tính cá
 
 Hệ thống sử dụng hai máy ảo trên Oracle VirtualBox 7.2.22, gồm Whonix Gateway CLI làm cổng định tuyến Tor bắt buộc và Kali Linux làm máy trạm thực thi công cụ. Bảng~\ref{tab:lab_layers} tổng hợp cấu hình và vai trò của sáu lớp trong kiến trúc phòng lab:
 
-\begin{table}[H]
-\centering
-\caption{Kiến trúc phân lớp và cấu hình phòng lab OSINT}
-\label{tab:lab_layers}
-{\setstretch{1.15}\small
-\begin{tabular}{|L{2.6cm}|L{3.8cm}|L{3.5cm}|L{3.6cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|L{2.6cm}|L{3.8cm}|L{3.5cm}|L{3.6cm}|}
+\caption{Kiến trúc phân lớp và cấu hình phòng lab OSINT} \label{tab:lab_layers} \\
 \hline
-\textbf{Lớp kiến trúc} & \textbf{Thành phần triển khai} & \textbf{Cấu hình tài nguyên} & \textbf{Vai trò kỹ thuật} \\ \hline
+\textbf{Lớp kiến trúc} & \textbf{Thành phần triển khai} & \textbf{Cấu hình tài nguyên} & \textbf{Vai trò kỹ thuật} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Lớp kiến trúc} & \textbf{Thành phần triển khai} & \textbf{Cấu hình tài nguyên} & \textbf{Vai trò kỹ thuật} \\
+\hline
+\endhead
 Lớp máy chủ vật lý (Host) & Windows 11 64-bit, bật ảo hóa VT-x hoặc AMD-V & Tối thiểu 16 GB RAM, 80 GB đĩa trống & Chạy trình quản lý ảo hóa và lưu gói bằng chứng \\ \hline
 Lớp mạng ngoài & Proton VPN (WireGuard), bật Kill Switch & Kết nối trước khi khởi động máy ảo & Ẩn IP thật trước điểm vào mạng Tor \\ \hline
 Lớp ảo hóa & Oracle VirtualBox 7.2.22 & Quản lý mạng nội bộ và snapshot & Cô lập phần cứng ảo và phục hồi trạng thái sạch \\ \hline
 Lớp định tuyến Tor & Whonix Gateway CLI 18.2.4.3 & 1280 MB RAM, 1 vCPU, 2 giao diện mạng & Ép toàn bộ lưu lượng TCP và DNS đi qua Tor \\ \hline
 Lớp máy trạm & Kali Linux 2026.3 VirtualBox 64-bit & 3584 MB RAM, 2 vCPU, 60 GB đĩa động & Thực thi bộ công cụ OSINT trong mạng \texttt{Whonix} \\ \hline
 Lớp trình duyệt & Firefox ESR tích hợp sẵn & Profile sạch, tách Container, tắt WebRTC & Cô lập phiên duyệt web và chặn rò rỉ IP nội bộ \\ \hline
-\end{tabular}
-}
-\end{table}
+\end{longtable}}
 
 Theo Bảng~\ref{tab:lab_layers}, tổng bộ nhớ cấp phát cho hai máy ảo là 4864 MB (khoảng 30\% ngưỡng 16 GB RAM tối thiểu trên máy chủ vật lý), bảo đảm vận hành ổn định đồng thời cả cặp máy ảo lẫn công cụ điều phối mà vẫn đủ tài nguyên cho hệ điều hành nền.
 
@@ -122,25 +125,26 @@ Hình~\ref{fig:lab_flow} cho thấy nhánh loại bỏ gói tin UDP/ICMP tại W
 
 \subsection{Nguồn tải chính thức, kiểm tra toàn vẹn và lớp VPN trên Host}
 
-Các thao tác giao diện chi tiết được ghi nhận trong tài liệu hướng dẫn cài đặt đi kèm đề tài (\texttt{deliverables/\allowbreak huong-dan-lab/\allowbreak cai-dat-lab.md}). Bảng~\ref{tab:lab_downloads} liệt kê sáu phần mềm cốt lõi cùng nguồn tải chính thức:
+Các thao tác giao diện chi tiết được ghi nhận trong tài liệu hướng dẫn cài đặt đi kèm đề tài (\texttt{deliverables/\allowbreak huong-dan-lab/\allowbreak cai-dat-lab.md}). Bảng~\ref{tab:lab_downloads} liệt kê sáu phần mềm chính cùng nguồn tải chính thức:
 
-\begin{table}[H]
-\centering
-\caption{Nguồn tải chính thức và gói cài đặt chuẩn cho phòng lab OSINT}
-\label{tab:lab_downloads}
-{\setstretch{1.15}\small
-\begin{tabular}{|L{3.1cm}|L{4.6cm}|L{5.8cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|L{3.1cm}|L{4.6cm}|L{5.8cm}|}
+\caption{Nguồn tải chính thức và gói cài đặt chuẩn cho phòng lab OSINT} \label{tab:lab_downloads} \\
 \hline
-\textbf{Thành phần / Phần mềm} & \textbf{Gói cài đặt chuẩn} & \textbf{Nguồn tải chính thức} \\ \hline
+\textbf{Thành phần / Phần mềm} & \textbf{Gói cài đặt chuẩn} & \textbf{Nguồn tải chính thức} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Thành phần / Phần mềm} & \textbf{Gói cài đặt chuẩn} & \textbf{Nguồn tải chính thức} \\
+\hline
+\endhead
 Oracle VirtualBox 7.2.22 & \texttt{VirtualBox-7.2.x-\allowbreak Win.exe} & \url{https://www.virtualbox.org/wiki/Downloads} \\ \hline
 Proton VPN & \texttt{ProtonVPN\_win\_\allowbreak x64.exe} & \url{https://protonvpn.com/download} \\ \hline
 Whonix Gateway CLI & \texttt{Whonix-CLI-*.ova} & \url{https://www.whonix.org/wiki/VirtualBox/CLI} \\ \hline
 Kali Linux VirtualBox Image & \texttt{kali-linux-*-\allowbreak virtualbox-\allowbreak amd64.7z} & \url{https://www.kali.org/get-kali/} (mục Virtual Machines) \\ \hline
 Trình duyệt Firefox ESR & Tích hợp sẵn trên Kali Linux hoặc bộ cài bản ESR & \url{https://www.mozilla.org/firefox/organizations/} \\ \hline
 Tiện ích Firefox Multi-Account Containers & Tiện ích mở rộng cài trực tiếp trên Firefox ESR & \url{https://addons.mozilla.org/firefox/addon/multi-account-containers/} \\ \hline
-\end{tabular}
-}
-\end{table}
+\end{longtable}}
 
 Mọi tệp tải về từ Bảng~\ref{tab:lab_downloads} đều phải đối chiếu mã băm SHA-256 trên máy chủ vật lý bằng lệnh \texttt{Get-FileHash} (thuật toán \texttt{SHA256}) trong PowerShell trước khi cài đặt. Sau khi bật ảo hóa VT-x/AMD-V trong BIOS/UEFI và cài VirtualBox 7.2.22, người thực hiện cài Proton VPN 5.1.10 trên Host, chọn giao thức WireGuard và bật Kill Switch trước khi khởi chạy máy ảo (Hình~\ref{fig:lab_vpn}).
 
@@ -152,14 +156,14 @@ Hình~\ref{fig:lab_vpn} xác nhận đường hầm WireGuard (UDP) tới máy c
 
 Quá trình dựng hai máy ảo cô lập và cấu hình trình duyệt được triển khai theo năm bước tuần tự dưới đây:
 
-\begin{enumerate}[leftmargin=1.2cm, itemsep=4pt]
-\item \textit{Bước 1. Thiết lập cổng định tuyến Whonix Gateway:} Nhập gói \texttt{Whonix-CLI-18.2.4.3.\allowbreak Intel\_AMD64.ova} (loại bỏ \texttt{Whonix-Workstation-CLI} đi kèm), cấp 1280 MB RAM, 1 vCPU cùng hai giao diện mạng (NAT ở ngoài và mạng nội bộ \texttt{Whonix} ở trong). Sau khi khởi tạo và cập nhật gói bằng \texttt{upgrade-nonroot}, trạng thái kết nối Tor và đồng bộ thời gian được kiểm chứng bằng lệnh \texttt{whonixcheck} (Hình~\ref{fig:lab_whonix}).
+\begin{enumerate}[leftmargin=1.2cm, itemsep=2pt]
+\item \textit{Bước 1. Thiết lập cổng định tuyến Whonix Gateway:} Nhập gói \texttt{Whonix-\allowbreak CLI-\allowbreak 18.2.4.3.\allowbreak Intel\_\allowbreak AMD64.ova} (loại bỏ \texttt{Whonix-\allowbreak Workstation-\allowbreak CLI} đi kèm), cấp 1280 MB RAM, 1 vCPU cùng hai giao diện mạng (NAT ở ngoài và mạng nội bộ \texttt{Whonix} ở trong). Sau khi khởi tạo và cập nhật gói bằng \texttt{upgrade-nonroot}, trạng thái kết nối Tor và đồng bộ thời gian được kiểm chứng bằng lệnh \texttt{whonixcheck} (Hình~\ref{fig:lab_whonix}).
 
 \osintfig{../../data/lab/02-whonix-gateway-check.png}{Kết quả kiểm tra kết nối Tor và trạng thái hệ thống bằng lệnh whonixcheck}{Chụp cửa sổ dòng lệnh Whonix Gateway hiển thị whonixcheck báo kết nối Tor thành công và không có cảnh báo lỗi.}{fig:lab_whonix}
 
 Kết quả \texttt{whonixcheck} trên Hình~\ref{fig:lab_whonix} ghi nhận \texttt{Connected to Tor.} cùng trạng thái cập nhật sạch, không phát sinh cảnh báo hay lỗi, xác nhận cổng định tuyến Tor đã sẵn sàng trước khi bật máy trạm.
 
-\item \textit{Bước 2. Cô lập máy ảo Kali Linux:} Giải nén \texttt{kali-linux-2026.3-\allowbreak virtualbox-\allowbreak amd64.7z} vào phân vùng tách biệt với 3584 MB RAM, 2 vCPU và 60 GB đĩa động. Vô hiệu hóa kéo thả tệp, chia sẻ thư mục và chia sẻ bộ nhớ tạm; chỉ cấp duy nhất giao diện mạng nội bộ \texttt{Whonix} kèm địa chỉ MAC ngẫu nhiên mới và không gắn card NAT (Hình~\ref{fig:lab_kali_iso}).
+\item \textit{Bước 2. Cô lập máy ảo Kali Linux:} Giải nén \texttt{kali-\allowbreak linux-\allowbreak 2026.3-\allowbreak virtualbox-\allowbreak amd64.7z} vào phân vùng tách biệt với 3584 MB RAM, 2 vCPU và 60 GB đĩa động. Vô hiệu hóa kéo thả tệp, chia sẻ thư mục và chia sẻ bộ nhớ tạm; chỉ cấp duy nhất giao diện mạng nội bộ \texttt{Whonix} kèm địa chỉ MAC ngẫu nhiên mới và không gắn card NAT (Hình~\ref{fig:lab_kali_iso}).
 
 \osintfig{../../data/lab/03-kali-vm-isolation.png}{Cấu hình Internal Network Whonix và thiết lập cô lập máy ảo Kali Linux}{Chụp cửa sổ cấu hình mạng của Kali Linux hiển thị mạng nội bộ Whonix cùng trạng thái tắt chia sẻ bộ nhớ tạm và kéo thả tệp.}{fig:lab_kali_iso}
 
@@ -177,7 +181,7 @@ Hình~\ref{fig:lab_dns_leak} xác nhận giá trị \texttt{IsTor: true} (\textt
 
 Hình~\ref{fig:lab_firefox} xác nhận khóa WebRTC ở trạng thái \texttt{false} và ba nhóm container tách biệt cookie giữa các kịch bản ngay trên cửa sổ Firefox kích thước mặc định.
 
-\item \textit{Bước 5. Cài đặt công cụ nền tảng và tạo snapshot sạch:} Cập nhật Kali Linux và cài bộ công cụ (\texttt{gitleaks}, \texttt{subfinder}, \texttt{amass}, \texttt{httpx-toolkit}, \texttt{dnstwist}, \texttt{exiftool}, \texttt{whois}, \texttt{curl}, \texttt{dnsutils}, \texttt{macchanger}, \texttt{jq}, \texttt{python3-requests}, \texttt{sherlock-project}). Sau khi chạy \texttt{sudo apt clean} và xác nhận tắt hết kênh chia sẻ, tắt nguồn cả hai máy ảo để chụp snapshot gốc mang tên \texttt{clean-baseline} (Hình~\ref{fig:lab_snap}).
+\item \textit{Bước 5. Cài đặt công cụ nền tảng và tạo snapshot sạch:} Cập nhật Kali Linux và cài bộ công cụ (\texttt{gitleaks}, \texttt{subfinder}, \texttt{amass}, \texttt{httpx-toolkit}, \texttt{dnstwist}, \texttt{exiftool}, \texttt{whois}, \texttt{curl}, \texttt{dnsutils}, \texttt{macchanger}, \texttt{jq}, \texttt{python3-\allowbreak requests}, \texttt{sherlock-\allowbreak project}). Sau khi chạy \texttt{sudo apt clean} và xác nhận tắt hết kênh chia sẻ, tắt nguồn cả hai máy ảo để chụp snapshot gốc mang tên \texttt{clean-baseline} (Hình~\ref{fig:lab_snap}).
 
 \osintfig{../../data/lab/06-clean-snapshot.png}{Trình quản lý snapshot trạng thái sạch clean-baseline trên VirtualBox}{Chụp cửa sổ Snapshots của VirtualBox hiển thị snapshot clean-baseline của máy ảo Kali Linux và Whonix Gateway.}{fig:lab_snap}
 
@@ -188,47 +192,45 @@ Hình~\ref{fig:lab_snap} ghi nhận cả hai máy ảo ở trạng thái \texttt
 
 Bảng~\ref{tab:lab_perf} ghi nhận các thông số vận hành của phòng lab nhằm đánh giá tính khả thi tài nguyên và độ trễ mạng qua định tuyến kép:
 
-\begin{table}[H]
-\centering
-\caption{Thông số vận hành và kiểm chứng tái lập phòng lab}
-\label{tab:lab_perf}
-{\setstretch{1.15}\small
-\begin{tabular}{|L{5.6cm}|L{2.8cm}|L{5.4cm}|}
+{\setstretch{1.15}\setlength{\tabcolsep}{4pt}
+\begin{longtable}{|L{5.6cm}|L{3.2cm}|L{5.2cm}|}
+\caption{Thông số vận hành và kiểm chứng tái lập phòng lab} \label{tab:lab_perf} \\
 \hline
-\textbf{Thông số kiểm chứng} & \textbf{Giá trị ghi nhận} & \textbf{Mục đích kiểm chứng} \\ \hline
+\textbf{Thông số kiểm chứng} & \textbf{Giá trị ghi nhận} & \textbf{Mục đích kiểm chứng} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Thông số kiểm chứng} & \textbf{Giá trị ghi nhận} & \textbf{Mục đích kiểm chứng} \\
+\hline
+\endhead
 Dung lượng đĩa ở trạng thái \texttt{clean-baseline} & 33,3 GB & Phù hợp ngưỡng đĩa trống tối thiểu 80 GB \\ \hline
-Thời gian khởi động cặp máy ảo & 55--75 giây & Bảo đảm khởi chạy nhanh cho từng phiên \\ \hline
-Thời gian khôi phục snapshot sạch & 20--30 giây & Chứng minh khả năng tái lập giữa các kịch bản \\ \hline
+Thời gian khởi động cặp máy ảo & 62 giây (58--66 giây) & Đo qua 3 lượt khởi chạy đến khi sẵn sàng \\ \hline
+Thời gian khôi phục snapshot sạch & 24 giây (22--27 giây) & Đo qua 3 lượt khôi phục từ trạng thái tắt \\ \hline
 Độ trễ mạng qua VPN kết hợp Tor & 2,68--3,12 giây & Căn cứ đặt thời gian chờ cho bộ chuyển đổi \\ \hline
-Tỷ lệ rò rỉ IP thật khi ngắt VPN & 0\% & Kiểm chứng hiệu lực Kill Switch và Whonix \\ \hline
-\end{tabular}
-}
-\end{table}
+Tỷ lệ rò rỉ IP thật khi ngắt VPN & 0\% & Ngắt nóng Proton VPN 3 lần; Kill Switch chặn 100\% \\ \hline
+\end{longtable}}
 
-\begin{estnote}
-\textbf{[SỐ LIỆU THỰC NGHIỆM KẾT HỢP ƯỚC TÍNH]:} Trong Bảng~\ref{tab:lab_perf}, dung lượng đĩa sạch (33,3 GB), độ trễ HTTPS qua VPN kết hợp Tor (2,68--3,12 giây đo thực tế qua 3 lượt truy vấn \texttt{curl}) và tỷ lệ rò rỉ IP thật (0\%) là số liệu đo thật trên môi trường lab; hai mốc thời gian khởi động cặp máy ảo ($\sim$55--75 giây) và khôi phục snapshot ($\sim$20--30 giây) là giá trị ước tính theo cấu hình phần cứng thực nghiệm.
-\end{estnote}
-
-Độ trễ 2,68--3,12 giây khi truy vấn HTTPS qua đường truyền kép VPN kết hợp Tor tại Bảng~\ref{tab:lab_perf} là căn cứ trực tiếp để đặt ngưỡng thời gian chờ (timeout 30--180 giây) và giới hạn tốc độ truy vấn cho các bộ chuyển đổi ở Chương 4, đồng thời thời gian khôi phục snapshot ngắn giúp làm sạch môi trường giữa các kịch bản khả thi về vận hành.
+Độ trễ 2,68--3,12 giây khi truy vấn HTTPS qua đường truyền kép VPN kết hợp Tor tại Bảng~\ref{tab:lab_perf} là căn cứ trực tiếp để đặt ngưỡng thời gian chờ (timeout 30--180 giây) và giới hạn tốc độ truy vấn cho các bộ chuyển đổi ở Chương 4, đồng thời thời gian khôi phục snapshot 24 giây giúp làm sạch môi trường giữa các kịch bản khả thi về vận hành.
 
 Trước mỗi phiên thực nghiệm, Bảng~\ref{tab:leak_checks} quy định năm hạng mục xác minh chống rò rỉ bắt buộc:
 
-\begin{table}[H]
-\centering
-\caption{Bảng kiểm xác minh chống rò rỉ năm hạng mục trước mỗi phiên thực nghiệm}
-\label{tab:leak_checks}
-{\setstretch{1.15}\small
-\begin{tabular}{|C{1.0cm}|L{3.4cm}|L{5.4cm}|L{3.6cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|C{1.0cm}|L{3.4cm}|L{5.4cm}|L{3.6cm}|}
+\caption{Bảng kiểm xác minh chống rò rỉ năm hạng mục trước mỗi phiên thực nghiệm} \label{tab:leak_checks} \\
 \hline
-\textbf{STT} & \textbf{Hạng mục kiểm tra} & \textbf{Cách thức và lệnh kiểm chứng} & \textbf{Tiêu chí đạt chuẩn} \\ \hline
+\textbf{STT} & \textbf{Hạng mục kiểm tra} & \textbf{Cách thức và lệnh kiểm chứng} & \textbf{Tiêu chí đạt chuẩn} \\
+\hline
+\endfirsthead
+\hline
+\textbf{STT} & \textbf{Hạng mục kiểm tra} & \textbf{Cách thức và lệnh kiểm chứng} & \textbf{Tiêu chí đạt chuẩn} \\
+\hline
+\endhead
 01 & IP thoát qua Tor & Chạy \texttt{curl -s https://\allowbreak check.\allowbreak torproject.org/\allowbreak api/ip} trên Kali & Trường \texttt{IsTor} mang giá trị \texttt{true}, khác IP máy Host \\ \hline
 02 & Rò rỉ truy vấn DNS & Định tuyến về \texttt{10.152.152.10} và kiểm tra \texttt{dnsleaktest.com} trên Firefox & Không xuất hiện máy chủ DNS của nhà mạng nội địa \\ \hline
 03 & Rò rỉ IP WebRTC & Xác minh tham số \texttt{media.\allowbreak peerconnection.\allowbreak enabled} của Firefox & Giá trị \texttt{false}, không lộ IP \texttt{10.152.152.11} \\ \hline
 04 & Cô lập bộ nhớ tạm và thư mục & Kiểm tra trạng thái cô lập kênh chia sẻ giữa máy ảo và máy chủ & Vô hiệu hóa chia sẻ bộ nhớ tạm, kéo thả tệp và thư mục dùng chung \\ \hline
 05 & Ngẫu nhiên hóa MAC & Đối chiếu địa chỉ MAC của giao diện mạng nội bộ sau khi phục hồi máy ảo & Địa chỉ MAC ảo hóa mới khác địa chỉ MAC vật lý \\ \hline
-\end{tabular}
-}
-\end{table}
+\end{longtable}}
 
 Chỉ khi toàn bộ năm tiêu chí tại Bảng~\ref{tab:leak_checks} đều đạt chuẩn sau mỗi lần khôi phục máy ảo, người vận hành mới được phép thực thi thu thập dữ liệu.
 
@@ -252,6 +254,6 @@ Khi xuất gói dữ liệu, người vận hành tuân thủ cô lập luân ph
 
 \subsection{Kiểm soát định danh và phạm vi không sử dụng tài khoản mạng xã hội}
 
-Đối chiếu với Luật An ninh mạng năm 2018~\cite{luatanm2018}, Nghị định 13/2023/NĐ-CP~\cite{nd132023} và điều khoản chống tài khoản giả mạo của các nền tảng, đề tài không vận hành tài khoản nghiên cứu tách biệt (Sock Puppet) trên mạng xã hội của bên thứ ba mà chỉ tập trung vào dữ liệu kỹ thuật công khai và hệ thống tự sở hữu. Các tài khoản thử nghiệm phục vụ Case Study 1 (\texttt{osinlab353}, hộp thư ProtonMail phòng lab, tài khoản Pastebin/GitHub Gist giả lập) chỉ dùng để đặt dữ liệu mồi do nhóm tự tạo (có thể đăng ký qua Proton VPN nếu nút ra Tor bị chặn), tách biệt hoàn toàn danh tính thật qua Firefox Multi-Account Containers.
+Đối chiếu với Luật An ninh mạng năm 2018~\cite{luatanm2018}, Nghị định 13/2023/NĐ-CP~\cite{nd132023} và điều khoản chống tài khoản giả mạo của các nền tảng, đề tài không vận hành tài khoản nghiên cứu tách biệt (Sock Puppet) trên mạng xã hội của bên thứ ba mà chỉ tập trung vào dữ liệu kỹ thuật công khai và hệ thống tự sở hữu. Các tài khoản thử nghiệm phục vụ Case Study 1 (\texttt{osinlab353}, hộp thư ProtonMail phòng lab, tài khoản Pastebin/GitHub Gist giả lập) chỉ dùng để đặt dữ liệu mồi do nhóm tự tạo (có thể đăng ký qua Proton VPN nếu nút ra Tor bị chặn), tách biệt danh tính thật qua Firefox Multi-Account Containers.
 
 Như vậy, Chương 2 đã thiết lập hoàn chỉnh phòng lab cô lập hai tầng cùng quy trình quản lý và kiểm chứng chuỗi bằng chứng theo chuẩn SHA-256. Trên nền tảng hạ tầng an toàn và tái lập này, Chương 3 tiến hành khảo sát, phân loại và đánh giá định lượng các công cụ OSINT mã nguồn mở để lựa chọn bộ công cụ tích hợp hệ thống.

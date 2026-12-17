@@ -28,23 +28,24 @@
 
 Mọi phiên thực nghiệm tại phòng lab phải tuân thủ khung giới hạn tại \texttt{deliverables/\allowbreak pham-vi-roe/\allowbreak roe-\allowbreak va-\allowbreak pham-\allowbreak vi.md} và vượt qua đủ sáu mục kiểm tra trước khi chạy lệnh như trình bày tại Bảng~\ref{tab:roe_checklist}.
 
-\begin{table}[H]
-\centering
-\caption{Bảng kiểm tuân thủ an toàn trước mỗi phiên thực nghiệm lab}
-\label{tab:roe_checklist}
-{\setstretch{1.15}\small
-\begin{tabular}{|C{1.1cm}|L{10.4cm}|C{2.1cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|C{1.1cm}|L{10.4cm}|C{2.1cm}|}
+\caption{Bảng kiểm tuân thủ an toàn trước mỗi phiên thực nghiệm lab} \label{tab:roe_checklist} \\
 \hline
-\textbf{STT} & \textbf{Hạng mục kiểm tra trước phiên} & \textbf{Trạng thái} \\ \hline
+\textbf{STT} & \textbf{Hạng mục kiểm tra trước phiên} & \textbf{Trạng thái} \\
+\hline
+\endfirsthead
+\hline
+\textbf{STT} & \textbf{Hạng mục kiểm tra trước phiên} & \textbf{Trạng thái} \\
+\hline
+\endhead
 01 & Máy host đã bật Proton VPN giao thức WireGuard và kích hoạt Kill Switch & Bắt buộc \\ \hline
 02 & Whonix Gateway và máy ảo Kali Linux đã khôi phục về snapshot \texttt{clean-\allowbreak baseline} & Bắt buộc \\ \hline
 03 & Trình duyệt Firefox ESR mở đúng hồ sơ Container riêng cho kịch bản và tắt WebRTC & Bắt buộc \\ \hline
 04 & Đồng hồ ghi nhật ký sử dụng chuẩn UTC qua lệnh \texttt{date -u} & Bắt buộc \\ \hline
 05 & Mục tiêu thực thi nằm đúng trong hồ sơ phạm vi của nghiên cứu tình huống tương ứng & Bắt buộc \\ \hline
 06 & Không lưu cứng khóa API trong mã nguồn; chuẩn bị lệnh \texttt{sha256sum} đóng gói & Bắt buộc \\ \hline
-\end{tabular}
-}
-\end{table}
+\end{longtable}}
 
 Việc đối chiếu đầy đủ sáu hạng mục tại Bảng~\ref{tab:roe_checklist} giúp ngăn chặn rò rỉ địa chỉ IP thật qua kênh DNS hoặc WebRTC, đồng thời bảo đảm môi trường thu thập sạch giữa các kịch bản. Nếu bất kỳ mục nào không đạt trạng thái bắt buộc, phiên thực nghiệm phải dừng lại để khắc phục trước khi khởi tạo truy vấn ra mạng bên ngoài.
 
@@ -151,14 +152,17 @@ Mẫu bản ghi chuẩn hóa thống nhất đầu ra giữa các Adapter trư�
 
 Bảng~\ref{tab:cs1_evidence} liệt kê các bằng chứng hiện có của Case Study 1; cột mã băm SHA-256 được chốt đầy đủ vào tệp \texttt{evidence.sha256} khi hoàn tất đối chiếu và đóng gói bộ tệp thô gốc gồm \texttt{scan\_lab.py}, \texttt{gitleaks\_\allowbreak report.json} và thư mục \texttt{gist\_repo/}.
 
-\begin{table}[H]
-\centering
-\caption{Danh mục bằng chứng thực nghiệm của Case Study 1}
-\label{tab:cs1_evidence}
-{\setstretch{1.15}\small
-\begin{tabular}{|C{1.4cm}|L{5.1cm}|L{2.2cm}|L{5.0cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|C{1.4cm}|L{5.1cm}|L{2.2cm}|L{5.0cm}|}
+\caption{Danh mục bằng chứng thực nghiệm của Case Study 1} \label{tab:cs1_evidence} \\
 \hline
-\textbf{Mã} & \textbf{Tên tệp} & \textbf{Giai đoạn} & \textbf{Nội dung minh chứng} \\ \hline
+\textbf{Mã} & \textbf{Tên tệp} & \textbf{Giai đoạn} & \textbf{Nội dung minh chứng} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Mã} & \textbf{Tên tệp} & \textbf{Giai đoạn} & \textbf{Nội dung minh chứng} \\
+\hline
+\endhead
 EV-01 & \texttt{account-\allowbreak proton-\allowbreak email.png} & Thiết lập & Hộp thư xác minh đăng ký Pastebin \\ \hline
 EV-02 & \texttt{account-\allowbreak pastebin.png} & Thiết lập & Hồ sơ Pastebin sạch trước đặt mồi \\ \hline
 EV-03 & \texttt{duck-dns.png}, \texttt{duckdns\_\allowbreak dig.txt} & Thiết lập & Cấu hình DuckDNS đã che và bản ghi A \\ \hline
@@ -169,9 +173,7 @@ EV-07 & \texttt{scan\_\allowbreak log.png} & Thu thập & Nhật ký chạy \tex
 EV-08 & \texttt{gitleaksRp.png} & Thu thập & Kết quả quét Gitleaks phát hiện khóa giả \\ \hline
 EV-09 & \texttt{sherlock.png}, \texttt{sherlock} & Thu thập & Kết quả Sherlock 44 liên kết \\ \hline
 EV-10 & \texttt{canary\_\allowbreak alerts.csv}, \texttt{canary\_\allowbreak alerts\_\allowbreak map.png} & Phân tích & Dữ liệu 50 cảnh báo DNS và bản đồ phân bố \\ \hline
-\end{tabular}
-}
-\end{table}
+\end{longtable}}
 
 Mười mã bằng chứng trong Bảng~\ref{tab:cs1_evidence} bao phủ xuyên suốt bốn pha thực nghiệm từ lúc tạo tài khoản sạch, đặt dữ liệu mồi cho tới thu thập và phân tích chuỗi truy vấn Canarytoken. Việc đánh mã định danh duy nhất cho từng nhóm tệp tạo thuận lợi cho bước tham chiếu chéo trong bảng đánh giá Admiralty Code.
 
@@ -193,21 +195,22 @@ Nhóm sinh viên thực hiện đề tài \textit{Nghiên cứu bộ công cụ 
 
 Để phục vụ đối chiếu tính hợp pháp trước hội đồng bảo vệ, Bảng~\ref{tab:ownership_registry} theo dõi trạng thái hồ sơ sở hữu đối với toàn bộ hạ tầng thử nghiệm của đồ án; thông tin thanh toán cá nhân trên bản gốc hóa đơn được che mờ theo quy tắc trong ROE và lưu riêng tại \texttt{\_local/\allowbreak raw\_\allowbreak unredacted/}.
 
-\begin{table}[H]
-\centering
-\caption{Danh mục minh chứng quyền sở hữu hạ tầng thử nghiệm}
-\label{tab:ownership_registry}
-{\setstretch{1.15}\small
-\begin{tabular}{|C{1.5cm}|L{3.5cm}|L{3.4cm}|L{5.2cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|C{1.5cm}|L{3.5cm}|L{3.4cm}|L{5.2cm}|}
+\caption{Danh mục minh chứng quyền sở hữu hạ tầng thử nghiệm} \label{tab:ownership_registry} \\
 \hline
-\textbf{Mã} & \textbf{Tài sản thử nghiệm} & \textbf{Hình thức sở hữu} & \textbf{Minh chứng và trạng thái} \\ \hline
+\textbf{Mã} & \textbf{Tài sản thử nghiệm} & \textbf{Hình thức sở hữu} & \textbf{Minh chứng và trạng thái} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Mã} & \textbf{Tài sản thử nghiệm} & \textbf{Hình thức sở hữu} & \textbf{Minh chứng và trạng thái} \\
+\hline
+\endhead
 OWN-01 & \texttt{osint-lab.\allowbreak duckdns.org} và \texttt{osinlab353} & Tên miền động DuckDNS, tài khoản Gist/Pastebin lab & Ảnh cấu hình đã che token (\texttt{duck-dns.png}, đã có) \\ \hline
 OWN-02 & Tên miền \texttt{osint-\allowbreak lab-\allowbreak cs2.tech} & Tên miền đăng ký riêng thuộc quyền sở hữu nhóm & Biên nhận đăng ký và minh chứng cấu hình bản ghi DNS tại trang quản trị tên miền đã ẩn danh thông tin tài khoản \\ \hline
 OWN-03 & Máy chủ đám mây \texttt{203.0.113.10} & Máy chủ đám mây thuộc quyền quản trị nhóm & Hóa đơn dịch vụ đã che số thẻ và ảnh màn hình quản trị máy chủ \\ \hline
 OWN-04 & Dịch vụ ẩn \texttt{.onion} thử nghiệm & Container cô lập trong mạng nội bộ Whonix & Tệp cấu hình cục bộ phục vụ kiểm tra \texttt{onionscan} ngoại tuyến \\ \hline
-\end{tabular}
-}
-\end{table}
+\end{longtable}}
 
 Danh mục sở hữu tại Bảng~\ref{tab:ownership_registry} bảo đảm mọi mục tiêu kiểm thử chủ động mức nhẹ đều có hồ sơ chứng minh quyền kiểm soát hợp pháp trước khi thực thi. Các bản sao biên nhận và tệp ảnh cấu hình đã ẩn danh thông tin cá nhân được lưu đồng bộ cùng gói bằng chứng của từng tình huống.
 
@@ -215,22 +218,23 @@ Danh mục sở hữu tại Bảng~\ref{tab:ownership_registry} bảo đảm m�
 
 Bảng~\ref{tab:ethics_signoff} ghi nhận thông tin thành viên nhóm thực hiện và giảng viên hướng dẫn tham gia phê duyệt phạm vi nghiên cứu của đề tài.
 
-\begin{table}[H]
-\centering
-\caption{Danh sách xác nhận cam kết đạo đức nghiên cứu và phê duyệt ROE}
-\label{tab:ethics_signoff}
-{\setstretch{1.15}\small
-\begin{tabular}{|L{4.5cm}|L{4.7cm}|L{4.2cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|L{4.5cm}|L{4.7cm}|L{4.2cm}|}
+\caption{Danh sách xác nhận cam kết đạo đức nghiên cứu và phê duyệt ROE} \label{tab:ethics_signoff} \\
 \hline
-\textbf{Vai trò} & \textbf{Họ và tên / Mã số} & \textbf{Ghi chú xác nhận} \\ \hline
+\textbf{Vai trò} & \textbf{Họ và tên / Mã số} & \textbf{Ghi chú xác nhận} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Vai trò} & \textbf{Họ và tên / Mã số} & \textbf{Ghi chú xác nhận} \\
+\hline
+\endhead
 Sinh viên thực hiện 1 & Nguyễn Phan Hùng Linh (23127081) & Cam kết tuân thủ ROE \\ \hline
 Sinh viên thực hiện 2 & Đỗ Duy Đông (23127171) & Cam kết tuân thủ ROE \\ \hline
 Sinh viên thực hiện 3 & Lương Văn Dũng (23127353) & Cam kết tuân thủ ROE \\ \hline
 Sinh viên thực hiện 4 & Trần Hữu Nghĩa (23127437) & Cam kết tuân thủ ROE \\ \hline
 Giảng viên hướng dẫn 1 & ThS. Đỗ Hoàng Cường & Phê duyệt phạm vi thực nghiệm \\ \hline
 Giảng viên hướng dẫn 2 & ThS. Huỳnh Thụy Bảo Trân & Phê duyệt phạm vi thực nghiệm \\ \hline
-\end{tabular}
-}
-\end{table}
+\end{longtable}}
 
 Bản xác nhận tại Bảng~\ref{tab:ethics_signoff} là cơ sở trách nhiệm pháp lý và học thuật chung cho toàn bộ thành viên nhóm thực hiện xuyên suốt giai đoạn xây dựng phòng lab, vận hành công cụ và công bố kết quả nghiên cứu.

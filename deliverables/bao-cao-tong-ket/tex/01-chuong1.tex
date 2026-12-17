@@ -1,51 +1,46 @@
-\chapter{Cơ sở lý thuyết, khuôn khổ pháp lý và mô hình OPSEC}
+\chapter{Cơ sở lý thuyết và tổng quan nghiên cứu}
 
-\section{Định nghĩa và phân loại OSINT}
+Trong chương này, nhóm thực hiện trình bày các khái niệm nền tảng về tình báo nguồn mở, nguyên lý các kỹ thuật thu thập và phân tích dữ liệu phục vụ điều tra số và phòng thủ an ninh mạng, khuôn khổ pháp lý cùng mô hình an toàn tác nghiệp. Trên cơ sở đó, chương khép lại bằng phần tổng quan các công trình, nền tảng liên quan nhằm làm rõ khoảng trống nghiên cứu mà đề tài hướng tới.
 
-\subsection{Khái niệm tình báo nguồn mở}
+\section{Tổng quan về tình báo nguồn mở}
 
-Theo sổ tay của Tổ chức Hiệp ước Bắc Đại Tây Dương (NATO)~\cite{nato2001}, tình báo nguồn mở (OSINT) là tri thức tình báo được hình thành từ những thông tin sẵn có công khai, được thu thập, khai thác và phổ biến kịp thời nhằm đáp ứng một yêu cầu nghiệp vụ cụ thể. Khái niệm này đặt ra hai điều kiện nền tảng: nguồn đầu vào phải công khai hợp pháp, và dữ liệu thô chỉ trở thành tình báo khi đã trải qua quá trình lọc nhiễu, đối chiếu chéo và kiểm chứng độ tin cậy.
+\subsection{Khái niệm và tiến trình chuyển hóa tri thức}
 
-Trong an ninh mạng, dữ liệu được chuyển hóa qua ba cấp độ kế tiếp nhau: thông tin nguồn mở (OSIF) là dữ liệu thô chưa sàng lọc như bản ghi DNS, tệp PDF hoặc nhật ký chứng chỉ số; dữ liệu nguồn mở đã chọn lọc (OSINF) là tập bản ghi đã thu hẹp theo tên miền, dải IP hoặc khung thời gian; và chỉ khi tập dữ liệu này được xác minh tính xác thực, loại trừ cảnh báo giả và liên kết thành kết luận điều tra hoặc phòng thủ cụ thể mới trở thành OSINT.
+Theo sổ tay của Tổ chức Hiệp ước Bắc Đại Tây Dương (NATO)~\cite{nato2001}, tình báo nguồn mở (OSINT) là tri thức tình báo được hình thành từ những thông tin công khai sẵn có, được thu thập, kiểm chứng và phổ biến kịp thời nhằm phục vụ một yêu cầu nghiệp vụ cụ thể. Định nghĩa này đặt ra hai điều kiện cơ bản: nguồn dữ liệu đầu vào phải hợp pháp, và dữ liệu thô chỉ trở thành tri thức tình báo sau khi đã lọc nhiễu và đối chiếu chéo.
 
-\subsection{So sánh OSINT với các nhánh tình báo khác}
+Trong thực hành an ninh mạng, dữ liệu công khai trải qua ba cấp độ chuyển hóa nối tiếp nhau. Cấp độ thứ nhất là thông tin nguồn mở (OSIF), tức các dữ liệu thô chưa sàng lọc như bản ghi DNS, tệp tài liệu hoặc nhật ký chứng chỉ số. Khi tập dữ liệu này được thu hẹp theo tên miền, dải IP hoặc mốc thời gian cụ thể của mục tiêu, nó trở thành dữ liệu nguồn mở đã chọn lọc (OSINF). Chỉ khi OSINF được xác thực nguồn gốc, loại trừ dương tính giả và gắn vào một kết luận điều tra hay quyết định phòng thủ cụ thể thì mới đạt tới cấp độ OSINT.
 
-Để định vị ranh giới kỹ thuật và phạm vi hợp pháp của đề tài, Bảng~\ref{tab:int_compare} đối chiếu OSINT với bốn nhánh tình báo truyền thống trong lĩnh vực an ninh thông tin:
+\subsection{Đối chiếu OSINT với các nhánh tình báo khác}
 
-\begin{table}[H]
-\centering
-\caption{Đối chiếu OSINT với các nhánh tình báo truyền thống}
-\label{tab:int_compare}
-{\setstretch{1.15}\small
-\begin{tabular}{|L{2.4cm}|L{2.8cm}|L{2.6cm}|L{2.4cm}|L{2.9cm}|}
+Để định vị vai trò của OSINT trong hệ thống các phương pháp thu thập thông tin an ninh, Bảng~\ref{tab:int_compare} đối chiếu OSINT với bốn nhánh tình báo truyền thống.
+
+{\setstretch{1.15}
+\begin{longtable}{|L{2.4cm}|L{2.8cm}|L{2.6cm}|L{2.4cm}|L{2.9cm}|}
+\caption{Đối chiếu OSINT với các nhánh tình báo truyền thống} \label{tab:int_compare} \\
 \hline
-\textbf{Nhánh tình báo} & \textbf{Nguồn thu thập chính} & \textbf{Phương thức tiếp cận} & \textbf{Rào cản pháp lý và chi phí} & \textbf{Vai trò trong an ninh mạng} \\ \hline
-Tình báo nguồn mở (OSINT) & Web công khai, DNS, nhật ký chứng chỉ, kho mã nguồn & Thu thập thụ động hoặc bán chủ động hợp pháp & Thấp nếu tuân thủ ROE và luật bảo vệ dữ liệu & Trinh sát bề mặt tấn công, phát hiện rò rỉ, giám sát thương hiệu \\ \hline
+\textbf{Nhánh tình báo} & \textbf{Nguồn thu thập chính} & \textbf{Phương thức tiếp cận} & \textbf{Rào cản pháp lý và chi phí} & \textbf{Vai trò trong an ninh mạng} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Nhánh tình báo} & \textbf{Nguồn thu thập chính} & \textbf{Phương thức tiếp cận} & \textbf{Rào cản pháp lý và chi phí} & \textbf{Vai trò trong an ninh mạng} \\
+\hline
+\endhead
+OSINT & Web công khai, DNS, nhật ký chứng chỉ, kho mã nguồn & Thu thập thụ động hoặc bán chủ động hợp pháp & Thấp nếu tuân thủ quy tắc phạm vi và luật bảo vệ dữ liệu & Trinh sát bề mặt tấn công, phát hiện rò rỉ, giám sát thương hiệu \\ \hline
 Tình báo con người (HUMINT) & Con người, phỏng vấn, nguồn tin nội bộ & Tương tác trực tiếp hoặc kỹ nghệ xã hội & Cao, phụ thuộc chặt vào thẩm quyền điều tra & Thu thập thông tin nội bộ không có trên mạng công khai \\ \hline
 Tình báo tín hiệu (SIGINT) & Tín hiệu điện tử, lưu lượng mạng & Giám sát gói tin, giải mã và phân tích giao thức & Rất cao, chỉ áp dụng trên hạ tầng quản trị & Phát hiện xâm nhập mạng, phân tích lưu lượng mã độc \\ \hline
 Tình báo địa lý (GEOINT) & Ảnh vệ tinh, bản đồ, tọa độ không gian & Phân tích ảnh viễn thám và đối chiếu địa hình & Trung bình đến cao & Xác minh vị trí địa lý của hạ tầng vật lý \\ \hline
 Tình báo hình ảnh (IMINT) & Hình ảnh, video số công khai & Tìm kiếm ảnh đảo ngược, trích xuất siêu dữ liệu EXIF & Trung bình, cần lưu ý quyền riêng tư & Đối chiếu nhân vật, xác minh nguồn gốc và thời điểm chụp \\ \hline
-\end{tabular}
-}
-\end{table}
+\end{longtable}}
 
-Từ Bảng~\ref{tab:int_compare}, OSINT có rào cản pháp lý và chi phí vận hành thấp nhất nhờ dựa trên dữ liệu công khai, phù hợp cho giám sát định kỳ lẫn thực nghiệm học thuật. Tuy nhiên, tính mở khiến dữ liệu dễ nhiễu hoặc lỗi thời, đòi hỏi kiểm chứng chéo trước khi kết luận.
+Từ Bảng~\ref{tab:int_compare}, có thể thấy OSINT có chi phí triển khai và rào cản pháp lý thấp nhất nhờ dựa trên dữ liệu công khai, phù hợp cho cả giám sát định kỳ ở doanh nghiệp lẫn thực nghiệm học thuật. Tuy nhiên, tính mở của nguồn dữ liệu cũng kéo theo tỷ lệ nhiễu cao, thông tin dễ lỗi thời hoặc bị giả mạo, buộc quy trình phân tích phải có bước xác minh chéo trước khi kết luận.
 
 \subsection{Phân loại nguồn dữ liệu OSINT theo phạm vi đề tài}
 
-Trong phạm vi kiểm thử phòng thủ hợp pháp, đề tài tiếp cận sáu nhóm nguồn dữ liệu chính:
-\begin{enumerate}[leftmargin=1.2cm]
-  \item Không gian Internet công khai: trang thông tin doanh nghiệp, tài liệu kỹ thuật, diễn đàn và kho mã nguồn mở như GitHub, Pastebin.
-  \item Hạ tầng mạng công khai: bản ghi DNS, dữ liệu WHOIS, nhật ký minh bạch chứng chỉ số (crt.sh) và chỉ mục dịch vụ trên Shodan, Censys.
-  \item Tài liệu chứa siêu dữ liệu nhúng: tệp PDF, tài liệu văn phòng và hình ảnh số lưu thông tin tác giả, phần mềm biên soạn hoặc tọa độ địa lý.
-  \item Cơ sở dữ liệu mối đe dọa cộng đồng: nguồn cấp đường dẫn lừa đảo (OpenPhish, PhishTank) và nền tảng tra cứu mẫu (VirusTotal, urlscan.io).
-  \item Định danh kỹ thuật công khai: tên người dùng và thư điện tử xuất hiện trong lịch sử mã nguồn hoặc hồ sơ nền tảng trực tuyến.
-  \item Không gian web ẩn (Deep Web và Dark Web): chỉ khảo sát lý thuyết các công cụ chỉ mục như Ahmia, tuyệt đối không tương tác hay truy cập nội dung vi phạm pháp luật.
-\end{enumerate}
+Trong phạm vi kiểm thử phòng thủ hợp pháp, dữ liệu công khai mà đề tài khai thác được chia thành sáu nhóm chính: (1) không gian Internet công khai gồm trang thông tin tổ chức, diễn đàn và kho mã nguồn mở; (2) hạ tầng mạng công khai gồm bản ghi DNS, thông tin đăng ký tên miền, nhật ký chứng chỉ số và chỉ mục dịch vụ toàn cầu; (3) tài liệu văn phòng và hình ảnh số còn lưu siêu dữ liệu nhúng; (4) cơ sở dữ liệu mối đe dọa cộng đồng lưu trữ đường dẫn lừa đảo và mẫu độc hại; (5) định danh kỹ thuật công khai như tên người dùng và email xuất hiện trong lịch sử mã nguồn; và (6) không gian web ẩn (Deep Web và Dark Web), trong đó đề tài chỉ khảo sát lý thuyết các công cụ lập chỉ mục mà không truy cập nội dung vi phạm pháp luật.
 
-\section{Vòng đời chiến dịch OSINT}
+\subsection{Vòng đời chiến dịch OSINT theo NATO}
 
-Mọi chiến dịch thu thập và phân tích trong đề tài tuân theo vòng đời tình báo 6 giai đoạn của NATO~\cite{nato2001} (Hình~\ref{fig:nato_cycle}), bảo đảm tính lặp lại và khả năng truy vết trực tiếp từ kết luận về bằng chứng gốc.
+Để hoạt động thu thập có hệ thống và truy vết được kết luận về bằng chứng gốc, đề tài tổ chức quy trình theo vòng đời tình báo 6 giai đoạn của NATO~\cite{nato2001}, minh họa trên Hình~\ref{fig:nato_cycle}.
 
 \begin{figure}[H]
 \centering
@@ -57,7 +52,7 @@ Mọi chiến dịch thu thập và phân tích trong đề tài tuân theo vòn
   \node[box] (p1) {1. Lập kế hoạch và định hướng};
   \node[box, right=of p1] (p2) {2. Thu thập dữ liệu};
   \node[box, right=of p2] (p3) {3. Xử lý và chuẩn hóa};
-  \node[box, below=0.9cm of p3] (p4) {4. Phân tích và liên kết (Pivot)};
+  \node[box, below=0.9cm of p3] (p4) {4. Phân tích và Pivot};
   \node[box, left=of p4] (p5) {5. Phổ biến báo cáo};
   \node[box, left=of p5] (p6) {6. Phản hồi và đánh giá};
   \draw[-{Stealth}] (p1) -- (p2);
@@ -71,107 +66,105 @@ Mọi chiến dịch thu thập và phân tích trong đề tài tuân theo vòn
 \label{fig:nato_cycle}
 \end{figure}
 
-Mô hình trên Hình~\ref{fig:nato_cycle} vận hành theo chu trình khép kín nhờ nhánh phản hồi từ giai đoạn 6 về giai đoạn 1. Cơ chế này giúp cập nhật danh mục tài sản hợp lệ, điều chỉnh câu hỏi điều tra và loại bỏ dần các nguồn phát sinh nhiều cảnh báo giả ở các chu kỳ tiếp theo.
+Trong mô hình trên Hình~\ref{fig:nato_cycle}, giai đoạn lập kế hoạch xác định câu hỏi điều tra, danh sách tài sản hợp lệ và ràng buộc pháp lý trước khi chạy công cụ. Tiếp theo, giai đoạn thu thập ghi nhận dữ liệu thô nguyên bản kèm dấu thời gian chuẩn UTC và mã băm SHA-256 nhằm bảo toàn bằng chứng; việc tách biệt khâu lưu trữ thô ở giai đoạn 2 khỏi khâu chuẩn hóa và phân tích ở giai đoạn 3 và 4 cho phép kiểm toán lại toàn bộ suy luận mà không phải truy vấn lặp lên hạ tầng bên ngoài. Sau khi tổng hợp đồ thị liên kết, đánh giá độ tin cậy và xuất báo cáo ở giai đoạn 5, nhánh phản hồi từ giai đoạn 6 quay về giai đoạn 1 giúp cập nhật tập tài sản hợp lệ và giảm cảnh báo giả cho các chu kỳ kế tiếp.
 
-Bảng~\ref{tab:cycle_io} khái quát đầu vào, đầu ra bắt buộc, nhóm công cụ hỗ trợ và rủi ro cần kiểm soát cho từng giai đoạn:
+\section{Cơ sở lý thuyết về công cụ và kỹ thuật thu thập nguồn mở}
 
-{\setstretch{1.15}\small
-\begin{longtable}{|L{2.2cm}|L{2.5cm}|L{2.7cm}|L{3.1cm}|L{2.7cm}|}
-\caption{Đầu vào, đầu ra và kiểm soát rủi ro trong vòng đời OSINT}\label{tab:cycle_io}\\
-\hline
-\textbf{Giai đoạn} & \textbf{Đầu vào chính} & \textbf{Đầu ra bắt buộc} & \textbf{Nhóm công cụ và kỹ thuật hỗ trợ} & \textbf{Rủi ro cần kiểm soát} \\ \hline
-\endfirsthead
-\multicolumn{5}{c}{\textit{(Tiếp theo Bảng~\ref{tab:cycle_io})}} \\
-\hline
-\textbf{Giai đoạn} & \textbf{Đầu vào chính} & \textbf{Đầu ra bắt buộc} & \textbf{Nhóm công cụ và kỹ thuật hỗ trợ} & \textbf{Rủi ro cần kiểm soát} \\ \hline
-\endhead
-\endfoot
-\endlastfoot
-1. Lập kế hoạch và định hướng & Yêu cầu điều tra, bối cảnh mục tiêu & Văn bản ROE, phạm vi tài sản, kế hoạch triển khai & Biểu mẫu phạm vi, bảng kiểm pháp lý, phân rã mục tiêu & Lệch phạm vi, thiếu căn cứ pháp lý, sai trọng tâm \\ \hline
-2. Thu thập dữ liệu & Hạt giống: tên miền, IP, email, tên người dùng & Dữ liệu thô nguyên bản, nhật ký thực thi, mã băm toàn vẹn & Liệt kê tên miền phụ, truy vấn DNS, rà mã nguồn, trích xuất siêu dữ liệu (Subfinder, Amass, Gitleaks, ExifTool) & Sai mốc thời gian, mất toàn vẹn dữ liệu, vượt giới hạn API, lộ danh tính \\ \hline
-3. Xử lý và chuẩn hóa & Tệp thô đa định dạng (JSON, CSV, nhật ký) & Bản ghi chuẩn hóa cấu trúc, lọc phạm vi và khử trùng lặp & Bộ phân tích cú pháp, kịch bản tiền xử lý (jq, bộ chuẩn hóa thực thể) & Thất lạc nguồn gốc, sai lệch kiểu dữ liệu, bỏ sót bản ghi lỗi \\ \hline
-4. Phân tích và liên kết & Thực thể đã chuẩn hóa và bằng chứng thô & Đồ thị liên kết thực thể, ma trận độ tin cậy & Trực quan hóa đồ thị, khung chấm điểm, xác minh chéo (Maltego CE, Admiralty Code) & Nhầm cảnh báo giả là thật, thiên kiến xác nhận, suy diễn quá dữ liệu \\ \hline
-5. Phổ biến báo cáo & Nhận định đã thẩm định và bằng chứng & Báo cáo phân tích, dòng thời gian, khuyến nghị khắc phục & Mẫu báo cáo chuẩn, che thông tin nhạy cảm, trình xuất (HTML, PDF, JSON) & Lộ thông tin nhạy cảm, trình bày thiếu định lượng \\ \hline
-6. Phản hồi và đánh giá & Kết quả xử lý thực tế từ đơn vị tiếp nhận & Chỉ số KPI, danh mục cải tiến cho chu kỳ sau & Hệ thống KPI, nhật ký đóng cảnh báo, rà soát định kỳ & Không cập nhật tài sản gốc gây lặp lại cảnh báo giả \\ \hline
-\end{longtable}
-}
+\subsection{Khái niệm và phân loại phương thức thu thập}
 
-Điểm cốt lõi của Bảng~\ref{tab:cycle_io} là tách bạch khâu thu thập nguyên bản ở giai đoạn 2 khỏi khâu xử lý, phân tích ở giai đoạn 3 và 4. Việc lưu giữ nguyên vẹn bản ghi thô kèm dấu thời gian và mã băm SHA-256 cho phép kiểm toán lại toàn bộ suy luận mà không cần truy vấn lại hạ tầng bên ngoài.
+Công cụ OSINT là các phần mềm dòng lệnh (CLI), giao diện lập trình ứng dụng (API), dịch vụ web hoặc tập hợp toán tử tìm kiếm hỗ trợ thu thập và đối chiếu dữ liệu công khai. Dựa trên mức độ tương tác mạng với hạ tầng mục tiêu, các phương thức thu thập được phân thành ba cấp độ rõ rệt:
 
-\section{Khuôn khổ pháp lý và nguyên tắc đạo đức}
+\begin{itemize}[leftmargin=1.2cm]
+  \item \textbf{Thu thập thụ động:} Chỉ truy vấn dữ liệu đã được lập chỉ mục trên kho công khai hoặc dịch vụ trung gian, không gửi gói tin trực tiếp tới máy chủ đích. Đây là phương thức mặc định áp dụng cho mọi mục tiêu bên ngoài.
+  \item \textbf{Thu thập bán chủ động có kiểm soát:} Gửi các yêu cầu HTTP hoặc DNS đơn giản đúng chuẩn giao thức với tần suất thấp để xác nhận trạng thái dịch vụ đang hoạt động. Vì truy vấn để lại địa chỉ IP nguồn và User-Agent trên nhật ký máy chủ đích, phương thức này trong đề tài chỉ áp dụng cho hạ tầng tự sở hữu trong phòng lab.
+  \item \textbf{Quét chủ động xâm nhập:} Gửi gói tin thăm dò cổng hàng loạt, dò quét lỗ hổng hoặc vét cạn xác thực. Nhóm kỹ thuật này tạo tải lớn, kích hoạt hệ thống phát hiện xâm nhập (IDS/IPS) và bị loại trừ khỏi phạm vi nghiên cứu.
+\end{itemize}
+
+Ở góc độ xây dựng hệ thống tự động hóa, các công cụ CLI và REST API xuất dữ liệu có cấu trúc (JSON, CSV) thuận lợi cho việc tích hợp vào đường ống xử lý tập trung, trong khi dịch vụ giao diện web phù hợp cho khâu xác minh trực quan thủ công. Danh mục và đánh giá chi tiết từng công cụ cụ thể sẽ được trình bày ở Chương 3.
+
+\subsection{Nguyên lý các kỹ thuật thu thập thông tin nguồn mở}
+
+Các kỹ thuật thu thập nguồn mở trong an ninh mạng dựa trên sáu nguyên lý nền tảng tương ứng với từng lớp dữ liệu công khai:
+
+\begin{enumerate}[leftmargin=1.2cm]
+  \item \textbf{Liệt kê hạ tầng qua DNS và Certificate Transparency:} Các bản ghi phân giải tên miền (\texttt{A}, \texttt{AAAA}, \texttt{MX}, \texttt{TXT}, \texttt{CNAME}) phản ánh cách tổ chức định tuyến dịch vụ và thư điện tử. Kết hợp với nhật ký Certificate Transparency công khai~\cite{owasp}, nhà phân tích đọc được danh sách tên miền phụ trong trường SAN của chứng chỉ SSL/TLS mà không cần dò quét máy chủ đích. Tuy nhiên, nhật ký chứng chỉ công khai thường có độ trễ hoặc lỗi khi truy vấn diện rộng và dễ lẫn tên miền cũ đã ngừng hoạt động.
+  \item \textbf{Khai thác chỉ mục không gian mạng toàn cầu:} Thay vì tự quét cổng, các hệ thống chỉ mục thu thập sẵn biểu ngữ dịch vụ, chứng chỉ TLS và mã hệ tự trị ASN trên không gian IPv4 công khai. Kỹ thuật này phát hiện cổng mở thừa hoặc cấu hình sai một cách thụ động, nhưng dữ liệu chỉ mục có độ trễ điển hình từ 24 đến 72 giờ~\cite{bazzell2023} nên cần đối chiếu lại khi hạ tầng vừa thay đổi.
+  \item \textbf{Google Dorking trên chỉ mục tìm kiếm công cộng:} Việc phối hợp các toán tử lọc cú pháp như \texttt{site:}, \texttt{filetype:}, \texttt{inurl:}, \texttt{intitle:} và \texttt{ext:} giúp định vị tệp cấu hình, thư mục sao lưu hoặc trang quản trị bị lập chỉ mục ngoài ý muốn~\cite{bazzell2023, owasp}. Kỹ thuật này hiệu quả khi kiểm tra thủ công, song dễ bị máy tìm kiếm chặn bằng CAPTCHA khi tự động hóa qua mạng ẩn danh.
+  \item \textbf{Trích xuất Metadata và EXIF từ tài liệu, hình ảnh:} Tệp PDF, tài liệu văn phòng và ảnh số thường nhúng siêu dữ liệu về tác giả, phần mềm tạo tệp, múi giờ chỉnh sửa và tọa độ GPS. Thông tin này hỗ trợ suy luận quy ước đặt tên tài khoản nội bộ hoặc xác minh nguồn gốc tệp, dù nhiều nền tảng trực tuyến hiện nay đã tự động gỡ bớt siêu dữ liệu khi tải lên.
+  \item \textbf{Quét rò rỉ bí mật mã nguồn và đối chiếu k-anonymity:} Phân tích tĩnh kết hợp biểu thức chính quy đặc trưng cho khóa API với độ đo bất định thông tin Shannon Entropy giúp nhận diện chuỗi bí mật ngẫu nhiên trong lịch sử mã nguồn. Khi kiểm tra mật khẩu từng bị lộ, giao thức k-anonymity chỉ gửi 5 ký tự đầu của mã băm SHA-1 lên máy chủ và so khớp phần còn lại tại máy cục bộ, tránh truyền mật khẩu gốc ra ngoài.
+  \item \textbf{Phát hiện giả mạo thương hiệu bằng Typosquatting và Homoglyph:} Kỹ thuật này tạo tập biến thể tên miền theo lỗi gõ phím, ghép từ dụ dỗ hoặc thay thế ký tự đồng dạng thị giác (như \texttt{1} thay cho \texttt{l}, \texttt{0} thay cho \texttt{o}, \texttt{rn} thay cho \texttt{m}), sau đó đối chiếu với chứng chỉ mới cấp và nguồn dữ liệu lừa đảo cộng đồng để cảnh báo sớm.
+\end{enumerate}
+
+\section{Cơ sở lý thuyết về phân tích thông tin, điều tra và phòng thủ}
+
+\subsection{Nguyên lý phân tích liên kết Pivot và đánh giá độ tin cậy}
+
+Dữ liệu thu về từ các kỹ thuật nêu trên thường phân mảnh theo từng nguồn riêng lẻ và chứa nhiều nhiễu. Để kết nối các mảnh thông tin rời rạc, điều tra viên áp dụng kỹ thuật Pivot, tức lấy một thực thể đã xác minh (email, tên người dùng, địa chỉ IP hoặc mã băm tệp) làm điểm tựa để mở rộng truy vết sang các thực thể liên quan ở tầng định danh và tầng hạ tầng~\cite{nato2001, bazzell2023}. Khi dựng đồ thị liên kết, cạnh quan sát đã có bằng chứng đối chiếu phải được tách riêng khỏi cạnh giả thuyết chưa kiểm chứng, nhằm tránh suy diễn sai khi nhiều dịch vụ độc lập cùng dùng một tên tài khoản hoặc chung dải IP của mạng phân phối nội dung (CDN).
+
+Để định lượng mức độ tin cậy của từng phát hiện trước khi kết luận, đề tài sử dụng hệ thống Admiralty Code của NATO~\cite{nato2001}. Hệ thống này đánh giá theo hai trục độc lập: độ tin cậy của nguồn thu thập từ mức A (đáng tin cậy) đến F (không thể đánh giá), và độ xác thực của nội dung từ mức 1 (được xác nhận bởi ít nhất hai nguồn độc lập) đến 6 (chưa thể đánh giá). Đây là cơ sở lý thuyết trực tiếp cho bộ máy chấm điểm tự động trình bày ở Chương 4.
+
+\subsection{Điều tra số và bảo toàn Chain of Custody}
+
+Khác với dữ liệu lưu trên đĩa cứng tĩnh, nội dung trên Internet có thể bị chỉnh sửa hoặc xóa bỏ ngay sau khi bị phát hiện. Vì vậy, giá trị kiểm chứng của một phát hiện OSINT phụ thuộc trực tiếp vào nguyên tắc Chain of Custody~\cite{nist800115}. Quy trình thực nghiệm trong đề tài bắt buộc lưu nguyên bản tệp đầu ra thô trước khi phân tích, đồng bộ toàn bộ nhật ký về chuẩn thời gian UTC (ISO 8601) và tính ngay mã băm SHA-256 để chứng minh bằng chứng không bị biến đổi trong quá trình xử lý.
+
+\subsection{Phòng thủ chủ động và quản lý bề mặt tấn công bên ngoài}
+
+Ở chiều phòng thủ, OSINT được tổ chức vận dụng vào hai bài toán thực tiễn. Thứ nhất là quản lý bề mặt tấn công bên ngoài (EASM), trong đó tổ chức tự động rà soát định kỳ các tài sản hướng Internet của mình (tên miền phụ, IP, cổng mở, chứng chỉ SSL/TLS, tài liệu công khai) và so sánh biến động giữa hai chu kỳ thời gian ($T_1$ và $T_2$) để phát hiện kịp thời tài sản phơi lộ ngoài kiểm soát. Thứ hai là tình báo mối đe dọa và giám sát thương hiệu, tập trung theo dõi kho mã nguồn, diễn đàn dán văn bản và nhật ký chứng chỉ mới cấp nhằm phát hiện sớm khóa bí mật bị rò rỉ hoặc tên miền giả mạo đang chuẩn bị hạ tầng lừa đảo.
+
+\section{Khuôn khổ pháp lý, nguyên tắc đạo đức và mô hình OPSEC}
 
 \subsection{Các văn bản pháp lý chi phối tại Việt Nam và quốc tế}
 
-Hoạt động OSINT hợp pháp phải phân định rõ ranh giới giữa đọc dữ liệu công khai và xâm nhập trái phép hoặc xử lý dữ liệu cá nhân không căn cứ. Đề tài đối chiếu trực tiếp bốn khung pháp lý hiện hành để thiết lập hàng rào thực nghiệm:
+Dù dựa trên thông tin công khai, hoạt động OSINT vẫn phải giữ ranh giới rõ ràng giữa đọc dữ liệu hợp pháp với hành vi xâm nhập hoặc xử lý dữ liệu cá nhân trái phép. Đề tài đối chiếu bốn khung pháp lý hiện hành để thiết lập ràng buộc thực nghiệm.
 
-Thứ nhất, Luật An ninh mạng số 24/2018/QH14~\cite{luatanm2018} nghiêm cấm hành vi chiếm đoạt, gây gián đoạn hoặc thu thập thông tin trái phép gây phương hại đến hệ thống thông tin và quyền lợi hợp pháp của tổ chức, cá nhân. Do đó, mọi công cụ quét xâm lấn hoặc dò mật khẩu như \texttt{nmap} ở chế độ xâm nhập, \texttt{hydra} và \texttt{sqlmap} bị loại khỏi phạm vi thực nghiệm ngoài quyền sở hữu của nhóm.
+Trước hết, Luật An ninh mạng số 24/2018/QH14~\cite{luatanm2018} nghiêm cấm hành vi chiếm đoạt, gây gián đoạn hoặc thu thập thông tin trái phép làm phương hại đến hệ thống thông tin của tổ chức, cá nhân; từ đó đề tài loại bỏ toàn bộ công cụ quét xâm lấn và dò mật khẩu khỏi phạm vi thực thi. Tiếp theo, Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân~\cite{nd132023} yêu cầu sự đồng ý của chủ thể và giới hạn mục đích thu thập, nên các kịch bản chỉ chạy trên tài sản giả lập tự sở hữu và che toàn bộ thông tin định danh thật trên ảnh chụp lẫn dữ liệu lưu trữ.
 
-Thứ hai, Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân~\cite{nd132023} yêu cầu sự đồng ý của chủ thể dữ liệu, giới hạn mục đích thu thập và bảo vệ lưu trữ. Nhóm chỉ sử dụng dữ liệu giả lập tự khởi tạo và che chắn toàn bộ thông tin định danh thật trong mọi ảnh chụp màn hình và tệp bằng chứng.
-
-Thứ ba, Điều 288 Bộ luật Hình sự năm 2015 (sửa đổi, bổ sung năm 2017)~\cite{blhs2015} quy định trách nhiệm hình sự đối với hành vi đưa hoặc sử dụng trái phép thông tin mạng máy tính, viễn thông, tạo ràng buộc tuyệt đối về việc không phát tán dữ liệu rò rỉ và không truy cập kho dữ liệu đóng.
-
-Thứ tư, khi truy vấn các dịch vụ đặt máy chủ tại nước ngoài như crt.sh, urlscan.io hoặc OpenPhish, nhóm tuân thủ nguyên tắc tối thiểu hóa dữ liệu theo Quy định bảo vệ dữ liệu chung (GDPR) của Liên minh châu Âu~\cite{gdpr2016} và Đạo luật Quyền riêng tư Người tiêu dùng California (Hoa Kỳ), chỉ trích xuất thông tin kỹ thuật phục vụ phân tích mối đe dọa.
+Ở mức trách nhiệm hình sự, Điều 288 Bộ luật Hình sự năm 2015 (sửa đổi, bổ sung năm 2017)~\cite{blhs2015} xử lý hành vi đưa hoặc sử dụng trái phép thông tin mạng máy tính, buộc quy trình không phát tán dữ liệu rò rỉ và không truy cập kho dữ liệu đóng. Ngoài ra, khi truy vấn các dịch vụ đặt máy chủ tại nước ngoài, nhóm áp dụng nguyên tắc tối thiểu hóa dữ liệu theo Quy định bảo vệ dữ liệu chung (GDPR) của Liên minh châu Âu~\cite{gdpr2016}, chỉ trích xuất các trường thông tin kỹ thuật phục vụ phân tích mối đe dọa.
 
 \subsection{Nguyên tắc đạo đức và quy tắc tác nghiệp}
 
-Xuyên suốt quá trình thực nghiệm, nhóm áp dụng ba nguyên tắc đạo đức gắn với kiểm soát kỹ thuật: (1) mọi nghiên cứu tình huống đều phải lập quy tắc tác nghiệp (ROE) xác định rõ tài sản được phép, ngưỡng dừng khẩn cấp và được giảng viên hướng dẫn phê duyệt trước khi chạy lệnh; (2) chỉ trích xuất trường thông tin tối thiểu phục vụ câu hỏi nghiên cứu; và (3) không gây tải cho hệ thống công cộng (giữ dưới 4 yêu cầu/phút với VirusTotal, không thử đăng nhập tài khoản ngoài lab và che 05 nhóm thông tin nhạy cảm trước khi lưu vào \texttt{data/}).
+Để hiện thực hóa các yêu cầu pháp lý trong thực nghiệm, mỗi kịch bản của đề tài đều phải lập văn bản quy tắc tác nghiệp (ROE) trước khi chạy lệnh. Văn bản này quy định danh sách tài sản được phép, giới hạn tốc độ truy vấn để không gây tải cho dịch vụ công cộng (như giữ dưới 4 yêu cầu/phút với VirusTotal), ngưỡng dừng khẩn cấp khi có dấu hiệu lệch phạm vi, và yêu cầu che 05 nhóm thông tin nhạy cảm cá nhân trước khi lưu vào thư mục bằng chứng.
 
-\section{Mô hình an toàn tác nghiệp OPSEC}
+\subsection{Nguy cơ footprinting ngược và mô hình 5 bước OPSEC}
 
-\subsection{Nguy cơ footprinting ngược}
+Khi gửi truy vấn trực tiếp từ máy tính cá nhân, máy chủ đích có thể ghi nhận địa chỉ IP thật, User-Agent, múi giờ hoặc cookie cũ, dẫn tới hiện tượng footprinting ngược làm lộ danh tính người điều tra. Ngoài ra, việc mở liên kết lừa đảo hoặc tệp tài liệu chưa kiểm chứng trên máy vật lý còn tiềm ẩn nguy cơ lây nhiễm mã độc. Để kiểm soát các rủi ro này, đề tài áp dụng mô hình an toàn tác nghiệp (OPSEC) gồm năm bước: (1) nhận diện thông tin nhạy cảm cần bảo vệ (IP thật, email cá nhân, khóa API, đường dẫn người dùng); (2) phân tích các điểm lưu vết truy vấn trên máy chủ đích và dịch vụ trung gian; (3) rà soát lỗ hổng tác nghiệp như rò rỉ WebRTC, rò rỉ DNS và nhiễm chéo cookie; (4) phân cấp mức độ rủi ro cho từng tình huống; và (5) triển khai biện pháp kỹ thuật gồm định tuyến ẩn danh hai tầng, cô lập máy ảo, tách phiên trình duyệt và khôi phục trạng thái sạch sau mỗi phiên. Năm bước này là cơ sở trực tiếp để thiết kế kiến trúc phòng lab ở Chương 2.
 
-Khi gửi truy vấn trực tiếp từ máy tính cá nhân, máy chủ đích có thể ghi nhận địa chỉ IP thật, chuỗi User-Agent, múi giờ, cookie cũ hoặc dấu vân tay thiết bị, dẫn tới hiện tượng footprinting ngược làm lộ danh tính người điều tra. Ngoài ra, việc mở liên kết lừa đảo hoặc tệp tài liệu công khai chưa kiểm chứng trên máy vật lý còn tiềm ẩn rủi ro lây nhiễm mã độc ngược.
-
-\subsection{Quy trình 5 bước OPSEC áp dụng trong đề tài}
-
-Mô hình an toàn tác nghiệp (OPSEC) gồm năm bước được chuẩn hóa vào quy trình vận hành phòng lab của đề tài:
-\begin{enumerate}[leftmargin=1.2cm]
-  \item Nhận diện thông tin nhạy cảm: bảo vệ IP thật của máy chủ vật lý, email cá nhân, tài khoản đăng ký tên miền thử nghiệm, khóa API bí mật và đường dẫn chứa tên người dùng.
-  \item Phân tích mối đe dọa: xác định các điểm lưu vết truy vấn gồm nhật ký máy chủ web đích, máy chủ DNS, dịch vụ chia sẻ tệp và trang lừa đảo nhúng mã khai thác trình duyệt.
-  \item Phân tích lỗ hổng tác nghiệp: rà soát rò rỉ WebRTC, rò rỉ truy vấn DNS ngoài đường hầm VPN, nhiễm chéo cookie giữa các kịch bản và tính năng chia sẻ bộ nhớ tạm với máy chủ vật lý.
-  \item Đánh giá rủi ro: xếp mức rủi ro cao nhất cho hành vi vượt phạm vi pháp lý hoặc lộ danh tính, khóa API; mức trung bình cho nhiễm tệp mẫu; mức thấp cho gián đoạn tạm thời mạng Tor.
-  \item Áp dụng biện pháp bảo vệ: triển khai mạng ẩn danh hai tầng gồm Proton VPN kèm Kill Switch và Whonix Gateway, cô lập máy trạm Kali Linux trong mạng nội bộ, tách phiên bằng Firefox Multi-Account Containers kèm tắt WebRTC và khôi phục trạng thái máy ảo sạch sau mỗi phiên.
-\end{enumerate}
-
-\section{Tổng quan các nghiên cứu và công cụ liên quan}
+\section{Tổng quan các nghiên cứu, nền tảng liên quan và khoảng trống nghiên cứu}
 
 \subsection{Các công trình học thuật và tài liệu phương pháp luận}
 
-Ở bình diện học thuật, nghiên cứu tổng quan của Pastor-Galindo và cộng sự~\cite{pastor2020} đã hệ thống hóa vòng đời khai thác dữ liệu công khai và chỉ ra xu hướng tất yếu chuyển từ thu thập thủ công sang tự động hóa OSINT, đồng thời nêu bật các thách thức về độ tin cậy nguồn tin, quá tải cảnh báo và quyền riêng tư; tuy nhiên, công trình dừng ở khảo sát định hướng mà chưa đề xuất kiến trúc phòng lab hay quy chuẩn lưu trữ bằng chứng. Ở hướng xây dựng hệ thống, mô hình PURE của Azevedo và cộng sự~\cite{azevedo2019} chứng minh hiệu quả của việc tự động thu thập, làm giàu, phân cụm và tương quan dữ liệu OSINT nhằm giảm trùng lặp cảnh báo, nhưng chủ yếu phục vụ luồng chỉ báo xâm nhập quy mô lớn, chưa có cơ chế kiểm soát phạm vi mục tiêu hợp pháp ở đầu vào hay chấm điểm độ tin cậy cho từng phát hiện rời rạc.
+Ở hướng nghiên cứu học thuật, bài tổng quan của Pastor-Galindo và cộng sự~\cite{pastor2020} đã hệ thống hóa vòng đời khai thác dữ liệu công khai và chỉ ra xu hướng chuyển dịch từ thu thập thủ công sang tự động hóa OSINT, đồng thời nêu các thách thức về độ tin cậy nguồn tin, quá tải cảnh báo và quyền riêng tư. Tuy vậy, công trình này dừng ở mức khảo sát định hướng, chưa đề xuất kiến trúc phòng lab cô lập hay quy chuẩn đóng gói bằng chứng. Ở hướng xây dựng hệ thống, mô hình PURE của Azevedo và cộng sự~\cite{azevedo2019} cho thấy hiệu quả của việc tự động thu thập, làm giàu và phân cụm dữ liệu OSINT nhằm giảm trùng lặp cảnh báo, nhưng chủ yếu phục vụ luồng chỉ báo xâm nhập quy mô lớn, chưa có cơ chế kiểm soát phạm vi mục tiêu hợp pháp ở đầu vào và chưa chấm điểm độ tin cậy cho từng phát hiện rời rạc.
 
-Về tài liệu chuẩn mực và thực hành, sổ tay NATO~\cite{nato2001} đặt nền móng cho chu trình 6 giai đoạn và hệ thống phân loại độ tin cậy nguồn -- nội dung trong bối cảnh tình báo chiến lược. Khung đào tạo SANS SEC487~\cite{sans487}, các giáo trình của Michael Bazzell~\cite{bazzell2023}, Hassan và Hijazi~\cite{hassan2018} cùng danh mục cộng đồng của Bellingcat~\cite{bellingcat} cung cấp hệ thống kỹ thuật dòng lệnh và dựng máy ảo ẩn danh phong phú, song trình bày rời rạc theo bối cảnh pháp lý Âu -- Mỹ, thiếu gắn kết với pháp luật Việt Nam và thiếu cơ chế tổng hợp tự động kèm bảo toàn bằng chứng bằng hàm băm mật mã.
+Về tài liệu chuẩn mực và thực hành, sổ tay NATO~\cite{nato2001} xác lập chu trình 6 giai đoạn cùng thang phân loại nguồn -- nội dung cho bối cảnh tình báo chiến lược. Các giáo trình và khung đào tạo như SANS SEC487~\cite{sans487}, Michael Bazzell~\cite{bazzell2023}, Hassan và Hijazi~\cite{hassan2018} cùng danh mục cộng đồng của Bellingcat~\cite{bellingcat} cung cấp hệ thống kỹ thuật dòng lệnh và dựng máy ảo ẩn danh phong phú. Dù vậy, các tài liệu này trình bày theo từng công cụ rời rạc trong bối cảnh pháp lý Âu -- Mỹ, chưa gắn kết với pháp luật Việt Nam và thiếu cơ chế tổng hợp tự động kèm bảo toàn bằng chứng bằng hàm băm mật mã.
 
 \subsection{Các nền tảng và công cụ điều phối hiện có}
 
-Ở phân khúc thương mại, Cortex Xpanse~\cite{xpanse} của Palo Alto Networks cung cấp khả năng quản lý bề mặt tấn công bên ngoài (EASM) liên tục ở quy mô toàn cầu, nhưng chi phí bản quyền cao và kiến trúc hộp đen khép kín khiến giải pháp này khó tiếp cận trong môi trường học thuật hoặc doanh nghiệp vừa và nhỏ. Ở nhóm công cụ phân tích trực quan, Maltego bản cơ bản (Community Edition)~\cite{maltego} mạnh về đồ thị liên kết thực thể, song giới hạn số thực thể mỗi truy vấn, phụ thuộc khóa API trả phí và khó chạy lịch trình dòng lệnh hàng loạt theo chu kỳ.
+Ở nhóm giải pháp thương mại, Cortex Xpanse~\cite{xpanse} của Palo Alto Networks hỗ trợ giám sát EASM liên tục ở quy mô lớn, nhưng chi phí bản quyền cao và kiến trúc hộp đen khiến giải pháp này khó tiếp cận trong môi trường học thuật hoặc doanh nghiệp vừa và nhỏ. Ở nhóm trực quan hóa điều tra, Maltego bản Community Edition~\cite{maltego} mạnh về đồ thị liên kết thực thể, song bản miễn phí giới hạn số thực thể mỗi truy vấn, phụ thuộc khóa API trả phí và khó chạy tự động theo lịch trình dòng lệnh.
 
-Với hướng tự động hóa mã nguồn mở, SpiderFoot~\cite{spiderfoot} tích hợp hàng trăm mô-đun thu thập nhưng dễ phát sinh nhiều cảnh báo nhiễu khi chạy mặc định và lưu dữ liệu trong cơ sở dữ liệu đóng riêng thay vì tách tệp bằng chứng thô kèm mã băm SHA-256. Trong khi đó, Recon-ng~\cite{reconng} cung cấp bộ khung mô-đun dòng lệnh theo không gian làm việc nhưng vẫn phụ thuộc lớn vào thao tác thủ công, nhiều mô-đun cộng đồng gián đoạn do thay đổi API và thiếu giao diện web theo dõi biến động tài sản giữa hai thời điểm quét.
+Với các công cụ mã nguồn mở phổ biến, SpiderFoot~\cite{spiderfoot} tích hợp hàng trăm mô-đun thu thập nhưng dễ phát sinh nhiều cảnh báo nhiễu khi chạy mặc định và lưu kết quả trong cơ sở dữ liệu đóng riêng, không tách tệp bằng chứng thô kèm mã băm SHA-256. Trong khi đó, Recon-ng~\cite{reconng} cung cấp khung mô-đun Python dòng lệnh khá gọn, nhưng vẫn phụ thuộc nhiều vào thao tác thủ công, một số mô-đun cộng đồng bị gián đoạn khi API thay đổi và chưa có giao diện web theo dõi biến động tài sản giữa hai thời điểm quét.
 
 \subsection{Tổng hợp đối chiếu và khoảng trống nghiên cứu}
 
-Bảng~\ref{tab:related_works} đối chiếu sáu nhóm công trình, nền tảng tiêu biểu với hướng giải quyết mà đề tài triển khai:
+Bảng~\ref{tab:related_works} đối chiếu sáu nhóm công trình, nền tảng tiêu biểu với định hướng giải quyết của đề tài.
 
-\begin{table}[H]
-\centering
-\caption{Đối chiếu các công trình, nền tảng liên quan với hướng giải quyết của đề tài}
-\label{tab:related_works}
-{\setstretch{1.15}\small
-\begin{tabular}{|L{2.6cm}|L{2.9cm}|L{2.5cm}|L{2.7cm}|L{2.4cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|L{2.8cm}|L{2.8cm}|L{2.5cm}|L{2.6cm}|L{2.4cm}|}
+\caption{Đối chiếu các công trình, nền tảng liên quan với hướng giải quyết của đề tài} \label{tab:related_works} \\
 \hline
-\textbf{Công trình / Nền tảng} & \textbf{Tự động hóa và tích hợp} & \textbf{Gắn pháp lý Việt Nam và ROE} & \textbf{Bảo toàn SHA-256 và Admiralty Code} & \textbf{Chi phí, tính mở và khả năng tùy biến} \\ \hline
+\textbf{Công trình / Nền tảng} & \textbf{Tự động hóa và tích hợp} & \textbf{Gắn pháp lý Việt Nam và ROE} & \textbf{Bảo toàn SHA-256 và Admiralty Code} & \textbf{Chi phí, tính mở và khả năng tùy biến} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Công trình / Nền tảng} & \textbf{Tự động hóa và tích hợp} & \textbf{Gắn pháp lý Việt Nam và ROE} & \textbf{Bảo toàn SHA-256 và Admiralty Code} & \textbf{Chi phí, tính mở và khả năng tùy biến} \\
+\hline
+\endhead
 Pastor-Galindo và cộng sự~\cite{pastor2020}; PURE~\cite{azevedo2019} & Phân tích xu hướng hoặc phân cụm chỉ báo IoC & Chưa gắn luật Việt Nam và kiểm soát mục tiêu & Chưa chuẩn hóa gói SHA-256 và bảng điểm Admiralty & Công trình học thuật, chưa đóng gói công cụ sẵn \\ \hline
 Tài liệu chuẩn và thực hành~\cite{nato2001, sans487, bazzell2023, hassan2018} & Hướng dẫn thao tác từng công cụ rời rạc & Theo khung pháp lý phương Tây & Có lý thuyết Admiralty nhưng thiếu tự động hóa SHA-256 & Chuẩn mực nhưng người dùng phải tự ghép quy trình \\ \hline
-Cortex Xpanse~\cite{xpanse} & Tự động hóa EASM toàn diện quy mô lớn & Quy trình thương mại, thiếu mẫu ROE nội địa & Lưu nhật ký nội bộ, không mở cấu trúc hộp chứng cứ & Thương mại chi phí cao, hộp đen khó tùy biến \\ \hline
+Cortex Xpanse~\cite{xpanse} & Tự động hóa EASM quy mô lớn & Quy trình thương mại, thiếu mẫu ROE nội địa & Lưu nhật ký nội bộ, không mở cấu trúc hộp chứng cứ & Thương mại chi phí cao, hộp đen khó tùy biến \\ \hline
 Maltego CE~\cite{maltego} & Mạnh về đồ thị trực quan, hạn chế chạy hàng loạt & Phụ thuộc kiểm soát thủ công & Hỗ trợ liên kết, không tự động băm hoặc chấm điểm & Bản miễn phí giới hạn thực thể và API \\ \hline
 SpiderFoot~\cite{spiderfoot} & Chạy hàng trăm mô-đun nhưng dễ sinh nhiễu & Thiếu chặn phạm vi tự động theo loại mục tiêu & Lưu DB nội bộ, thiếu gói bằng chứng thô và Admiralty & Mã nguồn mở miễn phí, tùy biến báo cáo hạn chế \\ \hline
 Recon-ng~\cite{reconng} & Khung mô-đun Python dòng lệnh tương tác & Thiếu kiểm soát ROE trước lệnh theo loại dữ liệu & Lưu quan hệ cơ bản, thiếu SHA-256 và chấm điểm & Mã nguồn mở miễn phí, nhiều mô-đun API cũ \\ \hline
-Hướng giải quyết của đề tài & Công cụ điều phối nhẹ (FastAPI, SQLite, 10 bộ chuyển đổi) & Tích hợp kiểm soát ROE trực tiếp theo luật Việt Nam & Lưu bằng chứng thô, đồng bộ UTC, tính SHA-256 và Admiralty & Mã nguồn mở hoàn toàn, triển khai trên máy ảo Kali \\ \hline
-\end{tabular}
-}
-\end{table}
+Hướng giải quyết của đề tài & Công cụ điều phối nhẹ (FastAPI, SQLite, 10 bộ chuyển đổi) & Tích hợp kiểm soát ROE trực tiếp theo luật Việt Nam & Lưu bằng chứng thô, đồng bộ UTC, tính SHA-256 và Admiralty & Mã nguồn mở, triển khai trên máy ảo Kali \\ \hline
+\end{longtable}}
 
-Từ Bảng~\ref{tab:related_works}, đề tài giải quyết ba khoảng trống thực tiễn: (1) thiếu một quy trình OSINT khép kín gắn trực tiếp với Luật An ninh mạng 2018, Nghị định 13/2023/NĐ-CP và Điều 288 Bộ luật Hình sự cùng kiểm soát phạm vi tự động ở tầng phần mềm; (2) sự tách rời giữa thu thập thô với cơ chế bảo toàn chuỗi chứng cứ (lưu nguyên bản, đồng bộ UTC, băm SHA-256) và chấm điểm Admiralty Code; và (3) thiếu một kiến trúc điều phối trung gian gọn nhẹ, miễn phí và minh bạch mã nguồn.
-
-Kế thừa các nghiên cứu trên, đề tài thiết kế quy trình thực hành gắn với khuôn khổ pháp lý Việt Nam, khảo sát 44 công cụ mã nguồn mở theo 9 nhóm, đánh giá định lượng 15 công cụ trọng tâm và tích hợp 10 công cụ ổn định vào công cụ điều phối xây dựng trên FastAPI, SQLite cùng 10 bộ chuyển đổi lệnh, bảo đảm truy vết bằng SHA-256, chấm điểm Admiralty Code và đo lường hiệu quả qua bộ chỉ số KPI.
-
-Tổng kết lại, Chương 1 đã xác lập nền tảng lý thuyết về vòng đời OSINT, ranh giới pháp lý tại Việt Nam và quốc tế, đồng thời định vị khoảng trống nghiên cứu của đề tài. Để hiện thực hóa các nguyên tắc tuân thủ và bảo toàn tính toàn vẹn dữ liệu này, Chương 2 trình bày thiết kế phòng lab cô lập nhiều tầng cùng quy trình quản lý chuỗi bằng chứng chuẩn hóa.
+Từ kết quả đối chiếu trên Bảng~\ref{tab:related_works}, có thể rút ra ba khoảng trống thực tiễn mà đề tài hướng tới giải quyết: thiếu một quy trình OSINT khép kín gắn trực tiếp với pháp luật Việt Nam và kiểm soát phạm vi ngay ở tầng phần mềm; sự tách rời giữa khâu thu thập dữ liệu với cơ chế bảo toàn chuỗi bằng chứng SHA-256 và chấm điểm Admiralty Code; và thiếu một nền tảng điều phối trung gian gọn nhẹ, minh bạch mã nguồn cho quy mô học thuật lẫn doanh nghiệp vừa và nhỏ. Để hiện thực hóa các yêu cầu về cô lập môi trường và toàn vẹn dữ liệu này, Chương 2 trình bày thiết kế phòng lab thực nghiệm nhiều tầng cùng quy trình vận hành chuẩn hóa.

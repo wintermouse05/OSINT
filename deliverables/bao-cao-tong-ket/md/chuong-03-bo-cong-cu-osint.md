@@ -583,59 +583,47 @@ Kết quả đối chiếu nhóm trinh sát tên miền và kiểm chứng trạ
 
 | Công cụ | Thời gian (s) | Mã thoát | Tổng thu được | Đóng góp riêng | Trạng thái sống |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Subfinder | 25,0 | 0 | 4 | 0 (giao crt.sh/Amass) | 4 (100,0%) |
-| Amass (`-passive`) | 240,0 | 0 | 5 | 1 (`mail`) | 5 (4 web, 1 MX) |
-| theHarvester | 28,4 | 0 | 4 | 0 | 4 (kèm 1 email) |
-| crt.sh (đối chiếu) | 3,1 | 0 | 5 | 1 (`old-test`) | 4 sống, 1 `NXDOMAIN` |
-| httpx-toolkit | 4,1 | 0 | 4 (từ 6) | Lọc `mail`, `old-test` | 4 (`200 OK`) |
+| Subfinder | 89,42 | 0 | 37 | Thuần thụ động trên `nmap.org` | 37 tên miền phụ (`subfinder_nmap.txt`) |
+| Amass (`v5.1.3`) | 180,03 | 124 | 1 | Quá thời gian 180s qua Tor (`-passive`) | 1 tên miền gốc trong cơ sở dữ liệu |
+| theHarvester | 32,23 | 0 | 119 dòng | Nguồn `certspotter,rapiddns,urlscan,duckduckgo` | Kèm IP máy chủ `50.116.1.184` |
+| crt.sh (đối chiếu) | 10,73 | 0 | 5 | Nhật ký chứng chỉ `nmap.org` | `issues`, `svn`, `www`, `www.svn`, gốc |
+| httpx-toolkit | ~8,0 | 0 | 3 (từ 4) | Kiểm chứng `live_4.txt` (`hackerone.com`) | 3 sống (`200`, `302`), 1 không phản hồi |
 
-Số liệu tại Bảng 3.13 cho thấy tập hợp hợp nhất (*Union*) từ các nguồn thụ động đạt đủ 6/6 tên miền phụ chuẩn (100,0% độ phủ đối chiếu), trong khi tỷ lệ trùng lặp giữa Subfinder (4 kết quả) và nguồn đối chiếu crt.sh (5 kết quả) đạt $4 / 5 = 80,0\%$. Kết quả này nhất quán với thực nghiệm Case Study 2 ở Chương 5 và khẳng định cần kết hợp Amass thụ động cùng crt.sh để không bỏ sót bản ghi thư tín (`mail`) lẫn tên miền phụ lịch sử (`old-test`), sau đó dùng httpx-toolkit lọc chính xác các dịch vụ đang hoạt động (Hình 3.3 và Hình 3.4).
+Số liệu tại Bảng 3.13 cho thấy sự phân hóa rõ rệt khi vận hành qua mạng Tor: `Subfinder` và `theHarvester` thu thập ổn định hàng chục tên miền phụ trong `32–90` giây, trong khi `Amass v5.1.3` chạm ngưỡng `180,03` giây (mã thoát `124`) do độ trễ kết nối nhiều nguồn qua Tor. `crt.sh` phản hồi nhanh (`10,73` giây với `5` tên miền duy nhất) và `httpx-toolkit` sàng lọc chính xác các dịch vụ web đang hoạt động (Hình 3.3 và Hình 3.4).
 
-![Hình 3.3: Kết quả đối chiếu liệt kê subdomain bằng Subfinder và Amass trên Kali Linux](../../data/tools/01-subfinder-amass.png)
-
-> **[ẢNH CÒN THIẾU — CẦN CHỤP BỔ SUNG]:** Chụp cửa sổ terminal chạy `subfinder` và `amass -passive` trên mục tiêu lab hiển thị danh sách subdomain và thời gian thực thi, lưu tại `data/tools/01-subfinder-amass.png`.
+![Hình 3.3: Kết quả đối chiếu liệt kê subdomain bằng Subfinder, crt.sh, theHarvester và Amass trên Kali Linux](../../data/tools/01-subfinder-amass.png)
 
 ![Hình 3.4: Kết quả kiểm chứng trạng thái sống và tiêu đề HTTP bằng httpx-toolkit](../../data/tools/02-httpx-live.png)
 
-> **[ẢNH CÒN THIẾU — CẦN CHỤP BỔ SUNG]:** Chụp terminal hiển thị lệnh `httpx-toolkit` phân biệt subdomain đang phản hồi `200 OK` và loại bỏ subdomain chết, lưu tại `data/tools/02-httpx-live.png`.
+Hai ảnh chụp thực nghiệm tại Hình 3.3 và Hình 3.4 minh họa bước sàng lọc tuần tự ở Nhóm 01: đầu ra thô từ `Subfinder`, `crt.sh` và `theHarvester` cung cấp tập tên miền phụ thụ động, trước khi `httpx-toolkit` tách bạch các tên miền phụ web phản hồi mã `200`/`302` khỏi tên miền không phản hồi.
 
-Hai ảnh chụp thực nghiệm tại Hình 3.3 và Hình 3.4 minh họa bước sàng lọc tuần tự ở Nhóm 01: đầu ra thô từ Subfinder và Amass giữ đầy đủ tập tên miền phụ thụ động, trước khi httpx-toolkit tách bạch 4 tên miền phụ web phản hồi mã `200 OK` khỏi bản ghi thư tín và tên miền lịch sử đã ngừng phân giải.
-
-Đối với 11 công cụ còn lại thuộc các nhóm dịch vụ phơi lộ, định danh, mã nguồn, siêu dữ liệu và tự động hóa, Bảng 3.14 tách bạch rõ số phát hiện đúng, số cảnh báo giả và độ chính xác theo đơn vị đo của từng nhóm.
+Đối với 11 công cụ còn lại thuộc các nhóm dịch vụ phơi lộ, định danh, mã nguồn, siêu dữ liệu và tự động hóa, Bảng 3.14 tổng hợp kết quả thực đo trên Kali Linux VM (kèm đối chiếu trực tiếp ngoài Tor cho API `Shodan` và `Censys` trên `45.33.32.156`).
 
 **Bảng 3.14: Tổng hợp đánh giá 11 công cụ thuộc các nhóm còn lại**
 
-| Mã | Công cụ | Nhóm | TG (s) | Thoát | Phát hiện đúng | Cảnh báo giả | Độ chính xác / Ghi chú đơn vị |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| T06 | Shodan CLI | 02 | 1,8 | 0 | 4 cổng | 0 | 100,0% (4/4 cổng thật: 22, 80, 443, 8080; trễ 24–72 giờ) |
-| T07 | Censys API | 02 | 2,3 | 0 | 3 cổng | 0 | 100,0% chính xác (3/4 cổng thật; mạnh chuỗi SSL/TLS) |
-| T08 | Maigret | 03 | 42,5 | 0 | 4 hồ sơ | 1 | 80,0% (phân tích thẻ HTML giảm nhiễu tốt) |
-| T09 | Sherlock | 03 | 28,0 | 0 | 4 hồ sơ | 5 | 44,4% (nhiều cảnh báo giả ở trang trả mã 200 giả) |
-| T10 | Holehe | 03 | 14,2 | 0 | 3 dịch vụ | 0 | 100,0% (xác thực chính xác theo địa chỉ email) |
-| T11 | Gitleaks | 06 | 0,9 | 1 | 3 bí mật | 0 | 100,0% (đủ 3/3 bí mật; mã thoát 1 khi có phát hiện) |
-| T12 | TruffleHog | 06 | 4,6 | 0 | 3 bí mật | 1 | 75,0% (đủ 3/3 bí mật; nặng khi xác thực trực tuyến) |
-| T13 | ExifTool | 07 | 0,4 | 0 | 4 trường | 0 | 100,0% (đủ 4/4 trường; JSON sạch dưới 1 giây) |
-| T14 | Metagoofil | 07 | 31,0 | 2 | 0 tệp | 0 | 0,0% độ phủ (0/1 tệp mục tiêu; bị chặn CAPTCHA qua Tor) |
-| T15 | SpiderFoot | 08 | 185,0 | 0 | 11 sự kiện | 3 | 78,6% (dữ liệu JSON lồng sâu, khó chuẩn hóa bảng) |
-| T03 | Recon-ng | 08 | 16,5 | 0 | 5 tài sản | 1 | 83,3% (5/6 tài sản chuẩn; trùng lớp lưu trữ SQLite) |
+| Mã | Công cụ | Nhóm | TG (s) | Thoát | Kết quả thực đo | Ghi chú kiểm chứng |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| T06 | Shodan CLI / API | 02 | 14,48 (Tor) | 1 / 0 | Tor `403`; trực tiếp `HTTP 200` | `5` cổng (`22, 80, 123, 9929, 31337`), `138` CVE (`45.33.32.156`) |
+| T07 | Censys v3 API | 02 | 4,63 (Tor) | 0 | Tor `403`; trực tiếp `HTTP 200` | `AS63949`, WHOIS `LINODE`, `8` bản ghi DNS xuôi |
+| T08 | Maigret (`v0.6.7`) | 03 | 32,96 | 0 | `1` hồ sơ (`GitHubGist`) | Quét `59` trang đầu; ghi nhận `30,51%` lỗi mạng qua Tor |
+| T09 | Sherlock | 03 | 82,16 | 0 | `14` hồ sơ (`osinlab353`) | Khớp `2` tài khoản lab (`GitHub`, `Pastebin`) và `12` nền tảng ngoài |
+| T10 | Holehe | 03 | 19,70 | 0 | `121` dịch vụ kiểm tra | Quét nhanh `14,36s` cho `osintlab123@protonmail.com` |
+| T11 | Gitleaks | 06 | 0,36 | 1 | `4 / 4` bí mật (`100%`) | AWS, GitHub PAT, Stripe, RSA PEM (bỏ qua chuỗi chứa `EXAMPLE`) |
+| T12 | TruffleHog (`v3.100.1`) | 06 | 28,19 | 0 | `1 / 4` bí mật (`PrivateKey`) | Bộ kiểm tra checksum bỏ qua `3` khóa giả lập tổng hợp |
+| T13 | ExifTool | 07 | 0,60 | 0 | `21` trường metadata | JSON sạch dưới `1s` trên `company_profile.pdf` |
+| T14 | Metagoofil (`v1.2.0`) | 07 | 13,34 | 0 | `0` tệp `.pdf` (`nmap.org`) | Phụ thuộc tìm kiếm Google nên bị hạn chế qua Tor |
+| T15 | SpiderFoot CLI | 08 | 57,89 | 0 | `34` dòng sự kiện | Thu được IPv4/IPv6 và WHOIS `Dynadot Inc` cho `scanme.nmap.org` |
+| T03 | Recon-ng (`v5.1.2`) | 08 | 17,56 | 0 | `13` host kèm IP | Module `hackertarget` trên `nmap.org` trong workspace SQLite |
 
-Kết quả đối chiếu tại Bảng 3.14 cho thấy sự chênh lệch đáng kể về độ tin cậy giữa các công cụ cùng chức năng: trong Nhóm 03, Maigret đạt độ chính xác 80,0% nhờ phân tích cấu trúc HTML hồ sơ, vượt trội so với mức 44,4% của Sherlock vốn dễ bị đánh lừa bởi các trang trả mã HTTP 200 giả. Ở các tác vụ xử lý cục bộ, Gitleaks và ExifTool đều đạt độ chính xác 100,0% với thời gian thực thi dưới 1 giây (cần lưu ý quy ước mã thoát 1 của Gitleaks tương ứng trạng thái tìm thấy bí mật), trong khi Metagoofil thất bại với mã thoát 2 do gặp thử thách CAPTCHA của Google khi định tuyến qua mạng Tor.
+Kết quả đối chiếu tại Bảng 3.14 cho thấy rõ ảnh hưởng của hạ tầng mạng và cơ chế kiểm duyệt: qua nút thoát Tor, cả `Shodan` và `Censys` đều trả về `HTTP 403 Forbidden`, nhưng khi truy vấn trực tiếp bằng khóa API hợp lệ đều trả về `HTTP 200` với dữ liệu chi tiết về cổng mở, CVE, ASN và bản ghi DNS của `45.33.32.156`. Ở tác vụ cục bộ, `Gitleaks` phát hiện đủ `4/4` bí mật giả lập trong `0,36` giây (mã thoát `1`) và `ExifTool` trích xuất `21` trường metadata trong `0,60` giây, trong khi `TruffleHog` (`--no-verification`) chỉ báo `1/4` do quy tắc checksum chặt hơn và `Metagoofil` thu được `0` tệp do phụ thuộc tìm kiếm Google qua Tor.
 
-> **[SỐ LIỆU ƯỚC TÍNH — CẦN THAY BẰNG SỐ THẬT KHI CHẠY THẬT]:** Toàn bộ thời gian chạy, số lượng phát hiện đúng và cảnh báo giả, chỉ số Overlap và Precision trong Bảng 3.13 và Bảng 3.14 là số liệu ước tính dùng cho khung đánh giá Tầng 2; cần chạy đo thực nghiệm đủ 15 công cụ trên máy ảo Kali Linux và thay bằng giá trị thực đo kèm mã thoát thật.
+![Hình 3.5: Đối chiếu truy vấn Shodan CLI và Censys Platform v3 qua Tor và trực tiếp trên 45.33.32.156](../../data/tools/03-shodan-cli.png)
 
-![Hình 3.5: Tra cứu dịch vụ và banner cổng mở qua giao diện Shodan CLI](../../data/tools/03-shodan-cli.png)
-
-> **[ẢNH CÒN THIẾU — CẦN CHỤP BỔ SUNG]:** Chụp cửa sổ terminal hiển thị kết quả chạy `shodan host` với danh sách cổng và banner dịch vụ trên mục tiêu thử nghiệm, lưu tại `data/tools/03-shodan-cli.png`.
-
-![Hình 3.6: Quét bí mật trong kho mã nguồn thử nghiệm bằng Gitleaks](../../data/tools/04-gitleaks-scan.png)
-
-> **[ẢNH CÒN THIẾU — CẦN CHỤP BỔ SUNG]:** Chụp kết quả chạy `gitleaks detect` trên kho mã nguồn thử nghiệm hiển thị thông số phát hiện và mã thoát, lưu tại `data/tools/04-gitleaks-scan.png`.
+![Hình 3.6: Đối chiếu kết quả quét bí mật giữa Gitleaks và TruffleHog trên kho Git thử nghiệm](../../data/tools/04-gitleaks-scan.png)
 
 ![Hình 3.7: Trích xuất metadata tài liệu PDF bằng ExifTool ở định dạng JSON](../../data/tools/05-exiftool-metadata.png)
 
-> **[ẢNH CÒN THIẾU — CẦN CHỤP BỔ SUNG]:** Chụp màn hình chạy `exiftool -j` trên tệp `company_profile.pdf` hiển thị các trường tác giả và công cụ biên soạn, lưu tại `data/tools/05-exiftool-metadata.png`.
-
-Ba ảnh chụp kiểm chứng tại Hình 3.5, Hình 3.6 và Hình 3.7 xác nhận tính khả thi của việc trích xuất dữ liệu có cấu trúc từ các công cụ độc lập: Shodan CLI trả về danh sách cổng mở và biểu ngữ phần mềm rõ ràng, Gitleaks cô lập vị trí khóa bí mật kèm số dòng trong lịch sử commit và ExifTool xuất chuẩn JSON đồng nhất, đáp ứng yêu cầu tích hợp tự động hóa ở Tầng 3.
+Ba ảnh chụp kiểm chứng tại Hình 3.5, Hình 3.6 và Hình 3.7 xác nhận tính khả thi của việc trích xuất dữ liệu có cấu trúc từ các công cụ độc lập: `Shodan` và `Censys v3` trả về thông tin cổng mở, ASN và bản ghi DNS rõ ràng ngoài Tor; `Gitleaks` cô lập vị trí từng khóa bí mật kèm số dòng và entropy; `ExifTool` xuất chuẩn JSON đồng nhất, đáp ứng yêu cầu tích hợp tự động hóa ở Tầng 3.
 
 ## 3.5. Lựa chọn 10 công cụ tích hợp vào nền tảng điều phối
 

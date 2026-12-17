@@ -1,6 +1,6 @@
 \chapter{Thực nghiệm nghiên cứu tình huống và đánh giá hiệu năng}
 
-Để bảo đảm tính đồng bộ và chuẩn mực học thuật trong đánh giá thực nghiệm, cả ba nghiên cứu tình huống trong chương này được trình bày theo cùng một khung bốn phần gồm: (1) mục tiêu và thiết lập kịch bản, (2) quy trình thực thi và thu thập bằng chứng, (3) phân tích kỹ thuật, liên kết và đánh giá độ tin cậy theo mô hình Admiralty Code, và (4) đánh giá tác động cùng khuyến nghị khắc phục. Toàn bộ ba kịch bản được thực hiện bằng quy trình thủ công kết hợp các tập lệnh chuyên biệt nhằm bảo đảm chiều sâu phân tích từng bước trên những nguồn đặc thù như Canarytoken, dnstwist hay sandbox urlscan.io; sau đó, công cụ điều phối Orchestrator (phiên bản đơn khối Mức 2) được kiểm chứng đối chứng riêng tại Mục 5.4 trên luồng đánh giá bề mặt tấn công, luồng quét bí mật định danh và bộ 12 kịch bản kiểm thử chấp nhận.
+Chương này trình bày kết quả thực nghiệm trên ba nghiên cứu tình huống và phần kiểm thử công cụ điều phối Orchestrator. Mỗi kịch bản được triển khai theo cùng cấu trúc bốn phần: (1) mục tiêu và thiết lập, (2) quy trình thực thi và thu thập bằng chứng, (3) phân tích kỹ thuật, liên kết và đánh giá độ tin cậy theo Admiralty Code, và (4) đánh giá tác động cùng khuyến nghị khắc phục. Sau ba kịch bản thủ công kết hợp tập lệnh chuyên biệt, công cụ điều phối Orchestrator được kiểm chứng đối chứng riêng tại Mục 5.4 trên luồng đánh giá bề mặt tấn công, quét bí mật định danh và bộ 12 kịch bản kiểm thử chấp nhận.
 
 \section{Case Study 1: Điều tra rò rỉ dữ liệu giả lập}
 
@@ -14,21 +14,22 @@ Nhóm nghiên cứu đăng tải bản mồi chứa khóa giả lên Pastebin (0
 
 Quá trình triển khai được ghi nhận theo bốn mốc UTC tại Bảng~\ref{tab:cs1_timeline}.
 
-\begin{table}[H]
-\centering
-\caption{Dòng thời gian thực hiện thu thập và quan sát Case Study 1 (chuẩn UTC)}
-\label{tab:cs1_timeline}
-{\setstretch{1.15}\small
-\begin{tabular}{|L{3.4cm}|L{2.4cm}|L{4.3cm}|L{3.6cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|L{3.4cm}|L{2.4cm}|L{4.3cm}|L{3.6cm}|}
+\caption{Dòng thời gian thực hiện thu thập và quan sát Case Study 1 (chuẩn UTC)} \label{tab:cs1_timeline} \\
 \hline
-\textbf{Thời điểm ghi nhận (UTC)} & \textbf{Giai đoạn} & \textbf{Hoạt động thực hiện} & \textbf{Tệp bằng chứng} \\ \hline
+\textbf{Thời điểm ghi nhận (UTC)} & \textbf{Giai đoạn} & \textbf{Hoạt động thực hiện} & \textbf{Tệp bằng chứng} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Thời điểm ghi nhận (UTC)} & \textbf{Giai đoạn} & \textbf{Hoạt động thực hiện} & \textbf{Tệp bằng chứng} \\
+\hline
+\endhead
 2026-11-01 (UTC) & Thiết lập và đặt mồi & Khởi tạo danh tính lab, tạo Canarytoken và đăng tải bản mồi Pastebin & \texttt{account-\allowbreak pastebin.png}, \texttt{post-\allowbreak pastebin.png} \\ \hline
 2026-11-07T\allowbreak 14:26:31Z & Đặt mồi & Công khai \texttt{config.env} trên GitHub Gist làm mốc kiểm chứng & Metadata commit \texttt{b94dae719c...} \\ \hline
 2026-11-07T\allowbreak 14:27:22Z & Thu thập & Chạy \texttt{scan\_lab.py} (Dork, Gitleaks, HIBP) và \texttt{sherlock 0.16.0} & \texttt{scan\_\allowbreak log.png}, \texttt{gitleaksRp.png}, \texttt{sherlock.png} \\ \hline
 2026-11-08T\allowbreak 14:29:39Z đến 2026-11-11T\allowbreak 05:28:06Z & Quan sát thụ động & Thu 50 cảnh báo phân giải DNS và xuất bản đồ phân bố IP & \texttt{canary\_\allowbreak alerts.csv}, \texttt{canary\_\allowbreak alerts\_\allowbreak map.png} \\ \hline
-\end{tabular}
-}
-\end{table}
+\end{longtable}}
 
 Mốc thời gian tại Bảng~\ref{tab:cs1_timeline} xác định độ trễ kích hoạt quét sau commit Gist là 51 giây và độ trễ bẫy DNS ghi nhận truy vấn đầu tiên từ Internet là 24 giờ 3 phút. Quá trình thu thập thực tế ghi nhận ba kết quả chính:
 \begin{enumerate}[leftmargin=1.2cm, itemsep=2pt]
@@ -49,23 +50,24 @@ Kết quả tại Hình~\ref{fig:cs1_gitleaks} cung cấp dấu vân tay phát h
 
 Hình~\ref{fig:cs1_sherlock} phản ánh mức nhiễu cao khi đối chiếu URL hàng loạt trên Sherlock (chỉ 2/44 liên kết thuộc đối tượng thật), khẳng định sự cần thiết phải tách bạch tập thô khỏi tập xác minh.
 
-\begin{table}[H]
-\centering
-\caption{Phân bố theo ASN và nhịp thời gian của 50 cảnh báo DNS Canarytoken}
-\label{tab:cs1_canary_asn}
-{\setstretch{1.15}\small
-\begin{tabular}{|L{3.7cm}|C{2.1cm}|C{1.5cm}|L{6.4cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|L{3.7cm}|C{2.1cm}|C{1.5cm}|L{6.4cm}|}
+\caption{Phân bố theo ASN và nhịp thời gian của 50 cảnh báo DNS Canarytoken} \label{tab:cs1_canary_asn} \\
 \hline
-\textbf{Hệ tự trị (ASN)} & \textbf{Số lượt} & \textbf{Tỷ lệ} & \textbf{Phân bố cụm thời gian (UTC) và ghi chú} \\ \hline
+\textbf{Hệ tự trị (ASN)} & \textbf{Số lượt} & \textbf{Tỷ lệ} & \textbf{Phân bố cụm thời gian (UTC) và ghi chú} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Hệ tự trị (ASN)} & \textbf{Số lượt} & \textbf{Tỷ lệ} & \textbf{Phân bố cụm thời gian (UTC) và ghi chú} \\
+\hline
+\endhead
 Amazon AWS (\texttt{AS14618}) & 35 (28 IP) & 70\% & 14 cụm (2--4 lượt/giây) lặp đều chu kỳ trung bình 5 giờ tại Ashburn, VA \\ \hline
 Google (\texttt{AS15169}) & 05 & 10\% & Tham gia cụm kiểm tra ban đầu tại Giai đoạn A \\ \hline
 Cloudflare (\texttt{AS13335}) & 05 & 10\% & Máy chủ phân giải công cộng trong đợt kiểm tra đầu \\ \hline
 DigitalOcean (\texttt{AS14061}) & 02 & 4\% & Hạ tầng hosting độc lập \\ \hline
 \texttt{i3D.net}, \texttt{PCH}, \texttt{WoodyNet} & 03 (mỗi 1) & 6\% & Xuất hiện đồng thời ở Giai đoạn A trong 2 giây \\ \hline
 \textbf{Tổng (Hoa Kỳ 48, SG 02)} & \textbf{50 (41 IP)} & \textbf{100\%} & \textbf{50/50 mạng hosting, 0 nút Tor relay} \\ \hline
-\end{tabular}
-}
-\end{table}
+\end{longtable}}
 
 Chuỗi thời gian tại Bảng~\ref{tab:cs1_canary_asn} tách thành hai pha: Giai đoạn A (08 cảnh báo trong 2 giây sau mốc 24 giờ) và Giai đoạn B (42 cảnh báo với 14 cụm AWS lặp theo chu kỳ trung bình 5 giờ).
 
@@ -81,20 +83,21 @@ Quá trình xâu chuỗi đầu mối và gán điểm Admiralty Code cho ba ph�
 
 Hình~\ref{fig:cs1_pivot} tách bạch nhánh quan sát xác thực khỏi 42 kết quả chưa đối chứng của Sherlock, đồng thời thể hiện giới hạn dùng chung một Canarytoken cho cả hai kênh Pastebin và GitHub Gist.
 
-\begin{table}[H]
-\centering
-\caption{Bảng phát hiện và đánh giá Admiralty Code của Case Study 1}
-\label{tab:cs1_findings}
-{\setstretch{1.15}\small
-\begin{tabular}{|C{1.1cm}|L{4.0cm}|L{3.0cm}|C{1.6cm}|L{3.6cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|C{1.1cm}|L{3.7cm}|L{3.0cm}|C{2.0cm}|L{3.5cm}|}
+\caption{Bảng phát hiện và đánh giá Admiralty Code của Case Study 1} \label{tab:cs1_findings} \\
 \hline
-\textbf{Mã} & \textbf{Quan sát thực tế} & \textbf{Bằng chứng} & \textbf{Admiralty} & \textbf{Giới hạn suy luận} \\ \hline
+\textbf{Mã} & \textbf{Quan sát thực tế} & \textbf{Bằng chứng} & \textbf{Admiralty} & \textbf{Giới hạn suy luận} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Mã} & \textbf{Quan sát thực tế} & \textbf{Bằng chứng} & \textbf{Admiralty} & \textbf{Giới hạn suy luận} \\
+\hline
+\endhead
 F-01 & \texttt{config.env} dòng 8 lộ chuỗi khóa AWS entropy 4,08 & \texttt{gitleaksRp.png}, \texttt{scan\_\allowbreak log.png} & A1 & Chỉ khẳng định khớp định dạng, chưa chứng minh hiệu lực khóa \\ \hline
 F-02 & Tên người dùng commit xuất hiện trên 02 tài khoản lab & \texttt{sherlock.png}, \texttt{sherlock} & B2 & 42 kết quả còn lại chưa loại trừ trùng tên ngẫu nhiên \\ \hline
 F-03 & Canarytoken phân giải 50 lần từ 41 IP theo nhịp 5 giờ & \texttt{canary\_\allowbreak alerts.csv}, bản đồ & B3 & Dùng chung một token nên không tách riêng được hai kênh \\ \hline
-\end{tabular}
-}
-\end{table}
+\end{longtable}}
 
 Trong Bảng~\ref{tab:cs1_findings}, F-01 đạt A1 nhờ dữ liệu gốc thuộc quyền kiểm soát kèm ảnh nhật ký; F-02 đạt B2 do đã đối chiếu thủ công 02 tài khoản lab; còn F-03 dừng ở B3 vì truy vấn DNS trung gian và dùng chung token không đủ cơ sở quy kết chủ thể cụ thể.
 
@@ -104,21 +107,22 @@ Sự cố lộ tệp \texttt{.env} tương tự trên hệ thống thật sẽ t
 
 Áp dụng khung NIST SP 800-115~\cite{nist800115}, Bảng~\ref{tab:cs1_controls} chuẩn hóa bộ kiểm soát ba lớp từ ngăn chặn tại máy trạm đến xoay vòng bí mật trong 1 giờ đầu.
 
-\begin{table}[H]
-\centering
-\caption{Ma trận kiểm soát ngăn chặn, phát hiện và khắc phục rò rỉ bí mật theo NIST}
-\label{tab:cs1_controls}
-{\setstretch{1.15}\small
-\begin{tabular}{|L{2.4cm}|L{2.2cm}|L{3.0cm}|L{6.1cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|L{2.4cm}|L{2.2cm}|L{3.0cm}|L{6.1cm}|}
+\caption{Ma trận kiểm soát ngăn chặn, phát hiện và khắc phục rò rỉ bí mật theo NIST} \label{tab:cs1_controls} \\
 \hline
-\textbf{Nhóm kiểm soát} & \textbf{Ưu tiên / Hạn mức} & \textbf{Đối tượng áp dụng} & \textbf{Biện pháp kỹ thuật triển khai} \\ \hline
+\textbf{Nhóm kiểm soát} & \textbf{Ưu tiên / Hạn mức} & \textbf{Đối tượng áp dụng} & \textbf{Biện pháp kỹ thuật triển khai} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Nhóm kiểm soát} & \textbf{Ưu tiên / Hạn mức} & \textbf{Đối tượng áp dụng} & \textbf{Biện pháp kỹ thuật triển khai} \\
+\hline
+\endhead
 Ngăn chặn & Thường trực & Máy trạm lập trình và quy trình Git & Cài \texttt{gitleaks protect --\allowbreak staged} tại móc \texttt{pre-\allowbreak commit}; tách biến mật qua trình quản lý bí mật; chặn \texttt{.env} bằng \texttt{.gitignore} \\ \hline
 Phát hiện & Thường trực và hằng ngày & Kho mã nguồn, Pastebin, nhật ký & Bổ sung quy tắc cho \texttt{DB\_\allowbreak PASS}, \texttt{SMTP\_\allowbreak PASS}; tách riêng Canarytoken theo kênh; đồng bộ nhật ký UTC \\ \hline
 Khắc phục khẩn cấp & P0 (0--1 giờ) & Khóa API, mật khẩu CSDL và thư tín & Thu hồi và xoay vòng ngay toàn bộ khóa lộ lẫn mật khẩu đi kèm; rà soát nhật ký truy cập phát hiện phiên lạ \\ \hline
 Làm sạch lịch sử & P1 (1--24 giờ) & Kho Git công khai và nền tảng chia sẻ & Gỡ bài Pastebin/Gist; chạy \texttt{git filter-\allowbreak repo} xóa sạch \texttt{.env} khỏi lịch sử commit và lưu vết SHA-256 \\ \hline
-\end{tabular}
-}
-\end{table}
+\end{longtable}}
 
 Mô hình tại Bảng~\ref{tab:cs1_controls} khắc phục nhược điểm xử lý bị động bằng cách chặn rò rỉ từ khâu commit và ưu tiên xoay vòng toàn bộ thông tin xác thực trong giờ đầu tiên.
 
@@ -126,24 +130,25 @@ Mô hình tại Bảng~\ref{tab:cs1_controls} khắc phục nhược điểm x�
 
 \subsection{Mục tiêu và thiết lập kịch bản}
 
-Nghiên cứu tình huống thứ hai đánh giá bề mặt tấn công bên ngoài (EASM) theo phương thức thụ động kết hợp kiểm tra web mức nhẹ trên hạ tầng tự sở hữu (\texttt{osint-lab-cs2.tech}, IP \texttt{203.0.113.10}), đồng thời đo độ phủ, tỷ lệ trùng lặp và đóng góp riêng giữa các nguồn liệt kê tên miền phụ. Toàn bộ phiên chạy thực thi từ Kali Linux qua Whonix Gateway và Proton VPN theo tập chuẩn 06 tên miền phụ và 04 cổng mở tại Bảng~\ref{tab:cs2_setup}.
+Nghiên cứu tình huống thứ hai đánh giá EASM theo phương thức thụ động kết hợp kiểm tra web mức nhẹ trên hạ tầng tự sở hữu (\texttt{osint-lab-cs2.tech}, IP \texttt{203.0.113.10}), đồng thời đo độ phủ, tỷ lệ trùng lặp và đóng góp riêng giữa các nguồn liệt kê tên miền phụ. Toàn bộ phiên chạy thực thi từ Kali Linux qua Whonix Gateway và Proton VPN theo tập chuẩn 06 tên miền phụ và 04 cổng mở tại Bảng~\ref{tab:cs2_setup}.
 
-\begin{table}[H]
-\centering
-\caption{Thông số thiết lập mục tiêu và tài sản đối chiếu của Case Study 2}
-\label{tab:cs2_setup}
-{\setstretch{1.15}\small
-\begin{tabular}{|L{3.1cm}|L{4.8cm}|L{5.8cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|L{3.1cm}|L{4.8cm}|L{5.8cm}|}
+\caption{Thông số thiết lập mục tiêu và tài sản đối chiếu của Case Study 2} \label{tab:cs2_setup} \\
 \hline
-\textbf{Thành phần mục tiêu} & \textbf{Cấu hình giả lập} & \textbf{Mục đích kiểm chứng OSINT} \\ \hline
+\textbf{Thành phần mục tiêu} & \textbf{Cấu hình giả lập} & \textbf{Mục đích kiểm chứng OSINT} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Thành phần mục tiêu} & \textbf{Cấu hình giả lập} & \textbf{Mục đích kiểm chứng OSINT} \\
+\hline
+\endhead
 Tên miền gốc và bản ghi DNS & \texttt{osint-lab-\allowbreak cs2.tech}; bản ghi A trỏ \texttt{203.0.113.10}, MX \texttt{mail.}, TXT \texttt{SPF \textasciitilde all} & Minh chứng cấu hình bản ghi DNS tại trang quản trị tên miền đã ẩn danh thông tin tài khoản \\ \hline
 Bốn tên miền phụ web sống & \texttt{www.}, \texttt{admin.}, \texttt{dev.}, \texttt{staging.} (Nginx 1.24.0, Let's Encrypt TLSv1.3) & Kiểm chứng độ phủ liệt kê, trạng thái sống, biểu ngữ phiên bản và thiếu HTTP header bảo mật \\ \hline
 Một tên miền phụ lịch sử & \texttt{old-test.} từng cấp chứng chỉ TLS sau đó xóa bản ghi A & Kiểm chứng loại bỏ bản ghi chết \texttt{NXDOMAIN} từ nhật ký chứng chỉ \\ \hline
 Bốn cổng dịch vụ mạng & \texttt{22/tcp} (OpenSSH 9.6p1), \texttt{80/tcp}, \texttt{443/tcp}, cổng thừa \texttt{8080/tcp} trỏ vào \texttt{dev.} & Phát hiện dịch vụ phơi lộ trực tiếp qua địa chỉ IP trên Shodan \\ \hline
 Tệp công khai và siêu dữ liệu & \texttt{robots.txt} (\texttt{/backup/}, \texttt{/internal-\allowbreak api/}); \texttt{company\_\allowbreak profile.pdf} nhúng tác giả, LibreOffice 7.5, GPS giả & Đánh giá rò rỉ cấu trúc đường dẫn ẩn và siêu dữ liệu tài liệu bằng \texttt{exiftool} \\ \hline
-\end{tabular}
-}
-\end{table}
+\end{longtable}}
 
 Tập chuẩn tại Bảng~\ref{tab:cs2_setup} làm cơ sở đối chiếu tỷ lệ phát hiện và bỏ sót của từng công cụ ở bước thu thập.
 
@@ -151,38 +156,40 @@ Tập chuẩn tại Bảng~\ref{tab:cs2_setup} làm cơ sở đối chiếu tỷ
 
 Quy trình thu thập dữ liệu diễn ra theo ba nhánh: (1)~liệt kê tên miền phụ từ \texttt{subfinder}, \texttt{amass enum -passive} và \texttt{crt.sh} đạt 06 tên miền hợp nhất (100\% tập chuẩn) tại Bảng~\ref{tab:cs2_sub_sources} và Hình~\ref{fig:cs2_sub}; (2)~kiểm chứng trạng thái sống, HTTP header và cổng dịch vụ qua \texttt{dig}, \texttt{httpx-\allowbreak toolkit}, \texttt{curl -sI}, URLScan và \texttt{shodan} tại Bảng~\ref{tab:cs2_assets_detail}, Hình~\ref{fig:cs2_httpx} và Hình~\ref{fig:cs2_shodan}; (3)~trích xuất siêu dữ liệu \texttt{company\_\allowbreak profile.pdf} bằng \texttt{exiftool} và kiểm tra \texttt{robots.txt} (Hình~\ref{fig:cs2_exif}).
 
-\begin{table}[H]
-\centering
-\caption{So sánh hiệu quả liệt kê tên miền phụ của ba nguồn độc lập}
-\label{tab:cs2_sub_sources}
-{\setstretch{1.15}\small
-\begin{tabular}{|L{2.7cm}|C{1.7cm}|C{2.2cm}|C{1.8cm}|L{4.9cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|L{2.70cm}|C{1.70cm}|C{2.20cm}|C{1.85cm}|L{4.85cm}|}
+\caption{So sánh hiệu quả liệt kê tên miền phụ của ba nguồn độc lập} \label{tab:cs2_sub_sources} \\
 \hline
-\textbf{Nguồn thu thập} & \textbf{Tổng số} & \textbf{Đóng góp riêng} & \textbf{Thời gian} & \textbf{Vai trò đối chiếu} \\ \hline
+\textbf{Nguồn thu thập} & \textbf{Tổng số} & \textbf{Đóng góp riêng} & \textbf{Thời gian} & \textbf{Vai trò đối chiếu} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Nguồn thu thập} & \textbf{Tổng số} & \textbf{Đóng góp riêng} & \textbf{Thời gian} & \textbf{Vai trò đối chiếu} \\
+\hline
+\endhead
 \texttt{subfinder} & 4 & 0 & 25 giây & Thu nhanh 4 tên miền web sống (trùng lặp 80\% với \texttt{crt.sh}) \\ \hline
 \texttt{amass -passive} & 5 & 1 (\texttt{mail.}) & 4 phút & Khai thác bản ghi DNS thư tín không có chứng chỉ TLS \\ \hline
 \texttt{crt.sh} & 5 & 1 (\texttt{old-test.}) & 3 giây & Phát hiện tên miền phụ lịch sử từ nhật ký chứng chỉ \\ \hline
 \textbf{Hợp nhất} & \textbf{6} & \textbf{100\% chuẩn} & & \textbf{Bao phủ đầy đủ mọi nhánh hạ tầng} \\ \hline
-\end{tabular}
-}
-\end{table}
+\end{longtable}}
 
-\begin{table}[H]
-\centering
-\caption{Hồ sơ chi tiết trạng thái, công nghệ và lỗi cấu hình 6 tên miền phụ}
-\label{tab:cs2_assets_detail}
-{\setstretch{1.15}\small
-\begin{tabular}{|L{2.6cm}|L{2.1cm}|C{1.6cm}|L{4.8cm}|L{2.2cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|L{2.5cm}|L{2.6cm}|C{1.6cm}|L{4.4cm}|L{2.2cm}|}
+\caption{Hồ sơ chi tiết trạng thái, công nghệ và lỗi cấu hình 6 tên miền phụ} \label{tab:cs2_assets_detail} \\
 \hline
-\textbf{Tên miền phụ} & \textbf{Bản ghi DNS} & \textbf{HTTP} & \textbf{Công nghệ và Header ghi nhận} & \textbf{Phân loại} \\ \hline
+\textbf{Tên miền phụ} & \textbf{Bản ghi DNS} & \textbf{HTTP} & \textbf{Công nghệ và Header ghi nhận} & \textbf{Phân loại} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Tên miền phụ} & \textbf{Bản ghi DNS} & \textbf{HTTP} & \textbf{Công nghệ và Header ghi nhận} & \textbf{Phân loại} \\
+\hline
+\endhead
 \texttt{root}, \texttt{www.} & A \texttt{203.0.113.10} & 200 OK & \texttt{nginx/1.24.0}, Bootstrap 5.3.3, TLSv1.3 & Sống (thiếu HSTS/CSP) \\ \hline
 \texttt{dev.} & A \texttt{203.0.113.10} & 200 OK & \texttt{nginx/1.24.0}, lộ \texttt{X-\allowbreak Powered-\allowbreak By: PHP/\allowbreak 8.2.10} & Sống (mở qua :8080) \\ \hline
 \texttt{admin.}, \texttt{staging.} & A \texttt{203.0.113.10} & 200 OK & \texttt{nginx/1.24.0}, trang quản trị công khai & Sống (thiếu Header) \\ \hline
 \texttt{mail.} & MX, TXT SPF & Không mở & Chính sách \texttt{SPF \textasciitilde all} mềm & Chỉ DNS thư \\ \hline
 \texttt{old-test.} & \texttt{NXDOMAIN} & Không & Chứng chỉ lịch sử trên \texttt{crt.sh} & Đã ngừng chạy \\ \hline
-\end{tabular}
-}
-\end{table}
+\end{longtable}}
 
 \osintfig{../../data/cs2/assets/04-subdomain-enum.png}{Kết quả thu thập và gộp danh sách tên miền phụ từ ba nguồn độc lập}{Chụp terminal Kali Linux hiển thị kết quả lệnh wc -l trên subfinder.txt, amass.txt, crtsh.txt và all\_subdomains.txt.}{fig:cs2_sub}
 
@@ -204,23 +211,24 @@ Tại Hình~\ref{fig:cs2_exif}, \texttt{exiftool} bóc tách đầy đủ tác g
 
 Phân tích tương quan tại Bảng~\ref{tab:cs2_sub_sources} cho thấy tỷ lệ trùng lặp giữa \texttt{subfinder} và \texttt{crt.sh} đạt $4/5 = 80\%$, nhưng \texttt{amass -passive} đóng góp riêng bản ghi \texttt{mail.} và \texttt{crt.sh} đóng góp riêng tên miền lịch sử \texttt{old-test.}. Nếu thiếu bước lọc \texttt{httpx-\allowbreak toolkit}, hệ thống có nguy cơ báo động giả \texttt{old-test.} là tài sản đang chạy. Bảng~\ref{tab:cs2_findings} tổng hợp sáu phát hiện rủi ro kèm đánh giá Admiralty Code.
 
-\begin{table}[H]
-\centering
-\caption{Bảng phát hiện và đánh giá Admiralty Code của Case Study 2}
-\label{tab:cs2_findings}
-{\setstretch{1.15}\small
-\begin{tabular}{|C{1.1cm}|L{5.0cm}|L{3.4cm}|C{1.8cm}|L{1.8cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|C{1.1cm}|L{4.8cm}|L{3.4cm}|C{1.8cm}|C{2.0cm}|}
+\caption{Bảng phát hiện và đánh giá Admiralty Code của Case Study 2} \label{tab:cs2_findings} \\
 \hline
-\textbf{Mã} & \textbf{Quan sát thực tế} & \textbf{Bằng chứng} & \textbf{Rủi ro} & \textbf{Admiralty} \\ \hline
+\textbf{Mã} & \textbf{Quan sát thực tế} & \textbf{Bằng chứng} & \textbf{Rủi ro} & \textbf{Admiralty} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Mã} & \textbf{Quan sát thực tế} & \textbf{Bằng chứng} & \textbf{Rủi ro} & \textbf{Admiralty} \\
+\hline
+\endhead
 F-01 & Tập hợp nhất 06 tên miền phụ gồm 04 web sống (\texttt{admin.}, \texttt{dev.} mở công khai) & \texttt{all\_\allowbreak subdomains.txt}, \texttt{httpx\_\allowbreak live.json} & Cao & A1 \\ \hline
 F-02 & \texttt{old-test.} xuất hiện trên \texttt{crt.sh} nhưng phân giải ra \texttt{NXDOMAIN} & \texttt{crtsh.txt}, \texttt{dns\_\allowbreak records.txt} & Thấp & A1 \\ \hline
 F-03 & Mở 04 cổng gồm cổng thừa \texttt{8080/tcp} và SSH \texttt{22/tcp} trên \texttt{203.0.113.10} & \texttt{shodan\_\allowbreak host.txt} & Cao & B2 \\ \hline
 F-04 & \texttt{company\_\allowbreak profile.pdf} lộ tác giả, phần mềm, GPS; \texttt{robots.txt} lộ đường dẫn ẩn & \texttt{exiftool\_\allowbreak pdf.txt}, \texttt{robots.txt} & Trung bình & A1 \\ \hline
 F-05 & \texttt{dev.} lộ \texttt{PHP/\allowbreak 8.2.10}, biểu ngữ Nginx, thiếu HTTP header bảo mật & \texttt{headers.txt}, \texttt{httpx\_\allowbreak live.json} & Trung bình & A1 \\ \hline
 F-06 & Bản ghi SPF dùng chính sách mềm \texttt{\textasciitilde all} thay vì \texttt{-all} & \texttt{dns\_\allowbreak records.txt} & Thấp & A1 \\ \hline
-\end{tabular}
-}
-\end{table}
+\end{longtable}}
 
 Trong Bảng~\ref{tab:cs2_findings}, năm phát hiện đạt mức A1 nhờ xác thực đa nguồn hoặc kiểm chứng giao thức trực tiếp; riêng F-03 từ Shodan giữ mức B2 do độ trễ lập chỉ mục 24--72 giờ so với trạng thái tường lửa thực tế.
 
@@ -228,20 +236,21 @@ Trong Bảng~\ref{tab:cs2_findings}, năm phát hiện đạt mức A1 nhờ xá
 
 Sự kết hợp giữa cổng mở thừa \texttt{8080/tcp}, trang \texttt{admin.} công khai và tiết lộ \texttt{PHP/8.2.10} tạo bề mặt trực diện cho dò lỗ hổng tự động và vét cạn SSH \texttt{22/tcp}, trong khi siêu dữ liệu PDF và \texttt{robots.txt} hỗ trợ khoanh vùng thư mục sao lưu. Bảng~\ref{tab:cs2_sla} chuẩn hóa kế hoạch khắc phục theo ba mức ưu tiên.
 
-\begin{table}[H]
-\centering
-\caption{Kế hoạch khắc phục rủi ro bề mặt tấn công theo mức độ ưu tiên}
-\label{tab:cs2_sla}
-{\setstretch{1.15}\small
-\begin{tabular}{|C{1.7cm}|L{2.2cm}|L{6.0cm}|L{3.8cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|C{1.7cm}|L{2.2cm}|L{6.0cm}|L{3.8cm}|}
+\caption{Kế hoạch khắc phục rủi ro bề mặt tấn công theo mức độ ưu tiên} \label{tab:cs2_sla} \\
 \hline
-\textbf{Ưu tiên} & \textbf{Phát hiện} & \textbf{Hành động thu hẹp bề mặt} & \textbf{Tiêu chí nghiệm thu} \\ \hline
+\textbf{Ưu tiên} & \textbf{Phát hiện} & \textbf{Hành động thu hẹp bề mặt} & \textbf{Tiêu chí nghiệm thu} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Ưu tiên} & \textbf{Phát hiện} & \textbf{Hành động thu hẹp bề mặt} & \textbf{Tiêu chí nghiệm thu} \\
+\hline
+\endhead
 P0 (24 giờ) & F-01, F-03 & Đóng cổng \texttt{8080/tcp}, giới hạn SSH 22 theo IP quản trị, đưa \texttt{admin.}, \texttt{dev.} sau VPN & Quét lại qua \texttt{shodan} và \texttt{httpx-\allowbreak toolkit} không còn mở \\ \hline
 P1 (7 ngày) & F-04, F-05 & Làm sạch PDF bằng \texttt{mat2}, bật \texttt{server\_\allowbreak tokens off}, ẩn \texttt{X-\allowbreak Powered-\allowbreak By}, thêm HSTS/CSP & Kiểm tra lại qua \texttt{exiftool} và \texttt{curl -sI} sạch trường nhạy cảm \\ \hline
 P2 (30 ngày) & F-02, F-06 & Thu hồi bản ghi dư thừa, nâng SPF \texttt{-all} kèm bản ghi DMARC và DKIM & Kiểm chứng lại qua lệnh \texttt{dig TXT} \\ \hline
-\end{tabular}
-}
-\end{table}
+\end{longtable}}
 
 Ba yêu cầu kỹ thuật rút ra từ Case Study 2 được đưa thẳng vào thiết kế Orchestrator ở Chương 4 gồm: lưu vết đa nguồn trong bảng \texttt{asset\_sources} để tính độ trùng lặp, phân biệt trạng thái hoạt động qua cột \texttt{is\_live} tránh báo động giả trên bản ghi cũ và chuẩn hóa toàn bộ đầu ra theo dấu thời gian UTC.
 
@@ -253,98 +262,83 @@ Ba yêu cầu kỹ thuật rút ra từ Case Study 2 được đưa thẳng vào
 
 \subsection{Mục tiêu và thiết lập kịch bản}
 
-Nghiên cứu tình huống thứ ba kiểm chứng khả năng phát hiện sớm tên miền giả mạo thương hiệu (\texttt{paypal.com}) hoàn toàn thụ động từ bốn nguồn độc lập (\texttt{dnstwist --registered}, \texttt{crt.sh}, \texttt{urlscan.io}, OpenPhish) và đánh giá hiệu quả giảm cảnh báo giả của mô hình chấm điểm đa tiêu chí so với lọc từ khóa đơn thuần. Kịch bản \texttt{phishing\_monitor.py} chuẩn hóa ký tự tương đồng (\texttt{1/l}, \texttt{0/o}, \texttt{4/a}, \texttt{3/e}, \texttt{5/s}, \texttt{rn/m}), tính tương đồng \texttt{SequenceMatcher} $\ge 0,80$ và chấm điểm theo thang 0--100 (ngưỡng cảnh báo $\ge 60$) tại Bảng~\ref{tab:cs3_weights}; mọi kiểm tra giao diện nghi ngờ đều thực hiện gián tiếp qua sandbox \texttt{urlscan.io} trên máy ảo Kali Linux.
+Nghiên cứu tình huống thứ ba kiểm chứng mô hình phễu ba tầng thụ động để giám sát các tên miền giả mạo thương hiệu (\texttt{paypal.com}) qua hai chu kỳ đối chứng \texttt{T1} (\texttt{2026-12-15T18:19:48Z}) và \texttt{T2} (\texttt{2026-12-15T18:23:24Z}). Kịch bản \texttt{phishing\_monitor.py} chuẩn hóa \texttt{IDNA/NFKC}, quy đổi ký tự đồng dạng và chấm điểm rủi ro hai lớp trên thang 0--100 (ngưỡng cảnh báo $\ge 60$) tại Bảng~\ref{tab:cs3_weights}; mọi kiểm tra giao diện nghi ngờ đều thực hiện gián tiếp qua sandbox \texttt{urlscan.io} hoặc trong \texttt{Firefox Container CS3} cô lập.
 
-\begin{table}[H]
-\centering
-\caption{Trọng số chấm điểm rủi ro trong kịch bản phishing\_monitor.py}
-\label{tab:cs3_weights}
-{\setstretch{1.15}\small
-\begin{tabular}{|L{5.6cm}|C{1.9cm}|L{6.5cm}|}
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|C{1.5cm}|L{6.2cm}|C{2.1cm}|L{4.2cm}|}
+\caption{Trọng số chấm điểm rủi ro hai lớp trong kịch bản \texttt{phishing\_monitor.py}} \label{tab:cs3_weights} \\
 \hline
-\textbf{Tiêu chí đánh giá} & \textbf{Trọng số} & \textbf{Cơ sở phân tích kỹ thuật} \\ \hline
-Khớp biến thể \texttt{dnstwist} hoặc tương đồng chuỗi $\ge 0,80$ & +25 & Phát hiện tên miền gõ nhầm và biến thể đổi ký tự đánh lừa thị giác \\ \hline
-Chứa từ khóa dụ dỗ (\texttt{login}, \texttt{verify}, \texttt{secure}, \texttt{update}, \texttt{account}, \texttt{support}) & +20 & Nhận diện chủ đích lập trang xác thực hoặc thu thập thông tin \\ \hline
-Chứng chỉ SSL/TLS mới cấp trong vòng 7 ngày trên \texttt{crt.sh} & +25 & Tên miền lừa đảo thường dùng chứng chỉ miễn phí vừa phát hành \\ \hline
-Có mặt trong nguồn dữ liệu lừa đảo OpenPhish & +30 & Xác nhận từ nguồn tình báo cộng đồng theo dõi thực địa \\ \hline
-\end{tabular}
-}
-\end{table}
-
-Cách phân bổ trọng số tại Bảng~\ref{tab:cs3_weights} ngăn tên miền chỉ trùng từ khóa thông thường tự kích hoạt cảnh báo (tối đa 20--45 điểm), buộc phải hội tụ tối thiểu hai đến ba dấu hiệu kỹ thuật độc lập mới vượt ngưỡng 60 điểm.
-
-\subsection{Quy trình thực thi và thu thập bằng chứng}
-
-Quy trình thu thập và kiểm chứng diễn ra qua ba bước: (1)~truy vấn bốn nguồn thụ động thu 38 bản ghi thô (18 ứng viên) từ \texttt{dnstwist}, 340 bản ghi (34 ứng viên) từ \texttt{crt.sh}, 50 bản ghi (22 ứng viên) từ \texttt{urlscan.io} và 29 bản ghi (15 ứng viên) từ OpenPhish (Hình~\ref{fig:cs3_cand}); (2)~chấm điểm chọn 06 ứng viên vượt ngưỡng $\ge 60$ cùng 06 ứng viên dưới ngưỡng làm tập mẫu 12 tên miền đối chứng (Hình~\ref{fig:cs3_alert}); (3)~kiểm chứng qua VirusTotal v3 (giữ độ trễ \texttt{sleep 16}), ảnh chụp sandbox \texttt{urlscan.io} và tra cứu hạ tầng \texttt{whois}, \texttt{dig}, \texttt{shodan} (Bảng~\ref{tab:cs3_candidates}, Hình~\ref{fig:cs3_vt} và Hình~\ref{fig:cs3_urlscan}).
-
-\osintfig{../../data/cs3/assets/02-candidates-collection.png}{Thu thập ứng viên tên miền nhái từ dnstwist, crt.sh, urlscan.io và OpenPhish}{Chụp terminal Kali Linux hiển thị số lượng ứng viên thu được từ bốn nguồn thụ động.}{fig:cs3_cand}
-
-Hình~\ref{fig:cs3_cand} minh họa mức độ lọc nhiễu ban đầu khi rút gọn 340 bản ghi nhật ký chứng chỉ xuống còn 34 ứng viên hợp lệ, tránh quá tải khi rà soát thủ công.
-
-{\setstretch{1.15}\small
-\begin{longtable}{|L{3.7cm}|L{2.3cm}|C{1.7cm}|L{3.3cm}|C{2.2cm}|}
-\caption{Kết quả kiểm chứng 12 ứng viên mẫu trên VirusTotal và urlscan.io} \label{tab:cs3_candidates} \\
-\hline
-\textbf{Tên miền ứng viên} & \textbf{Nguồn} & \textbf{VirusTotal} & \textbf{Sandbox urlscan.io} & \textbf{Phân loại} \\
+\textbf{Lớp} & \textbf{Tiêu chí kích hoạt} & \textbf{Trọng số} & \textbf{Cơ sở kỹ thuật} \\
 \hline
 \endfirsthead
 \hline
-\textbf{Tên miền ứng viên} & \textbf{Nguồn} & \textbf{VirusTotal} & \textbf{Sandbox urlscan.io} & \textbf{Phân loại} \\
+\textbf{Lớp} & \textbf{Tiêu chí kích hoạt} & \textbf{Trọng số} & \textbf{Cơ sở kỹ thuật} \\
 \hline
 \endhead
-\texttt{secure-\allowbreak paypal-\allowbreak verify.xyz} & \texttt{crt.sh}, OpenPhish & 14 / 93 & Biểu mẫu giả giao diện PayPal & Phát hiện đúng \\ \hline
-\texttt{paypal-\allowbreak account-\allowbreak update.top} & urlscan, OpenPhish & 11 / 93 & Yêu cầu nhập thẻ và OTP & Phát hiện đúng \\ \hline
-\texttt{login-\allowbreak paypa1-\allowbreak support.com} & \texttt{dnstwist}, \texttt{crt.sh} & 09 / 93 & Trang xác minh tài khoản giả & Phát hiện đúng \\ \hline
-\texttt{pp-\allowbreak verify-\allowbreak center.cfd} & \texttt{crt.sh}, OpenPhish & 07 / 93 & Chuyển hướng trang đăng nhập giả & Phát hiện đúng \\ \hline
-\texttt{paypal-\allowbreak resolution-\allowbreak case.icu} & urlscan, \texttt{crt.sh} & 06 / 93 & Thông báo tranh chấp giả & Phát hiện đúng \\ \hline
-\texttt{paypal-\allowbreak careers-\allowbreak blog.org} & \texttt{crt.sh} & 00 / 93 & Trang đỗ tên miền (parked) & Cảnh báo giả \\ \hline
-\texttt{my-\allowbreak paypal-\allowbreak integration.dev} & \texttt{crt.sh}, urlscan & 00 / 93 & Tài liệu tích hợp API hợp pháp & Cảnh báo giả \\ \hline
-03 tên miền trùng từ khóa & \texttt{dnstwist}, \texttt{crt.sh} & 00 / 93 & Trang trống hoặc cổng nội địa & Cảnh báo giả \\ \hline
-02 tên miền mới cấp SSL & \texttt{crt.sh} & 00 / 93 & Chưa có ảnh chụp urlscan & Cần rà soát \\ \hline
-\end{longtable}
-}
+Lớp 1 & Có mặt trong \texttt{OpenPhish} hoặc \texttt{Phishing.\allowbreak Database} & +90 & Khớp nguồn tình báo xác thực \\ \hline
+Lớp 2 & Khớp biến thể \texttt{dnstwist} hoặc khoảng cách $\le 1$ & +25 & Phát hiện gõ nhầm và đồng dạng \\ \hline
+Lớp 2 & Chuỗi thương hiệu nằm ở phần \texttt{subdomain} & +15 & Lạm dụng cấu trúc tên miền con \\ \hline
+Lớp 2 & Khớp 01 (+20) hoặc từ 02 từ khóa dụ dỗ (+30) & +20 / +30 & Từ điển 60 từ khóa dụ dỗ \\ \hline
+Lớp 2 & Chứng chỉ \texttt{crt.sh} mới cấp 7 ngày (+25) / 30 ngày (+15) & +25 / +15 & Tên miền dùng chứng chỉ mới \\ \hline
+Lớp 2 & Đuôi tên miền giá rẻ (\texttt{.xyz}, \texttt{.top}, \texttt{.cfd}, \texttt{.icu}) & +15 & Tỷ lệ lạm dụng cao \\ \hline
+\end{longtable}}
 
-\osintfig{../../data/cs3/assets/03a-virustotal-checks.png}{Kết quả truy vấn điểm độc hại trên VirusTotal API v3}{Chụp terminal hiển thị nội dung raw/vt\_checks.json với số engine gắn cờ độc hại cho từng tên miền mẫu.}{fig:cs3_vt}
+\subsection{Quy trình thực thi và thu thập bằng chứng}
 
-Hình~\ref{fig:cs3_vt} cho thấy toàn bộ 05 tên miền phát hiện đúng đều có 06--14 bộ máy VirusTotal gắn cờ độc hại, trong khi nhóm hợp pháp hoặc tên miền đỗ giữ mức \texttt{00 / 93}.
+Sau khi loại trừ 23 tên miền chính thức của PayPal, Tầng 1 hợp nhất được 3.008 ứng viên từ \texttt{dnstwist}, \texttt{crt.sh}, \texttt{OpenPhish} và \texttt{Phishing.Database} (Hình~\ref{fig:cs3_cand}). Tầng 2 phát sinh 1.260 cảnh báo vượt ngưỡng $\ge 60$ tại phiên \texttt{T1} (1.259 mức \texttt{CRITICAL}, 01 mức \texttt{HIGH}) và ghi nhận 0 cảnh báo mới tại phiên \texttt{T2} nhờ khử trùng lặp trạng thái (Hình~\ref{fig:cs3_alert}). Tầng 3 kiểm chứng 30 mẫu đối chứng trên VirusTotal v3, \texttt{urlscan.io} và thăm dò trạng thái HTTP (Bảng~\ref{tab:cs3_candidates}, Hình~\ref{fig:cs3_vt} và Hình~\ref{fig:cs3_urlscan}).
 
-\osintfig{../../data/cs3/assets/03b-urlscan-sandbox.png}{Ảnh chụp giao diện giả mạo trong sandbox của urlscan.io}{Chụp giao diện trình duyệt Container CS3 hiển thị ảnh chụp màn hình trang đăng nhập giả mạo và thông tin ASN trong sandbox urlscan.io.}{fig:cs3_urlscan}
+\osintfig{../../data/cs3/assets/02-candidates-collection.png}{Thu thập 3.008 ứng viên và đối chứng khử trùng lặp T1 sang T2}{Chụp terminal Kali Linux hiển thị số lượng ứng viên thu được và 0 cảnh báo mới tại T2.}{fig:cs3_cand}
 
-Hình~\ref{fig:cs3_urlscan} khẳng định giá trị kiểm chứng gián tiếp qua sandbox: nhà phân tích quan sát giao diện đánh cắp thẻ/OTP và thông tin ASN mà không kết nối trực tiếp tới máy chủ tấn công.
-
-\osintfig{../../data/cs3/assets/05-early-warning-alerts.png}{Nhật ký cảnh báo sớm phishing\_monitor.py và tệp alerts.json}{Chụp terminal hiển thị các dòng cảnh báo [ALERT] score=... domain=... chuẩn UTC và nội dung raw/alerts.json.}{fig:cs3_alert}
-
-Hình~\ref{fig:cs3_alert} ghi nhận chuỗi cảnh báo chuẩn UTC cho các tên miền vượt ngưỡng 60 điểm, cho phép đối chiếu trực tiếp độ trễ phát hiện so với thời điểm cấp chứng chỉ.
-
-\subsection{Phân tích kỹ thuật, liên kết và đánh giá độ tin cậy}
-
-Đối chiếu Bảng~\ref{tab:cs3_candidates} cho thấy lọc từ khóa đơn thuần gây tỷ lệ cảnh báo giả $5 / 12 = 41,7\%$; khi áp dụng ngưỡng $\ge 60$ điểm, kịch bản phát 06 cảnh báo gồm đủ 05 tên miền phát hiện đúng (75--100 điểm) và chỉ 01 cảnh báo giả (70 điểm), giảm tỷ lệ cảnh báo giả xuống $1 / 6 = 16,7\%$ với độ trễ trung bình 8 phút sau mốc \texttt{not\_before}. Cả 05 tên miền độc hại đều đăng ký dưới 05 ngày với đuôi giá rẻ (\texttt{.xyz}, \texttt{.top}, \texttt{.cfd}, \texttt{.icu}) dùng chứng chỉ Let's Encrypt; riêng \texttt{secure-paypal-verify.xyz} và \texttt{pp-verify-center.cfd} dùng chung IP \texttt{198.51.100.45} (cổng 22, 80, 443) và chung chứng chỉ đa tên miền (Bảng~\ref{tab:cs3_findings}).
-
-\begin{table}[H]
-\centering
-\caption{Bảng phát hiện và đánh giá Admiralty Code của Case Study 3}
-\label{tab:cs3_findings}
-{\setstretch{1.15}\small
-\begin{tabular}{|C{1.1cm}|L{4.8cm}|L{3.3cm}|C{1.7cm}|L{2.4cm}|}
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|L{3.0cm}|C{0.9cm}|L{3.6cm}|C{1.1cm}|L{3.1cm}|L{2.3cm}|}
+\caption{Kết quả kiểm chứng 30 mẫu đối chứng trên VirusTotal v3, \texttt{urlscan.io} và trạng thái HTTP} \label{tab:cs3_candidates} \\
 \hline
-\textbf{Mã} & \textbf{Quan sát thực tế} & \textbf{Bằng chứng} & \textbf{Admiralty} & \textbf{Giới hạn suy luận} \\ \hline
-F-01 & 05 tên miền phát hiện đúng giả mạo giao diện PayPal & \texttt{vt\_\allowbreak checks.json}, \texttt{urlscan\_\allowbreak results.json} & A1 & Chỉ khẳng định trên mẫu đã có ảnh chụp sandbox \\ \hline
-F-02 & 02 tên miền nhái dùng chung IP \texttt{198.51.100.45} và chứng chỉ SAN & \texttt{infra\_\allowbreak pivot.txt}, \texttt{crtsh\_\allowbreak paypal.json} & A2 & Cùng IP không mặc định một chủ thể nếu là shared hosting \\ \hline
-F-03 & Bộ chấm điểm giảm cảnh báo giả từ 41,7\% xuống 16,7\% & \texttt{alerts.json}, \texttt{monitor.log} & A1 & Đánh giá trên tập mẫu 12 tên miền đối chứng \\ \hline
-F-04 & Độ trễ phát hiện qua nhật ký chứng chỉ đạt 8 phút & \texttt{monitor.log}, \texttt{crtsh\_\allowbreak paypal.json} & B2 & Phụ thuộc chu kỳ đồng bộ của máy chủ \texttt{crt.sh} \\ \hline
-\end{tabular}
-}
-\end{table}
+\textbf{Nhóm nhãn} & \textbf{SL} & \textbf{Đại diện tiêu biểu} & \textbf{VT} & \textbf{HTTP / IPv4} & \textbf{Ghi chú} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Nhóm nhãn} & \textbf{SL} & \textbf{Đại diện tiêu biểu} & \textbf{VT} & \textbf{HTTP / IPv4} & \textbf{Ghi chú} \\
+\hline
+\endhead
+\texttt{TP\_LIVE} & 01 & \texttt{paypal\allowbreak recovery.\allowbreak com} & 9 & \texttt{UNREACHABLE} / \texttt{159.100.17.236} & Bản ghi \texttt{A} tại UltaHost \\ \hline
+\texttt{TP\_DEAD} & 07 & \texttt{myaccount\allowbreak paypal.com}, \texttt{paypal-\allowbreak recovery.com} & 3--10 & \texttt{DEAD\_\allowbreak NXDOMAIN} & Đã thu hồi hoặc gỡ DNS \\ \hline
+\texttt{FP\_\allowbreak MARK\allowbreak MONITOR} & 05 & \texttt{paypal-\allowbreak profile.com}, \texttt{paypal-\allowbreak checkout.com} & 0--3 & \texttt{HTTP 200} / \texttt{99.83.176.46} & Miền phòng vệ \texttt{Mark\allowbreak Monitor} \\ \hline
+\texttt{LIVE\_REVIEW} & 01 & \texttt{paypal-\allowbreak support-\allowbreak portal.com} & 0 & \texttt{HTTP 303} / \texttt{104.21.73.177} & \texttt{OpenPhish} và \texttt{urlscan} báo độc hại \\ \hline
+\texttt{DEAD\_\allowbreak NO\_\allowbreak WEB} & 16 & \texttt{account.\allowbreak paypal.\allowbreak com.\allowbreak account\allowbreak verification.xyz} & 0--2 & \texttt{DEAD\_\allowbreak NXDOMAIN} & Chưa có bản ghi DNS \\ \hline
+\end{longtable}}
 
-Trong Bảng~\ref{tab:cs3_findings}, F-02 giữ mức A2 nhằm phân biệt với dịch vụ lưu trữ chia sẻ, còn hai tên miền chưa có ảnh chụp sandbox giữ trạng thái cần rà soát.
+\osintfig{../../data/cs3/assets/03a-virustotal-checks.png}{Bảng tổng hợp kiểm chứng 30 mẫu đối chứng trong evaluation\_summary.json}{Chụp terminal hiển thị kết quả kiểm chứng 30/30 mẫu với các chỉ số Precision và FPR.}{fig:cs3_vt}
+
+\osintfig{../../data/cs3/assets/03b-urlscan-sandbox.png}{Kiểm chứng gián tiếp paypal-support-portal.com trong sandbox urlscan.io}{Chụp giao diện Container CS3 hiển thị cảnh báo Google Safe Browsing Malicious và chuỗi chuyển hướng 301/303.}{fig:cs3_urlscan}
+
+\osintfig{../../data/cs3/assets/04-infra-pivot.png}{Bảng phân tích hạ tầng 5 lớp trên 50 mục tiêu và kết quả gom cụm IP/ASN}{Chụp terminal hiển thị 08 miền sống phân giải IPv4 cùng cụm CDN MarkMonitor và các VPS độc lập.}{fig:cs3_infra}
+
+\osintfig{../../data/cs3/assets/05-early-warning-alerts.png}{Nhật ký cảnh báo sớm phishing\_monitor.py và khử trùng lặp T1/T2}{Chụp terminal hiển thị 1.260 cảnh báo vượt ngưỡng tại T1 và 0 cảnh báo mới tại T2.}{fig:cs3_alert}
+
+\subsection{Phân tích kỹ thuật, liên kết hạ tầng và đánh giá độ tin cậy}
+
+Trên 13 mẫu đã có kết luận xác thực (08 \texttt{True Positive} và 05 \texttt{False Positive}), mô hình đạt \texttt{Precision = 61,54\%} và \texttt{FPR = 38,46\%}. Toàn bộ 05 \texttt{False Positive} đều là tên miền phòng vệ của \texttt{MarkMonitor Inc.} nằm ngoài danh sách 23 tên miền chính thức ban đầu. Khi mở rộng phân tích hạ tầng 5 lớp trên \texttt{PIVOT\_LIMIT=50} mục tiêu (Hình~\ref{fig:cs3_infra}), hệ thống ghi nhận 08 tên miền phân giải IPv4: bóc tách 01 cụm CDN \texttt{99.83.176.46} (\texttt{AS16509 Amazon}) gồm 04 miền phòng vệ của \texttt{MarkMonitor Inc.}, 01 tên miền chuyển hướng độc hại \texttt{paypal-support-portal.com} qua \texttt{Cloudflare} (\texttt{104.21.73.177}), cùng 02 máy chủ VPS độc lập tại \texttt{UltaHost} (\texttt{159.100.17.236}) và \texttt{Hetzner} (\texttt{138.201.126.72}) cho \texttt{loophole.site} (Bảng~\ref{tab:cs3_findings}).
+
+{\setstretch{1.15}\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|C{1.2cm}|L{4.2cm}|L{3.5cm}|C{2.1cm}|L{3.2cm}|}
+\caption{Bảng phát hiện và đánh giá Admiralty Code của Case Study 3} \label{tab:cs3_findings} \\
+\hline
+\textbf{Mã} & \textbf{Quan sát thực tế} & \textbf{Bằng chứng} & \textbf{Admiralty} & \textbf{Giới hạn suy luận} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Mã} & \textbf{Quan sát thực tế} & \textbf{Bằng chứng} & \textbf{Admiralty} & \textbf{Giới hạn suy luận} \\
+\hline
+\endhead
+F-01 & 08 tên miền \texttt{True Positive} giả mạo PayPal trên 30 mẫu & \texttt{vt\_\allowbreak checks.json}, \texttt{03a-\allowbreak virustotal-\allowbreak checks.png} & A1 & 07/08 miền đã ở trạng thái \texttt{DEAD\_\allowbreak NXDOMAIN} \\ \hline
+F-02 & \texttt{paypal-\allowbreak support-\allowbreak portal.com} chuyển hướng 301/303 qua Cloudflare, bị gắn cờ \texttt{Malicious} & \texttt{03b-\allowbreak urlscan-\allowbreak sandbox.png}, \texttt{infra\_\allowbreak report.json} & A1 & IP đích nằm sau CDN/WAF nên chưa lộ máy chủ nguồn \\ \hline
+F-03 & \texttt{paypal\allowbreak recovery.com} (\texttt{159.100.17.236}) và \texttt{loophole.site} (\texttt{138.201.126.72}) đặt trên VPS riêng & \texttt{04-\allowbreak infra-\allowbreak pivot.png}, \texttt{infra\_\allowbreak pivot.txt} & A2 & \texttt{loophole.site} là nền tảng hầm nối dùng chung \\ \hline
+F-04 & Cụm 04 miền trỏ \texttt{99.83.176.46} là tên miền phòng vệ của \texttt{MarkMonitor Inc.} & \texttt{evaluation\_\allowbreak summary.json}, \texttt{infra\_\allowbreak report.json} & A1 & Cần đưa vào tập loại trừ để hạ \texttt{FPR} \\ \hline
+\end{longtable}}
 
 \subsection{Đánh giá tác động và khuyến nghị khắc phục}
 
-Việc kết hợp tên miền giá rẻ và chứng chỉ SSL/TLS hợp lệ khiến trình duyệt hiển thị trạng thái kết nối an toàn, làm tăng nguy cơ đánh cắp thông tin đăng nhập, thẻ thanh toán và OTP trong vài giờ đầu phát tán thư lừa đảo. Quy trình phòng thủ khuyến nghị triển khai đồng thời ba lớp: (1)~giám sát nhật ký chứng chỉ mỗi 15 phút kết hợp \texttt{dnstwist} hằng ngày; (2)~xác minh và chặn tên miền độc hại tại proxy, tường lửa, cổng thư tín trong 0--2 giờ đầu; và (3)~đóng gói hồ sơ gỡ bỏ gồm \texttt{whois}, nhật ký chứng chỉ, ảnh chụp \texttt{urlscan.io}, kết quả VirusTotal kèm mã băm SHA-256 gửi nhà đăng ký tên miền.
-
-\begin{estnote}
-\textbf{[SỐ LIỆU ƯỚC TÍNH --- CẦN THAY BẰNG SỐ THẬT KHI CHẠY THẬT]:} Toàn bộ tập 12 ứng viên mẫu, tỷ lệ 05 TP / 05 FP, tỷ lệ giảm cảnh báo giả (41,7\% xuống 16,7\%), độ trễ 8 phút và IP hạ tầng trong Mục 5.3 là số liệu ước tính chuẩn; cần cập nhật theo tệp đầu ra thật trong \texttt{\textasciitilde/osint-cases/case-03/raw/} khi chạy thực nghiệm.
-\end{estnote}
+Sự kết hợp giữa chứng chỉ SSL/TLS miễn phí mới cấp và chuỗi chuyển hướng nhiều chặng qua CDN khiến người dùng dễ nhầm lẫn tính hợp lệ của trang thu thập thông tin xác thực. Quy trình phòng thủ khuyến nghị triển khai ba lớp: (1)~bổ sung 05 tên miền phòng vệ của \texttt{MarkMonitor Inc.} vào danh sách loại trừ; (2)~duy trì lịch chạy \texttt{cs3\_step1\_collect.sh} mỗi 15--30 phút để phát hiện sớm miền mới; và (3)~đóng gói hồ sơ gỡ bỏ kèm \texttt{hash SHA-256} gửi \texttt{Wild West Domains, LLC} cùng \texttt{Cloudflare, Inc.} để chặn sớm hạ tầng chuyển hướng.
 
 \section{Đánh giá hiệu năng và bộ kiểm thử công cụ điều phối Orchestrator}
 
@@ -352,20 +346,21 @@ Việc kết hợp tên miền giá rẻ và chứng chỉ SSL/TLS hợp lệ kh
 
 Ba nghiên cứu tình huống tại Mục 5.1--5.3 được thực hiện thủ công kết hợp tập lệnh chuyên biệt cho các nguồn ngoài 10 Adapter cố định (Canarytoken, \texttt{dnstwist}, OpenPhish, \texttt{urlscan.io}). Để đánh giá giá trị tự động hóa của kiến trúc Mức 2 (\texttt{platform/}), nhóm đối chiếu thời gian và toàn vẹn dữ liệu trên ba luồng tác vụ được 10 Adapter hỗ trợ trực tiếp (Bảng~\ref{tab:manual_vs_orch}).
 
-\begin{table}[H]
-\centering
-\caption{Đối chiếu hiệu năng giữa thao tác thủ công và công cụ điều phối Orchestrator}
-\label{tab:manual_vs_orch}
-{\setstretch{1.15}\small
-\begin{tabular}{|L{3.4cm}|C{2.1cm}|C{2.3cm}|C{1.7cm}|L{3.8cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|L{3.4cm}|C{2.1cm}|C{2.5cm}|C{1.7cm}|L{3.6cm}|}
+\caption{Đối chiếu hiệu năng giữa thao tác thủ công và công cụ điều phối Orchestrator} \label{tab:manual_vs_orch} \\
 \hline
-\textbf{Luồng tác vụ đối chiếu} & \textbf{Thủ công} & \textbf{Orchestrator} & \textbf{Giảm TG} & \textbf{Chuẩn hóa và băm SHA-256} \\ \hline
+\textbf{Luồng tác vụ đối chiếu} & \textbf{Thủ công} & \textbf{Orchestrator} & \textbf{Giảm TG} & \textbf{Chuẩn hóa và băm SHA-256} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Luồng tác vụ đối chiếu} & \textbf{Thủ công} & \textbf{Orchestrator} & \textbf{Giảm TG} & \textbf{Chuẩn hóa và băm SHA-256} \\
+\hline
+\endhead
 Rò rỉ bí mật và định danh (\texttt{gitleaks}, \texttt{maigret}, \texttt{holehe}) & 22 phút & 3,5 phút & 84,1\% & 100\% tự lưu \texttt{raw\_store/}, che bí mật và gắn SHA-256 \\ \hline
 Đánh giá EASM trọn vẹn trên Case Study 2 (6 Adapter) & 35 phút & 5,5 phút & 84,3\% & 100\% tự gộp trùng, tính trùng lặp và kiểm tra sống \\ \hline
 Tổng hợp, đối chiếu biến động và xuất báo cáo ($T_1 \rightarrow T_2$) & 18 phút & 1,2 phút & 93,3\% & Tự động so sánh tập hợp dưới 1 giây và xuất HTML/JSON \\ \hline
-\end{tabular}
-}
-\end{table}
+\end{longtable}}
 
 Mức rút ngắn thời gian 84,1\%--93,3\% tại Bảng~\ref{tab:manual_vs_orch} đạt được nhờ thực thi song song 4 tiến trình con qua \texttt{asyncio.\allowbreak Semaphore(4)} và tự động hóa hoàn toàn khâu chuẩn hóa JSON/TXT, lọc trùng, ghi nhật ký UTC và băm \texttt{sha256sum}.
 
@@ -377,7 +372,7 @@ Chức năng theo dõi biến động (\texttt{diff\_engine/comparator.py}) đư
 
 Bảng~\ref{tab:orch_test_cases} quy định bộ 12 kịch bản kiểm thử chấp nhận bao phủ đầy đủ các yêu cầu chức năng (FR-01 đến FR-08) và ràng buộc an toàn phi chức năng của \texttt{platform/}.
 
-{\setstretch{1.15}\small
+{\setstretch{1.15}
 \begin{longtable}{|C{1.4cm}|L{3.3cm}|L{4.7cm}|L{4.3cm}|}
 \caption{Bộ 12 kịch bản kiểm thử chấp nhận cho công cụ điều phối Orchestrator} \label{tab:orch_test_cases} \\
 \hline

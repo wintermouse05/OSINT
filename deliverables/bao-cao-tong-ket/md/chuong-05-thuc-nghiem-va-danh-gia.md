@@ -217,91 +217,75 @@ Ba yêu cầu kỹ thuật rút ra từ Case Study 2 được đưa thẳng vào
 
 ### 5.3.1. Mục tiêu và thiết lập kịch bản
 
-Nghiên cứu tình huống thứ ba kiểm chứng khả năng phát hiện sớm các tên miền giả mạo thương hiệu từ dữ liệu công khai bằng phương pháp thu thập thụ động 100%, đồng thời đánh giá hiệu quả giảm cảnh báo giả của mô hình chấm điểm đa tiêu chí so với lọc từ khóa đơn thuần. Kịch bản sử dụng mục tiêu thương hiệu công khai `paypal.com` và trích xuất ứng viên từ bốn nguồn độc lập gồm `dnstwist --registered`, nhật ký chứng chỉ `crt.sh`, dịch vụ lập chỉ mục `urlscan.io` và nguồn dữ liệu lừa đảo cộng đồng OpenPhish.
+Nghiên cứu tình huống thứ ba kiểm chứng khả năng phát hiện sớm tên miền giả mạo thương hiệu từ dữ liệu công khai bằng phương pháp thu thập thụ động theo mô hình phễu ba tầng, đồng thời đánh giá hiệu quả khử trùng lặp qua hai chu kỳ đối chứng `T1` (`2026-12-15T18:19:48Z`) và `T2` (`2026-12-15T18:23:24Z`). Kịch bản sử dụng mục tiêu thương hiệu công khai `paypal.com` và thu thập ứng viên từ `dnstwist --registered`, `crt.sh`, `OpenPhish`, `Phishing.Database` và `urlscan.io`.
 
-Kịch bản `phishing_monitor.py` thực hiện chuẩn hóa biến thể ký tự tương đồng (`1/l`, `0/o`, `4/a`, `3/e`, `5/s`, `rn/m`), tính độ tương đồng chuỗi bằng `SequenceMatcher` với ngưỡng tối thiểu 0,80 và chấm điểm rủi ro theo thang 0–100 (ngưỡng kích hoạt cảnh báo $\ge 60$) dựa trên bốn trọng số tại Bảng 5.10. Để bảo đảm an toàn tuyệt đối, mọi bước kiểm tra giao diện trang nghi ngờ đều thực hiện gián tiếp thông qua ảnh chụp sandbox trên `urlscan.io` bên trong trình duyệt cô lập của máy ảo Kali Linux.
+Kịch bản `phishing_monitor.py` chuẩn hóa chuỗi `IDNA/NFKC` kết hợp khoảng cách `Damerau-Levenshtein <= 1`, loại trừ `23` tên miền chính thức của PayPal, tách riêng các URL dùng địa chỉ `IPv4` trần và chấm điểm rủi ro theo hai lớp trên thang `0–100` (ngưỡng kích hoạt cảnh báo $\ge 60$) dựa trên các trọng số tại Bảng 5.10. Mọi bước kiểm tra giao diện trang nghi ngờ ưu tiên thực hiện gián tiếp qua sandbox `urlscan.io` bên trong trình duyệt cô lập `Container CS3` của máy ảo Kali Linux.
 
-**Bảng 5.10:** Trọng số chấm điểm rủi ro trong kịch bản `phishing_monitor.py`.
+**Bảng 5.10:** Trọng số chấm điểm rủi ro hai lớp trong kịch bản `phishing_monitor.py`.
 
-| Tiêu chí đánh giá | Trọng số | Cơ sở phân tích kỹ thuật |
-| :--- | :--- | :--- |
-| Khớp biến thể `dnstwist` hoặc tương đồng chuỗi $\ge 0,80$ | +25 | Phát hiện tên miền gõ nhầm và biến thể đổi ký tự đánh lừa thị giác |
-| Chứa từ khóa dụ dỗ (`login`, `verify`, `secure`, `update`, `account`, `support`) | +20 | Nhận diện chủ đích lập trang xác thực hoặc thu thập thông tin |
-| Chứng chỉ SSL/TLS mới cấp trong vòng 7 ngày trên `crt.sh` | +25 | Tên miền lừa đảo thường dùng chứng chỉ miễn phí vừa phát hành |
-| Có mặt trong nguồn dữ liệu lừa đảo OpenPhish | +30 | Xác nhận từ nguồn tình báo cộng đồng theo dõi thực địa |
-
-Cách phân bổ trọng số tại Bảng 5.10 bảo đảm một tên miền mới đăng ký chỉ trùng từ khóa thông thường không thể tự kích hoạt cảnh báo (chỉ đạt tối đa 20–45 điểm), mà cần hội tụ tối thiểu hai đến ba dấu hiệu kỹ thuật độc lập mới vượt ngưỡng 60 điểm.
+| Lớp | Tín hiệu đánh giá | Trọng số | Cơ sở phân tích kỹ thuật |
+| :--- | :--- | :--- | :--- |
+| Lớp 1 | Có mặt trong `OpenPhish`, `Phishing.Database` hoặc `URLhaus` | +90 | Kích hoạt cứng khi đã có bằng chứng phát tán lừa đảo trên toàn đường dẫn URL |
+| Lớp 2 | Khớp biến thể `dnstwist`, đồng dạng hoặc `Damerau-Levenshtein <= 1` | +25 | Phát hiện tên miền gõ nhầm và biến thể đổi ký tự đánh lừa thị giác |
+| Lớp 2 | Giả mạo thương hiệu ở phần `subdomain` | +15 | Nhận diện thủ đoạn đặt chuỗi thương hiệu ở subdomain của miền gốc lạ |
+| Lớp 2 | Chứa `01` hoặc từ `02` từ khóa dụ dỗ trở lên trong từ điển `60` từ | +20 / +30 | Nhận diện chủ đích lập trang xác thực hoặc thu thập thông tin |
+| Lớp 2 | Chứng chỉ trên `crt.sh` mới cấp trong `7` hoặc `8–30` ngày | +25 / +15 | Tên miền lừa đảo thường dùng chứng chỉ miễn phí vừa phát hành |
+| Lớp 2 | Thuộc nhóm đuôi tên miền giá rẻ bị lạm dụng cao | +15 | Tên miền dùng một lần chi phí thấp như `.xyz`, `.top`, `.cfd`, `.icu` |
 
 ### 5.3.2. Quy trình thực thi và thu thập bằng chứng
 
 Quá trình thu thập và kiểm chứng diễn ra theo ba bước:
-1. **Thu thập và sàng lọc ứng viên đa nguồn:** Truy vấn đồng thời bốn nguồn thụ động thu về 38 bản ghi thô (18 ứng viên hợp lệ) từ `dnstwist`, 340 bản ghi thô (34 ứng viên cấp chứng chỉ mới) từ `crt.sh`, 50 bản ghi thô (22 ứng viên hợp lệ) từ `urlscan.io` và 29 bản ghi thô (15 ứng viên hợp lệ) từ OpenPhish (Hình 5.10).
-2. **Chấm điểm và trích xuất tập kiểm chứng:** Chạy `phishing_monitor.py` để lọc trùng và chấm điểm, sau đó lấy 06 ứng viên vượt ngưỡng $\ge 60$ điểm từ `alerts.json` cùng 06 ứng viên dưới ngưỡng từ `candidates_scored.json` làm tập mẫu 12 tên miền đối chứng (Hình 5.13).
-3. **Kiểm chứng độc hại và truy vết hạ tầng:** Truy vấn API VirusTotal v3 với độ trễ `sleep 16` (giữ dưới 4 yêu cầu/phút theo hạn mức miễn phí) kết hợp xem ảnh chụp sandbox trên `urlscan.io` và tra cứu bản ghi `whois`, `dig`, `shodan` cho các tên miền xác nhận độc hại (Bảng 5.11, Hình 5.11 và Hình 5.12).
+1. **Thu thập và khử trùng lặp `T1` sang `T2`:** Chạy `cs3_step1_collect.sh` thu nhận `1.369` bản ghi `dnstwist` fuzzing, `240` bản ghi `dnstwist` từ điển, `1.332` bản ghi `crt.sh`, `300` URL từ `OpenPhish` và `393.248` URL từ `Phishing.Database`. Sau bước lọc và chấm điểm, hệ thống hợp nhất `3.008` ứng viên, phát sinh `1.260` cảnh báo ở `T1` (`1.259` `CRITICAL`, `01` `HIGH`) và ghi nhận `0` cảnh báo mới ở `T2` (Hình 5.10 và Hình 5.13).
+2. **Kiểm chứng `30` mẫu đối chứng:** Trích xuất `30` mẫu gồm `15` ứng viên vượt ngưỡng và `15` ứng viên dưới ngưỡng để kiểm chứng qua `VirusTotal v3` (`sleep 16`), `urlscan.io` và thăm dò trạng thái HTTP trực tiếp, xuất kết quả vào `enriched/evaluation_summary.json` (Bảng 5.11, Hình 5.11 và Hình 5.12).
+3. **Phân tích hạ tầng thụ động `5` lớp:** Chạy `infra_analyzer.py` trên `50` mục tiêu (`dig`, `ipinfo.io`, `ipwho.is`, `Shodan InternetDB`, `RDAP`) và đóng gói `26` tệp bằng chứng khóa `SHA-256`.
 
-![Hình 5.10: Thu thập ứng viên tên miền nhái từ dnstwist, crt.sh, urlscan.io và OpenPhish](../../data/cs3/assets/02-candidates-collection.png)
+![Hình 5.10: Kết quả thu thập hai phiên T1, T2 và danh sách 30 mẫu đối chứng](../../data/cs3/assets/02-candidates-collection.png)
 
-> **[ẢNH CÒN THIẾU — CẦN CHỤP BỔ SUNG]:** Chụp terminal Kali Linux hiển thị số lượng ứng viên thu được từ bốn nguồn thụ động, lưu tại `data/cs3/assets/02-candidates-collection.png`.
+Hình 5.10 minh họa kết quả thu thập hai chu kỳ `T1` (`214s`) và `T2` (`309s`) cùng danh sách `30` tên miền mẫu trích xuất cho bước kiểm chứng.
 
-Kết quả tại Hình 5.10 minh họa sự chênh lệch giữa khối lượng dữ liệu thô từ nhật ký chứng chỉ (340 bản ghi) với lượng ứng viên hợp lệ sau bước lọc trùng và chuẩn hóa tên miền (34 ứng viên). Nếu không có bước lọc tự động ban đầu, đội ngũ phân tích sẽ bị quá tải khi kiểm tra thủ công từng bản ghi trùng lặp.
+**Bảng 5.11:** Kết quả kiểm chứng `30` ứng viên mẫu trên `VirusTotal v3`, `urlscan.io` và trạng thái HTTP.
 
-**Bảng 5.11:** Kết quả kiểm chứng 12 ứng viên mẫu trên VirusTotal và `urlscan.io`.
+| Nhóm phân loại | Số lượng | Đại diện tiêu biểu | `VirusTotal` | Trạng thái HTTP / IPv4 | Ghi chú |
+| :--- | :---: | :--- | :---: | :--- | :--- |
+| `TP_LIVE` | 01 | `paypalrecovery.com` | 9 | `UNREACHABLE` / `159.100.17.236` | Còn DNS `A` tại `UltaHost`, cổng web ngừng phản hồi |
+| `TP_DEAD` | 07 | `myaccountpaypal.com`, `paypal-recovery.com` | 3–10 | `DEAD_NXDOMAIN` | Đã bị thu hồi hoặc gỡ bản ghi DNS |
+| `FP_MARKMONITOR` | 05 | `paypal-profile.com`, `paypal-checkout.com` | 0–3 | `HTTP 200` / `99.83.176.46` | Tên miền phòng vệ do `MarkMonitor Inc.` quản lý |
+| `LIVE_REVIEW` | 01 | `paypal-support-portal.com` | 0 | `HTTP 303` / `104.21.73.177` | `OpenPhish` báo động; cần rà soát sandbox |
+| `DEAD_NO_WEB` | 16 | `account.paypal.com.accountverification.xyz` | 0–2 | `DEAD_NXDOMAIN` | Chưa có bản ghi DNS hoặc ngừng hoạt động |
 
-| Tên miền ứng viên | Nguồn | VirusTotal | Sandbox `urlscan.io` | Phân loại |
-| :--- | :--- | :--- | :--- | :--- |
-| `secure-paypal-verify.xyz` | `crt.sh`, OpenPhish | 14 / 93 | Biểu mẫu giả giao diện PayPal | Phát hiện đúng |
-| `paypal-account-update.top` | urlscan, OpenPhish | 11 / 93 | Yêu cầu nhập thẻ và OTP | Phát hiện đúng |
-| `login-paypa1-support.com` | `dnstwist`, `crt.sh` | 09 / 93 | Trang xác minh tài khoản giả | Phát hiện đúng |
-| `pp-verify-center.cfd` | `crt.sh`, OpenPhish | 07 / 93 | Chuyển hướng trang đăng nhập giả | Phát hiện đúng |
-| `paypal-resolution-case.icu` | urlscan, `crt.sh` | 06 / 93 | Thông báo tranh chấp giả | Phát hiện đúng |
-| `paypal-careers-blog.org` | `crt.sh` | 00 / 93 | Trang đỗ tên miền (parked) | Cảnh báo giả |
-| `my-paypal-integration.dev` | `crt.sh`, urlscan | 00 / 93 | Tài liệu tích hợp API hợp pháp | Cảnh báo giả |
-| 03 tên miền trùng từ khóa | `dnstwist`, `crt.sh` | 00 / 93 | Trang trống hoặc cổng nội địa | Cảnh báo giả |
-| 02 tên miền mới cấp SSL | `crt.sh` | 00 / 93 | Chưa có ảnh chụp urlscan | Cần rà soát |
+![Hình 5.11: Bảng tổng hợp kiểm chứng 30 mẫu đối chứng trong evaluation_summary.json](../../data/cs3/assets/03a-virustotal-checks.png)
 
-![Hình 5.11: Kết quả truy vấn điểm độc hại trên VirusTotal API v3](../../data/cs3/assets/03a-virustotal-checks.png)
+Hình 5.11 cho thấy `08` tên miền `True Positive` đạt từ `3` đến `10` bộ máy `VirusTotal` gắn cờ độc hại, trong khi `05` tên miền phòng vệ của `MarkMonitor Inc.` được tự động tách riêng thành nhóm `FP_MARKMONITOR`.
 
-> **[ẢNH CÒN THIẾU — CẦN CHỤP BỔ SUNG]:** Chụp terminal hiển thị nội dung `raw/vt_checks.json` với số engine gắn cờ độc hại cho từng tên miền mẫu, lưu tại `data/cs3/assets/03a-virustotal-checks.png`.
+![Hình 5.12: Kiểm chứng gián tiếp paypal-support-portal trên sandbox urlscan.io trong Container CS3](../../data/cs3/assets/03b-urlscan-sandbox.png)
 
-Hình 5.11 cung cấp kết quả phân tích đa bộ máy quét từ VirusTotal, cho thấy toàn bộ 05 tên miền phát hiện đúng đều có từ 06 đến 14 bộ máy gắn cờ độc hại, trong khi nhóm trang hợp pháp hoặc tên miền đỗ đều giữ mức `00 / 93`. Việc tuân thủ độ trễ 16 giây giữa các yêu cầu giúp quá trình kiểm chứng diễn ra ổn định mà không bị khóa API miễn phí.
+Hình 5.12 khẳng định giá trị của việc kiểm chứng gián tiếp qua sandbox `urlscan.io`: đối với trường hợp `LIVE_REVIEW` là `paypal-support-portal.com`, sandbox ghi nhận Google Safe Browsing gắn cờ `Malicious` và chuỗi chuyển hướng `301/303` qua `Cloudflare` tới `/login_up.php`.
 
-![Hình 5.12: Ảnh chụp giao diện giả mạo trong sandbox của urlscan.io](../../data/cs3/assets/03b-urlscan-sandbox.png)
+![Hình 5.13: Đầu ra cảnh báo sớm và trạng thái khử trùng lặp T1 sang T2](../../data/cs3/assets/05-early-warning-alerts.png)
 
-> **[ẢNH CÒN THIẾU — CẦN CHỤP BỔ SUNG]:** Chụp giao diện trình duyệt Container CS3 hiển thị ảnh chụp màn hình trang đăng nhập giả mạo và thông tin ASN trong sandbox `urlscan.io`, lưu tại `data/cs3/assets/03b-urlscan-sandbox.png`.
-
-Hình 5.12 khẳng định giá trị của việc kiểm chứng gián tiếp qua sandbox: nhà phân tích quan sát được trực tiếp giao diện đánh cắp thông tin thẻ tín dụng, mã OTP và thông tin ASN lưu trữ mà không phải gửi bất kỳ kết nối trực tiếp nào tới máy chủ của kẻ tấn công.
-
-![Hình 5.13: Nhật ký cảnh báo sớm phishing_monitor.py và tệp alerts.json](../../data/cs3/assets/05-early-warning-alerts.png)
-
-> **[ẢNH CÒN THIẾU — CẦN CHỤP BỔ SUNG]:** Chụp terminal hiển thị các dòng cảnh báo `[ALERT] score=... domain=...` chuẩn UTC và nội dung `raw/alerts.json`, lưu tại `data/cs3/assets/05-early-warning-alerts.png`.
-
-Cuối cùng, Hình 5.13 ghi nhận chuỗi cảnh báo chuẩn hóa theo múi giờ UTC kèm điểm rủi ro chi tiết cho từng tên miền vượt ngưỡng 60 điểm. Nhật ký này cho phép đối chiếu trực tiếp dấu thời gian phát hiện với thời điểm cấp chứng chỉ ban đầu trên nhật ký chứng chỉ.
+Hình 5.13 ghi nhận `1.260` cảnh báo vượt ngưỡng tại phiên `T1` từ `3.008` ứng viên, đồng thời xác nhận `T2_New=0` khi giữ nguyên tệp trạng thái `seen_alerts.json`.
 
 ### 5.3.3. Phân tích kỹ thuật, liên kết và đánh giá độ tin cậy
 
-Đối chiếu kết quả tại Bảng 5.11 với nhật ký chấm điểm cho thấy hiệu quả rõ rệt của bộ quy tắc đa tiêu chí. Nếu chỉ lọc thô theo từ khóa thương hiệu, tỷ lệ cảnh báo giả lên tới $5 / 12 = 41,7\%$. Khi áp dụng ngưỡng cảnh báo $\ge 60$ điểm, kịch bản phát ra 06 cảnh báo gồm đủ 05 tên miền phát hiện đúng (đạt 75–100 điểm) và chỉ 01 cảnh báo giả (đạt 70 điểm do trùng từ khóa nhạy cảm kết hợp chứng chỉ mới cấp dưới 7 ngày), giúp giảm tỷ lệ cảnh báo giả xuống $1 / 6 = 16,7\%$ với độ trễ trung bình 8 phút kể từ thời điểm cấp chứng chỉ `not_before` trên nhật ký chứng chỉ.
+Trên `13` mẫu đã xác định kết luận (`08` `True Positive` và `05` `False Positive`), độ chính xác đạt `Precision = 61,54%` và tỷ lệ cảnh báo giả đạt `FPR = 38,46%`. Toàn bộ `05` trường hợp `False Positive` đều thuộc nhóm tên miền phòng vệ thương hiệu do `MarkMonitor Inc.` đăng ký cho PayPal nhưng chưa có trong danh sách `23` miền loại trừ ban đầu.
 
-Phân tích liên kết hạ tầng chỉ ra đặc điểm chung của cả 05 tên miền phát hiện đúng: tất cả đều đăng ký mới dưới 05 ngày với các đuôi tên miền giá rẻ (`.xyz`, `.top`, `.cfd`, `.icu`) và sử dụng chứng chỉ miễn phí Let's Encrypt. Đặc biệt, hai tên miền `secure-paypal-verify.xyz` và `pp-verify-center.cfd` cùng phân giải về địa chỉ IP `198.51.100.45` trên một máy chủ mở cổng 22, 80, 443 và sử dụng chung chứng chỉ đa tên miền. Bảng 5.12 tổng hợp mức độ tin cậy Admiralty Code cho bốn phát hiện chính của kịch bản.
+Phân tích hạ tầng thụ động `5` lớp trên `50` mục tiêu (`30` mẫu đối chứng cộng thêm `20` tên miền gốc đa dạng từ `alerts_all.json`, không chạy hết `1.260` cảnh báo nhằm tránh timeout `dig`/`HTTP` cho `~80–85%` miền chết và tránh giới hạn `HTTP 429` của `ipinfo.io`/`RDAP` qua Tor) ghi nhận `08` tên miền đang phân giải `IPv4`, gồm `04` tên miền của `MarkMonitor Inc.` gom cụm tại `99.83.176.46` (`AS16509 Amazon.com, Inc.`), `paypal-support-portal.com` sau `Cloudflare` (`104.21.73.177`), `paypal-account.c1w.xyz` (`166.117.53.61`) và `02` máy chủ VPS độc lập tại `159.100.17.236` (`UltaHost`) cùng `138.201.126.72` (`Hetzner`). Tổng hợp trên toàn bộ `1.260` cảnh báo cho thấy chiến dịch nhắm vào `paypal.com` tập trung theo `03` thủ đoạn: `826` cảnh báo (`65,6%`) mạo danh `subdomain` trên tên miền giá rẻ `.xyz`, `68` cảnh báo (`5,4%`) lạm dụng nền tảng PaaS miễn phí và `366` cảnh báo (`29,0%`) dùng `typosquatting`/chuyển hướng, trong đó xác nhận `08` tên miền `True Positive` qua `VirusTotal` và `01` tên miền đang hoạt động bị `OpenPhish` cùng `Google Safe Browsing` gắn cờ `Malicious` (`paypal-support-portal.com`). Bảng 5.12 tổng hợp mức độ tin cậy `Admiralty Code` cho các phát hiện chính.
 
 **Bảng 5.12:** Bảng phát hiện và đánh giá Admiralty Code của Case Study 3.
 
 | Mã | Quan sát thực tế | Bằng chứng | Admiralty | Giới hạn suy luận |
 | :--- | :--- | :--- | :--- | :--- |
-| F-01 | 05 tên miền phát hiện đúng giả mạo giao diện PayPal | `vt_checks.json`, `urlscan_results.json` | A1 | Chỉ khẳng định trên mẫu đã có ảnh chụp sandbox |
-| F-02 | 02 tên miền nhái dùng chung IP `198.51.100.45` và chứng chỉ SAN | `infra_pivot.txt`, `crtsh_paypal.json` | A2 | Cùng IP không mặc định một chủ thể nếu là shared hosting |
-| F-03 | Bộ chấm điểm giảm cảnh báo giả từ 41,7% xuống 16,7% | `alerts.json`, `monitor.log` | A1 | Đánh giá trên tập mẫu 12 tên miền đối chứng |
-| F-04 | Độ trễ phát hiện qua nhật ký chứng chỉ đạt 8 phút | `monitor.log`, `crtsh_paypal.json` | B2 | Phụ thuộc chu kỳ đồng bộ của máy chủ `crt.sh` |
-
-Trong Bảng 5.12, dù hai tên miền nhái chia sẻ chung địa chỉ IP và chứng chỉ số, kết luận liên kết hạ tầng tại F-02 vẫn giữ mức A2 kèm lưu ý phân biệt với dịch vụ lưu trữ chia sẻ. Tương tự, hai tên miền mới cấp chứng chỉ chưa có ảnh chụp sandbox được giữ ở trạng thái cần rà soát thay vì vội vàng phân loại là an toàn hay độc hại.
+| F-01 | `08` tên miền `True Positive` giả mạo `PayPal` trên `30` mẫu | `vt_checks.json`, `evaluation_summary.json` | A1 | `07/08` tên miền đã chuyển sang `DEAD_NXDOMAIN` |
+| F-02 | `paypal-support-portal.com` chuyển hướng `301/303` qua `Cloudflare` và bị gắn cờ `Malicious` | `03b-urlscan-sandbox.png`, `infra_report.json` | A1 | IP đích ẩn sau `CDN/WAF` nên chưa lộ máy chủ nguồn |
+| F-03 | `02` tên miền đặt trên máy chủ VPS riêng (`159.100.17.236` và `138.201.126.72`) | `04-infra-pivot.png`, `infra_pivot.txt` | A2 | Miền `loophole.site` thuộc dịch vụ hầm nối dùng chung |
+| F-04 | Cụm `04` tên miền trỏ `99.83.176.46` là tên miền phòng vệ của `MarkMonitor Inc.` | `evaluation_summary.json`, `infra_report.json` | A1 | Cần bổ sung vào tập loại trừ để giảm `FPR` |
 
 ### 5.3.4. Đánh giá tác động và khuyến nghị khắc phục
 
-Trong chiến dịch thực tế, việc kẻ tấn công kết hợp tên miền giá rẻ và chứng chỉ SSL/TLS hợp lệ khiến trình duyệt hiển thị trạng thái kết nối an toàn, làm tăng nguy cơ người dùng bị đánh cắp thông tin đăng nhập, số thẻ thanh toán và mã xác thực OTP chỉ trong vài giờ đầu phát tán thư lừa đảo. Đồng thời, sự kéo dài của các trang giả mạo gây tổn hại uy tín thương hiệu và làm tăng chi phí xử lý tranh chấp giao dịch. Để ứng phó hiệu quả, quy trình phòng thủ khuyến nghị triển khai đồng thời ba lớp hành động:
-1. **Giám sát liên tục theo chu kỳ ngắn:** Vận hành lịch truy vấn nhật ký chứng chỉ mỗi 15 phút kết hợp công cụ `dnstwist` hằng ngày theo bộ từ khóa thương hiệu, tự động chấm điểm và đẩy cảnh báo vượt ngưỡng $\ge 60$ điểm kèm liên kết ảnh chụp `urlscan.io`.
-2. **Ngăn chặn cục bộ trong 0–2 giờ đầu:** Đội phân tích xác minh cảnh báo và bổ sung ngay các tên miền độc hại đã xác thực vào danh sách chặn tại proxy, tường lửa và cổng lọc thư tín nội bộ để bảo vệ nhân viên và hệ thống khách hàng.
-3. **Đóng gói hồ sơ yêu cầu gỡ bỏ (Takedown):** Tổng hợp bộ bằng chứng chuẩn hóa gồm bản ghi `whois`, nhật ký chứng chỉ, ảnh chụp giao diện trên `urlscan.io` và kết quả VirusTotal kèm mã băm SHA-256 để gửi yêu cầu thu hồi tên miền và ngưng dịch vụ tới nhà đăng ký cùng nhà cung cấp hạ tầng.
-
-> **[SỐ LIỆU ƯỚC TÍNH — CẦN THAY BẰNG SỐ THẬT KHI CHẠY THẬT]:** Toàn bộ tập 12 ứng viên mẫu, tỷ lệ 05 TP / 05 FP, tỷ lệ giảm cảnh báo giả (41,7% xuống 16,7%), độ trễ 8 phút và IP hạ tầng trong Mục 5.3 là số liệu ước tính chuẩn; cần cập nhật theo tệp đầu ra thật trong `~/osint-cases/case-03/raw/` khi chạy thực nghiệm.
+Trong chiến dịch thực tế, các trang lừa đảo hoạt động qua chuỗi chuyển hướng nhiều chặng như `paypal-support-portal.com` có thể đánh cắp thông tin đăng nhập và thẻ thanh toán trước khi bị thu hồi tên miền, đồng thời việc chưa loại trừ đủ các tên miền phòng vệ của `MarkMonitor Inc.` làm tăng khối lượng cảnh báo giả cho đội ngũ SOC. Quy trình phòng thủ khuyến nghị triển khai ba biện pháp:
+1. **Bổ sung tập loại trừ `MarkMonitor`:** Đưa `05` tên miền phòng vệ vừa phát hiện vào `official_paypal_domains.txt` và tích hợp kiểm tra `registrar` tự động.
+2. **Giám sát định kỳ kết hợp khử trùng lặp:** Duy trì chạy `cs3_step1_collect.sh` theo chu kỳ `15–30` phút với `seen_alerts.json` để chỉ xử lý các cảnh báo mới phát sinh.
+3. **Đóng gói hồ sơ yêu cầu gỡ bỏ:** Chuyển thông tin `abuse_email` trích từ `RDAP` của `paypalrecovery.com` (`Wild West Domains, LLC`) và `paypal-support-portal.com` (`Cloudflare, Inc.`) kèm mã băm `SHA-256` sang quy trình yêu cầu gỡ bỏ.
 
 ## 5.4. Đánh giá hiệu năng và bộ kiểm thử công cụ điều phối Orchestrator
 

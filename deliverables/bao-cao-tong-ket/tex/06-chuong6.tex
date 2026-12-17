@@ -1,5 +1,7 @@
 \chapter{Quy trình giám sát doanh nghiệp và bộ chỉ số KPI}
 
+Từ kết quả thiết kế công cụ điều phối và ba kịch bản thực nghiệm ở Chương 4 và Chương 5, chương này đề xuất quy trình giám sát OSINT phòng thủ định kỳ phù hợp cho doanh nghiệp tại Việt Nam cùng bộ chỉ số KPI đo lường hiệu quả vận hành. Phần cuối chương tổng kết các kết quả đạt được, hạn chế còn tồn tại và hướng phát triển tiếp theo của đề tài.
+
 \section{Đề xuất quy trình giám sát OSINT phòng thủ cho doanh nghiệp}
 
 \subsection{Kiến trúc vận hành và ba luồng giám sát định kỳ}
@@ -33,20 +35,21 @@ Từ kết quả thiết kế công cụ điều phối Orchestrator và ba nghi
 
 Mô hình tại Hình~\ref{fig:soc_workflow} vận hành theo vòng lặp khép kín bốn bước, bảo đảm mọi biến động phát hiện tự động đều trải qua khâu xác minh thủ công để loại trừ cảnh báo giả trước khi cập nhật lại tập tài sản gốc cho chu kỳ kế tiếp. Nhờ tách đầu ra theo hai nhánh quy mô tổ chức, cùng một kiến trúc đơn khối có thể triển khai linh hoạt từ môi trường doanh nghiệp nhỏ đến trung tâm giám sát an toàn thông tin tập trung.
 
-\begin{table}[H]
-\centering
-\caption{Ba luồng giám sát định kỳ và chu kỳ khuyến nghị cho doanh nghiệp}
-\label{tab:soc_modules}
-{\setstretch{1.15}\small
-\begin{tabular}{|L{3.1cm}|L{4.1cm}|L{2.7cm}|L{3.8cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|L{3.1cm}|L{4.1cm}|L{2.7cm}|L{3.8cm}|}
+\caption{Ba luồng giám sát định kỳ và chu kỳ khuyến nghị cho doanh nghiệp} \label{tab:soc_modules} \\
 \hline
-\textbf{Luồng giám sát} & \textbf{Thành phần và nguồn thực thi} & \textbf{Chu kỳ quét} & \textbf{Đầu ra cảnh báo} \\ \hline
+\textbf{Luồng giám sát} & \textbf{Thành phần và nguồn thực thi} & \textbf{Chu kỳ quét} & \textbf{Đầu ra cảnh báo} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Luồng giám sát} & \textbf{Thành phần và nguồn thực thi} & \textbf{Chu kỳ quét} & \textbf{Đầu ra cảnh báo} \\
+\hline
+\endhead
 Giám sát rò rỉ bí mật & Adapter \texttt{gitleaks} trên kho Git và bẫy DNS Canarytoken & Tại \texttt{pre-\allowbreak commit} và hằng ngày & Khóa bí mật đã che kèm mã commit và entropy \\ \hline
 Quản lý bề mặt tấn công (EASM) & Orchestrator (\texttt{subfinder}, \texttt{amass}, \texttt{crtsh}, \texttt{httpx}, \texttt{shodan}, \texttt{exiftool}) & Hằng tuần và trước khi đăng PDF & Tài sản mới, cổng mở thừa và HTTP header thiếu \\ \hline
 Giám sát lừa đảo thương hiệu & Tập lệnh phụ trợ (\texttt{dnstwist}, \texttt{crt.sh}, \texttt{urlscan.io}, OpenPhish) & Mỗi 15 phút (chứng chỉ), hằng ngày (\texttt{dnstwist}) & Cảnh báo điểm rủi ro $\ge 60$ chuẩn UTC dạng JSON \\ \hline
-\end{tabular}
-}
-\end{table}
+\end{longtable}}
 
 Việc phân tách chu kỳ tại Bảng~\ref{tab:soc_modules} cân đối giữa tốc độ xuất hiện của từng mối đe dọa với hạn mức truy vấn miễn phí của nguồn công khai. Trong đó, luồng EASM và quét bí mật Git chạy trực tiếp qua 10 Adapter của Orchestrator, còn luồng giám sát lừa đảo thương hiệu và bẫy DNS thụ động vận hành qua tác vụ lịch hệ điều hành rồi nạp kết quả chuẩn JSON về cùng kênh tổng hợp.
 
@@ -64,22 +67,23 @@ Trách nhiệm vận hành được phân định rõ giữa bốn nhóm nhân s
 
 Để chuẩn hóa phản ứng vận hành từ lúc phát sinh cảnh báo tới khi nghiệm thu đóng sự cố, Bảng~\ref{tab:incident_playbook} quy định ngưỡng kích hoạt, hạn mức thời gian ưu tiên, kênh thông báo và điều kiện nghiệm thu cho năm loại cảnh báo trọng tâm.
 
-\begin{table}[H]
-\centering
-\caption{Ma trận quy trình ứng phó chuẩn hóa theo từng loại cảnh báo}
-\label{tab:incident_playbook}
-{\setstretch{1.15}\small
-\begin{tabular}{|L{2.7cm}|L{3.5cm}|C{2.2cm}|L{5.2cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|L{2.7cm}|L{3.5cm}|C{2.2cm}|L{5.2cm}|}
+\caption{Ma trận quy trình ứng phó chuẩn hóa theo từng loại cảnh báo} \label{tab:incident_playbook} \\
 \hline
-\textbf{Loại cảnh báo} & \textbf{Ngưỡng kích hoạt} & \textbf{Ưu tiên / Kênh} & \textbf{Hành động xử lý và đóng sự cố} \\ \hline
+\textbf{Loại cảnh báo} & \textbf{Ngưỡng kích hoạt} & \textbf{Ưu tiên / Kênh} & \textbf{Hành động xử lý và đóng sự cố} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Loại cảnh báo} & \textbf{Ngưỡng kích hoạt} & \textbf{Ưu tiên / Kênh} & \textbf{Hành động xử lý và đóng sự cố} \\
+\hline
+\endhead
 Rò rỉ bí mật Git / Pastebin & \texttt{gitleaks} phát hiện khóa hoặc token khớp quy tắc & P0 ($\le$ 1 giờ), Web / SIEM JSON & Xoay vòng ngay toàn bộ khóa, làm sạch lịch sử bằng \texttt{git filter-\allowbreak repo}, rà nhật ký \\ \hline
 Biến động EASM (\texttt{NEW\_\allowbreak ASSET}) & Cổng lạ (\texttt{8080/tcp}) hoặc \texttt{admin.}/\texttt{dev.} sống mới & P0 ($\le$ 24 giờ), Web / Ticket & Đóng cổng tường lửa, đưa trang quản trị sau VPN, chạy đối chiếu lại xác nhận đóng \\ \hline
 Lừa đảo thương hiệu & Điểm rủi ro $\ge 60$ từ nhật ký chứng chỉ và feed & P0 (0--2 giờ), JSON / Proxy SOC & Xác minh qua sandbox \texttt{urlscan.io}, chặn tại proxy/email và gửi yêu cầu gỡ bỏ \\ \hline
 Tài liệu lộ siêu dữ liệu & \texttt{exiftool} phát hiện tác giả nội bộ hoặc tọa độ GPS & P1 ($\le$ 7 ngày), Báo cáo HTML & Gỡ bản cũ, làm sạch bằng \texttt{mat2} trước khi tái phát hành và kiểm tra lại \\ \hline
 Lỗi phạm vi ROE / Phòng lab & Mục tiêu lệch phạm vi hoặc truy cập lạ trên máy ảo & P0 ($\le$ 30 phút), Khẩn / GVHD & Ngắt kết nối TCP, dừng hàng đợi tác vụ, giữ nguyên nhật ký và khôi phục snapshot \\ \hline
-\end{tabular}
-}
-\end{table}
+\end{longtable}}
 
 Ma trận tại Bảng~\ref{tab:incident_playbook} liên kết trực tiếp từng ngưỡng kỹ thuật từ công cụ điều phối sang hành động khắc phục cụ thể và điều kiện đóng phiếu kiểm chứng lại. Cách quy định này bảo đảm sự cố chỉ được tính là đã xử lý khi có kết quả quét lại xác nhận tài sản vi phạm không còn phơi lộ.
 
@@ -89,8 +93,8 @@ Ma trận tại Bảng~\ref{tab:incident_playbook} liên kết trực tiếp t�
 
 Đề tài xây dựng bộ 07 chỉ số đo lường hiệu quả (KPI) định lượng nhằm đánh giá tốc độ phát hiện, độ chính xác cảnh báo và hiệu quả thu hẹp bề mặt tấn công tại Bảng~\ref{tab:kpi_defs}.
 
-{\setstretch{1.15}\small
-\begin{longtable}{|C{1.4cm}|L{2.6cm}|L{3.4cm}|L{2.3cm}|L{3.4cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|C{1.40cm}|L{2.60cm}|L{3.40cm}|C{2.30cm}|L{3.40cm}|}
 \caption{Bộ bảy chỉ số KPI giám sát OSINT phòng thủ cho doanh nghiệp} \label{tab:kpi_defs} \\
 \hline
 \textbf{Mã} & \textbf{Tên chỉ số} & \textbf{Cách đo} & \textbf{Ngưỡng} & \textbf{Hành động vượt ngưỡng} \\
@@ -116,22 +120,23 @@ Bộ chỉ số trong Bảng~\ref{tab:kpi_defs} cân bằng giữa hai nhóm m�
 
 Bảng~\ref{tab:kpi_sim} minh họa kết quả tổng hợp KPI trong mô phỏng 01 tháng vận hành tại một doanh nghiệp thương mại điện tử phát sinh 15 cảnh báo (12 phát hiện đúng và 03 cảnh báo giả).
 
-\begin{table}[H]
-\centering
-\caption{Bảng tổng hợp KPI mô phỏng trong 01 tháng vận hành}
-\label{tab:kpi_sim}
-{\setstretch{1.15}\small
-\begin{tabular}{|C{1.6cm}|L{4.8cm}|L{3.2cm}|L{4.0cm}|}
+{\setstretch{1.15}
+\begin{longtable}{|C{1.6cm}|L{4.8cm}|L{3.2cm}|L{4.0cm}|}
+\caption{Bảng tổng hợp KPI mô phỏng trong 01 tháng vận hành} \label{tab:kpi_sim} \\
 \hline
-\textbf{Mã KPI} & \textbf{Số liệu ghi nhận trong tháng} & \textbf{Kết quả tính} & \textbf{Đánh giá ngưỡng} \\ \hline
+\textbf{Mã KPI} & \textbf{Số liệu ghi nhận trong tháng} & \textbf{Kết quả tính} & \textbf{Đánh giá ngưỡng} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Mã KPI} & \textbf{Số liệu ghi nhận trong tháng} & \textbf{Kết quả tính} & \textbf{Đánh giá ngưỡng} \\
+\hline
+\endhead
 KPI-01 & 10 cảnh báo chứng chỉ (8--12 phút), 02 rò rỉ Git (12 phút) & Trung bình 10,4 phút & Đạt ($\le$ 15 phút) \\ \hline
 KPI-02 & Xử lý 02 sự cố mức Cao mất 25 phút và 40 phút & Trung bình 32,5 phút & Đạt ($\le$ 1 giờ) \\ \hline
 KPI-03 & 03 cảnh báo giả trên 15 cảnh báo phát ra & 20\% & Đạt ngưỡng trần ($\le$ 20\%) \\ \hline
 KPI-04 & Phát hiện 24/25 tài sản công khai & 96\% & Đạt ($\ge$ 95\%) \\ \hline
 KPI-06 & 18/20 tài liệu PDF đăng tải sạch siêu dữ liệu & 90\% & Chưa đạt (100\%), cần quét trước đăng \\ \hline
-\end{tabular}
-}
-\end{table}
+\end{longtable}}
 
 Kết quả tại Bảng~\ref{tab:kpi_sim} chỉ ra rằng mặc dù thời gian phát hiện và ứng phó đạt ngưỡng mục tiêu, tỷ lệ tài liệu PDF sạch siêu dữ liệu mới đạt 90\% (chỉ tiêu KPI-06 không đạt). Điều này đòi hỏi tổ chức phải áp dụng bắt buộc bước kiểm tra \texttt{exiftool} và làm sạch bằng \texttt{mat2} trước khi đăng tải tài liệu lên cổng thông tin.
 
@@ -148,9 +153,9 @@ Doanh nghiệp có thể áp dụng quy trình theo lộ trình ba giai đoạn:
 \section*{Kết luận}
 \addcontentsline{toc}{section}{Kết luận}
 
-\noindent\textbf{Kết quả đạt được:} Trong phạm vi đề tài, nhóm nghiên cứu đã hoàn thành sáu nội dung trọng tâm đúng với mục tiêu đề ra:
+\noindent\textbf{Kết quả đạt được:} Trong phạm vi đề tài, nhóm nghiên cứu đã hoàn thành sáu nội dung chính đúng với mục tiêu đề ra:
 \begin{enumerate}[leftmargin=1.2cm, itemsep=2pt]
-  \item Hệ thống hóa cơ sở lý thuyết OSINT theo vòng đời 6 giai đoạn của NATO, khảo sát các công trình nghiên cứu và nền tảng liên quan, đồng thời đối chiếu Luật An ninh mạng năm 2018, Điều 288 Bộ luật Hình sự năm 2015, Nghị định 13/2023/NĐ-CP và GDPR để thiết lập bộ quy tắc tác nghiệp (ROE).
+  \item Hệ thống hóa cơ sở lý thuyết OSINT theo vòng đời 6 giai đoạn của NATO, khảo sát các công trình nghiên cứu và nền tảng liên quan, đồng thời đối chiếu Luật An ninh mạng năm 2018, Điều 288 Bộ luật Hình sự năm 2015, Nghị định 13/2023/NĐ-CP và GDPR để thiết lập bộ quy tắc tác nghiệp ROE.
   \item Thiết lập phòng lab OSINT cô lập hai máy ảo (Whonix Gateway 1280 MB RAM và Kali Linux 3584 MB RAM) trên nền Proton VPN có cơ chế khôi phục snapshot sạch, đồng bộ dấu thời gian UTC và bảo toàn chuỗi bằng chứng bằng mã băm SHA-256.
   \item Phân loại 44 công cụ OSINT theo 9 nhóm chức năng, xây dựng khung đánh giá định lượng 15 công cụ dòng lệnh/API và lựa chọn 10 công cụ ổn định (\texttt{subfinder}, \texttt{amass}, \texttt{theharvester}, \texttt{crtsh}, \texttt{httpx}, \texttt{shodan}, \texttt{maigret}, \texttt{holehe}, \texttt{gitleaks}, \texttt{exiftool}) đưa vào lớp tích hợp tự động hóa.
   \item Chuẩn hóa kỹ thuật phân tích liên kết Pivot, mô hình đánh giá độ tin cậy Admiralty Code, bộ ba biểu mẫu báo cáo và thiết kế hoàn chỉnh công cụ điều phối Orchestrator theo kiến trúc đơn khối FastAPI, SQLite và giao diện Web Jinja2/HTMX kèm lớp Scope Guard hỗ trợ sáu loại \texttt{target\_type}.
