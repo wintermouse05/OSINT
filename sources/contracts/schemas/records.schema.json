@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:osint:records:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_id", "schema_version", "scan_id", "scope_fingerprint", "records"],
+  "properties": {
+    "contract_id": {"enum": ["domain_seed/v1", "hostname_set/v1", "dns_observation/v1", "http_observation/v1"]},
+    "schema_version": {"const": "1.0"},
+    "scan_id": {"type": "string", "format": "uuid"},
+    "scope_fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "records": {"type": "array", "maxItems": 100000}
+  },
+  "allOf": [
+    {"if": {"properties": {"contract_id": {"const": "domain_seed/v1"}}}, "then": {"properties": {"records": {"minItems": 1, "maxItems": 1, "items": {"$ref": "#/$defs/seed"}}}}},
+    {"if": {"properties": {"contract_id": {"const": "hostname_set/v1"}}}, "then": {"properties": {"records": {"maxItems": 10000, "items": {"$ref": "#/$defs/hostname"}}}}},
+    {"if": {"properties": {"contract_id": {"const": "dns_observation/v1"}}}, "then": {"properties": {"records": {"items": {"$ref": "#/$defs/dns"}}}}},
+    {"if": {"properties": {"contract_id": {"const": "http_observation/v1"}}}, "then": {"properties": {"records": {"items": {"$ref": "#/$defs/http"}}}}}
+  ],
+  "$defs": {
+    "hostnameValue": {"type": "string", "minLength": 3, "maxLength": 253, "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$"},
+    "utc": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "quality": {"enum": ["complete", "partial"]},
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["raw_result_id", "tool_run_id", "record_index"],
+      "properties": {
+        "raw_result_id": {"type": "string", "format": "uuid"},
+        "tool_run_id": {"type": "string", "format": "uuid"},
+        "record_index": {"type": "integer", "minimum": 0},
+        "line_number": {"type": "integer", "minimum": 1},
+        "json_pointer": {"type": "string", "pattern": "^(?:/(?:[^~/]|~[01])*)*$"}
+      }
+    },
+    "evidenceList": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidence"}},
+    "seed": {
+      "type": "object", "additionalProperties": false,
+      "required": ["root_domain"],
+      "properties": {"root_domain": {"$ref": "#/$defs/hostnameValue"}}
+    },
+    "hostname": {
+      "type": "object", "additionalProperties": false,
+      "required": ["hostname", "observed_at", "evidence_refs", "data_quality"],
+      "properties": {
+        "hostname": {"$ref": "#/$defs/hostnameValue"},
+        "observed_at": {"$ref": "#/$defs/utc"},
+        "evidence_refs": {"$ref": "#/$defs/evidenceList"},
+        "data_quality": {"$ref": "#/$defs/quality"}
+      }
+    },
+    "dns": {
+      "type": "object", "additionalProperties": false,
+      "required": ["query_name", "record_type", "outcome", "values", "queried_at", "resolver_id", "evidence_refs", "data_quality"],
+      "properties": {
+        "query_name": {"$ref": "#/$defs/hostnameValue"},
+        "record_type": {"enum": ["A", "AAAA", "CNAME"]},
+        "outcome": {"enum": ["resolved", "nxdomain", "no_data", "timeout", "error", "blocked"]},
+        "values": {"type": "array", "uniqueItems": true, "items": {"type": "string", "maxLength": 253}},
+        "ttl": {"type": "integer", "minimum": 0},
+        "queried_at": {"$ref": "#/$defs/utc"},
+        "resolver_id": {"type": "string", "minLength": 1, "maxLength": 100},
+        "evidence_refs": {"$ref": "#/$defs/evidenceList"},
+        "data_quality": {"$ref": "#/$defs/quality"}
+      },
+      "allOf": [
+        {"if": {"properties": {"outcome": {"const": "resolved"}}}, "then": {"properties": {"values": {"minItems": 1}}}, "else": {"properties": {"values": {"maxItems": 0}}}},
+        {"if": {"properties": {"record_type": {"const": "A"}}}, "then": {"properties": {"values": {"items": {"type": "string", "format": "ipv4"}}}}},
+        {"if": {"properties": {"record_type": {"const": "AAAA"}}}, "then": {"properties": {"values": {"items": {"type": "string", "format": "ipv6"}}}}},
+        {"if": {"properties": {"record_type": {"const": "CNAME"}}}, "then": {"properties": {"values": {"items": {"$ref": "#/$defs/hostnameValue"}}}}}
+      ]
+    },
+    "http": {
+      "type": "object", "additionalProperties": false,
+      "required": ["url", "connected_ip", "outcome", "status_code", "title", "technologies", "redirect_location", "observed_at", "evidence_refs", "data_quality"],
+      "properties": {
+        "url": {"type": "string", "format": "uri", "maxLength": 2048, "pattern": "^https?://"},
+        "connected_ip": {"anyOf": [{"type": "string", "format": "ipv4"}, {"type": "string", "format": "ipv6"}, {"type": "null"}]},
+        "outcome": {"enum": ["responded", "timeout", "tls_error", "connection_error", "blocked"]},
+        "status_code": {"anyOf": [{"type": "integer", "minimum": 100, "maximum": 599}, {"type": "null"}]},
+        "title": {"type": ["string", "null"], "maxLength": 500},
+        "technologies": {"type": "array", "uniqueItems": true, "maxItems": 100, "items": {"type": "string", "maxLength": 100}},
+        "redirect_location": {"type": ["string", "null"], "maxLength": 2048},
+        "observed_at": {"$ref": "#/$defs/utc"},
+        "evidence_refs": {"$ref": "#/$defs/evidenceList"},
+        "data_quality": {"$ref": "#/$defs/quality"}
+      },
+      "allOf": [{"if": {"properties": {"outcome": {"const": "responded"}}}, "then": {"properties": {"status_code": {"type": "integer"}, "connected_ip": {"type": "string"}}}, "else": {"properties": {"status_code": {"type": "null"}}}}]
+    }
+  }
+}

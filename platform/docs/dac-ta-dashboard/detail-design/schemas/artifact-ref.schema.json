@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:osint:artifact-ref:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["artifact_id", "scan_id", "producer_step_id", "tool_run_id", "artifact_class", "contract_id", "schema_version", "sha256", "scope_fingerprint", "record_count", "complete", "truncated"],
+  "properties": {
+    "artifact_id": {"type": "string", "format": "uuid"},
+    "scan_id": {"type": "string", "format": "uuid"},
+    "producer_step_id": {"type": "string", "minLength": 1, "maxLength": 64},
+    "tool_run_id": {"anyOf": [{"type": "string", "format": "uuid"}, {"type": "null"}]},
+    "artifact_class": {"enum": ["raw", "derived"]},
+    "contract_id": {"anyOf": [{"enum": ["domain_seed/v1", "hostname_set/v1", "dns_observation/v1", "http_observation/v1"]}, {"type": "null"}]},
+    "schema_version": {"anyOf": [{"const": "1.0"}, {"type": "null"}]},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "scope_fingerprint": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "record_count": {"anyOf": [{"type": "integer", "minimum": 0}, {"type": "null"}]},
+    "complete": {"type": "boolean"},
+    "truncated": {"type": "boolean"}
+  },
+  "allOf": [
+    {"if": {"properties": {"truncated": {"const": true}}}, "then": {"properties": {"complete": {"const": false}}}},
+    {"if": {"properties": {"artifact_class": {"const": "derived"}}}, "then": {"properties": {"contract_id": {"type": "string"}, "schema_version": {"const": "1.0"}, "record_count": {"type": "integer", "minimum": 0}}}},
+    {"if": {"properties": {"artifact_class": {"const": "raw"}}}, "then": {"properties": {"tool_run_id": {"type": "string", "format": "uuid"}}}}
+  ]
+}

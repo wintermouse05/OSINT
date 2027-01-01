@@ -1,0 +1,126 @@
+{
+  "work_package": "WP-00",
+  "verified_at_utc": "2026-12-12T09:05:55.137Z",
+  "data_mode": "demo",
+  "environment": {
+    "node": "v22.22.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "playwright": "1.65.2",
+    "browser": "Chrome",
+    "test_port": 8081
+  },
+  "stats": {
+    "startTime": "2026-12-12T09:05:55.137Z",
+    "duration": 59626.384,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "workspace desktop tải đúng dữ liệu, không lỗi JavaScript",
+      "file": "dashboard.spec.ts",
+      "line": 23,
+      "status": "passed"
+    },
+    {
+      "title": "assets lọc, phân trang, sort, provenance và deep link sau reload",
+      "file": "dashboard.spec.ts",
+      "line": 34,
+      "status": "passed"
+    },
+    {
+      "title": "tạo project, chạy scan, cập nhật assets và tải hai định dạng báo cáo",
+      "file": "dashboard.spec.ts",
+      "line": 53,
+      "status": "passed"
+    },
+    {
+      "title": "hủy scan đang chạy giữ nguồn đã hoàn tất",
+      "file": "dashboard.spec.ts",
+      "line": 94,
+      "status": "passed"
+    },
+    {
+      "title": "hai tab sửa Scope phát hiện version conflict và giữ draft",
+      "file": "dashboard.spec.ts",
+      "line": 105,
+      "status": "passed"
+    },
+    {
+      "title": "lưu trữ project chuyển sang danh sách lưu trữ, không mất dữ liệu",
+      "file": "dashboard.spec.ts",
+      "line": 122,
+      "status": "passed"
+    },
+    {
+      "title": "giao diện mobile không tràn trang và mở được điều hướng",
+      "file": "dashboard.spec.ts",
+      "line": 131,
+      "status": "passed"
+    },
+    {
+      "title": "AC-17: hai collector lỗi khiến merge skipped; diagnostic giữ lỗi và không tạo asset",
+      "file": "wp00.spec.ts",
+      "line": 28,
+      "status": "passed"
+    },
+    {
+      "title": "AC-17: step đã succeeded giữ nguyên khi bước sau thất bại",
+      "file": "wp00.spec.ts",
+      "line": 63,
+      "status": "passed"
+    },
+    {
+      "title": "AC-17: dữ liệu cũ thiếu trạng thái merge không được suy thành công",
+      "file": "wp00.spec.ts",
+      "line": 73,
+      "status": "passed"
+    },
+    {
+      "title": "AC-18: coverage đã đo nhưng không có response",
+      "file": "wp00.spec.ts",
+      "line": 88,
+      "status": "passed"
+    },
+    {
+      "title": "AC-18: coverage chưa yêu cầu",
+      "file": "wp00.spec.ts",
+      "line": 88,
+      "status": "passed"
+    },
+    {
+      "title": "AC-18: coverage đích bị chặn trước probe",
+      "file": "wp00.spec.ts",
+      "line": 88,
+      "status": "passed"
+    },
+    {
+      "title": "AC-18: coverage chỉ đo một phần",
+      "file": "wp00.spec.ts",
+      "line": 88,
+      "status": "passed"
+    },
+    {
+      "title": "AC-23: hủy queued trước collection có diagnostic; active vẫn chặn báo cáo",
+      "file": "wp00.spec.ts",
+      "line": 101,
+      "status": "passed"
+    }
+  ],
+  "source_sha256": {
+    "frontend/src/data/types.ts": "687d15382d9733af16f606d28e104b24276fd9d41c03a2a6c25386e176ae1461",
+    "frontend/src/data/demo-gateway.ts": "562c93d57f8d5d6974723786b88ebca5d0b751bdba235b43ac91df2659685a50",
+    "frontend/src/lib/scan-view.ts": "227ba2ba345d1d2e25ed0ce5983a032cfceef3a583cec35275cc3114a3ded19f",
+    "frontend/src/components/scan-pipeline.tsx": "ab95a0b12a53205c92f37c7cba846beccbc4e1fb56c70735e14b74b156bfa69a",
+    "frontend/src/components/scan-pipeline.css": "f146d27db7e0a0109cb01af6b264d2bb903970e15133748309534861aa31aca8",
+    "frontend/src/components/ui.tsx": "a763091926c719de367b91eca56552ebcae06073a9f54fbb8ac0997f9b9aa9da",
+    "frontend/src/pages/scan.tsx": "b8df2f5d834d4285c3f0d38d95af6d18221c144b444e1fc71b3861b89e420623",
+    "frontend/src/pages/reports.tsx": "f4ea613efd642d0f9dc0fc71822978779124432da674b3bccee41da690ea179f",
+    "frontend/tests/wp00.spec.ts": "a742071d96352645c1b0102f0578279d6ae999a698b5efaec06fe74f485b8b3e",
+    "frontend/tests/dashboard.spec.ts": "0d9a3457416cd35b504b2000942abd606408cc4f6cb09c69dc961fc6dff81a7c",
+    "frontend/playwright.config.ts": "2868785c36a9038768a9bd45ab11c7cd33c7ef6e4841d3b9fe4cf0b94dc10efa"
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "work_package": "WP-01",
+  "verified_at_utc": "2026-12-12T09:42:53.028Z",
+  "scope": "HTTP contract, Gateway và fixture; chưa có API/DB/Worker thật",
+  "environment": {
+    "node": "v22.22.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "playwright": "1.65.2",
+    "browser": "Chrome",
+    "test_port": 8081
+  },
+  "node": {
+    "tests": 125,
+    "passed": 125,
+    "failed": 0
+  },
+  "browser": {
+    "stats": {
+      "startTime": "2026-12-12T09:42:53.028Z",
+      "duration": 68469.608,
+      "expected": 23,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "tests": [
+      {
+        "title": "workspace desktop tải đúng dữ liệu, không lỗi JavaScript",
+        "file": "dashboard.spec.ts",
+        "line": 23,
+        "status": "passed"
+      },
+      {
+        "title": "assets lọc, phân trang, sort, provenance và deep link sau reload",
+        "file": "dashboard.spec.ts",
+        "line": 34,
+        "status": "passed"
+      },
+      {
+        "title": "tạo project, chạy scan, cập nhật assets và tải hai định dạng báo cáo",
+        "file": "dashboard.spec.ts",
+        "line": 53,
+        "status": "passed"
+      },
+      {
+        "title": "hủy scan đang chạy giữ nguồn đã hoàn tất",
+        "file": "dashboard.spec.ts",
+        "line": 94,
+        "status": "passed"
+      },
+      {
+        "title": "hai tab sửa Scope phát hiện version conflict và giữ draft",
+        "file": "dashboard.spec.ts",
+        "line": 105,
+        "status": "passed"
+      },
+      {
+        "title": "lưu trữ project chuyển sang danh sách lưu trữ, không mất dữ liệu",
+        "file": "dashboard.spec.ts",
+        "line": 122,
+        "status": "passed"
+      },
+      {
+        "title": "giao diện mobile không tràn trang và mở được điều hướng",
+        "file": "dashboard.spec.ts",
+        "line": 131,
+        "status": "passed"
+      },
+      {
+        "title": "AC-17: hai collector lỗi khiến merge skipped; diagnostic giữ lỗi và không tạo asset",
+        "file": "wp00.spec.ts",
+        "line": 28,
+        "status": "passed"
+      },
+      {
+        "title": "AC-17: step đã succeeded giữ nguyên khi bước sau thất bại",
+        "file": "wp00.spec.ts",
+        "line": 63,
+        "status": "passed"
+      },
+      {
+        "title": "AC-17: dữ liệu cũ thiếu trạng thái merge không được suy thành công",
+        "file": "wp00.spec.ts",
+        "line": 76,
+        "status": "passed"
+      },
+      {
+        "title": "AC-18: coverage đã đo nhưng không có response",
+        "file": "wp00.spec.ts",
+        "line": 91,
+        "status": "passed"
+      },
+      {
+        "title": "AC-18: coverage chưa yêu cầu",
+        "file": "wp00.spec.ts",
+        "line": 91,
+        "status": "passed"
+      },
+      {
+        "title": "AC-18: coverage đích bị chặn trước probe",
+        "file": "wp00.spec.ts",
+        "line": 91,
+        "status": "passed"
+      },
+      {
+        "title": "AC-18: coverage chỉ đo một phần",
+        "file": "wp00.spec.ts",
+        "line": 91,
+        "status": "passed"
+      },
+      {
+        "title": "AC-23: hủy queued trước collection có diagnostic; active vẫn chặn báo cáo",
+        "file": "wp00.spec.ts",
+        "line": 104,
+        "status": "passed"
+      },
+      {
+        "title": "WP-01: HTTP round-trip scan/runtime giữ số 0 và bigint dạng chuỗi",
+        "file": "wp01.spec.ts",
+        "line": 16,
+        "status": "passed"
+      },
+      {
+        "title": "WP-01: health 503 giữ body chẩn đoán; queue 503 không giả empty",
+        "file": "wp01.spec.ts",
+        "line": 25,
+        "status": "passed"
+      },
+      {
+        "title": "WP-01: DTO sai coverage hoặc có field raw bị từ chối trước render",
+        "file": "wp01.spec.ts",
+        "line": 35,
+        "status": "passed"
+      },
+      {
+        "title": "WP-01: cursor event qua Gateway không bị ép sang number",
+        "file": "wp01.spec.ts",
+        "line": 44,
+        "status": "passed"
+      },
+      {
+        "title": "WP-01: evidence DTO không nhận path từ browser",
+        "file": "wp01.spec.ts",
+        "line": 52,
+        "status": "passed"
+      },
+      {
+        "title": "WP-01: report wrapper khớp metadata và không nhận model demo từ API",
+        "file": "wp01.spec.ts",
+        "line": 59,
+        "status": "passed"
+      },
+      {
+        "title": "WP-01: mất kết nối API không tự dùng demo",
+        "file": "wp01.spec.ts",
+        "line": 68,
+        "status": "passed"
+      },
+      {
+        "title": "WP-01: POST scan và replay giữ key/payload, đọc accepted DTO đầy đủ",
+        "file": "wp01.spec.ts",
+        "line": 72,
+        "status": "passed"
+      }
+    ]
+  },
+  "source_sha256": {
+    "contracts/package.json": "4ee003f3cc46f82e2b78ff36f093c76d86d04d3659ffaca04ac2b6ab303fde0c",
+    "contracts/src/http/index.ts": "cbc39add1e5be5cc09d97abdd5de264b5586886c3c3649e85db2ac7bd1543457",
+    "contracts/src/http/types.ts": "07e5bf170e3a75913eb296eb8409adce939f9a7c6b8a6602deb520f59f17d881",
+    "contracts/src/http/schema.ts": "eae59cff438bc15261e3ec3e58433f3f18cc1201cd7c07fd415126e35bf5d90b",
+    "contracts/src/http/validation.ts": "9137975f1c497149ca9dcdea6f7d22883376e0992cce5aef23ef2fee77d2d0ed",
+    "contracts/src/http/parameters.ts": "13dce95f6408e0d7cc4018e8d6e058cd738f77d552b85518427922d05934a5cd",
+    "contracts/http-schemas/dashboard.schema.json": "8009ef5e6883871422811d75f294f1bac0753344f5e42124a2856d1d75c7d0ec",
+    "contracts/http-schemas/fixtures.json": "af70dd9e5c40496600ebe1523a14f2fd67288f9fb2b68057cf082bd158ad9f49",
+    "frontend/src/data/types.ts": "5ee83d3d7b16411ee0cd73a8324ab2c477f445644a58bf98faa5c7ecb5da4b65",
+    "frontend/src/data/demo-gateway.ts": "fda36b847719e480757339842910de99f91db9ac3c459d6465bbf6fc6254f469",
+    "frontend/src/data/api-gateway.ts": "8d7b252578882ba689343b1d758af61d85fa3bc92a335486b0067442a5939c0f",
+    "frontend/src/pages/create-scan.tsx": "2a3e2bd78a563265648e4bde3b72187372b627cd69727112ea0bed88b97e421d",
+    "frontend/tests/wp00.spec.ts": "e341661f9d5e3050521343c9f4522f70709642d970e0353c59589d40a2b6095f",
+    "frontend/tests/wp01.spec.ts": "78d862247a855b5d367391296a73119978f3f3e4d916bd9c95b3de3151f9374e",
+    "tests/fixtures/http.mjs": "4cf351af4d26feaed04c72a1eee555d05edbe518ab681e3f9686ee8ca87f6bd5",
+    "tests/http-contracts.test.mjs": "97aa64cee447097faf7ed1bd050e8f18775f8649059566fc3e2a544018258af7",
+    "tests/boundaries.test.mjs": "f4fd3c6936ea25895f53a183f1826682426369bb379a8a41945465151f02d17f",
+    "scripts/check-boundaries.mjs": "ac69bcc562803beeee0b967fa802699c2a705900efba03d86cab8809b3233037",
+    "scripts/export-http-schema.mjs": "b4d991ee420120a915eacd4c0734a680d8cfe0ce3402f3e2ac128fcd18d33ce9",
+    "pnpm-lock.yaml": "91223ec1b9dee14ecbe2cfd53dfcbf7f12df39d888135438fa44e81953e825c9"
+  },
+  "core_schema_sha256": {
+    "contracts/schemas/plugin-manifest.schema.json": "7e40e4165377ef27755df8bbf93b22eff6d2402979f3ec60559772b3b04919fe",
+    "contracts/schemas/pipeline-template.schema.json": "64b57a292bde6aa7329340728c0b0adeb5f9ce9a64792da9e4f2c29cb131f50f",
+    "contracts/schemas/artifact-ref.schema.json": "b7e40a40489b4a9eb5be21e262e973291b2888694c4357cdfc40181320c4aa12",
+    "contracts/schemas/records.schema.json": "5a5b40c9729100481305f7b40a8b114648de2680d0d5c4a67313b674684ecc50"
+  }
+}

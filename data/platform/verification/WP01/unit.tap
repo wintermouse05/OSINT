@@ -1,0 +1,760 @@
+TAP version 13
+# Subtest: dependency graph của workspace hợp lệ
+ok 1 - dependency graph của workspace hợp lệ
+  ---
+  duration_ms: 220.562114
+  type: 'test'
+  ...
+# Subtest: chặn Core kéo framework/Plugin/DB và Plugin gọi Plugin khác
+ok 2 - chặn Core kéo framework/Plugin/DB và Plugin gọi Plugin khác
+  ---
+  duration_ms: 0.532687
+  type: 'test'
+  ...
+# Subtest: frontend chỉ được dùng public HTTP export, contract HTTP không kéo Node runtime
+ok 3 - frontend chỉ được dùng public HTTP export, contract HTTP không kéo Node runtime
+  ---
+  duration_ms: 0.246194
+  type: 'test'
+  ...
+# Subtest: hash JCS không phụ thuộc thứ tự key, số dùng cùng cách biểu diễn
+ok 4 - hash JCS không phụ thuộc thứ tự key, số dùng cùng cách biểu diễn
+  ---
+  duration_ms: 1.094149
+  type: 'test'
+  ...
+# Subtest: Scope chuẩn hóa hostname nhưng không nhận URL/IP/wildcard/IDN sai
+ok 5 - Scope chuẩn hóa hostname nhưng không nhận URL/IP/wildcard/IDN sai
+  ---
+  duration_ms: 6.024524
+  type: 'test'
+  ...
+# Subtest: Scope xét ranh giới label, loại trừ và cờ subdomain
+ok 6 - Scope xét ranh giới label, loại trừ và cờ subdomain
+  ---
+  duration_ms: 38.510682
+  type: 'test'
+  ...
+# Subtest: plan có topo ổn định, hash ổn định và snapshot bất biến
+ok 7 - plan có topo ổn định, hash ổn định và snapshot bất biến
+  ---
+  duration_ms: 37.109854
+  type: 'test'
+  ...
+# Subtest: chọn một collector loại nhánh còn lại, kể cả khi Plugin đó đã gỡ
+ok 8 - chọn một collector loại nhánh còn lại, kể cả khi Plugin đó đã gỡ
+  ---
+  duration_ms: 34.396482
+  type: 'test'
+  ...
+# Subtest: compiler từ chối step trùng
+ok 9 - compiler từ chối step trùng
+  ---
+  duration_ms: 36.09798
+  type: 'test'
+  ...
+# Subtest: compiler từ chối step seed dành riêng
+ok 10 - compiler từ chối step seed dành riêng
+  ---
+  duration_ms: 43.909699
+  type: 'test'
+  ...
+# Subtest: compiler từ chối reference thiếu
+ok 11 - compiler từ chối reference thiếu
+  ---
+  duration_ms: 34.292697
+  type: 'test'
+  ...
+# Subtest: compiler từ chối self reference
+ok 12 - compiler từ chối self reference
+  ---
+  duration_ms: 35.185211
+  type: 'test'
+  ...
+# Subtest: compiler từ chối chu trình
+ok 13 - compiler từ chối chu trình
+  ---
+  duration_ms: 34.55223
+  type: 'test'
+  ...
+# Subtest: compiler từ chối collector trùng
+ok 14 - compiler từ chối collector trùng
+  ---
+  duration_ms: 32.16586
+  type: 'test'
+  ...
+# Subtest: compiler từ chối không có collector
+ok 15 - compiler từ chối không có collector
+  ---
+  duration_ms: 34.116973
+  type: 'test'
+  ...
+# Subtest: compiler từ chối tool không có trong template
+ok 16 - compiler từ chối tool không có trong template
+  ---
+  duration_ms: 32.34263
+  type: 'test'
+  ...
+# Subtest: compiler từ chối HTTP thiếu DNS
+ok 17 - compiler từ chối HTTP thiếu DNS
+  ---
+  duration_ms: 30.500052
+  type: 'test'
+  ...
+# Subtest: compiler kiểm tra action, contract và API major trước execution
+ok 18 - compiler kiểm tra action, contract và API major trước execution
+  ---
+  duration_ms: 36.375952
+  type: 'test'
+  ...
+# Subtest: parameter được resolve default tường minh, không nhận secret/cờ tự do/tool ngoài plan
+ok 19 - parameter được resolve default tường minh, không nhận secret/cờ tự do/tool ngoài plan
+  ---
+  duration_ms: 36.002296
+  type: 'test'
+  ...
+# Subtest: schema nhận plugin-collector
+ok 20 - schema nhận plugin-collector
+  ---
+  duration_ms: 0.787681
+  type: 'test'
+  ...
+# Subtest: schema nhận pipeline
+ok 21 - schema nhận pipeline
+  ---
+  duration_ms: 0.896216
+  type: 'test'
+  ...
+# Subtest: schema nhận artifact
+ok 22 - schema nhận artifact
+  ---
+  duration_ms: 1.269383
+  type: 'test'
+  ...
+# Subtest: schema nhận seed
+ok 23 - schema nhận seed
+  ---
+  duration_ms: 0.965988
+  type: 'test'
+  ...
+# Subtest: schema nhận hostname
+ok 24 - schema nhận hostname
+  ---
+  duration_ms: 1.072847
+  type: 'test'
+  ...
+# Subtest: schema nhận dns
+ok 25 - schema nhận dns
+  ---
+  duration_ms: 1.339854
+  type: 'test'
+  ...
+# Subtest: schema nhận dns-aaaa
+ok 26 - schema nhận dns-aaaa
+  ---
+  duration_ms: 0.908579
+  type: 'test'
+  ...
+# Subtest: schema nhận dns-cname
+ok 27 - schema nhận dns-cname
+  ---
+  duration_ms: 0.326513
+  type: 'test'
+  ...
+# Subtest: schema nhận http
+ok 28 - schema nhận http
+  ---
+  duration_ms: 4.329593
+  type: 'test'
+  ...
+# Subtest: schema từ chối plugin-shell-field
+ok 29 - schema từ chối plugin-shell-field
+  ---
+  duration_ms: 0.474159
+  type: 'test'
+  ...
+# Subtest: schema từ chối plugin-api-major
+ok 30 - schema từ chối plugin-api-major
+  ---
+  duration_ms: 0.14129
+  type: 'test'
+  ...
+# Subtest: schema từ chối pipeline-empty
+ok 31 - schema từ chối pipeline-empty
+  ---
+  duration_ms: 0.115728
+  type: 'test'
+  ...
+# Subtest: schema từ chối pipeline-input-missing
+ok 32 - schema từ chối pipeline-input-missing
+  ---
+  duration_ms: 0.166504
+  type: 'test'
+  ...
+# Subtest: schema từ chối artifact-truncated-complete
+ok 33 - schema từ chối artifact-truncated-complete
+  ---
+  duration_ms: 0.176841
+  type: 'test'
+  ...
+# Subtest: schema từ chối artifact-derived-no-contract
+ok 34 - schema từ chối artifact-derived-no-contract
+  ---
+  duration_ms: 0.253876
+  type: 'test'
+  ...
+# Subtest: schema từ chối artifact-raw-no-run
+ok 35 - schema từ chối artifact-raw-no-run
+  ---
+  duration_ms: 0.354939
+  type: 'test'
+  ...
+# Subtest: schema từ chối http-no-status
+ok 36 - schema từ chối http-no-status
+  ---
+  duration_ms: 2.654496
+  type: 'test'
+  ...
+# Subtest: schema từ chối http-bad-ip
+ok 37 - schema từ chối http-bad-ip
+  ---
+  duration_ms: 0.26575
+  type: 'test'
+  ...
+# Subtest: schema từ chối dns-resolved-empty
+ok 38 - schema từ chối dns-resolved-empty
+  ---
+  duration_ms: 0.192485
+  type: 'test'
+  ...
+# Subtest: schema từ chối dns-a-invalid-ip
+ok 39 - schema từ chối dns-a-invalid-ip
+  ---
+  duration_ms: 0.196118
+  type: 'test'
+  ...
+# Subtest: schema từ chối dns-a-ipv6
+ok 40 - schema từ chối dns-a-ipv6
+  ---
+  duration_ms: 0.167551
+  type: 'test'
+  ...
+# Subtest: schema từ chối dns-aaaa-ipv4
+ok 41 - schema từ chối dns-aaaa-ipv4
+  ---
+  duration_ms: 0.540719
+  type: 'test'
+  ...
+# Subtest: schema từ chối dns-aaaa-invalid-ip
+ok 42 - schema từ chối dns-aaaa-invalid-ip
+  ---
+  duration_ms: 0.211412
+  type: 'test'
+  ...
+# Subtest: schema từ chối dns-cname-invalid-hostname
+ok 43 - schema từ chối dns-cname-invalid-hostname
+  ---
+  duration_ms: 0.165806
+  type: 'test'
+  ...
+# Subtest: schema từ chối dns-cname-empty-value
+ok 44 - schema từ chối dns-cname-empty-value
+  ---
+  duration_ms: 0.161964
+  type: 'test'
+  ...
+# Subtest: schema từ chối hostname-uppercase
+ok 45 - schema từ chối hostname-uppercase
+  ---
+  duration_ms: 0.227127
+  type: 'test'
+  ...
+# Subtest: HTTP v1.1 round-trip step
+ok 46 - HTTP v1.1 round-trip step
+  ---
+  duration_ms: 1.344394
+  type: 'test'
+  ...
+# Subtest: HTTP v1.1 round-trip coverage
+ok 47 - HTTP v1.1 round-trip coverage
+  ---
+  duration_ms: 1.440776
+  type: 'test'
+  ...
+# Subtest: HTTP v1.1 round-trip tool
+ok 48 - HTTP v1.1 round-trip tool
+  ---
+  duration_ms: 24.81489
+  type: 'test'
+  ...
+# Subtest: HTTP v1.1 round-trip tools
+ok 49 - HTTP v1.1 round-trip tools
+  ---
+  duration_ms: 5.554556
+  type: 'test'
+  ...
+# Subtest: HTTP v1.1 round-trip scan
+ok 50 - HTTP v1.1 round-trip scan
+  ---
+  duration_ms: 5.824916
+  type: 'test'
+  ...
+# Subtest: HTTP v1.1 round-trip runtime
+ok 51 - HTTP v1.1 round-trip runtime
+  ---
+  duration_ms: 1.56747
+  type: 'test'
+  ...
+# Subtest: HTTP v1.1 round-trip comparison
+ok 52 - HTTP v1.1 round-trip comparison
+  ---
+  duration_ms: 3.428138
+  type: 'test'
+  ...
+# Subtest: HTTP v1.1 round-trip scan-accepted
+ok 53 - HTTP v1.1 round-trip scan-accepted
+  ---
+  duration_ms: 0.949157
+  type: 'test'
+  ...
+# Subtest: HTTP v1.1 round-trip health
+ok 54 - HTTP v1.1 round-trip health
+  ---
+  duration_ms: 2.215607
+  type: 'test'
+  ...
+# Subtest: HTTP v1.1 round-trip queue
+ok 55 - HTTP v1.1 round-trip queue
+  ---
+  duration_ms: 1.154632
+  type: 'test'
+  ...
+# Subtest: HTTP v1.1 round-trip event
+ok 56 - HTTP v1.1 round-trip event
+  ---
+  duration_ms: 1.295994
+  type: 'test'
+  ...
+# Subtest: HTTP v1.1 round-trip events
+ok 57 - HTTP v1.1 round-trip events
+  ---
+  duration_ms: 1.734532
+  type: 'test'
+  ...
+# Subtest: HTTP v1.1 round-trip evidence-item
+ok 58 - HTTP v1.1 round-trip evidence-item
+  ---
+  duration_ms: 1.179497
+  type: 'test'
+  ...
+# Subtest: HTTP v1.1 round-trip evidence
+ok 59 - HTTP v1.1 round-trip evidence
+  ---
+  duration_ms: 1.312686
+  type: 'test'
+  ...
+# Subtest: HTTP v1.1 round-trip create-scan
+ok 60 - HTTP v1.1 round-trip create-scan
+  ---
+  duration_ms: 0.977722
+  type: 'test'
+  ...
+# Subtest: HTTP v1.1 round-trip report-metadata
+ok 61 - HTTP v1.1 round-trip report-metadata
+  ---
+  duration_ms: 1.13361
+  type: 'test'
+  ...
+# Subtest: HTTP v1.1 round-trip report-list
+ok 62 - HTTP v1.1 round-trip report-list
+  ---
+  duration_ms: 1.120828
+  type: 'test'
+  ...
+# Subtest: HTTP v1.1 round-trip report-model
+ok 63 - HTTP v1.1 round-trip report-model
+  ---
+  duration_ms: 11.369065
+  type: 'test'
+  ...
+# Subtest: HTTP v1.1 round-trip report-wrapper
+ok 64 - HTTP v1.1 round-trip report-wrapper
+  ---
+  duration_ms: 3.228599
+  type: 'test'
+  ...
+# Subtest: HTTP v1.1 round-trip scan-page
+ok 65 - HTTP v1.1 round-trip scan-page
+  ---
+  duration_ms: 1.254996
+  type: 'test'
+  ...
+# Subtest: HTTP v1.1 round-trip error
+ok 66 - HTTP v1.1 round-trip error
+  ---
+  duration_ms: 0.773783
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối positive lớn hơn checked
+ok 67 - HTTP từ chối positive lớn hơn checked
+  ---
+  duration_ms: 0.3497
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối 0 checked không có phép đo dương
+ok 68 - HTTP từ chối 0 checked không có phép đo dương
+  ---
+  duration_ms: 0.148345
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối checked cộng blocked vượt eligible
+ok 69 - HTTP từ chối checked cộng blocked vượt eligible
+  ---
+  duration_ms: 0.128789
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối đã đo phải có positive
+ok 70 - HTTP từ chối đã đo phải có positive
+  ---
+  duration_ms: 0.124598
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối chưa yêu cầu không có phép đo
+ok 71 - HTTP từ chối chưa yêu cầu không có phép đo
+  ---
+  duration_ms: 0.126275
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối version view sai
+ok 72 - HTTP từ chối version view sai
+  ---
+  duration_ms: 0.294036
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối field raw ngoài allowlist
+ok 73 - HTTP từ chối field raw ngoài allowlist
+  ---
+  duration_ms: 0.169298
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối progress sai
+ok 74 - HTTP từ chối progress sai
+  ---
+  duration_ms: 0.326722
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối step khác run
+ok 75 - HTTP từ chối step khác run
+  ---
+  duration_ms: 0.31436
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối step ID trùng
+ok 76 - HTTP từ chối step ID trùng
+  ---
+  duration_ms: 2.123624
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối cursor dạng number
+ok 77 - HTTP từ chối cursor dạng number
+  ---
+  duration_ms: 0.546446
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối cursor vượt bigint PostgreSQL
+ok 78 - HTTP từ chối cursor vượt bigint PostgreSQL
+  ---
+  duration_ms: 0.678867
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối terminal thiếu cursor
+ok 79 - HTTP từ chối terminal thiếu cursor
+  ---
+  duration_ms: 0.459143
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối timestamp phải UTC Z
+ok 80 - HTTP từ chối timestamp phải UTC Z
+  ---
+  duration_ms: 0.202752
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối report kind sai tập asset
+ok 81 - HTTP từ chối report kind sai tập asset
+  ---
+  duration_ms: 0.231876
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối failed không completed
+ok 82 - HTTP từ chối failed không completed
+  ---
+  duration_ms: 0.246823
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối execution vượt elapsed run
+ok 83 - HTTP từ chối execution vượt elapsed run
+  ---
+  duration_ms: 0.19472
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối tổng thời lượng sai
+ok 84 - HTTP từ chối tổng thời lượng sai
+  ---
+  duration_ms: 0.155399
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối duration âm
+ok 85 - HTTP từ chối duration âm
+  ---
+  duration_ms: 0.151418
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối event data không có raw
+ok 86 - HTTP từ chối event data không có raw
+  ---
+  duration_ms: 0.198561
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối data theo allowlist từng code
+ok 87 - HTTP từ chối data theo allowlist từng code
+  ---
+  duration_ms: 0.248359
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối cursor không phải item cuối
+ok 88 - HTTP từ chối cursor không phải item cuối
+  ---
+  duration_ms: 0.226569
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối sequence lặp
+ok 89 - HTTP từ chối sequence lặp
+  ---
+  duration_ms: 0.809193
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối event class không khớp code
+ok 90 - HTTP từ chối event class không khớp code
+  ---
+  duration_ms: 0.206244
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối không xuất path
+ok 91 - HTTP từ chối không xuất path
+  ---
+  duration_ms: 0.169018
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối truncated không complete
+ok 92 - HTTP từ chối truncated không complete
+  ---
+  duration_ms: 0.145133
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối verified thiếu checked_at
+ok 93 - HTTP từ chối verified thiếu checked_at
+  ---
+  duration_ms: 0.136751
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối chỉ một active
+ok 94 - HTTP từ chối chỉ một active
+  ---
+  duration_ms: 0.163501
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối tối đa 10 queued
+ok 95 - HTTP từ chối tối đa 10 queued
+  ---
+  duration_ms: 0.131164
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối total không khớp count
+ok 96 - HTTP từ chối total không khớp count
+  ---
+  duration_ms: 0.156936
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối health ready khi DB unavailable
+ok 97 - HTTP từ chối health ready khi DB unavailable
+  ---
+  duration_ms: 0.206174
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối secret không xuất public schema
+ok 98 - HTTP từ chối secret không xuất public schema
+  ---
+  duration_ms: 0.394609
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối widget chưa hỗ trợ
+ok 99 - HTTP từ chối widget chưa hỗ trợ
+  ---
+  duration_ms: 0.304373
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối không nhận object lồng trong tham số
+ok 100 - HTTP từ chối không nhận object lồng trong tham số
+  ---
+  duration_ms: 0.220842
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối không tải bằng path
+ok 101 - HTTP từ chối không tải bằng path
+  ---
+  duration_ms: 0.282023
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối không cắt asset trong report
+ok 102 - HTTP từ chối không cắt asset trong report
+  ---
+  duration_ms: 0.95642
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối report model giữ kind đúng snapshot
+ok 103 - HTTP từ chối report model giữ kind đúng snapshot
+  ---
+  duration_ms: 2.434841
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối download URL đúng format
+ok 104 - HTTP từ chối download URL đúng format
+  ---
+  duration_ms: 0.25241
+  type: 'test'
+  ...
+# Subtest: HTTP từ chối heartbeat stale không ready
+ok 105 - HTTP từ chối heartbeat stale không ready
+  ---
+  duration_ms: 0.200377
+  type: 'test'
+  ...
+# Subtest: schema máy đọc được khớp module HTTP và không đổi bốn schema Core
+ok 106 - schema máy đọc được khớp module HTTP và không đổi bốn schema Core
+  ---
+  duration_ms: 1.838598
+  type: 'test'
+  ...
+# Subtest: tham số resolve default sau public-key validation, không mutate input
+ok 107 - tham số resolve default sau public-key validation, không mutate input
+  ---
+  duration_ms: 13.345601
+  type: 'test'
+  ...
+# Subtest: schema secret/nested/unsupported được ẩn toàn bộ và disable
+ok 108 - schema secret/nested/unsupported được ẩn toàn bộ và disable
+  ---
+  duration_ms: 0.219445
+  type: 'test'
+  ...
+# Subtest: replay đã commit không load registry/readiness; giữ payload/key của scan cũ
+ok 109 - replay đã commit không load registry/readiness; giữ payload/key của scan cũ
+  ---
+  duration_ms: 0.586675
+  type: 'test'
+  ...
+# Subtest: collector thứ ba cùng contract dùng schema/default và không rẽ nhánh theo tool ID
+ok 110 - collector thứ ba cùng contract dùng schema/default và không rẽ nhánh theo tool ID
+  ---
+  duration_ms: 2.958938
+  type: 'test'
+  ...
+# Subtest: hai format raw tạo union đúng, giữ mọi Provenance và metric 50%
+ok 111 - hai format raw tạo union đúng, giữ mọi Provenance và metric 50%
+  ---
+  duration_ms: 57.889049
+  type: 'test'
+  ...
+# Subtest: collector timeout giữ kết quả nguồn tốt, nguồn lỗi là N/A
+ok 112 - collector timeout giữ kết quả nguồn tốt, nguồn lỗi là N/A
+  ---
+  duration_ms: 46.472281
+  type: 'test'
+  ...
+# Subtest: parser lỗi sau record hợp lệ giữ asset partial nhưng không đưa nguồn lỗi vào union
+ok 113 - parser lỗi sau record hợp lệ giữ asset partial nhưng không đưa nguồn lỗi vào union
+  ---
+  duration_ms: 33.912266
+  type: 'test'
+  ...
+# Subtest: cả hai nguồn lỗi khiến merge skipped và scan failed
+ok 114 - cả hai nguồn lỗi khiến merge skipped và scan failed
+  ---
+  duration_ms: 34.033232
+  type: 'test'
+  ...
+# Subtest: rỗng hợp lệ là completed, overlap hợp rỗng là N/A
+ok 115 - rỗng hợp lệ là completed, overlap hợp rỗng là N/A
+  ---
+  duration_ms: 42.751154
+  type: 'test'
+  ...
+# Subtest: giới hạn hostname tính toàn scan, đánh dấu truncated thay vì công bố complete
+ok 116 - giới hạn hostname tính toàn scan, đánh dấu truncated thay vì công bố complete
+  ---
+  duration_ms: 37.86485
+  type: 'test'
+  ...
+# Subtest: đầu vào incomplete không trở thành metric hoàn chỉnh
+ok 117 - đầu vào incomplete không trở thành metric hoàn chỉnh
+  ---
+  duration_ms: 37.335376
+  type: 'test'
+  ...
+# Subtest: Scope hoặc plan bị đổi sau compile bị từ chối trước khi chạy Plugin
+ok 118 - Scope hoặc plan bị đổi sau compile bị từ chối trước khi chạy Plugin
+  ---
+  duration_ms: 35.605801
+  type: 'test'
+  ...
+# Subtest: hủy trong collector thứ hai giữ nguồn đã xong và không chạy merge
+ok 119 - hủy trong collector thứ hai giữ nguồn đã xong và không chạy merge
+  ---
+  duration_ms: 32.503128
+  type: 'test'
+  ...
+# Subtest: thêm collector cùng contract chỉ đổi factory/registry/template, Core giữ nguyên
+ok 120 - thêm collector cùng contract chỉ đổi factory/registry/template, Core giữ nguyên
+  ---
+  duration_ms: 40.533802
+  type: 'test'
+  ...
+# Subtest: sink giữ byte/hash bất biến, finalize idempotent và không ghi sau đóng
+ok 121 - sink giữ byte/hash bất biến, finalize idempotent và không ghi sau đóng
+  ---
+  duration_ms: 0.838317
+  type: 'test'
+  ...
+# Subtest: byte cap chặn append nhưng vẫn finalize phần đã có với cờ truncated
+ok 122 - byte cap chặn append nhưng vẫn finalize phần đã có với cờ truncated
+  ---
+  duration_ms: 0.785097
+  type: 'test'
+  ...
+# Subtest: hash mismatch được phát hiện trước parser, không sửa hash để làm khớp
+ok 123 - hash mismatch được phát hiện trước parser, không sửa hash để làm khớp
+  ---
+  duration_ms: 0.593799
+  type: 'test'
+  ...
+# Subtest: InputReader chỉ đọc ref được cấp cùng scan và Scope fingerprint
+ok 124 - InputReader chỉ đọc ref được cấp cùng scan và Scope fingerprint
+  ---
+  duration_ms: 1.700659
+  type: 'test'
+  ...
+# Subtest: EvidenceRef không được gắn raw khác run hoặc scan
+ok 125 - EvidenceRef không được gắn raw khác run hoặc scan
+  ---
+  duration_ms: 0.482121
+  type: 'test'
+  ...
+1..125
+# tests 125
+# suites 0
+# pass 125
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2222.058726

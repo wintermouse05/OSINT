@@ -1,0 +1,4579 @@
+{
+  "source": "Core collection executor · dữ liệu giả lập",
+  "profiles": {
+    "both": {
+      "plan_hash": "d596095a395bafeaa8e6d5e037db33971e0affdd877d420c2701f231ccbdb623",
+      "status": "completed",
+      "assets": [
+        {
+          "hostname": "api.example.test",
+          "observed_at": "2026-12-05T23:05:02.443Z",
+          "data_quality": "complete",
+          "evidence_refs": [
+            {
+              "raw_result_id": "1c1cfdbe-2ee8-4255-8204-a61466abf403",
+              "tool_run_id": "5b062eb2-e683-4d50-ae52-0d4f6490df69",
+              "record_index": 1,
+              "line_number": 2,
+              "json_pointer": "/name"
+            },
+            {
+              "raw_result_id": "1c1cfdbe-2ee8-4255-8204-a61466abf403",
+              "tool_run_id": "5b062eb2-e683-4d50-ae52-0d4f6490df69",
+              "record_index": 3,
+              "line_number": 4,
+              "json_pointer": "/name"
+            },
+            {
+              "raw_result_id": "9ea648ed-7c69-49a1-bc07-b8b72ae6ca8f",
+              "tool_run_id": "df72a496-6bc4-4c0e-9d11-7cff1a9e57c9",
+              "record_index": 1,
+              "line_number": 3
+            }
+          ]
+        },
+        {
+          "hostname": "dev.example.test",
+          "observed_at": "2026-12-05T23:05:02.439Z",
+          "data_quality": "complete",
+          "evidence_refs": [
+            {
+              "raw_result_id": "1c1cfdbe-2ee8-4255-8204-a61466abf403",
+              "tool_run_id": "5b062eb2-e683-4d50-ae52-0d4f6490df69",
+              "record_index": 2,
+              "line_number": 3,
+              "json_pointer": "/name"
+            }
+          ]
+        },
+        {
+          "hostname": "mail.example.test",
+          "observed_at": "2026-12-05T23:05:02.443Z",
+          "data_quality": "complete",
+          "evidence_refs": [
+            {
+              "raw_result_id": "9ea648ed-7c69-49a1-bc07-b8b72ae6ca8f",
+              "tool_run_id": "df72a496-6bc4-4c0e-9d11-7cff1a9e57c9",
+              "record_index": 2,
+              "line_number": 4
+            }
+          ]
+        },
+        {
+          "hostname": "www.example.test",
+          "observed_at": "2026-12-05T23:05:02.443Z",
+          "data_quality": "complete",
+          "evidence_refs": [
+            {
+              "raw_result_id": "1c1cfdbe-2ee8-4255-8204-a61466abf403",
+              "tool_run_id": "5b062eb2-e683-4d50-ae52-0d4f6490df69",
+              "record_index": 0,
+              "line_number": 1,
+              "json_pointer": "/name"
+            },
+            {
+              "raw_result_id": "9ea648ed-7c69-49a1-bc07-b8b72ae6ca8f",
+              "tool_run_id": "df72a496-6bc4-4c0e-9d11-7cff1a9e57c9",
+              "record_index": 0,
+              "line_number": 2
+            }
+          ]
+        }
+      ],
+      "comparison": {
+        "metric_schema_version": "1.0",
+        "source_complete": true,
+        "comparable_union": 4,
+        "observed_assets_total": 4,
+        "per_collector": [
+          {
+            "step_id": "collect-alpha",
+            "distinct": {
+              "value": 3,
+              "numerator": 3,
+              "denominator": null,
+              "available": true,
+              "reason": null
+            },
+            "unique_contribution": {
+              "value": 1,
+              "numerator": 1,
+              "denominator": null,
+              "available": true,
+              "reason": null
+            }
+          },
+          {
+            "step_id": "collect-beta",
+            "distinct": {
+              "value": 3,
+              "numerator": 3,
+              "denominator": null,
+              "available": true,
+              "reason": null
+            },
+            "unique_contribution": {
+              "value": 1,
+              "numerator": 1,
+              "denominator": null,
+              "available": true,
+              "reason": null
+            }
+          }
+        ],
+        "pairwise": [
+          {
+            "left": "collect-alpha",
+            "right": "collect-beta",
+            "overlap": {
+              "value": 50,
+              "numerator": 2,
+              "denominator": 4,
+              "available": true,
+              "reason": null
+            }
+          }
+        ]
+      },
+      "variants": {
+        "0": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "EMPTY_UNION"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "collect-beta": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "1": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": 100,
+                  "numerator": 1,
+                  "denominator": 1,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 1,
+            "collect-beta": 1,
+            "merge-hostnames": 1
+          }
+        },
+        "2": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": 1,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 1,
+            "collect-beta": 0,
+            "merge-hostnames": 1
+          }
+        },
+        "3": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": 50,
+                  "numerator": 1,
+                  "denominator": 2,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 2,
+            "collect-beta": 1,
+            "merge-hostnames": 2
+          }
+        },
+        "4": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": 1,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "collect-beta": 1,
+            "merge-hostnames": 1
+          }
+        },
+        "5": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": 50,
+                  "numerator": 1,
+                  "denominator": 2,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 1,
+            "collect-beta": 2,
+            "merge-hostnames": 2
+          }
+        },
+        "6": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": 2,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 1,
+            "collect-beta": 1,
+            "merge-hostnames": 2
+          }
+        },
+        "7": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 3,
+            "observed_assets_total": 3,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": 33.33333333333333,
+                  "numerator": 1,
+                  "denominator": 3,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 2,
+            "collect-beta": 2,
+            "merge-hostnames": 3
+          }
+        },
+        "8": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": 100,
+                  "numerator": 1,
+                  "denominator": 1,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 1,
+            "collect-beta": 1,
+            "merge-hostnames": 1
+          }
+        },
+        "9": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": 100,
+                  "numerator": 2,
+                  "denominator": 2,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 2,
+            "collect-beta": 2,
+            "merge-hostnames": 2
+          }
+        },
+        "10": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": 50,
+                  "numerator": 1,
+                  "denominator": 2,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 2,
+            "collect-beta": 1,
+            "merge-hostnames": 2
+          }
+        },
+        "11": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 3,
+            "observed_assets_total": 3,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 3,
+                  "numerator": 3,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": 66.66666666666666,
+                  "numerator": 2,
+                  "denominator": 3,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 3,
+            "collect-beta": 2,
+            "merge-hostnames": 3
+          }
+        },
+        "12": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": 50,
+                  "numerator": 1,
+                  "denominator": 2,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 1,
+            "collect-beta": 2,
+            "merge-hostnames": 2
+          }
+        },
+        "13": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 3,
+            "observed_assets_total": 3,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 3,
+                  "numerator": 3,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": 66.66666666666666,
+                  "numerator": 2,
+                  "denominator": 3,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 2,
+            "collect-beta": 3,
+            "merge-hostnames": 3
+          }
+        },
+        "14": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 3,
+            "observed_assets_total": 3,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": 33.33333333333333,
+                  "numerator": 1,
+                  "denominator": 3,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 2,
+            "collect-beta": 2,
+            "merge-hostnames": 3
+          }
+        },
+        "15": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 4,
+            "observed_assets_total": 4,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 3,
+                  "numerator": 3,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 3,
+                  "numerator": 3,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": 50,
+                  "numerator": 2,
+                  "denominator": 4,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 3,
+            "collect-beta": 3,
+            "merge-hostnames": 4
+          }
+        }
+      },
+      "runs": [
+        {
+          "step_id": "collect-alpha",
+          "tool_id": "mock-alpha",
+          "source_run_id": "5b062eb2-e683-4d50-ae52-0d4f6490df69",
+          "status": "succeeded",
+          "complete": true,
+          "error_code": null,
+          "distinct": 3,
+          "rejected": {
+            "WILDCARD_RECORD": 1,
+            "OUT_OF_SCOPE": 1
+          },
+          "duration_ms": null
+        },
+        {
+          "step_id": "collect-beta",
+          "tool_id": "mock-beta",
+          "source_run_id": "df72a496-6bc4-4c0e-9d11-7cff1a9e57c9",
+          "status": "succeeded",
+          "complete": true,
+          "error_code": null,
+          "distinct": 3,
+          "rejected": {},
+          "duration_ms": null
+        }
+      ]
+    },
+    "alpha": {
+      "plan_hash": "51ddb5238213a168f8b5dcecb2cc23959a437983a8faa9f40704fd16b92514fd",
+      "status": "completed",
+      "assets": [
+        {
+          "hostname": "api.example.test",
+          "observed_at": "2026-12-05T23:05:02.505Z",
+          "data_quality": "complete",
+          "evidence_refs": [
+            {
+              "raw_result_id": "2e6815ae-f92c-4627-ad5d-8001b4400674",
+              "tool_run_id": "ebdc6fca-8159-442b-b95d-4d62d6720704",
+              "record_index": 1,
+              "line_number": 2,
+              "json_pointer": "/name"
+            },
+            {
+              "raw_result_id": "2e6815ae-f92c-4627-ad5d-8001b4400674",
+              "tool_run_id": "ebdc6fca-8159-442b-b95d-4d62d6720704",
+              "record_index": 3,
+              "line_number": 4,
+              "json_pointer": "/name"
+            }
+          ]
+        },
+        {
+          "hostname": "dev.example.test",
+          "observed_at": "2026-12-05T23:05:02.505Z",
+          "data_quality": "complete",
+          "evidence_refs": [
+            {
+              "raw_result_id": "2e6815ae-f92c-4627-ad5d-8001b4400674",
+              "tool_run_id": "ebdc6fca-8159-442b-b95d-4d62d6720704",
+              "record_index": 2,
+              "line_number": 3,
+              "json_pointer": "/name"
+            }
+          ]
+        },
+        {
+          "hostname": "www.example.test",
+          "observed_at": "2026-12-05T23:05:02.505Z",
+          "data_quality": "complete",
+          "evidence_refs": [
+            {
+              "raw_result_id": "2e6815ae-f92c-4627-ad5d-8001b4400674",
+              "tool_run_id": "ebdc6fca-8159-442b-b95d-4d62d6720704",
+              "record_index": 0,
+              "line_number": 1,
+              "json_pointer": "/name"
+            }
+          ]
+        }
+      ],
+      "comparison": {
+        "metric_schema_version": "1.0",
+        "source_complete": true,
+        "comparable_union": 3,
+        "observed_assets_total": 3,
+        "per_collector": [
+          {
+            "step_id": "collect-alpha",
+            "distinct": {
+              "value": 3,
+              "numerator": 3,
+              "denominator": null,
+              "available": true,
+              "reason": null
+            },
+            "unique_contribution": {
+              "value": 3,
+              "numerator": 3,
+              "denominator": null,
+              "available": true,
+              "reason": null
+            }
+          }
+        ],
+        "pairwise": []
+      },
+      "variants": {
+        "0": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "1": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-alpha": 1,
+            "merge-hostnames": 1
+          }
+        },
+        "2": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-alpha": 1,
+            "merge-hostnames": 1
+          }
+        },
+        "3": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-alpha": 2,
+            "merge-hostnames": 2
+          }
+        },
+        "4": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "5": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-alpha": 1,
+            "merge-hostnames": 1
+          }
+        },
+        "6": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-alpha": 1,
+            "merge-hostnames": 1
+          }
+        },
+        "7": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-alpha": 2,
+            "merge-hostnames": 2
+          }
+        },
+        "8": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-alpha": 1,
+            "merge-hostnames": 1
+          }
+        },
+        "9": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-alpha": 2,
+            "merge-hostnames": 2
+          }
+        },
+        "10": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-alpha": 2,
+            "merge-hostnames": 2
+          }
+        },
+        "11": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 3,
+            "observed_assets_total": 3,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 3,
+                  "numerator": 3,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 3,
+                  "numerator": 3,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-alpha": 3,
+            "merge-hostnames": 3
+          }
+        },
+        "12": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-alpha": 1,
+            "merge-hostnames": 1
+          }
+        },
+        "13": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-alpha": 2,
+            "merge-hostnames": 2
+          }
+        },
+        "14": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-alpha": 2,
+            "merge-hostnames": 2
+          }
+        },
+        "15": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 3,
+            "observed_assets_total": 3,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 3,
+                  "numerator": 3,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 3,
+                  "numerator": 3,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-alpha": 3,
+            "merge-hostnames": 3
+          }
+        }
+      },
+      "runs": [
+        {
+          "step_id": "collect-alpha",
+          "tool_id": "mock-alpha",
+          "source_run_id": "ebdc6fca-8159-442b-b95d-4d62d6720704",
+          "status": "succeeded",
+          "complete": true,
+          "error_code": null,
+          "distinct": 3,
+          "rejected": {
+            "WILDCARD_RECORD": 1,
+            "OUT_OF_SCOPE": 1
+          },
+          "duration_ms": null
+        }
+      ]
+    },
+    "beta": {
+      "plan_hash": "0b463255799d2b08c83d47e41cd96c6c50dbee05a27788b1736d50d83f6ac7be",
+      "status": "completed",
+      "assets": [
+        {
+          "hostname": "api.example.test",
+          "observed_at": "2026-12-05T23:05:02.553Z",
+          "data_quality": "complete",
+          "evidence_refs": [
+            {
+              "raw_result_id": "bb1303a0-33df-44c9-8803-c934eb8be304",
+              "tool_run_id": "b6953d77-239c-48d9-b464-a120dc954844",
+              "record_index": 1,
+              "line_number": 3
+            }
+          ]
+        },
+        {
+          "hostname": "mail.example.test",
+          "observed_at": "2026-12-05T23:05:02.553Z",
+          "data_quality": "complete",
+          "evidence_refs": [
+            {
+              "raw_result_id": "bb1303a0-33df-44c9-8803-c934eb8be304",
+              "tool_run_id": "b6953d77-239c-48d9-b464-a120dc954844",
+              "record_index": 2,
+              "line_number": 4
+            }
+          ]
+        },
+        {
+          "hostname": "www.example.test",
+          "observed_at": "2026-12-05T23:05:02.553Z",
+          "data_quality": "complete",
+          "evidence_refs": [
+            {
+              "raw_result_id": "bb1303a0-33df-44c9-8803-c934eb8be304",
+              "tool_run_id": "b6953d77-239c-48d9-b464-a120dc954844",
+              "record_index": 0,
+              "line_number": 2
+            }
+          ]
+        }
+      ],
+      "comparison": {
+        "metric_schema_version": "1.0",
+        "source_complete": true,
+        "comparable_union": 3,
+        "observed_assets_total": 3,
+        "per_collector": [
+          {
+            "step_id": "collect-beta",
+            "distinct": {
+              "value": 3,
+              "numerator": 3,
+              "denominator": null,
+              "available": true,
+              "reason": null
+            },
+            "unique_contribution": {
+              "value": 3,
+              "numerator": 3,
+              "denominator": null,
+              "available": true,
+              "reason": null
+            }
+          }
+        ],
+        "pairwise": []
+      },
+      "variants": {
+        "0": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-beta": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "1": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-beta": 1,
+            "merge-hostnames": 1
+          }
+        },
+        "2": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-beta": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "3": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-beta": 1,
+            "merge-hostnames": 1
+          }
+        },
+        "4": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-beta": 1,
+            "merge-hostnames": 1
+          }
+        },
+        "5": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-beta": 2,
+            "merge-hostnames": 2
+          }
+        },
+        "6": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-beta": 1,
+            "merge-hostnames": 1
+          }
+        },
+        "7": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-beta": 2,
+            "merge-hostnames": 2
+          }
+        },
+        "8": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-beta": 1,
+            "merge-hostnames": 1
+          }
+        },
+        "9": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-beta": 2,
+            "merge-hostnames": 2
+          }
+        },
+        "10": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-beta": 1,
+            "merge-hostnames": 1
+          }
+        },
+        "11": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-beta": 2,
+            "merge-hostnames": 2
+          }
+        },
+        "12": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-beta": 2,
+            "merge-hostnames": 2
+          }
+        },
+        "13": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 3,
+            "observed_assets_total": 3,
+            "per_collector": [
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 3,
+                  "numerator": 3,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 3,
+                  "numerator": 3,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-beta": 3,
+            "merge-hostnames": 3
+          }
+        },
+        "14": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-beta": 2,
+            "merge-hostnames": 2
+          }
+        },
+        "15": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": true,
+            "comparable_union": 3,
+            "observed_assets_total": 3,
+            "per_collector": [
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": 3,
+                  "numerator": 3,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": 3,
+                  "numerator": 3,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                }
+              }
+            ],
+            "pairwise": []
+          },
+          "distinct": {
+            "collect-beta": 3,
+            "merge-hostnames": 3
+          }
+        }
+      },
+      "runs": [
+        {
+          "step_id": "collect-beta",
+          "tool_id": "mock-beta",
+          "source_run_id": "b6953d77-239c-48d9-b464-a120dc954844",
+          "status": "succeeded",
+          "complete": true,
+          "error_code": null,
+          "distinct": 3,
+          "rejected": {},
+          "duration_ms": null
+        }
+      ]
+    },
+    "partial": {
+      "plan_hash": "d596095a395bafeaa8e6d5e037db33971e0affdd877d420c2701f231ccbdb623",
+      "status": "partial",
+      "assets": [
+        {
+          "hostname": "api.example.test",
+          "observed_at": "2026-12-05T23:05:02.625Z",
+          "data_quality": "complete",
+          "evidence_refs": [
+            {
+              "raw_result_id": "f3152bc7-9326-4164-bcd9-2def2a2203e1",
+              "tool_run_id": "63bfa1aa-d2bd-412b-be7d-08af317846d2",
+              "record_index": 1,
+              "line_number": 2,
+              "json_pointer": "/name"
+            },
+            {
+              "raw_result_id": "f3152bc7-9326-4164-bcd9-2def2a2203e1",
+              "tool_run_id": "63bfa1aa-d2bd-412b-be7d-08af317846d2",
+              "record_index": 3,
+              "line_number": 4,
+              "json_pointer": "/name"
+            }
+          ]
+        },
+        {
+          "hostname": "dev.example.test",
+          "observed_at": "2026-12-05T23:05:02.625Z",
+          "data_quality": "complete",
+          "evidence_refs": [
+            {
+              "raw_result_id": "f3152bc7-9326-4164-bcd9-2def2a2203e1",
+              "tool_run_id": "63bfa1aa-d2bd-412b-be7d-08af317846d2",
+              "record_index": 2,
+              "line_number": 3,
+              "json_pointer": "/name"
+            }
+          ]
+        },
+        {
+          "hostname": "www.example.test",
+          "observed_at": "2026-12-05T23:05:02.625Z",
+          "data_quality": "complete",
+          "evidence_refs": [
+            {
+              "raw_result_id": "f3152bc7-9326-4164-bcd9-2def2a2203e1",
+              "tool_run_id": "63bfa1aa-d2bd-412b-be7d-08af317846d2",
+              "record_index": 0,
+              "line_number": 1,
+              "json_pointer": "/name"
+            }
+          ]
+        }
+      ],
+      "comparison": {
+        "metric_schema_version": "1.0",
+        "source_complete": false,
+        "comparable_union": 3,
+        "observed_assets_total": 3,
+        "per_collector": [
+          {
+            "step_id": "collect-alpha",
+            "distinct": {
+              "value": 3,
+              "numerator": 3,
+              "denominator": null,
+              "available": true,
+              "reason": null
+            },
+            "unique_contribution": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "available": false,
+              "reason": "MISSING_COLLECTOR"
+            }
+          },
+          {
+            "step_id": "collect-beta",
+            "distinct": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "available": false,
+              "reason": "SOURCE_INCOMPLETE"
+            },
+            "unique_contribution": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "available": false,
+              "reason": "MISSING_COLLECTOR"
+            }
+          }
+        ],
+        "pairwise": [
+          {
+            "left": "collect-alpha",
+            "right": "collect-beta",
+            "overlap": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "available": false,
+              "reason": "SOURCE_INCOMPLETE"
+            }
+          }
+        ]
+      },
+      "variants": {
+        "0": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "collect-beta": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "1": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 1,
+            "collect-beta": 0,
+            "merge-hostnames": 1
+          }
+        },
+        "2": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 1,
+            "collect-beta": 0,
+            "merge-hostnames": 1
+          }
+        },
+        "3": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 2,
+            "collect-beta": 0,
+            "merge-hostnames": 2
+          }
+        },
+        "4": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 0,
+                  "numerator": 0,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "collect-beta": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "5": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 1,
+            "collect-beta": 0,
+            "merge-hostnames": 1
+          }
+        },
+        "6": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 1,
+            "collect-beta": 0,
+            "merge-hostnames": 1
+          }
+        },
+        "7": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 2,
+            "collect-beta": 0,
+            "merge-hostnames": 2
+          }
+        },
+        "8": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 1,
+            "collect-beta": 0,
+            "merge-hostnames": 1
+          }
+        },
+        "9": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 2,
+            "collect-beta": 0,
+            "merge-hostnames": 2
+          }
+        },
+        "10": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 2,
+            "collect-beta": 0,
+            "merge-hostnames": 2
+          }
+        },
+        "11": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 3,
+            "observed_assets_total": 3,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 3,
+                  "numerator": 3,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 3,
+            "collect-beta": 0,
+            "merge-hostnames": 3
+          }
+        },
+        "12": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 1,
+            "observed_assets_total": 1,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 1,
+                  "numerator": 1,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 1,
+            "collect-beta": 0,
+            "merge-hostnames": 1
+          }
+        },
+        "13": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 2,
+            "collect-beta": 0,
+            "merge-hostnames": 2
+          }
+        },
+        "14": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 2,
+            "observed_assets_total": 2,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 2,
+                  "numerator": 2,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 2,
+            "collect-beta": 0,
+            "merge-hostnames": 2
+          }
+        },
+        "15": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 3,
+            "observed_assets_total": 3,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": 3,
+                  "numerator": 3,
+                  "denominator": null,
+                  "available": true,
+                  "reason": null
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 3,
+            "collect-beta": 0,
+            "merge-hostnames": 3
+          }
+        }
+      },
+      "runs": [
+        {
+          "step_id": "collect-alpha",
+          "tool_id": "mock-alpha",
+          "source_run_id": "63bfa1aa-d2bd-412b-be7d-08af317846d2",
+          "status": "succeeded",
+          "complete": true,
+          "error_code": null,
+          "distinct": 3,
+          "rejected": {
+            "WILDCARD_RECORD": 1,
+            "OUT_OF_SCOPE": 1
+          },
+          "duration_ms": null
+        },
+        {
+          "step_id": "collect-beta",
+          "tool_id": "mock-beta",
+          "source_run_id": "ee90aaec-be18-4341-ba58-10c757ef2a1d",
+          "status": "failed",
+          "complete": false,
+          "error_code": "RUN_TIMEOUT",
+          "distinct": 0,
+          "rejected": {},
+          "duration_ms": null
+        }
+      ]
+    },
+    "failed": {
+      "plan_hash": "d596095a395bafeaa8e6d5e037db33971e0affdd877d420c2701f231ccbdb623",
+      "status": "failed",
+      "assets": [],
+      "comparison": {
+        "metric_schema_version": "1.0",
+        "source_complete": false,
+        "comparable_union": 0,
+        "observed_assets_total": 0,
+        "per_collector": [
+          {
+            "step_id": "collect-alpha",
+            "distinct": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "available": false,
+              "reason": "SOURCE_INCOMPLETE"
+            },
+            "unique_contribution": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "available": false,
+              "reason": "MISSING_COLLECTOR"
+            }
+          },
+          {
+            "step_id": "collect-beta",
+            "distinct": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "available": false,
+              "reason": "SOURCE_INCOMPLETE"
+            },
+            "unique_contribution": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "available": false,
+              "reason": "MISSING_COLLECTOR"
+            }
+          }
+        ],
+        "pairwise": [
+          {
+            "left": "collect-alpha",
+            "right": "collect-beta",
+            "overlap": {
+              "value": null,
+              "numerator": null,
+              "denominator": null,
+              "available": false,
+              "reason": "SOURCE_INCOMPLETE"
+            }
+          }
+        ]
+      },
+      "variants": {
+        "0": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "collect-beta": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "1": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "collect-beta": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "2": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "collect-beta": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "3": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "collect-beta": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "4": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "collect-beta": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "5": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "collect-beta": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "6": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "collect-beta": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "7": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "collect-beta": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "8": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "collect-beta": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "9": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "collect-beta": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "10": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "collect-beta": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "11": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "collect-beta": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "12": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "collect-beta": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "13": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "collect-beta": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "14": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "collect-beta": 0,
+            "merge-hostnames": 0
+          }
+        },
+        "15": {
+          "comparison": {
+            "metric_schema_version": "1.0",
+            "source_complete": false,
+            "comparable_union": 0,
+            "observed_assets_total": 0,
+            "per_collector": [
+              {
+                "step_id": "collect-alpha",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              },
+              {
+                "step_id": "collect-beta",
+                "distinct": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                },
+                "unique_contribution": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "MISSING_COLLECTOR"
+                }
+              }
+            ],
+            "pairwise": [
+              {
+                "left": "collect-alpha",
+                "right": "collect-beta",
+                "overlap": {
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null,
+                  "available": false,
+                  "reason": "SOURCE_INCOMPLETE"
+                }
+              }
+            ]
+          },
+          "distinct": {
+            "collect-alpha": 0,
+            "collect-beta": 0,
+            "merge-hostnames": 0
+          }
+        }
+      },
+      "runs": [
+        {
+          "step_id": "collect-alpha",
+          "tool_id": "mock-alpha",
+          "source_run_id": "c1f7b6b7-2b47-4299-a235-0ce711b5e0c8",
+          "status": "failed",
+          "complete": false,
+          "error_code": "FIXTURE_SOURCE_FAILED",
+          "distinct": 0,
+          "rejected": {},
+          "duration_ms": null
+        },
+        {
+          "step_id": "collect-beta",
+          "tool_id": "mock-beta",
+          "source_run_id": "3706f8d8-7f5b-4851-9eb4-fffdfbb14abe",
+          "status": "failed",
+          "complete": false,
+          "error_code": "FIXTURE_SOURCE_FAILED",
+          "distinct": 0,
+          "rejected": {},
+          "duration_ms": null
+        }
+      ]
+    }
+  }
+}

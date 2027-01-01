@@ -1,0 +1,8 @@
+packages:
+  - contracts
+  - orchestrator
+  - infrastructure
+  - backend
+  - worker
+  - frontend
+  - plugins/*

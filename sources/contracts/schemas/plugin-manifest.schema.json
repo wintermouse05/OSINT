@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:osint:plugin-manifest:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "plugin_version", "plugin_api_version", "display_name", "role", "input_contract", "output_contract", "required_actions", "runtime_key", "parameter_schema_id", "accepts_incomplete_input"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$"},
+    "plugin_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"},
+    "plugin_api_version": {"const": "1"},
+    "display_name": {"type": "string", "minLength": 1, "maxLength": 100},
+    "role": {"enum": ["collection", "enrichment"]},
+    "input_contract": {"enum": ["domain_seed/v1", "hostname_set/v1", "dns_observation/v1"]},
+    "output_contract": {"enum": ["hostname_set/v1", "dns_observation/v1", "http_observation/v1"]},
+    "required_actions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["passive_collection", "dns_resolution", "http_probe"]}},
+    "runtime_key": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$"},
+    "parameter_schema_id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*/v[1-9][0-9]*$"},
+    "accepts_incomplete_input": {"type": "boolean"}
+  }
+}

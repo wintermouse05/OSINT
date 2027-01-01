@@ -1,0 +1,171 @@
+TAP version 13
+# Subtest: migration thật có tám bảng, chạy lại giữ checksum và không nhân dữ liệu
+ok 1 - migration thật có tám bảng, chạy lại giữ checksum và không nhân dữ liệu
+  ---
+  duration_ms: 780.879284
+  type: 'test'
+  ...
+# PostgreSQL thực: 16.16
+# Subtest: admission đồng thời cùng key chỉ tạo một scan và một enqueue event
+ok 2 - admission đồng thời cùng key chỉ tạo một scan và một enqueue event
+  ---
+  duration_ms: 172.133296
+  type: 'test'
+  ...
+# Subtest: replay trước readiness/registry/Scope/queue checks
+ok 3 - replay trước readiness/registry/Scope/queue checks
+  ---
+  duration_ms: 116.188229
+  type: 'test'
+  ...
+# Subtest: admission serialize tại ngưỡng 10 queued, không vượt capacity
+ok 4 - admission serialize tại ngưỡng 10 queued, không vượt capacity
+  ---
+  duration_ms: 264.390625
+  type: 'test'
+  ...
+# Subtest: rollback admission không để scan/run/event dang dở
+ok 5 - rollback admission không để scan/run/event dang dở
+  ---
+  duration_ms: 106.521847
+  type: 'test'
+  ...
+# Subtest: claim chỉ trả owner sau commit, một lease và một active trên PostgreSQL
+ok 6 - claim chỉ trả owner sau commit, một lease và một active trên PostgreSQL
+  ---
+  duration_ms: 135.932992
+  type: 'test'
+  ...
+# Subtest: hủy queued chốt cursor và không còn được claim
+ok 7 - hủy queued chốt cursor và không còn được claim
+  ---
+  duration_ms: 148.209939
+  type: 'test'
+  ...
+# Subtest: hai PATCH cùng Scope version chỉ một ghi; no-op và name không tăng version
+ok 8 - hai PATCH cùng Scope version chỉ một ghi; no-op và name không tăng version
+  ---
+  duration_ms: 97.182956
+  type: 'test'
+  ...
+# Subtest: Scope đang active chỉ thu hẹp; không ghi per-scan event từ PATCH
+ok 9 - Scope đang active chỉ thu hẹp; không ghi per-scan event từ PATCH
+  ---
+  duration_ms: 119.382746
+  type: 'test'
+  ...
+# Subtest: thu hẹp CIDR chấp nhận subnet, từ chối mở rộng và khác family
+ok 10 - thu hẹp CIDR chấp nhận subnet, từ chối mở rộng và khác family
+  ---
+  duration_ms: 99.238344
+  type: 'test'
+  ...
+# Subtest: projection gộp hostname, giữ hai nguồn và replay batch không nhân ref
+ok 11 - projection gộp hostname, giữ hai nguồn và replay batch không nhân ref
+  ---
+  duration_ms: 154.777837
+  type: 'test'
+  ...
+# Subtest: batch có ref sai rollback toàn bộ; chặn ngoài Scope/cross-scan
+ok 12 - batch có ref sai rollback toàn bộ; chặn ngoài Scope/cross-scan
+  ---
+  duration_ms: 126.347907
+  type: 'test'
+  ...
+# Subtest: owner sai epoch/session và artifact path sai không ghi được
+ok 13 - owner sai epoch/session và artifact path sai không ghi được
+  ---
+  duration_ms: 134.814748
+  type: 'test'
+  ...
+# Subtest: step state/event cùng commit; replay completion không lặp event
+ok 14 - step state/event cùng commit; replay completion không lặp event
+  ---
+  duration_ms: 133.664864
+  type: 'test'
+  ...
+# Subtest: cancel/finalize race không báo completed nếu cancel đã commit; terminal bất biến
+ok 15 - cancel/finalize race không báo completed nếu cancel đã commit; terminal bất biến
+  ---
+  duration_ms: 147.691639
+  type: 'test'
+  ...
+# Subtest: kiểm chứng sau terminal chỉ đổi cache/event, không đổi hash/metric/cursor
+ok 16 - kiểm chứng sau terminal chỉ đổi cache/event, không đổi hash/metric/cursor
+  ---
+  duration_ms: 179.420431
+  type: 'test'
+  ...
+# Subtest: event cursor bigint không mất chính xác, phân trang đúng thứ tự
+ok 17 - event cursor bigint không mất chính xác, phân trang đúng thứ tự
+  ---
+  duration_ms: 119.129777
+  type: 'test'
+  ...
+# Subtest: checksum migration thay đổi phải dừng, không tự sửa schema
+ok 18 - checksum migration thay đổi phải dừng, không tự sửa schema
+  ---
+  duration_ms: 82.758917
+  type: 'test'
+  ...
+# Subtest: claim rollback không cấp owner hoặc phát SCAN_STARTED
+ok 19 - claim rollback không cấp owner hoặc phát SCAN_STARTED
+  ---
+  duration_ms: 110.956343
+  type: 'test'
+  ...
+# Subtest: claim/cancel đồng thời kết thúc queued hoặc cancelling, không tạo hai active
+ok 20 - claim/cancel đồng thời kết thúc queued hoặc cancelling, không tạo hai active
+  ---
+  duration_ms: 124.072306
+  type: 'test'
+  ...
+# Subtest: mất connection giữ lease thì rollback và recovery giữ nguồn đã succeeded
+ok 21 - mất connection giữ lease thì rollback và recovery giữ nguồn đã succeeded
+  ---
+  duration_ms: 158.475567
+  type: 'test'
+  ...
+# Subtest: composite FK chặn artifact/source trỏ sang scan khác
+ok 22 - composite FK chặn artifact/source trỏ sang scan khác
+  ---
+  duration_ms: 128.880598
+  type: 'test'
+  ...
+# Subtest: report publication/replay bất biến, không sửa report sau project đổi
+ok 23 - report publication/replay bất biến, không sửa report sau project đổi
+  ---
+  duration_ms: 128.818159
+  type: 'test'
+  ...
+# Subtest: DB restart giữ UUID/hash/source/event/report; DB down không giả queue rỗng
+ok 24 - DB restart giữ UUID/hash/source/event/report; DB down không giả queue rỗng
+  ---
+  duration_ms: 295.754909
+  type: 'test'
+  ...
+# Subtest: cancel/finalize chạy đồng thời chỉ công bố một trạng thái cuối và một cursor
+ok 25 - cancel/finalize chạy đồng thời chỉ công bố một trạng thái cuối và một cursor
+  ---
+  duration_ms: 161.590883
+  type: 'test'
+  ...
+# Subtest: Worker ghi Scope revoke sau PATCH, cùng transaction với cancelling
+ok 26 - Worker ghi Scope revoke sau PATCH, cùng transaction với cancelling
+  ---
+  duration_ms: 142.5099
+  type: 'test'
+  ...
+# Subtest: preflight/parser event và counter rollback nếu không hợp lệ
+ok 27 - preflight/parser event và counter rollback nếu không hợp lệ
+  ---
+  duration_ms: 124.590745
+  type: 'test'
+  ...
+# Subtest: DNS/HTTP observation lưu IP/status và không tăng collection source
+ok 28 - DNS/HTTP observation lưu IP/status và không tăng collection source
+  ---
+  duration_ms: 185.075002
+  type: 'test'
+  ...
+1..28

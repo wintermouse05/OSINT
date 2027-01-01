@@ -1,0 +1,193 @@
+{
+  "work_package": "WP-02",
+  "verified_at_utc": "2026-12-12T10:48:36.392Z",
+  "scope": "Persistence/queue PostgreSQL; chưa nối API/Worker hoặc filesystem",
+  "environment": {
+    "node": "v22.22.1",
+    "postgresql": "16.16",
+    "pg": "8.16.3",
+    "types_pg": "8.15.6",
+    "embedded_postgres": "16.16.0-beta.19"
+  },
+  "unit": {
+    "tests": 125,
+    "passed": 125,
+    "failed": 0
+  },
+  "integration": {
+    "tests": 28,
+    "passed": 28,
+    "failed": 0,
+    "cases": [
+      {
+        "number": 1,
+        "title": "migration thật có tám bảng, chạy lại giữ checksum và không nhân dữ liệu",
+        "status": "passed"
+      },
+      {
+        "number": 2,
+        "title": "admission đồng thời cùng key chỉ tạo một scan và một enqueue event",
+        "status": "passed"
+      },
+      {
+        "number": 3,
+        "title": "replay trước readiness/registry/Scope/queue checks",
+        "status": "passed"
+      },
+      {
+        "number": 4,
+        "title": "admission serialize tại ngưỡng 10 queued, không vượt capacity",
+        "status": "passed"
+      },
+      {
+        "number": 5,
+        "title": "rollback admission không để scan/run/event dang dở",
+        "status": "passed"
+      },
+      {
+        "number": 6,
+        "title": "claim chỉ trả owner sau commit, một lease và một active trên PostgreSQL",
+        "status": "passed"
+      },
+      {
+        "number": 7,
+        "title": "hủy queued chốt cursor và không còn được claim",
+        "status": "passed"
+      },
+      {
+        "number": 8,
+        "title": "hai PATCH cùng Scope version chỉ một ghi; no-op và name không tăng version",
+        "status": "passed"
+      },
+      {
+        "number": 9,
+        "title": "Scope đang active chỉ thu hẹp; không ghi per-scan event từ PATCH",
+        "status": "passed"
+      },
+      {
+        "number": 10,
+        "title": "thu hẹp CIDR chấp nhận subnet, từ chối mở rộng và khác family",
+        "status": "passed"
+      },
+      {
+        "number": 11,
+        "title": "projection gộp hostname, giữ hai nguồn và replay batch không nhân ref",
+        "status": "passed"
+      },
+      {
+        "number": 12,
+        "title": "batch có ref sai rollback toàn bộ; chặn ngoài Scope/cross-scan",
+        "status": "passed"
+      },
+      {
+        "number": 13,
+        "title": "owner sai epoch/session và artifact path sai không ghi được",
+        "status": "passed"
+      },
+      {
+        "number": 14,
+        "title": "step state/event cùng commit; replay completion không lặp event",
+        "status": "passed"
+      },
+      {
+        "number": 15,
+        "title": "cancel/finalize race không báo completed nếu cancel đã commit; terminal bất biến",
+        "status": "passed"
+      },
+      {
+        "number": 16,
+        "title": "kiểm chứng sau terminal chỉ đổi cache/event, không đổi hash/metric/cursor",
+        "status": "passed"
+      },
+      {
+        "number": 17,
+        "title": "event cursor bigint không mất chính xác, phân trang đúng thứ tự",
+        "status": "passed"
+      },
+      {
+        "number": 18,
+        "title": "checksum migration thay đổi phải dừng, không tự sửa schema",
+        "status": "passed"
+      },
+      {
+        "number": 19,
+        "title": "claim rollback không cấp owner hoặc phát SCAN_STARTED",
+        "status": "passed"
+      },
+      {
+        "number": 20,
+        "title": "claim/cancel đồng thời kết thúc queued hoặc cancelling, không tạo hai active",
+        "status": "passed"
+      },
+      {
+        "number": 21,
+        "title": "mất connection giữ lease thì rollback và recovery giữ nguồn đã succeeded",
+        "status": "passed"
+      },
+      {
+        "number": 22,
+        "title": "composite FK chặn artifact/source trỏ sang scan khác",
+        "status": "passed"
+      },
+      {
+        "number": 23,
+        "title": "report publication/replay bất biến, không sửa report sau project đổi",
+        "status": "passed"
+      },
+      {
+        "number": 24,
+        "title": "DB restart giữ UUID/hash/source/event/report; DB down không giả queue rỗng",
+        "status": "passed"
+      },
+      {
+        "number": 25,
+        "title": "cancel/finalize chạy đồng thời chỉ công bố một trạng thái cuối và một cursor",
+        "status": "passed"
+      },
+      {
+        "number": 26,
+        "title": "Worker ghi Scope revoke sau PATCH, cùng transaction với cancelling",
+        "status": "passed"
+      },
+      {
+        "number": 27,
+        "title": "preflight/parser event và counter rollback nếu không hợp lệ",
+        "status": "passed"
+      },
+      {
+        "number": 28,
+        "title": "DNS/HTTP observation lưu IP/status và không tăng collection source",
+        "status": "passed"
+      }
+    ]
+  },
+  "checks": {
+    "typescript": "passed",
+    "vite": "passed",
+    "boundaries": "passed",
+    "core_schema_parity": "passed"
+  },
+  "source_sha256": {
+    "contracts/src/persistence.ts": "9be97848b8bdfe842ca0a9e163cee7e80a523052441deb71f6f54caa68786c61",
+    "contracts/src/index.ts": "d4c67d5e39090fec37840c2b8610e649babf676b4e09bace1b267ece2d9d7c81",
+    "orchestrator/src/project-policy.ts": "f96802c29822d9254f5454897abb839b991021c921453b04780e248e0ea00dbb",
+    "orchestrator/src/index.ts": "62751e522aff8b1aefce3ee5fdac6e451de62bf5a30a48ed6546851c0ab7e5ab",
+    "infrastructure/package.json": "f30825b62208d51fdd1883ca2f43cb49c4c46800d97232a65e2a4b82e652ed40",
+    "infrastructure/migrations/001-initial.sql": "4d4991e4550343c412ac20cebc2ea7a76f6a57dbd902ccc79267ae8bbd0278b0",
+    "infrastructure/src/index.ts": "7b6d88a8bfbf53ba9e95c5cb86efdd83630ebdbffa5ce211536a016cb2912431",
+    "infrastructure/src/postgres/database.ts": "d41527c6586a3eb537d2645d33f7f3469da3da25539f2ac9d091092630472ffc",
+    "infrastructure/src/postgres/migrate.ts": "26ac240aa6328517a0a0e3da5527ba16f2cd354439637624114c30c4d1394f82",
+    "infrastructure/src/postgres/projects.ts": "940bc43ab57a42e7306d40935ff4a232ba21dd30430d13f287bc8c889ed081c5",
+    "infrastructure/src/postgres/scans.ts": "5c4c31f5619f44187bae43371e435bce1a07404d7e49b242940ad1b91dd8ff9a",
+    "infrastructure/src/postgres/state.ts": "cc5d20d5f0a13be2f7f4f1e872073e31dac46c97118a803774622de75c0d928f",
+    "infrastructure/src/postgres/results.ts": "9c1ac24e6816511902e8cd9b352c88e388f5d8caadd728a0f01ae7ebc815b629",
+    "infrastructure/src/postgres/reports.ts": "340b6caf113be11f69e28dd9a88a6dc1ec081b80a93f43e7ed99f354aa02b55a",
+    "infrastructure/src/postgres/queue.ts": "d2478fbb6b5f8a5359e06569e5bdac2a76dfec5e99833d53ddd70a0da2744b8f",
+    "tests/postgres/environment.mjs": "5c8fd98cfc3618f8aca2ef9ebd9f9104a49e35047c81dda5ff4086725ea8bc06",
+    "tests/postgres/database.test.mjs": "41777ae356f265804f07f63de34faf6295b91ebc36cabccb0ad7701192e32ec7",
+    "scripts/migrate.mjs": "040be5edd5288c60c65e6624f5bd091a68e7eac7b5f85f937890ce2c1dde0de3",
+    "package.json": "36efc3ff2671eb8489d3ad194d10d2293689b8cbb36b3715c2068bf6fe464bdf",
+    "pnpm-lock.yaml": "6ab5be2dae709661aa2bb6b0a054b4b38c00ad6b2ff1d3e55059d22db2fc8285",
+    "scripts/check-boundaries.mjs": "e51a324052520baf3ffe0c394e6d9e3a1986f1f2bfd53fd22b52815f948204b9"
+  }
+}

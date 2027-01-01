@@ -1,0 +1,6 @@
+{"name":"www.example.test"}
+{"name":"api.example.test"}
+{"name":"dev.example.test"}
+{"name":"API.EXAMPLE.TEST."}
+{"name":"*.example.test"}
+{"name":"api.badexample.test"}

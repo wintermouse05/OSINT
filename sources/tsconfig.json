@@ -1,0 +1,8 @@
+{
+  "files": [],
+  "references": [
+    {"path": "contracts"}, {"path": "orchestrator"}, {"path": "infrastructure"},
+    {"path": "plugins/mock-alpha"}, {"path": "plugins/mock-beta"},
+    {"path": "backend"}, {"path": "frontend"}, {"path": "worker"}
+  ]
+}

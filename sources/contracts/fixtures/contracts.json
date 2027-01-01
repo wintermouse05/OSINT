@@ -1,0 +1,130 @@
+{
+  "valid": [
+    {
+      "id": "plugin-collector", "schema": "plugin-manifest.schema.json",
+      "data": {
+        "id": "mock-collector", "plugin_version": "1.0.0", "plugin_api_version": "1",
+        "display_name": "Mock Collector", "role": "collection",
+        "input_contract": "domain_seed/v1", "output_contract": "hostname_set/v1",
+        "required_actions": ["passive_collection"], "runtime_key": "mock-runtime",
+        "parameter_schema_id": "mock-options/v1", "accepts_incomplete_input": false
+      }
+    },
+    {
+      "id": "pipeline", "schema": "pipeline-template.schema.json",
+      "data": {
+        "id": "mock-pipeline", "version": "1.0.0",
+        "steps": [
+          {"id": "collect-a", "plugin_id": "mock-collector", "input_from": "seed"},
+          {"id": "merge", "operation": "core.merge-hostnames/v1", "input_from": ["collect-a"], "dependency_policy": "allow_partial_union"}
+        ]
+      }
+    },
+    {
+      "id": "artifact", "schema": "artifact-ref.schema.json",
+      "data": {
+        "artifact_id": "11111111-1111-4111-8111-111111111111",
+        "scan_id": "22222222-2222-4222-8222-222222222222",
+        "producer_step_id": "collect-a",
+        "tool_run_id": "33333333-3333-4333-8333-333333333333",
+        "artifact_class": "derived", "contract_id": "hostname_set/v1", "schema_version": "1.0",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "scope_fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "record_count": 1, "complete": true, "truncated": false
+      }
+    },
+    {
+      "id": "seed", "schema": "records.schema.json",
+      "data": {
+        "contract_id": "domain_seed/v1", "schema_version": "1.0",
+        "scan_id": "22222222-2222-4222-8222-222222222222",
+        "scope_fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "records": [{"root_domain": "example.test"}]
+      }
+    },
+    {
+      "id": "hostname", "schema": "records.schema.json",
+      "data": {
+        "contract_id": "hostname_set/v1", "schema_version": "1.0",
+        "scan_id": "22222222-2222-4222-8222-222222222222",
+        "scope_fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "records": [{
+          "hostname": "api.example.test", "observed_at": "2026-12-06T08:00:00Z", "data_quality": "complete",
+          "evidence_refs": [{"raw_result_id": "44444444-4444-4444-8444-444444444444", "tool_run_id": "33333333-3333-4333-8333-333333333333", "record_index": 0, "line_number": 1, "json_pointer": "/hostname"}]
+        }]
+      }
+    },
+    {
+      "id": "dns", "schema": "records.schema.json",
+      "data": {
+        "contract_id": "dns_observation/v1", "schema_version": "1.0",
+        "scan_id": "22222222-2222-4222-8222-222222222222",
+        "scope_fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "records": [{
+          "query_name": "api.example.test", "record_type": "A", "outcome": "resolved", "values": ["192.0.2.10"],
+          "queried_at": "2026-12-06T08:00:00Z", "resolver_id": "fixture-resolver", "data_quality": "complete",
+          "evidence_refs": [{"raw_result_id": "55555555-5555-4555-8555-555555555555", "tool_run_id": "66666666-6666-4666-8666-666666666666", "record_index": 0}]
+        }]
+      }
+    },
+    {
+      "id": "dns-aaaa", "schema": "records.schema.json",
+      "data": {
+        "contract_id": "dns_observation/v1", "schema_version": "1.0",
+        "scan_id": "22222222-2222-4222-8222-222222222222",
+        "scope_fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "records": [{
+          "query_name": "api.example.test", "record_type": "AAAA", "outcome": "resolved", "values": ["2001:db8::10"],
+          "queried_at": "2026-12-06T08:00:00Z", "resolver_id": "fixture-resolver", "data_quality": "complete",
+          "evidence_refs": [{"raw_result_id": "55555555-5555-4555-8555-555555555555", "tool_run_id": "66666666-6666-4666-8666-666666666666", "record_index": 0}]
+        }]
+      }
+    },
+    {
+      "id": "dns-cname", "schema": "records.schema.json",
+      "data": {
+        "contract_id": "dns_observation/v1", "schema_version": "1.0",
+        "scan_id": "22222222-2222-4222-8222-222222222222",
+        "scope_fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "records": [{
+          "query_name": "api.example.test", "record_type": "CNAME", "outcome": "resolved", "values": ["edge.example.test"],
+          "queried_at": "2026-12-06T08:00:00Z", "resolver_id": "fixture-resolver", "data_quality": "complete",
+          "evidence_refs": [{"raw_result_id": "55555555-5555-4555-8555-555555555555", "tool_run_id": "66666666-6666-4666-8666-666666666666", "record_index": 0}]
+        }]
+      }
+    },
+    {
+      "id": "http", "schema": "records.schema.json",
+      "data": {
+        "contract_id": "http_observation/v1", "schema_version": "1.0",
+        "scan_id": "22222222-2222-4222-8222-222222222222",
+        "scope_fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "records": [{
+          "url": "https://api.example.test/", "connected_ip": "192.0.2.10", "outcome": "responded", "status_code": 403,
+          "title": "Fixture", "technologies": [], "redirect_location": null,
+          "observed_at": "2026-12-06T08:00:01Z", "data_quality": "complete",
+          "evidence_refs": [{"raw_result_id": "77777777-7777-4777-8777-777777777777", "tool_run_id": "88888888-8888-4888-8888-888888888888", "record_index": 0}]
+        }]
+      }
+    }
+  ],
+  "invalid": [
+    {"id": "plugin-shell-field", "base": "plugin-collector", "set": {"/shell_command": "placeholder"}, "remove": []},
+    {"id": "plugin-api-major", "base": "plugin-collector", "set": {"/plugin_api_version": "2"}, "remove": []},
+    {"id": "pipeline-empty", "base": "pipeline", "set": {"/steps": []}, "remove": []},
+    {"id": "pipeline-input-missing", "base": "pipeline", "set": {}, "remove": ["/steps/0/input_from"]},
+    {"id": "artifact-truncated-complete", "base": "artifact", "set": {"/truncated": true}, "remove": []},
+    {"id": "artifact-derived-no-contract", "base": "artifact", "set": {"/contract_id": null}, "remove": []},
+    {"id": "artifact-raw-no-run", "base": "artifact", "set": {"/artifact_class": "raw", "/tool_run_id": null, "/contract_id": null, "/schema_version": null, "/record_count": null}, "remove": []},
+    {"id": "http-no-status", "base": "http", "set": {"/records/0/status_code": null}, "remove": []},
+    {"id": "http-bad-ip", "base": "http", "set": {"/records/0/connected_ip": "not-an-ip"}, "remove": []},
+    {"id": "dns-resolved-empty", "base": "dns", "set": {"/records/0/values": []}, "remove": []},
+    {"id": "dns-a-invalid-ip", "base": "dns", "set": {"/records/0/values": ["not-an-ip"]}, "remove": []},
+    {"id": "dns-a-ipv6", "base": "dns", "set": {"/records/0/values": ["2001:db8::10"]}, "remove": []},
+    {"id": "dns-aaaa-ipv4", "base": "dns-aaaa", "set": {"/records/0/values": ["192.0.2.10"]}, "remove": []},
+    {"id": "dns-aaaa-invalid-ip", "base": "dns-aaaa", "set": {"/records/0/values": ["2001:db8::gg"]}, "remove": []},
+    {"id": "dns-cname-invalid-hostname", "base": "dns-cname", "set": {"/records/0/values": ["not a hostname"]}, "remove": []},
+    {"id": "dns-cname-empty-value", "base": "dns-cname", "set": {"/records/0/values": [""]}, "remove": []},
+    {"id": "hostname-uppercase", "base": "hostname", "set": {"/records/0/hostname": "API.EXAMPLE.TEST"}, "remove": []}
+  ]
+}

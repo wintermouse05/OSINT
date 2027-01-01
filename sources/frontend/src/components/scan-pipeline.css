@@ -1,0 +1,10 @@
+.pipeline-step > .pipeline-caption {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.pipeline-step .status-badge {
+  max-width: 100%;
+  white-space: normal;
+}

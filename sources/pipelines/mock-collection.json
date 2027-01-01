@@ -1,0 +1,9 @@
+{
+  "id": "mock-collection",
+  "version": "1.0.0",
+  "steps": [
+    {"id": "collect-alpha", "plugin_id": "mock-alpha", "input_from": "seed"},
+    {"id": "collect-beta", "plugin_id": "mock-beta", "input_from": "seed"},
+    {"id": "merge-hostnames", "operation": "core.merge-hostnames/v1", "input_from": ["collect-alpha", "collect-beta"], "dependency_policy": "allow_partial_union"}
+  ]
+}
